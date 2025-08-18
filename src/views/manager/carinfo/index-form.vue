@@ -40,7 +40,7 @@
 
           <el-col :span="12">
             <el-form-item label="逃费金额（元）" prop="escapedAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedAmount" placeholder="请输入逃费金额（元）" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedAmount" placeholder="请输入逃费金额（元）" type="number" />
             </el-form-item>
           </el-col>
 

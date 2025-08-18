@@ -54,6 +54,9 @@
     </el-form>
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+
+    <templatUpload v-bind="templateUploadData" v-if="templateUploadData.show" @closeDialog="templateUploadData.show = false" @uploadSuccess="uploadSuccess" />
+
     <!-- 添加或修改重点车辆库对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
@@ -84,15 +87,24 @@ import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { doExport } from '@/utils/ruoyi.js'
+import templatUpload from '@/components/FileUpload/templateUpload'
 
 
 export default {
   name: "CarinfoIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, templatUpload
   },
   data() {
     return {
+      templateUploadData: {
+        show: false,
+        action: process.env.VUE_APP_BASE_API + '/manager/carinfo/import',
+        accept: "xlsx,xls",
+        limit: 1,
+        downloadUrl: '/downTemplate/carinfo',
+        downloadName: '重点车辆库.xlsx'
+      },
       fileBtnloading: false,
       fileFormTitle: '',
       fileFormVisible: false,
@@ -277,6 +289,17 @@ export default {
                 this.handleExport();
               }
             },
+            {
+              show: true,
+              label: "导入",
+              type: "warning",
+              icon: "el-icon-upload",
+              size: "mini",
+              hasPermi: ['manager:carinfo:add'],
+              method: () => {
+                this.templateUploadData.show = true
+              }
+            },
           ]
         }
       },
@@ -417,6 +440,11 @@ export default {
           this.$refs.fileFormRef.init(flag, row.fileIds)
         })
       }
+    },
+    uploadSuccess(res) {
+      this.msgSuccess("导入成功！");
+      this.templateUploadData.show = false
+      this.getList();
     },
   }
 };
