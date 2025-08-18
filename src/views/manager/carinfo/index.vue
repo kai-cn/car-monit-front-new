@@ -3,8 +3,8 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
         <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车牌号" prop="carNo">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="车牌号" prop="carNoQuery">
+            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
@@ -21,11 +21,7 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="轴数" prop="carNum">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNum" placeholder="请输入轴数" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="逃费类型" prop="escapedType">
             <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
@@ -33,158 +29,21 @@
             </el-select>
           </el-form-item>
         </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
-          <el-form-item label="逃费类型名称" prop="escapedTypeName">
-            <el-input class="searchWidthFixed" v-model="queryParams.escapedTypeName" placeholder="请输入逃费类型名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="逃费金额" prop="escapedAmount">
-            <el-input class="searchWidthFixed" v-model="queryParams.escapedAmount" placeholder="请输入逃费金额" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="逃费次数(反改)" prop="escapedNum">
-            <el-input class="searchWidthFixed" v-model="queryParams.escapedNum" placeholder="请输入逃费次数(反改)" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="累计追缴金额" prop="returnAmount">
-            <el-input class="searchWidthFixed" v-model="queryParams.returnAmount" placeholder="请输入累计追缴金额" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="是否在白名单" prop="isWhite">
-            <el-select class="searchWidthFixed" v-model="queryParams.isWhite" placeholder="请选择是否在白名单" clearable size="small">
-              <el-option v-for="(item, key) in isSfDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车辆品牌" prop="brand">
-            <el-input class="searchWidthFixed" v-model="queryParams.brand" placeholder="请输入车辆品牌" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车牌颜色" prop="plateColor">
-            <el-select class="searchWidthFixed" v-model="queryParams.plateColor" placeholder="请选择车牌颜色" clearable size="small">
-              <el-option v-for="(item, key) in carColorDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车辆颜色" prop="carColor">
-            <el-select class="searchWidthFixed" v-model="queryParams.carColor" placeholder="请选择车辆颜色" clearable size="small">
-              <el-option v-for="(item, key) in carColorDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="数据来源(1?架抓拍2收费站抓拍)3服务区抓拍)4省界抓拍)" prop="dataSource">
-            <el-select class="searchWidthFixed" v-model="queryParams.dataSource" placeholder="请选择数据来源(1?架抓拍2收费站抓拍)3服务区抓拍)4省界抓拍)" clearable size="small">
-              <el-option v-for="(item, key) in dataSourceDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="来源名称" prop="dataSourceName">
-            <el-input class="searchWidthFixed" v-model="queryParams.dataSourceName" placeholder="请输入来源名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="最后通行时间" prop="lastPassTime">
-            <el-date-picker class="searchWidthFixed" clearable size="small" v-model="queryParams.lastPassTime" type="date" value-format="yyyy-MM-dd" placeholder="选择最后通行时间" placement="bottom-start">
+          <el-form-item label="录入开始时间" prop="applyTime1">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
-          <el-form-item label="最后通行地址" prop="lastPassAddress">
-            <el-input class="searchWidthFixed" v-model="queryParams.lastPassAddress" placeholder="请输入最后通行地址" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="最后通行经度" prop="lastPassLongitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.lastPassLongitude" placeholder="请输入最后通行经度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="最后通行维度" prop="lastPassLatitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.lastPassLatitude" placeholder="请输入最后通行维度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="行驶方向(1上行2下行3未知)" prop="lastPassCardirection">
-            <el-select class="searchWidthFixed" v-model="queryParams.lastPassCardirection" placeholder="请选择行驶方向(1上行2下行3未知)" clearable size="small">
-              <el-option v-for="(item, key) in cardirectionDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="管理中心路段id" prop="roadSectionId">
-            <el-input class="searchWidthFixed" v-model="queryParams.roadSectionId" placeholder="请输入管理中心路段id" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="管理中心路段名称" prop="roadSectionName">
-            <el-input class="searchWidthFixed" v-model="queryParams.roadSectionName" placeholder="请输入管理中心路段名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="预计下一个通行时间" prop="nextPassTime">
-            <el-date-picker class="searchWidthFixed" clearable size="small" v-model="queryParams.nextPassTime" type="date" value-format="yyyy-MM-dd" placeholder="选择预计下一个通行时间" placement="bottom-start">
+          <el-form-item label="录入结束时间" prop="applyTime2">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="结束日期">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="预计下一个通行地址" prop="nextPassAddress">
-            <el-input class="searchWidthFixed" v-model="queryParams.nextPassAddress" placeholder="请输入预计下一个通行地址" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="预计下一个通行经度" prop="nextPassLongitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.nextPassLongitude" placeholder="请输入预计下一个通行经度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="预计下一个通行维度" prop="nextPassLatitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.nextPassLatitude" placeholder="请输入预计下一个通行维度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="管理中心id" prop="orgId">
-            <el-input class="searchWidthFixed" v-model="queryParams.orgId" placeholder="请输入管理中心id" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="管理中心名称" prop="orgName">
-            <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入管理中心名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段1" prop="backCol1">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段2" prop="backCol2">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="排序" prop="sort">
-            <el-input class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="创建人所在单位或科室" prop="epsId">
-            <el-input class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="租户单位ID" prop="tenantId">
-            <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -195,7 +54,7 @@
     </el-form>
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
-    <!-- 添加或修改车辆信息对话框 -->
+    <!-- 添加或修改重点车辆库对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
@@ -203,6 +62,15 @@
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
+
+    <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
+      <!-- 弹窗, 新增 / 修改 -->
+      <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="fileFormVisible = false">取消</el-button>
+      </span>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -214,15 +82,28 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import CustomUploadForm from '@/components/upload/customUploadForm.vue'
+import { doExport } from '@/utils/ruoyi.js'
+
 
 export default {
   name: "CarinfoIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm
   },
   data() {
     return {
-      carTypeDictList: [], carVehicleDictList: [], escapedTypeDictList: [], isSfDictList: [], carColorDictList: [], carColorDictList: [], dataSourceDictList: [], cardirectionDictList: [],                /** 表单是否编辑 */
+      fileBtnloading: false,
+      fileFormTitle: '',
+      fileFormVisible: false,
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      escapedTypeDictList: [],
+      isSfDictList: [],
+      carColorDictList: [],
+      carColorDictList: [],
+      dataSourceDictList: [],
+      cardirectionDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
       loading: true,
@@ -274,6 +155,9 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
+        applyTime1: null,
+        applyTime2: null,
+        carNoQuery: null
       },
       /** 表单参数 */
       fetchList: {
@@ -295,64 +179,27 @@ export default {
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
           {
-            label: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）', name: 'escapedType', show: true, formatter: (row, col) => {
+            label: '逃费类型', name: 'escapedType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.escapedTypeDictList, row.escapedType);
             }
           },
-          { label: '逃费类型名称', name: 'escapedTypeName', show: true, overflowTool: true },
           { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true },
-          { label: '逃费次数(反改)', name: 'escapedNum', show: true, overflowTool: true },
-          { label: '累计追缴金额（元）', name: 'returnAmount', show: true, overflowTool: true },
+          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 180 },
           {
-            label: '是否在白名单（0否1是）', name: 'isWhite', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.isSfDictList, row.isWhite);
-            }
+            label: '图片', name: 'fileIds', show: true, overflowTool: true,
+            formatter: (row, col) => {
+              if (row.fileIds) {
+                return `<a class="el-tag el-tag--success" style="cursor:pointer;margin:5px 2px;">查看附件</a>`;
+              } else {
+                return `<a class="el-tag" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
+              }
+            },
+            method: (row, col) => {
+              if (row.fileIds) {
+                this.fileView(row, 'view')
+              }
+            },
           },
-          { label: '白名单原因', name: 'whiteRemark', show: true, overflowTool: true },
-          { label: '图片(附件ids)', name: 'fileIds', show: true, overflowTool: true },
-          { label: '车辆品牌', name: 'brand', show: true, overflowTool: true },
-          {
-            label: '车牌颜色（字典：1白色2黑色）', name: 'plateColor', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carColorDictList, row.plateColor);
-            }
-          },
-          { label: '车牌类型', name: 'plateType', show: true, overflowTool: true },
-          {
-            label: '车辆颜色（字典：1白色2黑色）', name: 'carColor', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carColorDictList, row.carColor);
-            }
-          },
-          {
-            label: '数据来源(1?架抓拍2收费站抓拍)3服务区抓拍)4省界抓拍)', name: 'dataSource', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.dataSourceDictList, row.dataSource);
-            }
-          },
-          { label: '来源名称', name: 'dataSourceName', show: true, overflowTool: true },
-          { label: '最后通行时间', name: 'lastPassTime', show: true, overflowTool: true },
-          { label: '最后通行图片', name: 'lastPassPicture', show: true, overflowTool: true },
-          { label: '最后通行类型(1?架2收费拍)3服务区)', name: 'lastPassType', show: true, overflowTool: true },
-          { label: '最后通行地址', name: 'lastPassAddress', show: true, overflowTool: true },
-          { label: '最后通行经度', name: 'lastPassLongitude', show: true, overflowTool: true },
-          { label: '最后通行维度', name: 'lastPassLatitude', show: true, overflowTool: true },
-          {
-            label: '行驶方向(1上行2下行3未知)', name: 'lastPassCardirection', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.cardirectionDictList, row.lastPassCardirection);
-            }
-          },
-          { label: '管理中心路段id', name: 'roadSectionId', show: true, overflowTool: true },
-          { label: '管理中心路段名称', name: 'roadSectionName', show: true, overflowTool: true },
-          { label: '预计下一个通行时间', name: 'nextPassTime', show: true, overflowTool: true },
-          { label: '预计下一个通行类型', name: 'nextPassType', show: true, overflowTool: true },
-          { label: '预计下一个通行地址', name: 'nextPassAddress', show: true, overflowTool: true },
-          { label: '预计下一个通行经度', name: 'nextPassLongitude', show: true, overflowTool: true },
-          { label: '预计下一个通行维度', name: 'nextPassLatitude', show: true, overflowTool: true },
-          { label: '管理中心id', name: 'orgId', show: true, overflowTool: true },
-          { label: '管理中心名称', name: 'orgName', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -449,7 +296,7 @@ export default {
     this.getList();
   },
   methods: {
-    /** 查询车辆信息列表 */
+    /** 查询重点车辆库列表 */
     getList() {
       this.loading = true;
       let query = { ...this.queryParams }
@@ -484,7 +331,7 @@ export default {
     handleAdd() {
       this.open = true;
       this.datFromDisabled = false
-      this.title = "添加车辆信息";
+      this.title = "添加重点车辆库";
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'add', "id": '' })
       })
@@ -493,7 +340,7 @@ export default {
     handleUpdate(row) {
       this.open = true;
       this.datFromDisabled = false
-      this.title = "修改车辆信息"
+      this.title = "修改重点车辆库"
       const id = row.id
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'edit', "id": id })
@@ -503,7 +350,7 @@ export default {
     handleView(row) {
       this.open = true;
       this.datFromDisabled = true
-      this.title = "查看车辆信息"
+      this.title = "查看重点车辆库"
       const id = row.id
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'view', "id": id })
@@ -531,7 +378,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有车辆信息数据项?', "警告", {
+      this.$confirm('确认要导出吗?', "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning"
@@ -542,9 +389,10 @@ export default {
       });
     },
     exportFn() {
-      exportCarinfo(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/carinfo/export";
+      let fileName = "重点车辆库.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
@@ -560,6 +408,15 @@ export default {
     doQuery() {
       this.fetchList.listQuery.page = 1;
       this.getList();
+    },
+    fileView(row, flag) {
+      if (row.fileIds) {
+        this.fileFormVisible = true
+        this.fileFormTitle = '查看附件'
+        this.$nextTick(() => {
+          this.$refs.fileFormRef.init(flag, row.fileIds)
+        })
+      }
     },
   }
 };
