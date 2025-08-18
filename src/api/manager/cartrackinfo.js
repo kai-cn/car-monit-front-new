@@ -1,0 +1,53 @@
+import request from '@/utils/request'
+
+// 查询车辆行驶轨迹列表
+export function listCartrackinfo(query) {
+  return request({
+    url: '/manager/cartrackinfo/list',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询车辆行驶轨迹详细
+export function getCartrackinfo(id) {
+  return request({
+    url: '/manager/cartrackinfo/' + id,
+    method: 'get'
+  })
+}
+
+// 新增车辆行驶轨迹
+export function addCartrackinfo(data) {
+  return request({
+    url: '/manager/cartrackinfo',
+    method: 'post',
+    data: data
+  })
+}
+
+// 修改车辆行驶轨迹
+export function updateCartrackinfo(data) {
+  return request({
+    url: '/manager/cartrackinfo',
+    method: 'put',
+    data: data
+  })
+}
+
+// 删除车辆行驶轨迹
+export function delCartrackinfo(id) {
+  return request({
+    url: '/manager/cartrackinfo/' + id,
+    method: 'delete'
+  })
+}
+
+// 导出车辆行驶轨迹
+export function exportCartrackinfo(query) {
+  return request({
+    url: '/manager/cartrackinfo/export',
+    method: 'get',
+    params: query
+  })
+}

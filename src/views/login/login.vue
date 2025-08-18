@@ -5,7 +5,7 @@
         <div class="login-form">
           <header class="login-header">
             <img src="@/assets/images/logo/logo-b.png" style="margin-right:20px;">
-            <span class="login-title">DEMO管理系统</span>
+            <span class="login-title">吉安东管理中心重点车辆监测平台</span>
           </header>
           <el-form @submit.native.prevent ref="loginForm" :model="loginForm" :rules="loginRules" class="pwd-form">
 

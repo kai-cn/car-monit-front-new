@@ -1,7 +1,7 @@
 <template>
   <div class="sidebar-logo-container" @click="routerToHome">
     <img src="@/assets/images/logo/logo.png" style="margin-right:20px;">
-    <span style="font-size:20px;color:#fff;font-weight:700;">DEMO管理系统</span>
+    <span style="font-size:20px;color:#fff;font-weight:700;">吉安东管理中心重点车辆监测平台</span>
   </div>
 </template>
 

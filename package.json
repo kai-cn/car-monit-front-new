@@ -1,7 +1,7 @@
 {
   "name": "ruoyi",
   "version": "3.4.0",
-  "description": "DEMO管理系统",
+  "description": "吉安东管理中心重点车辆监测平台",
   "author": "若依",
   "license": "MIT",
   "scripts": {
