@@ -80,7 +80,7 @@
           <el-col :span="12">
             <el-form-item label="预计下一个通行类型" prop="nextPassType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassType" :clearable="true" filterable placeholder="请选择预计下一个通行类型">
-                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-option v-for="(item, index) in nextPassTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -244,9 +244,10 @@ export default {
   components: {
   },
   created() {
-    this.getDictMore("car_type,car_vehicle").then((response) => {
+    this.getDictMore("car_type,car_vehicle,pass_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
+      this.nextPassTypeList = response.data.pass_type
     });
   },
   mounted() {

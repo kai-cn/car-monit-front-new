@@ -92,7 +92,7 @@
           <el-col :span="12">
             <el-form-item label="逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）" prop="escapedType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）">
-                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -239,6 +239,7 @@ export default {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.runTypeDictList = response.data.run_type
+      this.escapedTypeDictList = response.data.escaped_type
     });
   },
   mounted() {
@@ -252,7 +253,7 @@ export default {
       carTypeList: [],
       carVehicleList: [],
       passTypeList: [],
-      escapedTypeList: [],
+      escapedTypeDictList: [],
       datFromDisabled: false,
       form: {
         id: null,

@@ -91,7 +91,7 @@
           <el-col :span="12">
             <el-form-item label="车牌类型" prop="plateType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateType" :clearable="true" filterable placeholder="请选择车牌类型">
-                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-option v-for="(item, index) in plateTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -131,7 +131,7 @@
           <el-col :span="12">
             <el-form-item label="最后通行类型(1?架2收费拍)3服务区)" prop="lastPassType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassType" :clearable="true" filterable placeholder="请选择最后通行类型(1?架2收费拍)3服务区)">
-                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-option v-for="(item, index) in nextPassTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -178,7 +178,7 @@
           <el-col :span="12">
             <el-form-item label="预计下一个通行类型" prop="nextPassType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassType" :clearable="true" filterable placeholder="请选择预计下一个通行类型">
-                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-option v-for="(item, index) in nextPassTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -465,7 +465,7 @@ export default {
   components: {
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection, plate_type, pass_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -474,6 +474,9 @@ export default {
       this.carColorDictList = response.data.car_color
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection
+      this.plateTypeList = response.data.plate_type
+      this.nextPassTypeList = response.data.pass_type
+      this.lastPassTypeList = response.data.pass_type
     });
   },
   mounted() {
