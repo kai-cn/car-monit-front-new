@@ -102,7 +102,7 @@
                   </expand-dom>
                 </template>
                 <template v-else-if="col.formatter && col.method">
-                  <div @click.native.prevent="col.method(scope.row,scope.$index)" v-html="col.formatter(scope.row, col)"></div>
+                  <div @click.prevent="col.method(scope.row,scope.$index)" v-html="col.formatter(scope.row, col)"></div>
                 </template>
                 <template v-else-if="col.type === 'switch'">
                   <el-switch v-model="scope.row[col.name]" :active-color="col.switchOption.activeColor || '#13ce66'" :inactive-color="col.switchOption.inactiveColor || '#ff4949'"

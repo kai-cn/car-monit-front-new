@@ -1,20 +1,20 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
+    <el-form :model="queryParams" ref="queryForm"  label-width="auto" class="app-form" @submit.native.prevent label-position="left">
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNoQuery">
             <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="车型" prop="carType">
             <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
               <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="车种" prop="carVehicle">
             <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
               <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
@@ -22,7 +22,7 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="逃费类型" prop="escapedType">
             <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
               <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
@@ -30,21 +30,14 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="录入开始时间" prop="applyTime1">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
+        <ColLayout :span="12">
+          <el-form-item label="录入时间">
+            <el-date-picker clearable size="small" v-model="applyTime" type="daterange" value-format="yyyy-MM-dd" start-placeholder="开始日期" end-placeholder="结束日期" placement="bottom-start" @change="paramsDateChange">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
 
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="录入结束时间" prop="applyTime2">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="结束日期">
-            </el-date-picker>
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -171,11 +164,12 @@ export default {
         applyTime2: null,
         carNoQuery: null
       },
+      applyTime:[],
       /** 表单参数 */
       fetchList: {
         rightTool: false,
         list: [],
-        isMultiple: true,
+        isMultiple: false,
         typeIndex: true,
         tableHeader: [
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
@@ -319,6 +313,12 @@ export default {
     this.getList();
   },
   methods: {
+    paramsDateChange(v){
+      if(v) {
+        this.queryParams.applyTime1 = v[0]
+        this.queryParams.applyTime2 = v[1]
+      }
+    },
     /** 查询重点车辆库列表 */
     getList() {
       this.loading = true;
@@ -343,6 +343,7 @@ export default {
     },
     /** 重置按钮操作 */
     resetQuery() {
+      this.applyTime = []
       this.queryParams = resetForm(this.queryParams);
       this.doQuery();
     },
