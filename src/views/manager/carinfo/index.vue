@@ -32,7 +32,10 @@
 
         <ColLayout :span="12">
           <el-form-item label="录入时间">
-            <el-date-picker clearable size="small" v-model="applyTime" type="daterange" value-format="yyyy-MM-dd" start-placeholder="开始日期" end-placeholder="结束日期" placement="bottom-start" @change="paramsDateChange">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期"  placement="bottom-start">
+            </el-date-picker>
+            -
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期"  placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
@@ -160,11 +163,10 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
-        applyTime1: null,
-        applyTime2: null,
+        applyTime1: '',
+        applyTime2: '',
         carNoQuery: null
       },
-      applyTime:[],
       /** 表单参数 */
       fetchList: {
         rightTool: false,
@@ -313,12 +315,6 @@ export default {
     this.getList();
   },
   methods: {
-    paramsDateChange(v){
-      if(v) {
-        this.queryParams.applyTime1 = v[0]
-        this.queryParams.applyTime2 = v[1]
-      }
-    },
     /** 查询重点车辆库列表 */
     getList() {
       this.loading = true;
@@ -343,7 +339,6 @@ export default {
     },
     /** 重置按钮操作 */
     resetQuery() {
-      this.applyTime = []
       this.queryParams = resetForm(this.queryParams);
       this.doQuery();
     },
