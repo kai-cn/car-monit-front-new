@@ -14,7 +14,7 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="备用字段1" prop="backCol1">
             <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -38,7 +38,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -68,6 +68,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "WarningruleIndex",
@@ -112,7 +113,7 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '规则名称', name: 'ruleName', show: true, overflowTool: true },
-          { label: '预警范围id(包含的路段范围)', name: 'noticeRangeId', show: true, overflowTool: true },
+          // { label: '预警范围id(包含的路段范围)', name: 'noticeRangeId', show: true, overflowTool: true },
           { label: '预警范围(包含的路段范围)', name: 'noticeRangeAnme', show: true, overflowTool: true },
           { label: '通知', name: 'notice', show: true, overflowTool: true },
           {
@@ -120,15 +121,15 @@ export default {
               return this.getTableDic(this.noticeTypeDictList, row.noticeType);
             }
           },
-          { label: '通知人员id', name: 'noticeUserId', show: true, overflowTool: true },
+          // { label: '通知人员id', name: 'noticeUserId', show: true, overflowTool: true },
           { label: '通知人员', name: 'noticeUserName', show: true, overflowTool: true },
           { label: '所属站/所', name: 'orgId', show: true, overflowTool: true },
           { label: '所属站/所', name: 'orgName', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          // { label: '备注', name: 'remark', show: true, overflowTool: true },
+          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
+          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -311,9 +312,10 @@ export default {
       });
     },
     exportFn() {
-      exportWarningrule(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/warningrule/export";
+      let fileName = "预警规则.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {

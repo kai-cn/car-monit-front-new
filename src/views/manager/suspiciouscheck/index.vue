@@ -2,11 +2,11 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="车辆id" prop="carId">
             <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -19,7 +19,7 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="备用字段1" prop="backCol1">
             <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -43,7 +43,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -73,6 +73,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "SuspiciouscheckIndex",
@@ -111,7 +112,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           {
             label: '是否为可疑车辆', name: 'suspicousFlag', show: true, formatter: (row, col) => {
@@ -119,11 +120,11 @@ export default {
             }
           },
           { label: '附件', name: 'attachments', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          // { label: '备注', name: 'remark', show: true, overflowTool: true },
+          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
+          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -306,9 +307,10 @@ export default {
       });
     },
     exportFn() {
-      exportSuspiciouscheck(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/suspiciouscheck/export";
+      let fileName = "预警车辆.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {

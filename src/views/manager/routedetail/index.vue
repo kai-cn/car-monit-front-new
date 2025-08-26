@@ -2,7 +2,7 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="路线d" prop="routeId">
             <el-input class="searchWidthFixed" v-model="queryParams.routeId" placeholder="请输入路线d" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -11,7 +11,7 @@
           <el-form-item label="车辆id" prop="carId">
             <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -57,11 +57,11 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="管理中心路段id" prop="roadSectionId">
             <el-input class="searchWidthFixed" v-model="queryParams.roadSectionId" placeholder="请输入管理中心路段id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="管理中心路段名称" prop="roadSectionName">
             <el-input class="searchWidthFixed" v-model="queryParams.roadSectionName" placeholder="请输入管理中心路段名称" clearable size="small" @keyup.enter.native="getList" />
@@ -88,17 +88,17 @@
             <el-input class="searchWidthFixed" v-model="queryParams.nextPassLatitude" placeholder="请输入预计下一个通行维度" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="管理中心id" prop="orgId">
             <el-input class="searchWidthFixed" v-model="queryParams.orgId" placeholder="请输入管理中心id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="管理中心名称" prop="orgName">
             <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入管理中心名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="备用字段1" prop="backCol1">
             <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -122,7 +122,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -207,8 +207,8 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '路线d', name: 'routeId', show: true, overflowTool: true },
-          { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+          // { label: '路线d', name: 'routeId', show: true, overflowTool: true },
+          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           {
             label: '数据来源(1?架抓拍2收费站抓拍)3服务区抓拍)4省界抓拍)', name: 'dataSource', show: true, formatter: (row, col) => {
@@ -227,20 +227,20 @@ export default {
               return this.getTableDic(this.cardirectionDictList, row.lastPassCardirection);
             }
           },
-          { label: '管理中心路段id', name: 'roadSectionId', show: true, overflowTool: true },
+          // { label: '管理中心路段id', name: 'roadSectionId', show: true, overflowTool: true },
           { label: '管理中心路段名称', name: 'roadSectionName', show: true, overflowTool: true },
           { label: '预计下一个通行时间', name: 'nextPassTime', show: true, overflowTool: true },
           { label: '预计下一个通行类型', name: 'nextPassType', show: true, overflowTool: true },
           { label: '预计下一个通行地址', name: 'nextPassAddress', show: true, overflowTool: true },
           { label: '预计下一个通行经度', name: 'nextPassLongitude', show: true, overflowTool: true },
           { label: '预计下一个通行维度', name: 'nextPassLatitude', show: true, overflowTool: true },
-          { label: '管理中心id', name: 'orgId', show: true, overflowTool: true },
+          // { label: '管理中心id', name: 'orgId', show: true, overflowTool: true },
           { label: '管理中心名称', name: 'orgName', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          // { label: '备注', name: 'remark', show: true, overflowTool: true },
+          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
+          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,

@@ -317,21 +317,21 @@ export default {
         orgName: [
           { required: true, message: '管理中心名称不能为空', trigger: "blur" }
         ],
-        backCol1: [
-          { required: true, message: '备用字段1不能为空', trigger: "blur" }
-        ],
-        backCol2: [
-          { required: true, message: '备用字段2不能为空', trigger: "blur" }
-        ],
-        remark: [
-          { required: true, message: '备注不能为空', trigger: "blur" }
-        ],
-        status: [
-          { required: true, message: '状态不能为空', trigger: "blur" }
-        ],
-        tenantId: [
-          { required: true, message: '租户单位ID不能为空', trigger: "blur" }
-        ],
+        // backCol1: [
+        //   { required: true, message: '备用字段1不能为空', trigger: "blur" }
+        // ],
+        // backCol2: [
+        //   { required: true, message: '备用字段2不能为空', trigger: "blur" }
+        // ],
+        // remark: [
+        //   { required: true, message: '备注不能为空', trigger: "blur" }
+        // ],
+        // status: [
+        //   { required: true, message: '状态不能为空', trigger: "blur" }
+        // ],
+        // tenantId: [
+        //   { required: true, message: '租户单位ID不能为空', trigger: "blur" }
+        // ],
       },
     }
   },

@@ -3,11 +3,11 @@
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="车辆id" prop="carId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carId" placeholder="请输入车辆id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
@@ -66,7 +66,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.routeDetail" type="textarea" :autosize="{minRows:2}" placeholder="请输入路线明细JOSN" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="备用字段1" prop="backCol1">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
             </el-form-item>
@@ -80,7 +80,7 @@
             <el-form-item label="备注" prop="remark">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
       </template>
       <template v-else>

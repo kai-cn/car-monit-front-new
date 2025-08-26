@@ -3,11 +3,11 @@
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="车辆id" prop="carId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carId" placeholder="请输入车辆id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
@@ -42,11 +42,11 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="入口站id" prop="inStationId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStationId" placeholder="请输入入口站id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="入口站" prop="inStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站" />
@@ -58,11 +58,11 @@
               </el-date-picker>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="出口站id" prop="outStationId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStationId" placeholder="请输入出口站id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="出口站" prop="outStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStation" placeholder="请输入出口站" />
@@ -97,7 +97,7 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="备用字段1" prop="backCol1">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
             </el-form-item>
@@ -106,7 +106,7 @@
             <el-form-item label="备用字段2" prop="backCol2">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol2" placeholder="请输入备用字段2" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
       </template>
       <template v-else>
@@ -207,7 +207,7 @@
             </template>
             <span>{{ form.escapedType }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
+          <!-- <el-descriptions-item>
             <template slot="label">
               备用字段1
             </template>
@@ -218,7 +218,7 @@
               备用字段2
             </template>
             <span>{{ form.backCol2 }}</span>
-          </el-descriptions-item>
+          </el-descriptions-item> -->
         </el-descriptions>
       </template>
     </el-form>
@@ -327,18 +327,18 @@ export default {
         escapedType: [
           { required: true, message: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）不能为空', trigger: "change" }
         ],
-        backCol1: [
-          { required: true, message: '备用字段1不能为空', trigger: "blur" }
-        ],
-        backCol2: [
-          { required: true, message: '备用字段2不能为空', trigger: "blur" }
-        ],
-        status: [
-          { required: true, message: '状态（0未补交1全部补交）不能为空', trigger: "blur" }
-        ],
-        tenantId: [
-          { required: true, message: '租户单位ID不能为空', trigger: "blur" }
-        ],
+        // backCol1: [
+        //   { required: true, message: '备用字段1不能为空', trigger: "blur" }
+        // ],
+        // backCol2: [
+        //   { required: true, message: '备用字段2不能为空', trigger: "blur" }
+        // ],
+        // status: [
+        //   { required: true, message: '状态（0未补交1全部补交）不能为空', trigger: "blur" }
+        // ],
+        // tenantId: [
+        //   { required: true, message: '租户单位ID不能为空', trigger: "blur" }
+        // ],
       },
     }
   },

@@ -2,17 +2,24 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="车辆id" prop="carId">
             <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
+          <el-form-item label="车型" prop="carType">
+            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
+              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="经度" prop="longitude">
             <el-input class="searchWidthFixed" v-model="queryParams.longitude" placeholder="请输入经度" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -21,15 +28,15 @@
           <el-form-item label="维度" prop="latitude">
             <el-input class="searchWidthFixed" v-model="queryParams.latitude" placeholder="请输入维度" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        </ColLayout> -->
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="设备类型" prop="deviceType">
             <el-select class="searchWidthFixed" v-model="queryParams.deviceType" placeholder="请选择设备类型" clearable size="small">
               <el-option v-for="(item, key) in dataSourceDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        </ColLayout> -->
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="设备编号" prop="deviceNo">
             <el-input class="searchWidthFixed" v-model="queryParams.deviceNo" placeholder="请输入设备编号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -38,8 +45,17 @@
           <el-form-item label="车道编号" prop="laneNo">
             <el-input class="searchWidthFixed" v-model="queryParams.laneNo" placeholder="请输入车道编号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
+        </ColLayout> -->
+        <ColLayout :span="12">
+          <el-form-item label="经过时间">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期"  placement="bottom-start">
+            </el-date-picker>
+            -
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期"  placement="bottom-start">
+            </el-date-picker>
+          </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="抓拍时间" prop="snapTime">
             <el-date-picker class="searchWidthFixed" clearable size="small" v-model="queryParams.snapTime" type="date" value-format="yyyy-MM-dd" placeholder="选择抓拍时间" placement="bottom-start">
             </el-date-picker>
@@ -50,8 +66,8 @@
             <el-date-picker class="searchWidthFixed" clearable size="small" v-model="queryParams.receiveTime" type="date" value-format="yyyy-MM-dd" placeholder="选择接收时间" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        </ColLayout> -->
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="管理中心路段id" prop="roadSectionId">
             <el-input class="searchWidthFixed" v-model="queryParams.roadSectionId" placeholder="请输入管理中心路段id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -60,8 +76,8 @@
           <el-form-item label="管理中心路段名称" prop="roadSectionName">
             <el-input class="searchWidthFixed" v-model="queryParams.roadSectionName" placeholder="请输入管理中心路段名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        </ColLayout> -->
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="备用字段1" prop="backCol1">
             <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -85,7 +101,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -161,7 +177,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           { label: '经度', name: 'longitude', show: true, overflowTool: true },
           { label: '维度', name: 'latitude', show: true, overflowTool: true },
@@ -175,13 +191,13 @@ export default {
           { label: '抓拍时间', name: 'snapTime', show: true, overflowTool: true },
           { label: '接收时间', name: 'receiveTime', show: true, overflowTool: true },
           { label: '抓拍图片', name: 'snapPic', show: true, overflowTool: true },
-          { label: '管理中心路段id', name: 'roadSectionId', show: true, overflowTool: true },
+          // { label: '管理中心路段id', name: 'roadSectionId', show: true, overflowTool: true },
           { label: '管理中心路段名称', name: 'roadSectionName', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          // { label: '备注', name: 'remark', show: true, overflowTool: true },
+          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
+          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,

@@ -26,11 +26,11 @@
             <el-input class="searchWidthFixed" v-model="queryParams.carNum" placeholder="请输入轴数" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="入门架id" prop="inStationId">
             <el-input class="searchWidthFixed" v-model="queryParams.inStationId" placeholder="请输入入门架id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="入门架" prop="inStation">
             <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入门架" clearable size="small" @keyup.enter.native="getList" />
@@ -42,11 +42,11 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="出口门架id" prop="outStationId">
             <el-input class="searchWidthFixed" v-model="queryParams.outStationId" placeholder="请输入出口门架id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="出口门架" prop="outStation">
             <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口门架" clearable size="small" @keyup.enter.native="getList" />
@@ -70,7 +70,7 @@
             <el-input class="searchWidthFixed" v-model="queryParams.amount" placeholder="请输入收费金额" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="备用字段1" prop="backCol1">
             <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -94,7 +94,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -124,6 +124,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "GantrytradeIndex",
@@ -182,10 +183,10 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          { label: '入门架id', name: 'inStationId', show: true, overflowTool: true },
+          // { label: '入门架id', name: 'inStationId', show: true, overflowTool: true },
           { label: '入门架', name: 'inStation', show: true, overflowTool: true },
           { label: '入门时间', name: 'inTime', show: true, overflowTool: true },
-          { label: '出口门架id', name: 'outStationId', show: true, overflowTool: true },
+          // { label: '出口门架id', name: 'outStationId', show: true, overflowTool: true },
           { label: '出口门架', name: 'outStation', show: true, overflowTool: true },
           { label: '出口时间', name: 'outTime', show: true, overflowTool: true },
           {
@@ -194,11 +195,11 @@ export default {
             }
           },
           { label: '收费金额', name: 'amount', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          // { label: '备注', name: 'remark', show: true, overflowTool: true },
+          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
+          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -383,9 +384,10 @@ export default {
       });
     },
     exportFn() {
-      exportGantrytrade(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/gantrytrade/export";
+      let fileName = "门架交易查询.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
