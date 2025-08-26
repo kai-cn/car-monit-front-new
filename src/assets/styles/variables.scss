@@ -18,11 +18,11 @@ $menuTextColor:#333;
 $menuText:#fff; // 菜单文字颜色
 $menuTextHover:#fff; // 菜单移入时文字的颜色
 $menuActiveText:#fff; // 选中的菜单的文字颜色
-$menuActiveBg:#1BA79F; // 选中的菜单的背景颜色
+$menuActiveBg:#01A2A8; // 选中的菜单的背景颜色
 $subMenuActiveText:#fff; // 选中的子菜单的文字颜色
 $menuBg:#fff; // 菜单背景颜色
-$menuHover:#1BA79F; // 菜单移入时背景颜色
-$submenuHover: #1BA79F; // 子菜单移入时的背景颜色
+$menuHover:#01A2A8; // 菜单移入时背景颜色
+$submenuHover: #01A2A8; // 子菜单移入时的背景颜色
 $sidebarTitle: #ffffff;
 $menuLightBg:#ffffff;
 $menuLightHover:#f0f1f5;
@@ -33,6 +33,24 @@ $hamburgerContainerHeight: 36px;
 $topMenuHeight: 72px; // 顶部菜单的高
 $logoBgWidth: 241px; // logo的背景图片宽度
 $tagsViewHeight:54px;
+// 设置大屏尺寸
+$largeHenderSize:26px;
+$largeTopSize:16px;
+$largeTopHeight:72px;
+$largeTopBoxLinHeight:38px;
+$largeTextSize:14px;
+$largeTextLinHeight:26px;
+$largeNumberSize:24px;
+
+// @media screen and (max-width: 1530px) {
+//     $largeHenderSize:20px;
+//     $largeTopSize:14px;
+//     $largeTopHeight:48px;
+//     $largeTopBoxLinHeight:30px;
+//     $largeTextSize:10px;
+//     $largeTextLinHeight:18px;
+//     $largeNumberSize:18px;
+// }
 // the :export directive is the magic sauce for webpack
 // https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
 :export {

@@ -48,6 +48,7 @@ export default {
       return name.trim() === '首页'
     },
     handleLink(item) {
+      console.log('跳转页面999')
       const { redirect, path } = item
       if (redirect) {
         this.$router.push(redirect)

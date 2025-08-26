@@ -47,6 +47,12 @@ export const constantRoutes = [{
         }
     },
     {
+        path: '/bigScreen',
+        component: () =>
+            import ( '@/views/bigScreen/index'),
+        hidden: true
+    },
+    {
         path: '/changePwd',
         component: () =>
             import ( /*webpackChunkName:"changePwd"*/ '@/views/system/user/profile/changePwd'),
@@ -87,7 +93,7 @@ export const constantRoutes = [{
             name: '首页',
             meta: {
                 title: '首页',
-                icon: 'dashboard',
+                icon: 'shouye',
                 noCache: true,
                 affix: true
             }

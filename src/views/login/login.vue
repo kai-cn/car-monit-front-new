@@ -4,7 +4,7 @@
       <main>
         <div class="login-form">
           <header class="login-header">
-            <img src="@/assets/images/logo/logo-b.png" style="margin-right:20px;">
+            <!-- <img src="@/assets/images/logo/logo-b.png" style="margin-right:20px;"> -->
             <span class="login-title">吉安东管理中心重点车辆监测平台</span>
           </header>
           <el-form @submit.native.prevent ref="loginForm" :model="loginForm" :rules="loginRules" class="pwd-form">
@@ -35,7 +35,7 @@
               <el-checkbox v-model="loginForm.rememberMe">记住密码</el-checkbox>
             </div>
             <el-form-item>
-              <el-button :loading="loading" style="width:100%;background:linear-gradient(90deg, #1BA79F 1%, #1981A7 100%);height:2.70833vw;box-shadow: 0px 4px 10px 0px rgba(27,167,159,0.3);"
+              <el-button :loading="loading" style="width:100%;background:linear-gradient(90deg, #01A2A8 1%, #1981A7 100%);height:2.70833vw;box-shadow: 0px 4px 10px 0px rgba(27,167,159,0.3);"
                 @click.native.prevent="handleLogin">
                 <span v-if="!loading" class="login-btn-text">登 录</span>
                 <span v-else class="login-btn-text">登 录 中...</span>
@@ -177,7 +177,7 @@ export default {
 .login {
   $baseColor: $menuActiveBg;
   height: 100vh;
-  background: url(~@/assets/images/login/login-bg.png) no-repeat;
+  background: url(~@/assets/logo/logo_bj.png) no-repeat;
   background-size: cover;
   background-position: center;
   position: relative;
@@ -189,16 +189,18 @@ export default {
 
   main {
     width: 100%;
+    height: 100vh;
     .login-header {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.354167vw;
+      width: 345px;
       font-weight: bold;
       color: $baseColor;
+      font-size: 40px;
       text-align: center;
-      line-height: 1.354167vw;
-      padding: 5vh 0 5.18vh;
+      line-height: 60px;
+      margin-bottom: 40px;
       img {
         width: 2.5vw;
         height: auto;
@@ -208,6 +210,11 @@ export default {
     .login-form {
       background: #ffffff;
       border-radius: 4px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       // position: absolute;
       // top: calc(10vw + 5vh + 20px);
       // right: 9.378vw;
@@ -365,7 +372,6 @@ export default {
   .layoutRight {
     height: 100%;
     width: 32%;
-    margin-right: 7.8125vw;
   }
 }
 </style>
