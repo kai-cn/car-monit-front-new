@@ -52,6 +52,7 @@ export default {
     // 顶部显示菜单
     topMenus() {
       if (this.routers.length > 0) {
+        console.log(this.routers,'导航数据routers')
         let a = this.routers.map((menu) => {
           if (!menu.hidden) {
             // 兼容顶部栏一级菜单内部跳转
@@ -61,6 +62,7 @@ export default {
             return menu
           }
         });
+        
         return a
       }
       return []

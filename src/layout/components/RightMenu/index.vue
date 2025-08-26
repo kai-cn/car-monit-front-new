@@ -2,14 +2,18 @@
   <div>
     <div class="right-menu">
 
-      <div class="welcome-text"><span>你好! <span class="user-name-color">{{ nickName }}</span></span>
+      <div class="welcome-text">
         <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
           <div class="avatar-wrapper">
             <!--  <img :src="avatar" class="user-avatar"> -->
-            <i class="el-icon-caret-bottom" />
+              <img :src="imgName" class="img_name" alt="" srcset="">
+              <span class="user-name-color">{{ nickName }}</span>
+              <i class="el-icon-caret-bottom" />
           </div>
           <el-dropdown-menu slot="dropdown">
             <el-dropdown-item> <span @click="linktomyselfCenter">个人中心</span> </el-dropdown-item>
+            <el-dropdown-item> <span @click="largeScreen">进入大屏</span> </el-dropdown-item>
+            <el-dropdown-item> <span @click="logout">退出系统</span> </el-dropdown-item>
           </el-dropdown-menu>
         </el-dropdown>
       </div>
@@ -18,16 +22,17 @@
           <i class="el-icon-message-solid"></i>
         </el-badge>
       </div> -->
-      <div class="flex-items-center">
+      <!-- <div class="flex-items-center">
         <i class="el-icon-switch-button"></i>
         <div @click="logout" class="loginout">退出系统</div>
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
 
 <script>
 import { mapGetters } from 'vuex'
+import store from "@/store";
 export default {
   computed: {
     ...mapGetters(['nickName'])
@@ -39,12 +44,15 @@ export default {
   },
   data() {
     return {
-
+      imgName: store.getters.avatar
     }
   },
   methods: {
     linktomyselfCenter() {
       this.$router.push('/user/profile')
+    },
+    largeScreen(){
+      this.$router.push('/bigScreen')
     },
     async logout() {
       this.$confirm('确定注销并退出系统吗？', '提示', {
@@ -60,10 +68,14 @@ export default {
   },
 }
 </script>
-
 <style lang='scss'>
 @import '~@/assets/styles/variables.scss';
-
+.img_name{
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
 .right-menu {
   position: relative;
   height: 31px;
@@ -76,14 +88,18 @@ export default {
     padding: 8px 15px;
     font-size: 14px;
     font-weight: 400;
-    color: #ffffff;
-    cursor: pointer;
     border-radius: 6px;
     margin-right: 20px;
-
     .user-name-color {
       margin-right: 10px;
       font-weight: 500;
+    }
+    .avatar-wrapper{
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+       color: #ffffff;
+      cursor: pointer;
     }
   }
 

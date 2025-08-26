@@ -1,0 +1,199 @@
+// 定义PC端断点变量（桌面优先原则）
+$breakpoints: (
+  'xl': 1920px,   // 4K屏幕
+  'lg': 1440px,   // 大桌面
+  'md': 1280px,   // 标准桌面
+  'sm': 1024px    // 小桌面/平板
+);
+
+// 响应式Mixin（向下适配）
+@mixin respond-to($breakpoint) {
+  $bp: map-get($breakpoints, $breakpoint);
+  
+  @if $bp {
+    @media (max-width: $bp) {
+      @content;
+    }
+  } @else {
+    @error "Undefined breakpoint `#{$breakpoint}`";
+  }
+}
+
+// 高分辨率设备检测
+@mixin retina {
+  @media 
+    only screen and (-webkit-min-device-pixel-ratio: 2),
+    only screen and (min-resolution: 192dpi) {
+      @content;
+  }
+}
+
+// 应用示例
+.bigScreen {
+    width: 100%;
+    height: 100%;
+    background-color: #063852;
+    position: relative;
+    overflow-y: auto;
+    .bigScreen_hender{
+        width: 100%;
+        height: 87px;
+        background: url('~@/assets/images/bigScreenBox/hender_bj.png') no-repeat;
+        background-size: 100% 100%;
+        padding-top: 32px;
+        text-align: center;
+        font-family: YouSheBiaoTiHei;
+        font-weight: 400;
+        font-size: 20px;
+        color: #FFFFFF;
+        text-shadow: 0px 2px 0px rgba(51,51,51,0.2);
+        position: absolute;
+        top: 0;
+        left: 0;
+        
+    }
+    .bigScreen_center{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+    .bigScreen_center_zuo{
+        width: 23%;
+        padding-left: 24px;
+        padding-top: 42px;
+        box-sizing: border-box;
+    }
+    .bigScreen_center_zhong{
+        flex: 1;
+        padding-top: 60px;
+        box-sizing: border-box;
+    }
+    .bigScreen_center_you{
+        width: 23%;
+        padding-right: 24px;
+        padding-top: 42px;
+        padding-left: 5px;
+        box-sizing: border-box;
+    }
+    .bigScreen_bjTitle{
+        height: 38px;
+        padding-top: 8px;
+        padding-left: 20px;
+        margin-left: 5px;
+        box-sizing: border-box;
+        width: 70%;
+        background: url('~@/assets/images/bigScreenBox/bj.png') no-repeat;
+        background-size: 100% 100%;
+        font-family: Microsoft YaHei;
+        font-weight: bold;
+        font-size: 14px;
+        color: #FFFFFF;
+        position: relative;
+    }
+    .bigScreen_keyPoint{
+        width: 100%;
+        // height: calc(46% - 38px);
+        padding-left: 15px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+    .bigScreen_keyPoint_item_box{
+        height: 52px;
+        margin: 4px;
+        position: relative;
+    }
+    .bigScreen_keyPoint_item{
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, #1A9AEC 0%);
+        opacity: 0.1;
+    }
+    .bigScreen_keyPoint_item_pos{
+        position: absolute;
+        top: 0;
+        left: 0;
+        // width: 100%;
+        height: 100%;
+        z-index: 99;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding:0 15px;
+        box-sizing: border-box;
+    }
+    .bigScreen_keyPoint_item_info{
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .keyPoint_img{
+        width: 21px;
+        height: 24px;
+    }
+    .keyPoint_img_text{
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 12px;
+        color: #21B9D6;
+        margin-top: 3px;
+        width: 52px;
+    }
+    .keyPoint_title_text{
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 12px;
+        color: #fff;
+        margin-top: 3px;
+    }
+    .keyPoint_title{
+        font-family: YouSheBiaoTiHei;
+        font-weight: 400;
+        font-size: 18px;
+        color: #21B9D6;
+    }
+    .keyPoint_money{
+        font-family: YouSheBiaoTiHei;
+        font-weight: 400;
+        font-size: 18px;
+        color: #FF9915;
+    }
+    .bigScreen_bjTitle_box{
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      position: relative;
+    }
+    .bigScreen_bjTitle_from{
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      flex-direction: row;
+      height: 30px;
+      padding-top: 5px;
+      width: 190px;
+      box-sizing: border-box;
+      align-items: center;
+    }
+  @include respond-to('xl') {
+    .bigScreen_hender{
+        font-size: 20px;
+    }
+  }
+  @include respond-to('md') {
+    .bigScreen_hender{
+        font-size: 16px;
+    }
+  }
+
+  @include respond-to('sm') {
+    .bigScreen_hender{
+        font-size: 18px;
+    }
+  }
+}

@@ -1,0 +1,158 @@
+<template>
+    <div class="container">
+        <BoxTitle title="重点关注车辆统计" />
+        <div class="trans-amount__container">
+            <div class="bigScreen_keyPoint_item_box" v-for="item in keyPointList" :key="item.id">
+                <div class="bigScreen_keyPoint_item">
+                </div>
+                <div class="bigScreen_keyPoint_item_pos">
+                    <div class="bigScreen_keyPoint_item_info">
+                        <img class="keyPoint_img" :src="item.img" alt="" srcset="">
+                        <span class="keyPoint_img_text">{{item.imgName}}</span>
+                    </div>
+                    <div class="bigScreen_keyPoint_item_info" style="margin-left: 30px;">
+                        <span class="keyPoint_title">{{ item.num }}</span>
+                        <span class="keyPoint_img_text" style="color: #fff;">{{item.numName }}</span>
+                    </div>
+                    <div class="bigScreen_keyPoint_item_info" style="margin-left: 30px;">
+                        <span class="keyPoint_money">{{ item.money }}</span>
+                        <span class="keyPoint_img_text" style="color: #fff;">{{ item.moneyName }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import BoxTitle from './boxTitle.vue';
+import AmountView from './amountView.vue';
+import { getTransAmountData } from '@/api/bigscreen/index.js';
+export default {
+    components: { BoxTitle, AmountView },
+    data () {
+        return {
+            totalOrder: '',
+            totalWeight: '',
+            transWeight: '',
+            boxCounts: '',
+            keyPointList:[ //重点关注车辆统计
+                {
+                    id:1,img:require('@/assets/images/bigScreenBox/szt.png'),imgName:'少轴',
+                    num:'1360',numName:'车辆数',money:'50,113.00',moneyName:'逃费金额'
+                },
+                {
+                    id:2,img:require('@/assets/images/bigScreenBox/pb.png'),imgName:'屏蔽',
+                    num:'1360',numName:'车辆数',money:'50,113.00',moneyName:'逃费金额'
+                },
+                {
+                    id:3,img:require('@/assets/images/bigScreenBox/hckb.png'),imgName:'货车客标',
+                    num:'1360',numName:'车辆数',money:'50,113.00',moneyName:'逃费金额'
+                },
+                {
+                    id:4,img:require('@/assets/images/bigScreenBox/yrwc.png'),imgName:'有入无出',
+                    num:'1360',numName:'车辆数',money:'50,113.00',moneyName:'逃费金额'
+                },
+                {
+                    id:5,img:require('@/assets/images/bigScreenBox/lt.png'),imgName:'绿通换挂',
+                    num:'1360',numName:'车辆数',money:'50,113.00',moneyName:'逃费金额'
+                },
+            ],
+        }
+    },
+    methods: {
+        initData (params) {
+            getTransAmountData(params).then(response => {
+                let data = response.data;
+                this.totalOrder = data.totalTransactionOrder;
+                this.totalWeight = data.totalTransactionTonnage;
+                this.transWeight = data.bulkCargoTradingTonnage;
+                this.boxCounts = data.containersNum
+            })
+        }
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.container {
+    width: 100%;
+    height: 100%;
+}
+.bigScreen_keyPoint_item_box{
+    height: 52px;
+    margin: 4px;
+    position: relative;
+}
+.bigScreen_keyPoint_item{
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #1A9AEC 0%);
+    opacity: 0.1;
+}
+.bigScreen_keyPoint_item_pos{
+    position: absolute;
+    top: 0;
+    left: 0;
+    // width: 100%;
+    height: 100%;
+    z-index: 99;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:0 15px;
+    box-sizing: border-box;
+}
+.bigScreen_keyPoint_item_info{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+.keyPoint_img{
+    width: 16px;
+    height: 18px;
+}
+.keyPoint_img_text{
+    font-family: Microsoft YaHei;
+    font-weight: 400;
+    font-size: 10px;
+    color: #21B9D6;
+    margin-top: 3px;
+    width: 52px;
+}
+.keyPoint_title_text{
+    font-family: Microsoft YaHei;
+    font-weight: 400;
+    font-size: 10px;
+    color: #fff;
+    margin-top: 3px;
+}
+.keyPoint_title{
+    font-family: YouSheBiaoTiHei;
+    font-weight: 400;
+    font-size: 14px;
+    color: #21B9D6;
+}
+.keyPoint_money{
+    font-family: YouSheBiaoTiHei;
+    font-weight: 400;
+    font-size: 14px;
+    color: #FF9915;
+}
+.trans-amount__container {
+    display: flex;
+    width: 100%;
+    height: calc(100% - 39px);
+    flex-direction: column;
+}
+
+.trans-amount__item {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+</style>
