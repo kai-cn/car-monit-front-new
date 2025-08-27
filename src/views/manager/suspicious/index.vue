@@ -128,6 +128,14 @@
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
+
+    <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
+      <!-- 弹窗, 新增 / 修改 -->
+      <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="fileFormVisible = false">取消</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
@@ -208,7 +216,21 @@ export default {
           // { label: '门架id', name: 'gantryStationId', show: true, overflowTool: true },
           { label: '门架名称', name: 'gantrytStation', show: true, overflowTool: true },
           { label: '经过时间', name: 'gantryTime', show: true, overflowTool: true },
-          { label: '图片(附件ids)', name: 'fileIds', show: true, overflowTool: true },
+          {
+            label: '图片', name: 'fileIds', show: true, overflowTool: true,
+            formatter: (row, col) => {
+              if (row.fileIds) {
+                return `<a class="el-tag el-tag--success" style="cursor:pointer;margin:5px 2px;">查看附件</a>`;
+              } else {
+                return `<a class="el-tag" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
+              }
+            },
+            method: (row, col) => {
+              if (row.fileIds) {
+                this.fileView(row, 'view')
+              }
+            },
+          },
           // {
           //   label: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）', name: 'escapedType', show: true, formatter: (row, col) => {
           //     return this.getTableDic(this.escapedTypeDictList, row.escapedType);
@@ -431,6 +453,15 @@ export default {
     doQuery() {
       this.fetchList.listQuery.page = 1;
       this.getList();
+    },
+    fileView(row, flag) {
+      if (row.fileIds) {
+        this.fileFormVisible = true
+        this.fileFormTitle = '查看附件'
+        this.$nextTick(() => {
+          this.$refs.fileFormRef.init(flag, row.fileIds)
+        })
+      }
     },
   }
 };
