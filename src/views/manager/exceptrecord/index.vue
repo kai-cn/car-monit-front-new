@@ -2,11 +2,11 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="车辆id" prop="carId">
             <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -38,11 +38,11 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="入口站id" prop="inStationId">
             <el-input class="searchWidthFixed" v-model="queryParams.inStationId" placeholder="请输入入口站id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="入口站" prop="inStation">
             <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
@@ -54,11 +54,11 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="出口站id" prop="outStationId">
             <el-input class="searchWidthFixed" v-model="queryParams.outStationId" placeholder="请输入出口站id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="出口站" prop="outStation">
             <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口站" clearable size="small" @keyup.enter.native="getList" />
@@ -85,7 +85,7 @@
             <el-input class="searchWidthFixed" v-model="queryParams.difAmount" placeholder="请输入差额" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="备用字段1" prop="backCol1">
             <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -109,7 +109,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -139,6 +139,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "ExceptrecordIndex",
@@ -189,7 +190,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
@@ -207,20 +208,20 @@ export default {
               return this.getTableDic(this.runTypeDictList, row.passType);
             }
           },
-          { label: '入口站id', name: 'inStationId', show: true, overflowTool: true },
+          // { label: '入口站id', name: 'inStationId', show: true, overflowTool: true },
           { label: '入口站', name: 'inStation', show: true, overflowTool: true },
           { label: '入口时间', name: 'inTime', show: true, overflowTool: true },
-          { label: '出口站id', name: 'outStationId', show: true, overflowTool: true },
+          // { label: '出口站id', name: 'outStationId', show: true, overflowTool: true },
           { label: '出口站', name: 'outStation', show: true, overflowTool: true },
           { label: '出口时间', name: 'outTime', show: true, overflowTool: true },
           { label: '应缴金额', name: 'totalAmount', show: true, overflowTool: true },
           { label: '收费金额', name: 'chargeAmount', show: true, overflowTool: true },
           { label: '差额', name: 'difAmount', show: true, overflowTool: true },
           { label: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）', name: 'escapedType', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '状态（0未补交1全部补交）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          // { label: '状态（0未补交1全部补交）', name: 'status', show: true, overflowTool: true },
+          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -405,9 +406,10 @@ export default {
       });
     },
     exportFn() {
-      exportExceptrecord(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/exceptrecord/export";
+      let fileName = "异常流水.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {

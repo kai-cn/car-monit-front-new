@@ -2,11 +2,11 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="车辆id" prop="carId">
             <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -27,6 +27,20 @@
           </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
+          <el-form-item label="经过开始时间" prop="applyTime1">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
+            </el-date-picker>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout isDefaultSearchLayout>
+          <el-form-item label="经过结束时间" prop="applyTime2">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="结束日期">
+            </el-date-picker>
+          </el-form-item>
+        </ColLayout>
+        
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="轴数" prop="carNum">
             <el-input class="searchWidthFixed" v-model="queryParams.carNum" placeholder="请输入轴数" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -108,7 +122,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -138,6 +152,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "CarwarningIndex",
@@ -181,6 +196,8 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
+        applyTime1: null,
+        applyTime2: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -189,7 +206,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
@@ -202,22 +219,37 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          { label: '入口站id', name: 'inStationId', show: true, overflowTool: true },
-          { label: '入口站', name: 'inStation', show: true, overflowTool: true },
-          { label: '入口时间', name: 'inTime', show: true, overflowTool: true },
-          { label: '门架id', name: 'gantryStationId', show: true, overflowTool: true },
+          //{ label: '入口站id', name: 'inStationId', show: true, overflowTool: true },
+          //{ label: '入口站', name: 'inStation', show: true, overflowTool: true },
+          //{ label: '入口时间', name: 'inTime', show: true, overflowTool: true },
+          //{ label: '门架id', name: 'gantryStationId', show: true, overflowTool: true },
           { label: '门架名称', name: 'gantrytStation', show: true, overflowTool: true },
           { label: '经过时间', name: 'gantryTime', show: true, overflowTool: true },
-          { label: '图片(附件ids)', name: 'fileIds', show: true, overflowTool: true },
-          { label: '预计下一个通行时间', name: 'nextPassTime', show: true, overflowTool: true },
-          { label: '预计下一个通行类型', name: 'nextPassType', show: true, overflowTool: true },
-          { label: '预计下一个通行地址', name: 'nextPassAddress', show: true, overflowTool: true },
-          { label: '预计下一个通行经度', name: 'nextPassLongitude', show: true, overflowTool: true },
-          { label: '预计下一个通行维度', name: 'nextPassLatitude', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          {
+            label: '图片', name: 'fileIds', show: true, overflowTool: true,
+            formatter: (row, col) => {
+              if (row.fileIds) {
+                return `<a class="el-tag el-tag--success" style="cursor:pointer;margin:5px 2px;">查看附件</a>`;
+              } else {
+                return `<a class="el-tag" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
+              }
+            },
+            method: (row, col) => {
+              if (row.fileIds) {
+                this.fileView(row, 'view')
+              }
+            },
+          },
+          //{ label: '图片(附件ids)', name: 'fileIds', show: true, overflowTool: true },
+          //{ label: '预计下一个通行时间', name: 'nextPassTime', show: true, overflowTool: true },
+          //{ label: '预计下一个通行类型', name: 'nextPassType', show: true, overflowTool: true },
+          //{ label: '预计下一个通行地址', name: 'nextPassAddress', show: true, overflowTool: true },
+          //{ label: '预计下一个通行经度', name: 'nextPassLongitude', show: true, overflowTool: true },
+          //{ label: '预计下一个通行维度', name: 'nextPassLatitude', show: true, overflowTool: true },
+          //{ label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          //{ label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          //{ label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
+          //{ label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -401,9 +433,10 @@ export default {
       });
     },
     exportFn() {
-      exportCarwarning(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/carwarning/export";
+      let fileName = "预警车辆.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
@@ -419,6 +452,15 @@ export default {
     doQuery() {
       this.fetchList.listQuery.page = 1;
       this.getList();
+    },
+    fileView(row, flag) {
+      if (row.fileIds) {
+        this.fileFormVisible = true
+        this.fileFormTitle = '查看附件'
+        this.$nextTick(() => {
+          this.$refs.fileFormRef.init(flag, row.fileIds)
+        })
+      }
     },
   }
 };

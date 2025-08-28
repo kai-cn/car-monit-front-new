@@ -109,7 +109,6 @@ export default {
       escapedTypeDictList: [],
       isSfDictList: [],
       carColorDictList: [],
-      carColorDictList: [],
       dataSourceDictList: [],
       cardirectionDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,

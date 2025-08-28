@@ -69,13 +69,13 @@
             <template slot="label">
               车型
             </template>
-            <span>{{ form.carType }}</span>
+            <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车种
             </template>
-            <span>{{ form.carVehicle }}</span>
+            <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
@@ -87,7 +87,7 @@
             <template slot="label">
               逃费类型
             </template>
-            <span>{{ form.escapedType }}</span>
+            <span>{{ this.getTableDic(this.escapedTypeDictList, form.escapedType)}}</span>
           </el-descriptions-item>
 
           <el-descriptions-item>
@@ -157,7 +157,6 @@ export default {
       escapedTypeDictList: [],
       isSfDictList: [],
       carColorDictList: [],
-      carColorDictList: [],
       dataSourceDictList: [],
       cardirectionDictList: [],
       carTypeList: [],
@@ -208,6 +207,8 @@ export default {
         nextPassLatitude: null,
         orgId: null,
         orgName: null,
+        linkName: null,
+        linkPhone: null,
         backCol1: null,
         backCol2: null,
         remark: null,
@@ -317,21 +318,21 @@ export default {
         orgName: [
           { required: true, message: '管理中心名称不能为空', trigger: "blur" }
         ],
-        backCol1: [
-          { required: true, message: '备用字段1不能为空', trigger: "blur" }
-        ],
-        backCol2: [
-          { required: true, message: '备用字段2不能为空', trigger: "blur" }
-        ],
-        remark: [
-          { required: true, message: '备注不能为空', trigger: "blur" }
-        ],
-        status: [
-          { required: true, message: '状态不能为空', trigger: "blur" }
-        ],
-        tenantId: [
-          { required: true, message: '租户单位ID不能为空', trigger: "blur" }
-        ],
+        // backCol1: [
+        //   { required: true, message: '备用字段1不能为空', trigger: "blur" }
+        // ],
+        // backCol2: [
+        //   { required: true, message: '备用字段2不能为空', trigger: "blur" }
+        // ],
+        // remark: [
+        //   { required: true, message: '备注不能为空', trigger: "blur" }
+        // ],
+        // status: [
+        //   { required: true, message: '状态不能为空', trigger: "blur" }
+        // ],
+        // tenantId: [
+        //   { required: true, message: '租户单位ID不能为空', trigger: "blur" }
+        // ],
       },
     }
   },

@@ -29,11 +29,11 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="入门架id" prop="inStationId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStationId" placeholder="请输入入门架id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="入门架" prop="inStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入门架" />
@@ -45,11 +45,11 @@
               </el-date-picker>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="出口门架id" prop="outStationId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStationId" placeholder="请输入出口门架id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="出口门架" prop="outStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStation" placeholder="请输入出口门架" />
@@ -74,7 +74,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" placeholder="请输入收费金额" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="备用字段1" prop="backCol1">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
             </el-form-item>
@@ -88,7 +88,7 @@
             <el-form-item label="备注" prop="remark">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
       </template>
       <template v-else>

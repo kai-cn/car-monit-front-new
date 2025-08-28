@@ -68,7 +68,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.roadSectionName" placeholder="请输入管理中心路段名称" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="备用字段1" prop="backCol1">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
             </el-form-item>
@@ -82,7 +82,7 @@
             <el-form-item label="备注" prop="remark">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
       </template>
       <template v-else>

@@ -2,11 +2,11 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="车辆id" prop="carId">
             <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -26,11 +26,11 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="入口站id" prop="inStationId">
             <el-input class="searchWidthFixed" v-model="queryParams.inStationId" placeholder="请输入入口站id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="入口站" prop="inStation">
             <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
@@ -42,11 +42,11 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="出口站id" prop="outStationId">
             <el-input class="searchWidthFixed" v-model="queryParams.outStationId" placeholder="请输入出口站id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="出口站" prop="outStation">
             <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口站" clearable size="small" @keyup.enter.native="getList" />
@@ -70,12 +70,12 @@
             <el-input class="searchWidthFixed" v-model="queryParams.amount" placeholder="请输入收费金额" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="异常流水id" prop="exceptId">
             <el-input class="searchWidthFixed" v-model="queryParams.exceptId" placeholder="请输入异常流水id" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        </ColLayout> -->
+        <!-- <ColLayout isDefaultSearchLayout>
           <el-form-item label="备用字段1" prop="backCol1">
             <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -99,7 +99,7 @@
           <el-form-item label="租户单位ID" prop="tenantId">
             <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -176,7 +176,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
@@ -188,10 +188,10 @@ export default {
               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
             }
           },
-          { label: '入口站id', name: 'inStationId', show: true, overflowTool: true },
+          // { label: '入口站id', name: 'inStationId', show: true, overflowTool: true },
           { label: '入口站', name: 'inStation', show: true, overflowTool: true },
           { label: '入口时间', name: 'inTime', show: true, overflowTool: true },
-          { label: '出口站id', name: 'outStationId', show: true, overflowTool: true },
+          // { label: '出口站id', name: 'outStationId', show: true, overflowTool: true },
           { label: '出口站', name: 'outStation', show: true, overflowTool: true },
           { label: '出口时间', name: 'outTime', show: true, overflowTool: true },
           {
@@ -200,12 +200,12 @@ export default {
             }
           },
           { label: '收费金额', name: 'amount', show: true, overflowTool: true },
-          { label: '异常流水id', name: 'exceptId', show: true, overflowTool: true },
-          { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true },
-          { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          // { label: '异常流水id', name: 'exceptId', show: true, overflowTool: true },
+          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
+          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
+          // { label: '备注', name: 'remark', show: true, overflowTool: true },
+          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
+          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,

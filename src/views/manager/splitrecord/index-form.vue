@@ -3,11 +3,11 @@
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="车辆id" prop="carId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carId" placeholder="请输入车辆id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
@@ -32,16 +32,16 @@
           <el-col :span="12">
             <el-form-item label="通信标识（1人工2ETC）" prop="passType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通信标识（1人工2ETC）">
-                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-option v-for="(item, index) in runTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="入口站id" prop="inStationId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStationId" placeholder="请输入入口站id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="入口站" prop="inStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站" />
@@ -53,11 +53,11 @@
               </el-date-picker>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="出口站id" prop="outStationId">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStationId" placeholder="请输入出口站id" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="出口站" prop="outStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStation" placeholder="请输入出口站" />
@@ -74,7 +74,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" placeholder="请输入拆分金额" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="备用字段1" prop="backCol1">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
             </el-form-item>
@@ -83,7 +83,7 @@
             <el-form-item label="备用字段2" prop="backCol2">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol2" placeholder="请输入备用字段2" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
       </template>
       <template v-else>
@@ -188,9 +188,11 @@ export default {
   components: {
   },
   created() {
-    this.getDictMore("car_type,car_vehicle").then((response) => {
+    this.getDictMore("car_type,car_vehicle,pass_type,run_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
+      this.passTypeList = response.data.pass_type
+      this.runTypeList = response.data.run_type
     });
   },
   mounted() {
