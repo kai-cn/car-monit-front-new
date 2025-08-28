@@ -303,6 +303,8 @@ export default {
         isExcept: null,
         orgId: null,
         orgName: null,
+        isWhite: null,
+        whiteRemark: null,
         backCol1: null,
         backCol2: null,
         remark: null,

@@ -298,17 +298,17 @@
                                     this.handleAdd();
                                 }
                             },
-                            {
-                                show: true,
-                                label: "导出",
-                                type: "warning",
-                                icon: "el-icon-download",
-                                size: "mini",
-                                hasPermi: ['base:tollboothinfo:export'],
-                                method: () => {
-                                    this.handleExport();
-                                }
-                            },
+                            // {
+                            //     show: true,
+                            //     label: "导出",
+                            //     type: "warning",
+                            //     icon: "el-icon-download",
+                            //     size: "mini",
+                            //     hasPermi: ['base:tollboothinfo:export'],
+                            //     method: () => {
+                            //         this.handleExport();
+                            //     }
+                            // },
                         ]
                     }
                 },

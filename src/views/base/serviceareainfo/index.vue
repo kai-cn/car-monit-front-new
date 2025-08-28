@@ -426,17 +426,17 @@
                                     this.handleAdd();
                                 }
                             },
-                            {
-                                show: true,
-                                label: "导出",
-                                type: "warning",
-                                icon: "el-icon-download",
-                                size: "mini",
-                                hasPermi: ['base:serviceareainfo:export'],
-                                method: () => {
-                                    this.handleExport();
-                                }
-                            },
+                            // {
+                            //     show: true,
+                            //     label: "导出",
+                            //     type: "warning",
+                            //     icon: "el-icon-download",
+                            //     size: "mini",
+                            //     hasPermi: ['base:serviceareainfo:export'],
+                            //     method: () => {
+                            //         this.handleExport();
+                            //     }
+                            // },
                         ]
                     }
                 },
