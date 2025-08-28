@@ -62,13 +62,13 @@ export default {
     },
     methods: {
         initData (params) {
-            getTransAmountData(params).then(response => {
-                let data = response.data;
-                this.totalOrder = data.totalTransactionOrder;
-                this.totalWeight = data.totalTransactionTonnage;
-                this.transWeight = data.bulkCargoTradingTonnage;
-                this.boxCounts = data.containersNum
-            })
+            // getTransAmountData(params).then(response => {
+            //     let data = response.data;
+            //     this.totalOrder = data.totalTransactionOrder;
+            //     this.totalWeight = data.totalTransactionTonnage;
+            //     this.transWeight = data.bulkCargoTradingTonnage;
+            //     this.boxCounts = data.containersNum
+            // })
         }
     }
 }

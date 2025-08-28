@@ -28,17 +28,11 @@ export default {
                 filtrateKey: "orderType",
                 arr: [
                     {
-                        icon: require("@/assets/images/bigScreen/icon_goods.png"),
-                        inverseIcon: require("@/assets/images/bigScreen/icon_goods_gray.png"),
-                        name: "订单统计",
+                        icon: require("@/assets/images/bigScreenBox/lc.png"),
+                        inverseIcon: require("@/assets/images/bigScreenBox/lc.png"),
+                        name: "重点车辆",
                         value: "1",
-                    },
-                    {
-                        icon: require("@/assets/images/bigScreen/icon_com.png"),
-                        inverseIcon: require("@/assets/images/bigScreen/icon_com_gray.png"),
-                        name: "入驻企业",
-                        value: "2",
-                    },
+                    }
                 ],
             },
         };

@@ -1,21 +1,30 @@
 <template>
     <div class="container">
-        <BoxTitle title="今日订单" />
+        <BoxTitle title="追缴统计" />
         <div class="order-container">
             <div class="order-header">
                 <div class="order-logo"></div>
                 <div class="order-total">
                     <div class="total-item">
                         <div class="total-item__value total-value">{{ orderTotal }}</div>
-                        <div class="total-item__label">总订单</div>
+                        <div class="total-item__label">追缴次数</div>
                     </div>
                     <div class="total-item">
                         <div class="total-item__value incoming-value">{{ incomingTotal }}</div>
-                        <div class="total-item__label">流入订单</div>
+                        <div class="total-item__label">已完成</div>
+                    </div>
+                </div>
+            </div>
+            <div class="order-header">
+                <div class="order-logo1"></div>
+                <div class="order-total">
+                    <div class="total-item">
+                        <div class="total-item__value total-value">{{ orderTotal }}</div>
+                        <div class="total-item__label">追缴费用</div>
                     </div>
                     <div class="total-item">
                         <div class="total-item__value outgoing-value">{{ outgoingTotal }}</div>
-                        <div class="total-item__label">流出订单</div>
+                        <div class="total-item__label">已完成</div>
                     </div>
                 </div>
             </div>
@@ -86,14 +95,14 @@ export default {
     },
     methods: {
         initData (params) {
-            getTodayOrderData(params).then(res => {
-                const data = res.data;
-                this.statisticsData = data.orderInfoVo;
-                this.orderTotal = data.totalOrder;
-                this.incomingTotal = data.inflowOrder;
-                this.outgoingTotal = data.outflowOrder;
-                this.$nextTick(() => this.calculateHeights());
-            });
+            // getTodayOrderData(params).then(res => {
+            //     const data = res.data;
+            //     this.statisticsData = data.orderInfoVo;
+            //     this.orderTotal = data.totalOrder;
+            //     this.incomingTotal = data.inflowOrder;
+            //     this.outgoingTotal = data.outflowOrder;
+            //     this.$nextTick(() => this.calculateHeights());
+            // });
         },
 
         calculateHeights () {
@@ -184,15 +193,20 @@ export default {
     align-items: flex-end;
 
     .order-logo {
-        width: 86px;
-        height: 81px;
-        background: url('~@/assets/images/bigScreen/screen-order__bg.png') no-repeat;
+        width: 46px;
+        height: 37px;
+        background: url('~@/assets/images/bigScreen/zj.png') no-repeat;
+        background-size: 100% 100%;
+    }
+    .order-logo1 {
+        width: 46px;
+        height: 37px;
+        background: url('~@/assets/images/bigScreen/zj1.png') no-repeat;
         background-size: 100% 100%;
     }
 
     .order-total {
         flex: 1;
-        height: 72px;
         display: flex;
         justify-content: space-around;
         align-items: center;
@@ -202,7 +216,7 @@ export default {
 .total-item {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 4px;
     justify-content: center;
     align-items: center;
 

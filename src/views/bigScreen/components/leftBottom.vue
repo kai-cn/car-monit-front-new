@@ -79,10 +79,10 @@ export default {
       }
     },
     initData (params) {
-      getSupplierRankData(params).then(response => {
-        let data = response.data
-        this.enterpriseList = data
-      })
+      // getSupplierRankData(params).then(response => {
+      //   let data = response.data
+      //   this.enterpriseList = data
+      // })
     },
     //通过数据实现柱状图
     getBlockBar(list){ 

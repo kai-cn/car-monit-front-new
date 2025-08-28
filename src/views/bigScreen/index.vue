@@ -151,7 +151,7 @@ export default {
   display: grid;
   grid-template-columns: 300px 1fr 300px;
   grid-template-rows: 1fr;
-  height: calc(100vh - 106px);
+  height: calc(100vh - 40px);
   width: 100vw;
   position: relative;
   box-sizing: border-box;

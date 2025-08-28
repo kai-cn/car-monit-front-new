@@ -8,6 +8,9 @@
         <div class="search-item search-time">
             <slot name="time"></slot>
         </div>
+        <div class="search-item search-fu">
+            <slot name="fu"></slot>
+        </div>
         <div class="search-item search-select">
            <slot name="select"></slot>
         </div>
@@ -38,11 +41,12 @@ export default {
     align-items: center;
     justify-content: space-between;
     z-index: 99;
-    .search-time{
-        width: 586px;
+    .search-time,.search-fu{
+       flex: 1;
+       margin-right: 20px;
     }
     .search-select{
-        width: 360px;
+        flex: 1;
     }
     .search-item {
         height: 36px;

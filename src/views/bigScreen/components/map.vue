@@ -7,20 +7,46 @@
     <div class="container" id="boxMap">
         <searchBox ref="searchBox">
             <template #time>
-                <div class="search-label">订单时间</div>
-                <el-date-picker v-model="queryParams.startTime" value-format="yyyy-MM" class="date-select flex1"
-                    size="small" type="month" placeholder="选择开始日期" popper-class="select-popper" @change="hanleDatapick">
-                </el-date-picker>
-                <el-date-picker v-model="queryParams.endTime" value-format="yyyy-MM" class="date-select flex1"
-                    size="small" type="month" placeholder="选择结束日期" popper-class="select-popper"
-                    :picker-options="pickerOptions" @change="hanleDatapick">
-                </el-date-picker>
+                <div class="search-label">路段</div>
+                <el-select v-model="luduanType" style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                    <el-option
+                    v-for="item in luduanTypeList"
+                    :key="item.dictValue"
+                    :label="item.dictLabel"
+                    :value="item.dictValue">
+                    </el-option>
+                </el-select>
+            </template>
+            <!-- luduanTypeList -->
+            <template #fu>
+                
+                <el-select v-model="value" style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                    <el-option
+                    v-for="item in options"
+                    :key="item.value"
+                    :label="item.label"
+                    :value="item.value">
+                    </el-option>
+                </el-select>
+                <el-select v-model="value" style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                    <el-option
+                    v-for="item in options"
+                    :key="item.value"
+                    :label="item.label"
+                    :value="item.value">
+                    </el-option>
+                </el-select>
             </template>
             <template #select>
-                <div class="search-label">地域选择</div>
-                <el-cascader v-model="selectAreaCode" class="city-select flex1" @change="codeChange"
-                    :props="{ label: 'name', value: 'areaCode', children: 'children', checkStrictly: true, }"
-                    size="small" :options="cityList" popper-class="select-popper"></el-cascader>
+                <div class="search-label">逃费类型</div>
+                <el-select v-model="escapedType" style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                    <el-option
+                    v-for="item in escapedTypeList"
+                    :key="item.dictValue"
+                    :label="item.dictLabel"
+                    :value="item.dictValue">
+                    </el-option>
+                </el-select>
             </template>
         </searchBox>
         <div class="btn-back" @click="handleBack" v-if="currentLevel != 'province'">
@@ -66,6 +92,30 @@ export default {
     data() {
         return {
             visiblePopup: false,
+            luduanType:'',
+            escapedType:'',
+            luduanTypeList:[],
+            escapedTypeList:[],
+            options: [{
+            value: '选项1',
+            label: '黄金糕'
+            }, {
+            value: '选项2',
+            label: '双皮奶'
+            }, {
+            value: '选项3',
+            label: '蚵仔煎'
+            }, {
+            value: '选项4',
+            label: '龙须面'
+            }, {
+            value: '选项5',
+            label: '北京烤鸭'
+            }],
+            roadList:[
+
+            ],
+            value: '',
             queryParams: {
                 startTime: dayjs().format('YYYY-MM'),
                 endTime: dayjs().format('YYYY-MM'),
@@ -277,7 +327,13 @@ export default {
             };
         }
     },
-    created() { },
+    created() { 
+        this.getDictMore("escaped_type,luduan_type,").then((response) => {
+            console.log(response,'getDictMore')
+            this.escapedTypeList = response.data.escaped_type
+            this.luduanTypeList = response.data.luduan_type
+        });
+    },
     mounted() {
         this.initMap();
     },
@@ -692,6 +748,7 @@ export default {
     width: 120px;
     font-family: Microsoft YaHei;
     font-weight: 400;
+    text-align: center;
     font-size: 14px;
     color: #FFFFFF;
     line-height: 28px;
