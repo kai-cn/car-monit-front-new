@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询门架抓拍流水列表
 export function listGantrysnapshotflow(query) {
   return request({
-    url: '/base/gantrysnapshotflow/list',
+    url: '/base/snapshotflow/list',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listGantrysnapshotflow(query) {
 // 查询门架抓拍流水详细
 export function getGantrysnapshotflow(bigId) {
   return request({
-    url: '/base/gantrysnapshotflow/' + bigId,
+    url: '/base/snapshotflow/' + bigId,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getGantrysnapshotflow(bigId) {
 // 新增门架抓拍流水
 export function addGantrysnapshotflow(data) {
   return request({
-    url: '/base/gantrysnapshotflow',
+    url: '/base/snapshotflow',
     method: 'post',
     data: data
   })
@@ -29,7 +29,7 @@ export function addGantrysnapshotflow(data) {
 // 修改门架抓拍流水
 export function updateGantrysnapshotflow(data) {
   return request({
-    url: '/base/gantrysnapshotflow',
+    url: '/base/snapshotflow',
     method: 'put',
     data: data
   })
@@ -38,7 +38,7 @@ export function updateGantrysnapshotflow(data) {
 // 删除门架抓拍流水
 export function delGantrysnapshotflow(bigId) {
   return request({
-    url: '/base/gantrysnapshotflow/' + bigId,
+    url: '/base/snapshotflow/' + bigId,
     method: 'delete'
   })
 }
@@ -46,7 +46,7 @@ export function delGantrysnapshotflow(bigId) {
 // 导出门架抓拍流水
 export function exportGantrysnapshotflow(query) {
   return request({
-    url: '/base/gantrysnapshotflow/export',
+    url: '/base/snapshotflow/export',
     method: 'get',
     params: query
   })
