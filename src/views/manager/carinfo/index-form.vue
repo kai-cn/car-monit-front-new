@@ -4,6 +4,14 @@
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
           <el-col :span="12">
+            <el-form-item label="车牌颜色" prop="plateColor">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
             </el-form-item>
@@ -61,6 +69,12 @@
         <el-descriptions :column="2" border :label-style="{width:'200px'}">
           <el-descriptions-item>
             <template slot="label">
+              车牌颜色
+            </template>
+            <span>{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</span>
+          </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
               车牌号
             </template>
             <span>{{ form.carNo }}</span>
@@ -77,7 +91,7 @@
             </template>
             <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
+          <el-descriptions-item :span="2">
             <template slot="label">
               轴数
             </template>
@@ -118,7 +132,7 @@
       <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag =='edit' || flag =='view'">
         <el-tab-pane v-for="(item,index) in options" :label="item.label" :name="item.name" :key="index"></el-tab-pane>
       </el-tabs>
-      <component :is="activeName" :ref="activeName" :activeName="activeName" @refreshDataList="resetDataList" />
+      <component :is="activeName" :ref="activeName" :activeName="activeName" @refreshDataList="resetDataList" v-if="flag =='edit' || flag =='view'" />
 
     </el-form>
 
@@ -136,7 +150,7 @@ export default {
     CustomUpload, tab1
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -145,6 +159,7 @@ export default {
       this.carColorDictList = response.data.car_color
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection
+      this.plateColorDictList = response.data.plate_color
     });
   },
   mounted() {
@@ -206,6 +221,7 @@ export default {
       lastPassTypeList: [],
       lastPassCardirectionList: [],
       nextPassTypeList: [],
+      plateColorDictList: [],
       datFromDisabled: false,
       form: {
         id: null,
