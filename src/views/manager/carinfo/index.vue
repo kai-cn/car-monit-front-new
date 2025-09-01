@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm"  label-width="auto" class="app-form" @submit.native.prevent label-position="left">
+    <el-form :model="queryParams" ref="queryForm" label-width="auto" class="app-form" @submit.native.prevent label-position="left">
       <RowLayout>
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNoQuery">
@@ -32,10 +32,10 @@
 
         <ColLayout :span="12">
           <el-form-item label="录入时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期"  placement="bottom-start">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
             -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期"  placement="bottom-start">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
@@ -54,7 +54,7 @@
     <templatUpload v-bind="templateUploadData" v-if="templateUploadData.show" @closeDialog="templateUploadData.show = false" @uploadSuccess="uploadSuccess" />
 
     <!-- 添加或修改重点车辆库对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" :visible.sync="open" width="80%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>

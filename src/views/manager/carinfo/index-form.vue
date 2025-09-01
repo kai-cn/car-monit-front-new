@@ -114,6 +114,12 @@
           </el-descriptions-item>
         </el-descriptions>
       </template>
+
+      <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag =='edit' || flag =='view'">
+        <el-tab-pane v-for="(item,index) in options" :label="item.label" :name="item.name" :key="index"></el-tab-pane>
+      </el-tabs>
+      <component :is="activeName" :ref="activeName" :activeName="activeName" @refreshDataList="resetDataList" />
+
     </el-form>
 
   </div>
@@ -123,10 +129,11 @@
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
+import tab1 from '@/views/manager/cartrackinfo/indexquery.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload
+    CustomUpload, tab1
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection").then((response) => {
@@ -144,6 +151,35 @@ export default {
   },
   data() {
     return {
+      activeName: 'tab1',
+      options: [
+        {
+          label: '常用路线',
+          name: "tab1",
+          color: '#F7A35C'
+
+        },
+        {
+          label: '收费流水',
+          name: "tab2",
+          color: '#7CB5EC'
+        },
+        {
+          label: '异常车俩流水',
+          name: "tab3",
+          color: '#7ACC95'
+        },
+        {
+          label: '证据资料',
+          name: "tab4",
+          color: '#848DCA'
+        },
+        {
+          label: '补交明细',
+          name: "tab5",
+          color: '#848DCA'
+        },
+      ],
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
         uploadBtnShow: false,
@@ -400,8 +436,22 @@ export default {
       getCarinfo(id).then(response => {
         this.form = response.data;
         // 回显附件
-        this.uploadData.ids = this.form.fileIds || ''
+        this.uploadData.ids = this.form.fileIds || '';
+        this.handleTabsClick();
       })
+    },
+    handleTabsClick() {
+      let paras = { "optFlag": this.flag, "carId": this.form.id };
+      if (this.$refs[this.activeName]) {
+        this.$refs[this.activeName].openTable(paras);
+      } else {
+        this.$nextTick(() => {
+          this.$refs[this.activeName].openTable(paras);
+        })
+      }
+    },
+    resetDataList() {
+
     }
   },
 }
