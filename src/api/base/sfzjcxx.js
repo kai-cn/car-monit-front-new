@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询收费站基础信息位置列表
+// 查询收费站基础信息列表
 export function listSfzjcxx(query) {
   return request({
     url: '/base/sfzjcxx/list',
@@ -9,7 +9,7 @@ export function listSfzjcxx(query) {
   })
 }
 
-// 查询收费站基础信息位置详细
+// 查询收费站基础信息详细
 export function getSfzjcxx(agentPk) {
   return request({
     url: '/base/sfzjcxx/' + agentPk,
@@ -17,7 +17,7 @@ export function getSfzjcxx(agentPk) {
   })
 }
 
-// 新增收费站基础信息位置
+// 新增收费站基础信息
 export function addSfzjcxx(data) {
   return request({
     url: '/base/sfzjcxx',
@@ -26,7 +26,7 @@ export function addSfzjcxx(data) {
   })
 }
 
-// 修改收费站基础信息位置
+// 修改收费站基础信息
 export function updateSfzjcxx(data) {
   return request({
     url: '/base/sfzjcxx',
@@ -35,7 +35,7 @@ export function updateSfzjcxx(data) {
   })
 }
 
-// 删除收费站基础信息位置
+// 删除收费站基础信息
 export function delSfzjcxx(agentPk) {
   return request({
     url: '/base/sfzjcxx/' + agentPk,
@@ -43,7 +43,7 @@ export function delSfzjcxx(agentPk) {
   })
 }
 
-// 导出收费站基础信息位置
+// 导出收费站基础信息
 export function exportSfzjcxx(query) {
   return request({
     url: '/base/sfzjcxx/export',

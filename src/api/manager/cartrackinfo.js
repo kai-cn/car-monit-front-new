@@ -51,3 +51,13 @@ export function exportCartrackinfo(query) {
     params: query
   })
 }
+
+
+// 查询车辆行驶轨迹列表:通过车俩ID查询
+export function listByCarId(query) {
+  return request({
+    url: '/manager/cartrackinfo/listByCarId',
+    method: 'get',
+    params: query
+  })
+}

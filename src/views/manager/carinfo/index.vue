@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm"  label-width="auto" class="app-form" @submit.native.prevent label-position="left">
+    <el-form :model="queryParams" ref="queryForm" label-width="auto" class="app-form" @submit.native.prevent label-position="left">
       <RowLayout>
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNoQuery">
@@ -32,10 +32,10 @@
 
         <ColLayout :span="12">
           <el-form-item label="录入时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期"  placement="bottom-start">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
             -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期"  placement="bottom-start">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
@@ -54,7 +54,7 @@
     <templatUpload v-bind="templateUploadData" v-if="templateUploadData.show" @closeDialog="templateUploadData.show = false" @uploadSuccess="uploadSuccess" />
 
     <!-- 添加或修改重点车辆库对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" :visible.sync="open" width="80%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
@@ -110,7 +110,8 @@ export default {
       isSfDictList: [],
       carColorDictList: [],
       dataSourceDictList: [],
-      cardirectionDictList: [],                /** 表单是否编辑 */
+      cardirectionDictList: [],
+      plateColorDictList: [],
       datFromDisabled: false,
       /** 遮罩层 */
       loading: true,
@@ -170,9 +171,14 @@ export default {
       fetchList: {
         rightTool: false,
         list: [],
-        isMultiple: false,
+        isMultiple: true,
         typeIndex: true,
         tableHeader: [
+          {
+            label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.plateColorDictList, row.plateColor);
+            }
+          },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
@@ -190,7 +196,8 @@ export default {
               return this.getTableDic(this.escapedTypeDictList, row.escapedType);
             }
           },
-          { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true },
+          { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true, width: 120 },
+          { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
           { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 180 },
           {
             label: '图片', name: 'fileIds', show: true, overflowTool: true,
@@ -207,6 +214,7 @@ export default {
               }
             },
           },
+          { label: '备注', name: 'remark', show: true, width: 150, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -301,7 +309,7 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -310,6 +318,7 @@ export default {
       this.carColorDictList = response.data.car_color
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection
+      this.plateColorDictList = response.data.plate_color
     });
     this.getList();
   },

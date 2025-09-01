@@ -97,36 +97,6 @@
                             <el-input  class="searchWidthFixed" v-model="queryParams.allColPk" placeholder="请输入全字段MD5" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段1" prop="backCol1">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段2" prop="backCol2">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="排序" prop="sort">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="创建人所在单位或科室" prop="epsId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="租户单位ID" prop="tenantId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
                         </ColLayout> -->
             <ColLayout isDefaultSearchLayout>
             <el-form-item>
@@ -140,7 +110,7 @@
 
         <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange"
                 @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange"/>
-        <!-- 添加或修改收费站基础信息位置对话框 -->
+        <!-- 添加或修改收费站基础信息对话框 -->
         <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
             <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess"/>
             <div slot="footer" class="dialog-footer">
@@ -195,13 +165,6 @@
                                 lyxt: null,
                                 loadTime: null,
                                 allColPk: null,
-                                backCol1: null,
-                                backCol2: null,
-                                remark2: null,
-                                status: null,
-                                sort: null,
-                                epsId: null,
-                                tenantId: null,
                 },
                 /** 表单参数 */
                 fetchList: {
@@ -227,11 +190,6 @@
                        { label: '来源系统',name: 'lyxt',show: true, overflowTool: true},
                        { label: '加载日期',name: 'loadTime',show: true, overflowTool: true},
                        { label: '全字段MD5',name: 'allColPk',show: true, overflowTool: true},
-                    //    { label: '备用字段1',name: 'backCol1',show: true, overflowTool: true},
-                    //    { label: '备用字段2',name: 'backCol2',show: true, overflowTool: true},
-                    //    { label: '备注',name: 'remark2',show: true, overflowTool: true},
-                    //    { label: '状态（0正常1停用）',name: 'status',show: true, overflowTool: true},
-                    //    { label: '租户单位ID',name: 'tenantId',show: true, overflowTool: true},
                     ],
                     listQuery: {
                         page: 1,
@@ -318,7 +276,7 @@
             this.getList();
         },
         methods: {
-            /** 查询收费站基础信息位置列表 */
+            /** 查询收费站基础信息列表 */
             getList() {
                 this.loading = true;
                 let query = {...this.queryParams}
@@ -353,7 +311,7 @@
             handleAdd() {
                 this.open = true;
                 this.datFromDisabled = false
-                this.title = "添加收费站基础信息位置";
+                this.title = "添加收费站基础信息";
                 this.$nextTick(() => {
                     this.$refs.dialogForm.init({"flag": 'add', "id": ''})
                 })
@@ -362,7 +320,7 @@
             handleUpdate(row) {
                 this.open = true;
                 this.datFromDisabled = false
-                this.title = "修改收费站基础信息位置"
+                this.title = "修改收费站基础信息"
                 const id = row.id
                 this.$nextTick(() => {
                     this.$refs.dialogForm.init({"flag": 'edit', "id": id})
@@ -372,7 +330,7 @@
             handleView(row) {
                 this.open = true;
                 this.datFromDisabled = true
-                this.title = "查看收费站基础信息位置"
+                this.title = "查看收费站基础信息"
                 const id = row.id
                 this.$nextTick(() => {
                     this.$refs.dialogForm.init({"flag": 'view', "id": id})
@@ -400,7 +358,7 @@
             /** 导出按钮操作 */
             handleExport() {
                 const queryParams = this.queryParams;
-                this.$confirm('是否确认导出所有收费站基础信息位置数据项?', "警告", {
+                this.$confirm('是否确认导出所有收费站基础信息数据项?', "警告", {
                     confirmButtonText: "确定",
                     cancelButtonText: "取消",
                     type: "warning"

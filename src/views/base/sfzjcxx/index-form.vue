@@ -88,21 +88,6 @@
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.allColPk" placeholder="请输入全字段MD5" />
                                     </el-form-item>
                                 </el-col>
-                                <el-col :span="12">
-                                    <el-form-item label="备用字段1" prop="backCol1">
-                                            <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
-                                    </el-form-item>
-                                </el-col>
-                                <el-col :span="12">
-                                    <el-form-item label="备用字段2" prop="backCol2">
-                                            <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.backCol2" placeholder="请输入备用字段2" />
-                                    </el-form-item>
-                                </el-col>
-                                <el-col :span="24">
-                                    <el-form-item label="备注" prop="remark2">
-                                            <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.remark2" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
-                                    </el-form-item>
-                                </el-col>
             </el-row>
           </template>
             <template v-else>
@@ -209,24 +194,6 @@
                         </template>
                         <span>{{ form.allColPk }}</span>
                     </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            备用字段1
-                        </template>
-                        <span>{{ form.backCol1 }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            备用字段2
-                        </template>
-                        <span>{{ form.backCol2 }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            备注
-                        </template>
-                        <span>{{ form.remark2 }}</span>
-                    </el-descriptions-item>
                 </el-descriptions>
             </template>
         </el-form>
@@ -268,10 +235,6 @@
                                 lyxt: null,
                                 loadTime: null,
                                 allColPk: null,
-                                backCol1: null,
-                                backCol2: null,
-                                remark2: null,
-                                status: null,
                 },
                 // 表单校验
                 rules: {
@@ -325,21 +288,6 @@
                             ],
                                 allColPk: [
                                 { required: true, message: '全字段MD5不能为空', trigger: "blur" }
-                            ],
-                                backCol1: [
-                                { required: true, message: '备用字段1不能为空', trigger: "blur" }
-                            ],
-                                backCol2: [
-                                { required: true, message: '备用字段2不能为空', trigger: "blur" }
-                            ],
-                                remark2: [
-                                { required: true, message: '备注不能为空', trigger: "blur" }
-                            ],
-                                status: [
-                                { required: true, message: '状态（0正常1停用）不能为空', trigger: "blur" }
-                            ],
-                                tenantId: [
-                                { required: true, message: '租户单位ID不能为空', trigger: "blur" }
                             ],
                 },
             }

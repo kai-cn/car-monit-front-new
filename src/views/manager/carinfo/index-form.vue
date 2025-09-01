@@ -4,6 +4,14 @@
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
           <el-col :span="12">
+            <el-form-item label="车牌颜色" prop="plateColor">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
             </el-form-item>
@@ -61,6 +69,12 @@
         <el-descriptions :column="2" border :label-style="{width:'200px'}">
           <el-descriptions-item>
             <template slot="label">
+              车牌颜色
+            </template>
+            <span>{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</span>
+          </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
               车牌号
             </template>
             <span>{{ form.carNo }}</span>
@@ -77,7 +91,7 @@
             </template>
             <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
+          <el-descriptions-item :span="2">
             <template slot="label">
               轴数
             </template>
@@ -114,6 +128,12 @@
           </el-descriptions-item>
         </el-descriptions>
       </template>
+
+      <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag =='edit' || flag =='view'">
+        <el-tab-pane v-for="(item,index) in options" :label="item.label" :name="item.name" :key="index"></el-tab-pane>
+      </el-tabs>
+      <component :is="activeName" :ref="activeName" :activeName="activeName" @refreshDataList="resetDataList" v-if="flag =='edit' || flag =='view'" />
+
     </el-form>
 
   </div>
@@ -123,13 +143,14 @@
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
+import tab1 from '@/views/manager/cartrackinfo/indexquery.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload
+    CustomUpload, tab1
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -138,12 +159,42 @@ export default {
       this.carColorDictList = response.data.car_color
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection
+      this.plateColorDictList = response.data.plate_color
     });
   },
   mounted() {
   },
   data() {
     return {
+      activeName: 'tab1',
+      options: [
+        {
+          label: '常用路线',
+          name: "tab1",
+          color: '#F7A35C'
+
+        },
+        {
+          label: '收费流水',
+          name: "tab2",
+          color: '#7CB5EC'
+        },
+        {
+          label: '异常车俩流水',
+          name: "tab3",
+          color: '#7ACC95'
+        },
+        {
+          label: '证据资料',
+          name: "tab4",
+          color: '#848DCA'
+        },
+        {
+          label: '补交明细',
+          name: "tab5",
+          color: '#848DCA'
+        },
+      ],
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
         uploadBtnShow: false,
@@ -170,6 +221,7 @@ export default {
       lastPassTypeList: [],
       lastPassCardirectionList: [],
       nextPassTypeList: [],
+      plateColorDictList: [],
       datFromDisabled: false,
       form: {
         id: null,
@@ -400,8 +452,22 @@ export default {
       getCarinfo(id).then(response => {
         this.form = response.data;
         // 回显附件
-        this.uploadData.ids = this.form.fileIds || ''
+        this.uploadData.ids = this.form.fileIds || '';
+        this.handleTabsClick();
       })
+    },
+    handleTabsClick() {
+      let paras = { "optFlag": this.flag, "carId": this.form.id };
+      if (this.$refs[this.activeName]) {
+        this.$refs[this.activeName].openTable(paras);
+      } else {
+        this.$nextTick(() => {
+          this.$refs[this.activeName].openTable(paras);
+        })
+      }
+    },
+    resetDataList() {
+
     }
   },
 }

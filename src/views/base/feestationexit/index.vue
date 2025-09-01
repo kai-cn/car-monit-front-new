@@ -3,124 +3,58 @@
         <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent >
             <RowLayout>
                         <!-- <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="实际计费方式" prop="actualFeeClass">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.actualFeeClass" placeholder="请输入实际计费方式" clearable
+                        <el-form-item label="车轴数" prop="axlecount">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.axlecount" placeholder="请输入车轴数" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="车轴数" prop="axleCount">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.axleCount" placeholder="请输入车轴数" clearable
+                        <el-form-item label="优惠金额" prop="discountfee">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.discountfee" placeholder="请输入优惠金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="优惠金额" prop="discountFee">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.discountFee" placeholder="请输入优惠金额" clearable
+                        <el-form-item label="单片式OBU/CPC卡电量百分比" prop="electricalpercentage">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.electricalpercentage" placeholder="请输入单片式OBU/CPC卡电量百分比" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="单片式OBU/CPC卡电量百分比" prop="electricalPercentage">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.electricalPercentage" placeholder="请输入单片式OBU/CPC卡电量百分比" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入站车轴数" prop="enAxleCount">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enAxleCount" placeholder="请输入入站车轴数" clearable
+                        <el-form-item label="入站车轴数" prop="enaxlecount">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.enaxlecount" placeholder="请输入入站车轴数" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                     <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="进站时间" prop="enTime">
-                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.enTime"
+                        <el-form-item label="进站时间" prop="entime">
+                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.entime"
                                             type="date" value-format="yyyy-MM-dd" placeholder="选择进站时间" placement="bottom-start" >
                             </el-date-picker>
                         </el-form-item>
                     </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入口车道hex" prop="enTollLaneHex">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enTollLaneHex" placeholder="请输入入口车道hex" clearable
+                        <el-form-item label="入口车种" prop="envehicleclass">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.envehicleclass" placeholder="请输入入口车种" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="进站收费站车道号" prop="enTollLaneId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enTollLaneId" placeholder="请输入进站收费站车道号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入口收费站编码" prop="enTollStationId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enTollStationId" placeholder="请输入入口收费站编码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入口收费站名称" prop="enTollStationName">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enTollStationName" placeholder="请输入入口收费站名称" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入口车种" prop="enVehicleClass">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enVehicleClass" placeholder="请输入入口车种" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入口车牌号+车牌类型" prop="enVehicleId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enVehicleId" placeholder="请输入入口车牌号+车牌类型" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入口称重" prop="enWeight">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.enWeight" placeholder="请输入入口称重" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="入口操作人员id" prop="entryOperatorId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.entryOperatorId" placeholder="请输入入口操作人员id" clearable
+                        <el-form-item label="入口称重" prop="enweight">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.enweight" placeholder="请输入入口称重" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                     <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="出站时间" prop="exTime">
-                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.exTime"
+                        <el-form-item label="出站时间" prop="extime">
+                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.extime"
                                             type="date" value-format="yyyy-MM-dd" placeholder="选择出站时间" placement="bottom-start" >
                             </el-date-picker>
                         </el-form-item>
                     </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="出口车道号编码" prop="exTollLaneId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.exTollLaneId" placeholder="请输入出口车道号编码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="出口收费站编码" prop="exTollStationId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.exTollStationId" placeholder="请输入出口收费站编码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="出口收费站名称" prop="exTollStationName">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.exTollStationName" placeholder="请输入出口收费站名称" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="出口车种" prop="exVehicleClass">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.exVehicleClass" placeholder="请输入出口车种" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="出口称重" prop="exWeight">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.exWeight" placeholder="请输入出口称重" clearable
+                        <el-form-item label="出口车种" prop="exvehicleclass">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.exvehicleclass" placeholder="请输入出口车种" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
@@ -131,183 +65,87 @@
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="费显显示信息" prop="feeBoardPlay">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.feeBoardPlay" placeholder="请输入费显显示信息" clearable
+                        <el-form-item label="出口称重" prop="exweight">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.exweight" placeholder="请输入出口称重" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="收费里程" prop="feeMileage">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.feeMileage" placeholder="请输入收费里程" clearable
+                        <el-form-item label="收费里程" prop="feemileage">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.feemileage" placeholder="请输入收费里程" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="交易金额占比" prop="feeRate">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.feeRate" placeholder="请输入交易金额占比" clearable
+                        <el-form-item label="交易金额占比" prop="feerate">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.feerate" placeholder="请输入交易金额占比" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="开票标识" prop="identification">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.identification" placeholder="请输入开票标识" clearable
+                        <el-form-item label="标签无卡累计次数" prop="nocardcount">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.nocardcount" placeholder="请输入标签无卡累计次数" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="车牌号+车牌类型" prop="identifyVehicleId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.identifyVehicleId" placeholder="请输入车牌号+车牌类型" clearable
+                        <el-form-item label="0BU 总累计交易金额" prop="obutotalamount">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.obutotalamount" placeholder="请输入0BU 总累计交易金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="介质编码" prop="mediaNo">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.mediaNo" placeholder="请输入介质编码" clearable
+                        <el-form-item label="OBU累计优惠后通行费金额" prop="obutotaldiscountamount">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.obutotaldiscountamount" placeholder="请输入OBU累计优惠后通行费金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="标签无卡累计次数" prop="noCardCount">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.noCardCount" placeholder="请输入标签无卡累计次数" clearable
+                        <el-form-item label="应收金额" prop="payfee">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.payfee" placeholder="请输入应收金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="OBU序号编码" prop="obuId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.obuId" placeholder="请输入OBU序号编码" clearable
+                        <el-form-item label="${comment}" prop="provfee">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.provfee" placeholder="请输入${comment}" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="OBU 单/双片标识" prop="obuSign">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.obuSign" placeholder="请输入OBU 单/双片标识" clearable
+                        <el-form-item label="本省交易成功次数" prop="provtranscount">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.provtranscount" placeholder="请输入本省交易成功次数" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="0BU 总累计交易金额" prop="obuTotalAmount">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.obuTotalAmount" placeholder="请输入0BU 总累计交易金额" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="OBU累计优惠后通行费金额" prop="obuTotalDiscountAmount">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.obuTotalDiscountAmount" placeholder="请输入OBU累计优惠后通行费金额" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="操作id" prop="operId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.operId" placeholder="请输入操作id" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="参数" prop="params">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.params" placeholder="请输入参数" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="通行id" prop="passId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.passId" placeholder="请输入通行id" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="支付id" prop="paycardId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.paycardId" placeholder="请输入支付id" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="应收金额" prop="payFee">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.payFee" placeholder="请输入应收金额" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="本省金额" prop="provFee">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.provFee" placeholder="请输入本省金额" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="本省交易成功次数" prop="provTransCount">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.provTransCount" placeholder="请输入本省交易成功次数" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="通行省份个数" prop="provinceCount">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.provinceCount" placeholder="请输入通行省份个数" clearable
+                        <el-form-item label="通行省份个数" prop="provincecount">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.provincecount" placeholder="请输入通行省份个数" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                     <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="接收时间" prop="receiveTime">
-                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.receiveTime"
+                        <el-form-item label="接收时间" prop="receivetime">
+                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.receivetime"
                                             type="date" value-format="yyyy-MM-dd" placeholder="选择接收时间" placement="bottom-start" >
                             </el-date-picker>
                         </el-form-item>
                     </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="工班号" prop="shift">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.shift" placeholder="请输入工班号" clearable
+                        <el-form-item label="最短收费金额" prop="shortfee">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.shortfee" placeholder="请输入最短收费金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="最短收费金额" prop="shortFee">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.shortFee" placeholder="请输入最短收费金额" clearable
+                        <el-form-item label="最短路径里程数" prop="shortfeemileage">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.shortfeemileage" placeholder="请输入最短路径里程数" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="最短路径里程数" prop="shortFeeMileage">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.shortFeeMileage" placeholder="请输入最短路径里程数" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="全网最小费额费率版本号" prop="spcrateVersion">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.spcrateVersion" placeholder="请输入全网最小费额费率版本号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="TAC码" prop="tac">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.tac" placeholder="请输入TAC码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="终端机编号" prop="terminalNo">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.terminalNo" placeholder="请输入终端机编号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="PSAM卡脱机交易序列号" prop="terminalTransNo">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.terminalTransNo" placeholder="请输入PSAM卡脱机交易序列号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="卡面扣费金额" prop="transFee">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.transFee" placeholder="请输入卡面扣费金额" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="车辆状态标识" prop="vehicleSign">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.vehicleSign" placeholder="请输入车辆状态标识" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="车牌识别流水号" prop="vehicleSignId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.vehicleSignId" placeholder="请输入车牌识别流水号" clearable
+                        <el-form-item label="卡面扣费金额" prop="transfee">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.transfee" placeholder="请输入卡面扣费金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
@@ -317,43 +155,7 @@
                                             type="date" value-format="yyyy-MM-dd" placeholder="选择加载时间" placement="bottom-start" >
                             </el-date-picker>
                         </el-form-item>
-                    </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="分类分级" prop="gradeLevel">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.gradeLevel" placeholder="请输入分类分级" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段1" prop="backCol1">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段2" prop="backCol2">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="排序" prop="sort">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="创建人所在单位或科室" prop="epsId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="租户单位ID" prop="tenantId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout> -->
+                    </ColLayout> -->
             <ColLayout isDefaultSearchLayout>
             <el-form-item>
                 <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -405,74 +207,70 @@
                 queryParams: {
                     pageNum: 1,
                     pageSize: 10,
-                                actualFeeClass: null,
-                                axleCount: null,
-                                discountFee: null,
-                                electricalPercentage: null,
-                                enAxleCount: null,
-                                enTime: null,
-                                enTollLaneHex: null,
-                                enTollLaneId: null,
-                                enTollStationId: null,
-                                enTollStationName: null,
-                                enVehicleClass: null,
-                                enVehicleId: null,
-                                enVehicleType: null,
-                                enWeight: null,
-                                entryOperatorId: null,
-                                exTime: null,
-                                exTollLaneId: null,
-                                exTollStationId: null,
-                                exTollStationName: null,
-                                exVehicleClass: null,
-                                exWeight: null,
+                                actualfeeclass: null,
+                                axlecount: null,
+                                discountfee: null,
+                                electricalpercentage: null,
+                                enaxlecount: null,
+                                entime: null,
+                                entolllanehex: null,
+                                entolllaneid: null,
+                                entollstationid: null,
+                                entollstationname: null,
+                                envehicleclass: null,
+                                envehicleid: null,
+                                envehicletype: null,
+                                enweight: null,
+                                entryoperatorid: null,
+                                extime: null,
+                                extolllaneid: null,
+                                extollstationid: null,
+                                extollstationname: null,
+                                exvehicleclass: null,
+                                exvehicleid: null,
+                                exvehicletype: null,
                                 fee: null,
-                                feeBoardPlay: null,
-                                feeMileage: null,
-                                feeRate: null,
+                                exweight: null,
+                                feeboardplay: null,
+                                feemileage: null,
                                 identification: null,
-                                identifyVehicleId: null,
-                                laneType: null,
-                                mediaNo: null,
-                                mediaType: null,
-                                noCardCount: null,
-                                obuId: null,
-                                obuSign: null,
-                                obuTotalAmount: null,
-                                obuTotalDiscountAmount: null,
-                                operId: null,
+                                feerate: null,
+                                identifyvehicleid: null,
+                                lanetype: null,
+                                mediano: null,
+                                mediatype: null,
+                                nocardcount: null,
+                                obuid: null,
+                                obusign: null,
+                                obutotalamount: null,
+                                obutotaldiscountamount: null,
                                 params: null,
-                                passId: null,
-                                paycardId: null,
-                                payFee: null,
-                                payType: null,
-                                provFee: null,
-                                provTransCount: null,
-                                provinceCount: null,
-                                receiveTime: null,
+                                operid: null,
+                                passid: null,
+                                paycardid: null,
+                                payfee: null,
+                                paytype: null,
+                                provfee: null,
+                                provtranscount: null,
+                                provincecount: null,
                                 shift: null,
-                                shortFee: null,
-                                shortFeeMileage: null,
-                                signStatus: null,
-                                spcrateVersion: null,
-                                specialType: null,
-                                splitProvince: null,
+                                receivetime: null,
+                                shortfee: null,
+                                shortfeemileage: null,
+                                signstatus: null,
+                                spcrateversion: null,
                                 tac: null,
-                                terminalNo: null,
-                                terminalTransNo: null,
-                                transFee: null,
-                                transPaytype: null,
-                                transType: null,
-                                vehicleSign: null,
-                                vehicleSignId: null,
+                                specialtype: null,
+                                splitprovince: null,
+                                terminalno: null,
+                                terminaltransno: null,
+                                transfee: null,
+                                transpaytype: null,
+                                transtype: null,
                                 loadTime: null,
+                                vehiclesign: null,
                                 gradeLevel: null,
-                                backCol1: null,
-                                backCol2: null,
-                                status: null,
-                                sort: null,
-                                epsId: null,
-                                tenantId: null,
+                                vehiclesignid: null,
                 },
                 /** 表单参数 */
                 fetchList: {
@@ -482,73 +280,70 @@
                     typeIndex: true,
                     tableHeader: [
                        { label: '主键',name: 'bigId',show: true, overflowTool: true},
-                       { label: '实际计费方式',name: 'actualFeeClass',show: true, overflowTool: true},
-                       { label: '车轴数',name: 'axleCount',show: true, overflowTool: true},
-                       { label: '优惠金额',name: 'discountFee',show: true, overflowTool: true},
-                       { label: '单片式OBU/CPC卡电量百分比',name: 'electricalPercentage',show: true, overflowTool: true},
-                       { label: '入站车轴数',name: 'enAxleCount',show: true, overflowTool: true},
-                       { label: '进站时间',name: 'enTime',show: true, overflowTool: true},
-                       { label: '入口车道hex',name: 'enTollLaneHex',show: true, overflowTool: true},
-                       { label: '进站收费站车道号',name: 'enTollLaneId',show: true, overflowTool: true},
-                       { label: '入口收费站编码',name: 'enTollStationId',show: true, overflowTool: true},
-                       { label: '入口收费站名称',name: 'enTollStationName',show: true, overflowTool: true},
-                       { label: '入口车种',name: 'enVehicleClass',show: true, overflowTool: true},
-                       { label: '入口车牌号+车牌类型',name: 'enVehicleId',show: true, overflowTool: true},
-                       { label: '入口车型',name: 'enVehicleType',show: true, overflowTool: true},
-                       { label: '入口称重',name: 'enWeight',show: true, overflowTool: true},
-                       { label: '入口操作人员id',name: 'entryOperatorId',show: true, overflowTool: true},
-                       { label: '出站时间',name: 'exTime',show: true, overflowTool: true},
-                       { label: '出口车道号编码',name: 'exTollLaneId',show: true, overflowTool: true},
-                       { label: '出口收费站编码',name: 'exTollStationId',show: true, overflowTool: true},
-                       { label: '出口收费站名称',name: 'exTollStationName',show: true, overflowTool: true},
-                       { label: '出口车种',name: 'exVehicleClass',show: true, overflowTool: true},
-                       { label: '出口称重',name: 'exWeight',show: true, overflowTool: true},
+                       { label: '实际计费方式',name: 'actualfeeclass',show: true, overflowTool: true},
+                       { label: '车轴数',name: 'axlecount',show: true, overflowTool: true},
+                       { label: '优惠金额',name: 'discountfee',show: true, overflowTool: true},
+                       { label: '单片式OBU/CPC卡电量百分比',name: 'electricalpercentage',show: true, overflowTool: true},
+                       { label: '入站车轴数',name: 'enaxlecount',show: true, overflowTool: true},
+                       { label: '进站时间',name: 'entime',show: true, overflowTool: true},
+                       { label: '入口车道hex',name: 'entolllanehex',show: true, overflowTool: true},
+                       { label: '进站收费站车道号',name: 'entolllaneid',show: true, overflowTool: true},
+                       { label: '入口收费站编码',name: 'entollstationid',show: true, overflowTool: true},
+                       { label: '入口收费站名称',name: 'entollstationname',show: true, overflowTool: true},
+                       { label: '入口车种',name: 'envehicleclass',show: true, overflowTool: true},
+                       { label: '入口车牌号+车牌类型',name: 'envehicleid',show: true, overflowTool: true},
+                       { label: '入口车型',name: 'envehicletype',show: true, overflowTool: true},
+                       { label: '入口称重',name: 'enweight',show: true, overflowTool: true},
+                       { label: '入口操作人员id',name: 'entryoperatorid',show: true, overflowTool: true},
+                       { label: '出站时间',name: 'extime',show: true, overflowTool: true},
+                       { label: '出口车道号编码',name: 'extolllaneid',show: true, overflowTool: true},
+                       { label: '出口收费站编码',name: 'extollstationid',show: true, overflowTool: true},
+                       { label: '出口收费站名称',name: 'extollstationname',show: true, overflowTool: true},
+                       { label: '出口车种',name: 'exvehicleclass',show: true, overflowTool: true},
+                       { label: '出口车牌号+车牌类型',name: 'exvehicleid',show: true, overflowTool: true},
+                       { label: '出口车型',name: 'exvehicletype',show: true, overflowTool: true},
                        { label: '费用',name: 'fee',show: true, overflowTool: true},
-                       { label: '费显显示信息',name: 'feeBoardPlay',show: true, overflowTool: true},
-                       { label: '收费里程',name: 'feeMileage',show: true, overflowTool: true},
-                       { label: '交易金额占比',name: 'feeRate',show: true, overflowTool: true},
+                       { label: '出口称重',name: 'exweight',show: true, overflowTool: true},
+                       { label: '费显显示信息',name: 'feeboardplay',show: true, overflowTool: true},
+                       { label: '收费里程',name: 'feemileage',show: true, overflowTool: true},
                        { label: '开票标识',name: 'identification',show: true, overflowTool: true},
-                       { label: '车牌号+车牌类型',name: 'identifyVehicleId',show: true, overflowTool: true},
-                       { label: '车道类型',name: 'laneType',show: true, overflowTool: true},
-                       { label: '介质编码',name: 'mediaNo',show: true, overflowTool: true},
-                       { label: '通行介质类型',name: 'mediaType',show: true, overflowTool: true},
-                       { label: '标签无卡累计次数',name: 'noCardCount',show: true, overflowTool: true},
-                       { label: 'OBU序号编码',name: 'obuId',show: true, overflowTool: true},
-                       { label: 'OBU 单/双片标识',name: 'obuSign',show: true, overflowTool: true},
-                       { label: '0BU 总累计交易金额',name: 'obuTotalAmount',show: true, overflowTool: true},
-                       { label: 'OBU累计优惠后通行费金额',name: 'obuTotalDiscountAmount',show: true, overflowTool: true},
-                       { label: '操作id',name: 'operId',show: true, overflowTool: true},
+                       { label: '交易金额占比',name: 'feerate',show: true, overflowTool: true},
+                       { label: '车牌号+车牌类型',name: 'identifyvehicleid',show: true, overflowTool: true},
+                       { label: '车道类型',name: 'lanetype',show: true, overflowTool: true},
+                       { label: '介质编码',name: 'mediano',show: true, overflowTool: true},
+                       { label: '通行介质类型',name: 'mediatype',show: true, overflowTool: true},
+                       { label: '标签无卡累计次数',name: 'nocardcount',show: true, overflowTool: true},
+                       { label: 'OBU序号编码',name: 'obuid',show: true, overflowTool: true},
+                       { label: 'OBU 单/双片标识',name: 'obusign',show: true, overflowTool: true},
+                       { label: '0BU 总累计交易金额',name: 'obutotalamount',show: true, overflowTool: true},
+                       { label: 'OBU累计优惠后通行费金额',name: 'obutotaldiscountamount',show: true, overflowTool: true},
                        { label: '参数',name: 'params',show: true, overflowTool: true},
-                       { label: '通行id',name: 'passId',show: true, overflowTool: true},
-                       { label: '支付id',name: 'paycardId',show: true, overflowTool: true},
-                       { label: '应收金额',name: 'payFee',show: true, overflowTool: true},
-                       { label: '支付类型',name: 'payType',show: true, overflowTool: true},
-                       { label: '本省金额',name: 'provFee',show: true, overflowTool: true},
-                       { label: '本省交易成功次数',name: 'provTransCount',show: true, overflowTool: true},
-                       { label: '通行省份个数',name: 'provinceCount',show: true, overflowTool: true},
-                       { label: '接收时间',name: 'receiveTime',show: true, overflowTool: true},
+                       { label: '操作id',name: 'operid',show: true, overflowTool: true},
+                       { label: '通行id',name: 'passid',show: true, overflowTool: true},
+                       { label: '支付id',name: 'paycardid',show: true, overflowTool: true},
+                       { label: '应收金额',name: 'payfee',show: true, overflowTool: true},
+                       { label: '支付类型',name: 'paytype',show: true, overflowTool: true},
+                       { label: '$column.columnComment',name: 'provfee',show: true, overflowTool: true},
+                       { label: '本省交易成功次数',name: 'provtranscount',show: true, overflowTool: true},
+                       { label: '通行省份个数',name: 'provincecount',show: true, overflowTool: true},
                        { label: '工班号',name: 'shift',show: true, overflowTool: true},
-                       { label: '最短收费金额',name: 'shortFee',show: true, overflowTool: true},
-                       { label: '最短路径里程数',name: 'shortFeeMileage',show: true, overflowTool: true},
-                       { label: '标记状态',name: 'signStatus',show: true, overflowTool: true},
-                       { label: '全网最小费额费率版本号',name: 'spcrateVersion',show: true, overflowTool: true},
-                       { label: '特殊类型',name: 'specialType',show: true, overflowTool: true},
-                       { label: '多条省内交易信息',name: 'splitProvince',show: true, overflowTool: true},
+                       { label: '接收时间',name: 'receivetime',show: true, overflowTool: true},
+                       { label: '最短收费金额',name: 'shortfee',show: true, overflowTool: true},
+                       { label: '最短路径里程数',name: 'shortfeemileage',show: true, overflowTool: true},
+                       { label: '标记状态',name: 'signstatus',show: true, overflowTool: true},
+                       { label: '全网最小费额费率版本号',name: 'spcrateversion',show: true, overflowTool: true},
                        { label: 'TAC码',name: 'tac',show: true, overflowTool: true},
-                       { label: '终端机编号',name: 'terminalNo',show: true, overflowTool: true},
-                       { label: 'PSAM卡脱机交易序列号',name: 'terminalTransNo',show: true, overflowTool: true},
-                       { label: '卡面扣费金额',name: 'transFee',show: true, overflowTool: true},
-                       { label: '交易支付类型',name: 'transPaytype',show: true, overflowTool: true},
-                       { label: '交易类型标识',name: 'transType',show: true, overflowTool: true},
-                       { label: '车辆状态标识',name: 'vehicleSign',show: true, overflowTool: true},
-                       { label: '车牌识别流水号',name: 'vehicleSignId',show: true, overflowTool: true},
+                       { label: '特殊类型',name: 'specialtype',show: true, overflowTool: true},
+                       { label: '多条省内交易信息',name: 'splitprovince',show: true, overflowTool: true},
+                       { label: '终端机编号',name: 'terminalno',show: true, overflowTool: true},
+                       { label: 'PSAM卡脱机交易序列号',name: 'terminaltransno',show: true, overflowTool: true},
+                       { label: '卡面扣费金额',name: 'transfee',show: true, overflowTool: true},
+                       { label: '交易支付类型',name: 'transpaytype',show: true, overflowTool: true},
+                       { label: '交易类型标识',name: 'transtype',show: true, overflowTool: true},
                        { label: '加载时间',name: 'loadTime',show: true, overflowTool: true},
+                       { label: '车辆状态标识',name: 'vehiclesign',show: true, overflowTool: true},
                        { label: '分类分级',name: 'gradeLevel',show: true, overflowTool: true},
-                    //    { label: '备用字段1',name: 'backCol1',show: true, overflowTool: true},
-                    //    { label: '备用字段2',name: 'backCol2',show: true, overflowTool: true},
-                    //    { label: '备注',name: 'remark',show: true, overflowTool: true},
-                    //    { label: '状态（0正常1停用）',name: 'status',show: true, overflowTool: true},
-                    //    { label: '租户单位ID',name: 'tenantId',show: true, overflowTool: true},
+                       { label: '车牌识别流水号',name: 'vehiclesignid',show: true, overflowTool: true},
                     ],
                     listQuery: {
                         page: 1,
