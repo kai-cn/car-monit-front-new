@@ -192,8 +192,8 @@ export default {
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
           {
-            label: '逃费类型', name: 'escapedType', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            label: '逃费类型', name: 'escapedType', show: true, width: 150, overflowTool: true, formatter: (row, col) => {
+              return this.getTableDicMore(this.escapedTypeDictList, row.escapedType ? row.escapedType.split(',') : []);
             }
           },
           { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true, width: 120 },

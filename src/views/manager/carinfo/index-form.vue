@@ -39,7 +39,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="逃费类型" prop="escapedType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
+              <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
                 <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
@@ -101,7 +101,7 @@
             <template slot="label">
               逃费类型
             </template>
-            <span>{{ this.getTableDic(this.escapedTypeDictList, form.escapedType)}}</span>
+            <span>{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</span>
           </el-descriptions-item>
 
           <el-descriptions-item>
@@ -229,7 +229,7 @@ export default {
         carType: null,
         carVehicle: null,
         carNum: null,
-        escapedType: null,
+        escapedType: [],
         escapedTypeName: null,
         escapedAmount: null,
         escapedNum: null,
@@ -431,15 +431,23 @@ export default {
     },
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
+
+      let paras = this.form;
+      if (paras.escapedType && paras.escapedType.length > 0) {
+        paras.escapedType = paras.escapedType.join(",");
+      } else {
+        paras.escapedType = '';
+      }
+
       if (this.form.id) {
-        updateCarinfo(this.form).then(response => {
+        updateCarinfo(paras).then(response => {
           this.msgSuccess("修改成功");
           this.$emit('resSuccess')
         }).catch(err => {
           this.closeDialogLoading()
         });
       } else {
-        addCarinfo(this.form).then(response => {
+        addCarinfo(paras).then(response => {
           this.msgSuccess("新增成功");
           this.$emit('resSuccess')
         }).catch(err => {
@@ -453,6 +461,7 @@ export default {
         this.form = response.data;
         // 回显附件
         this.uploadData.ids = this.form.fileIds || '';
+        this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
         this.handleTabsClick();
       })
     },

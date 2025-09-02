@@ -412,6 +412,24 @@ export const getTableDic = (option, name) => {
 }
 
 /**
+ * 表格format的字典转换: 多个
+ */
+export const getTableDicMore = (option, bussTypeArray) => {
+     if (bussTypeArray && bussTypeArray.length > 0) {
+        let bussTypeNameArray = [];
+        bussTypeArray.forEach((data) => {
+          let bussTypeName = getTableDic(option, data);
+          if (bussTypeName) {
+            bussTypeNameArray.push(bussTypeName)
+          }
+        })
+        return bussTypeNameArray.join(',')
+      }
+      return '';
+}
+
+
+/**
  * 表格format的字典转换(通用)
  */
 export const getTableDicCustom = (option, name, label, value) => {
