@@ -432,7 +432,7 @@ export default {
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
 
-      let paras = this.form;
+      let paras = { ...this.form };
       if (paras.escapedType && paras.escapedType.length > 0) {
         paras.escapedType = paras.escapedType.join(",");
       } else {
