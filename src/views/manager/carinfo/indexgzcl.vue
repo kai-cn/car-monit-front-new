@@ -1,0 +1,385 @@
+<template>
+  <div class="app-container">
+    <el-form :model="queryParams" ref="queryForm" label-width="auto" class="app-form" @submit.native.prevent label-position="left">
+      <RowLayout>
+        <ColLayout :span="6">
+          <el-form-item label="车牌号" prop="carNoQuery">
+            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+        <ColLayout :span="6">
+          <el-form-item label="车型" prop="carType">
+            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
+              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+        <ColLayout :span="6">
+          <el-form-item label="车种" prop="carVehicle">
+            <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
+              <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="逃费类型" prop="escapedType">
+            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
+              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="12">
+          <el-form-item label="录入时间">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
+            </el-date-picker>
+            -
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
+            </el-date-picker>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item>
+            <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
+            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+          </el-form-item>
+        </ColLayout>
+      </RowLayout>
+    </el-form>
+
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+
+    <!-- 添加或修改重点车辆库对话框 -->
+    <el-dialog :title="title" :visible.sync="open" width="80%" append-to-body :close-on-click-modal="false">
+      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
+        <el-button @click="open = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
+    <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
+      <!-- 弹窗, 新增 / 修改 -->
+      <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="fileFormVisible = false">取消</el-button>
+      </span>
+    </el-dialog>
+
+  </div>
+</template>
+
+<script>
+
+import { listCarinfo, delCarinfo, exportCarinfo } from "@/api/manager/carinfo";
+import dialogForm from './index-form'
+import { resetForm } from "@/utils/srx.js";
+import xTable from "@/components/table/xTable";
+import RowLayout from "@/layout/components/Cell/Row.vue";
+import ColLayout from "@/layout/components/Cell/Col.vue";
+import CustomUploadForm from '@/components/upload/customUploadForm.vue'
+import { doExport } from '@/utils/ruoyi.js'
+import templatUpload from '@/components/FileUpload/templateUpload'
+
+
+export default {
+  name: "CarinfoIndex",
+  components: {
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, templatUpload
+  },
+  data() {
+    return {
+
+      fileBtnloading: false,
+      fileFormTitle: '',
+      fileFormVisible: false,
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      escapedTypeDictList: [],
+      isSfDictList: [],
+      carColorDictList: [],
+      dataSourceDictList: [],
+      cardirectionDictList: [],
+      plateColorDictList: [],
+      datFromDisabled: false,
+      /** 遮罩层 */
+      loading: true,
+      /** 弹出层标题 */
+      title: "",
+      /** 是否显示弹出层 */
+      open: false,
+      /** 查询参数 */
+      queryParams: {
+        pageNum: 1,
+        pageSize: 10,
+        carNo: null,
+        carType: null,
+        carVehicle: null,
+        carNum: null,
+        escapedType: null,
+        escapedTypeName: null,
+        escapedAmount: null,
+        escapedNum: null,
+        returnAmount: null,
+        isWhite: null,
+        whiteRemark: null,
+        fileIds: null,
+        brand: null,
+        plateColor: null,
+        plateType: null,
+        carColor: null,
+        dataSource: null,
+        dataSourceName: null,
+        lastPassTime: null,
+        lastPassPicture: null,
+        lastPassType: null,
+        lastPassAddress: null,
+        lastPassLongitude: null,
+        lastPassLatitude: null,
+        lastPassCardirection: null,
+        roadSectionId: null,
+        roadSectionName: null,
+        nextPassTime: null,
+        nextPassType: null,
+        nextPassAddress: null,
+        nextPassLongitude: null,
+        nextPassLatitude: null,
+        orgId: null,
+        orgName: null,
+        backCol1: null,
+        backCol2: null,
+        status: null,
+        sort: null,
+        epsId: null,
+        tenantId: null,
+        applyTime1: '',
+        applyTime2: '',
+        carNoQuery: null
+      },
+      /** 表单参数 */
+      fetchList: {
+        rightTool: false,
+        list: [],
+        isMultiple: true,
+        typeIndex: true,
+        tableHeader: [
+          {
+            label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.plateColorDictList, row.plateColor);
+            }
+          },
+          { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
+          {
+            label: '车型', name: 'carType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.carTypeDictList, row.carType);
+            }
+          },
+          { label: '司机', name: 'linkName', show: true, overflowTool: true },
+          { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true },
+          {
+            label: '逃费类型', name: 'escapedType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            }
+          },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true, overflowTool: true, width: 120 },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true, overflowTool: true, width: 120 },
+          { label: '差额（元）', name: 'difAmount', show: true, overflowTool: true, width: 120 },
+          { label: '处理单位', name: 'auitOrgName', show: true, overflowTool: true, width: 180 },
+
+
+
+        ],
+        listQuery: {
+          page: 1,
+          pageSize: 10
+        },
+        total: 0,
+        operates: {
+          show: true,
+          fixed: "right",
+          width: '120px',
+          list: [
+            {
+              label: '查看',
+              type: 'text',
+              icon: 'el-icon-view',
+              size: 'mini',
+              filter: (row) => {
+                return true
+              },
+              hasPermi: ['manager:carinfo:query'],
+              method: (index, row) => {
+                this.handleView(row)
+              }
+            },
+
+          ]
+        },
+        title: {
+          show: true,
+          list: [
+
+            {
+              show: true,
+              label: "导出",
+              type: "warning",
+              icon: "el-icon-download",
+              size: "mini",
+              hasPermi: ['manager:carinfo:export'],
+              method: () => {
+                this.handleExport();
+              }
+            },
+
+          ]
+        }
+      },
+    };
+  },
+  created() {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
+      this.carTypeDictList = response.data.car_type
+      this.carVehicleDictList = response.data.car_vehicle
+      this.escapedTypeDictList = response.data.escaped_type
+      this.isSfDictList = response.data.is_sf
+      this.carColorDictList = response.data.car_color
+      this.carColorDictList = response.data.car_color
+      this.dataSourceDictList = response.data.data_source
+      this.cardirectionDictList = response.data.cardirection
+      this.plateColorDictList = response.data.plate_color
+    });
+    this.getList();
+  },
+  methods: {
+    /** 查询重点车辆库列表 */
+    getList() {
+      this.loading = true;
+      let query = { ...this.queryParams }
+      query.pageNum = this.fetchList.listQuery.page
+      query.pageSize = this.fetchList.listQuery.pageSize
+      listCarinfo(query).then(response => {
+        this.fetchList.list = response.rows;
+        this.fetchList.total = response.total;
+        this.loading = false;
+      });
+    },
+    /** 每页数 */
+    handleSizeChange(val) {
+      this.fetchList.listQuery.pageSize = val
+      this.doQuery()
+    },
+    /** 当前页 */
+    handleCurrentChange(val) {
+      this.fetchList.listQuery.page = val
+      this.getList()
+    },
+    /** 重置按钮操作 */
+    resetQuery() {
+      this.queryParams = resetForm(this.queryParams);
+      this.doQuery();
+    },
+    /** 多选框选中数据 */
+    handleSelectionChange(selection) {
+      this.selection = selection;
+    },
+    /** 新增按钮操作 */
+    handleAdd() {
+      this.open = true;
+      this.datFromDisabled = false
+      this.title = "添加重点车辆库";
+      this.$nextTick(() => {
+        this.$refs.dialogForm.init({ "flag": 'add', "id": '' })
+      })
+    },
+    /** 修改按钮操作 */
+    handleUpdate(row) {
+      this.open = true;
+      this.datFromDisabled = false
+      this.title = "修改重点车辆库"
+      const id = row.id
+      this.$nextTick(() => {
+        this.$refs.dialogForm.init({ "flag": 'edit', "id": id })
+      })
+    },
+    /** 查看按钮操作 */
+    handleView(row) {
+      this.open = true;
+      this.datFromDisabled = true
+      this.title = "查看重点车辆库"
+      const id = row.id
+      this.$nextTick(() => {
+        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+      })
+    },
+    /** 删除按钮操作 */
+    handleDelete(row) {
+      const ids = row.id || this.ids;
+      this.$confirm('是否确认删除该数据吗?', "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning"
+      }).then(() => {
+        this.delFn(row.id);
+      }).catch(() => {
+        this.msgInfo("已取消删除");
+      });
+    },
+    delFn(id) {
+      delCarinfo(id).then(() => {
+        this.doQuery();
+        this.msgSuccess("删除成功");
+      });
+    },
+    /** 导出按钮操作 */
+    handleExport() {
+      const queryParams = this.queryParams;
+      this.$confirm('确认要导出吗?', "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning"
+      }).then(() => {
+        this.exportFn();
+      }).catch(() => {
+        this.msgInfo("已取消导出操作");
+      });
+    },
+    exportFn() {
+      const queryParams = this.queryParams;
+      let surl = "/manager/carinfo/export";
+      let fileName = "重点车辆库.xlsx";
+      doExport(surl, queryParams, fileName)
+    },
+    /** 表单提交 */
+    submitForm() {
+      this.$refs.dialogForm.submitFormValidate()
+    },
+    /** 接口请求成功回调 */
+    resSuccess() {
+      this.open = false
+      this.fetchList.listQuery.page = 1
+      this.getList()
+    },
+    /** 查询 */
+    doQuery() {
+      this.fetchList.listQuery.page = 1;
+      this.getList();
+    },
+    fileView(row, flag) {
+      if (row.fileIds) {
+        this.fileFormVisible = true
+        this.fileFormTitle = '查看附件'
+        this.$nextTick(() => {
+          this.$refs.fileFormRef.init(flag, row.fileIds)
+        })
+      }
+    },
+    uploadSuccess(res) {
+      this.msgSuccess("导入成功！");
+      this.templateUploadData.show = false
+      this.getList();
+    },
+  }
+};
+</script>
