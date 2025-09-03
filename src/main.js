@@ -31,7 +31,8 @@ import {
 } from "@/utils/ruoyi";
 import {
     getTableDic,
-    getTableDicCustom
+    getTableDicCustom,
+    getTableDicMore
 } from "@/utils"
 
 
@@ -129,6 +130,8 @@ Vue.prototype.msgInfo = function(o) {
 
 Vue.prototype.getTableDic = getTableDic
 Vue.prototype.getTableDicCustom = getTableDicCustom
+Vue.prototype.getTableDicMore = getTableDicMore
+
 
 // 全局组件挂载
 Vue.use(permission)
