@@ -13,7 +13,6 @@
 </template>
 
 <script>
-
 export default {
     name: 'mapLegend',
     data() {
@@ -28,8 +27,8 @@ export default {
                 filtrateKey: "orderType",
                 arr: [
                     {
-                        icon: require("@/assets/images/bigScreenBox/lc.png"),
-                        inverseIcon: require("@/assets/images/bigScreenBox/lc.png"),
+                        icon: require("@/assets/images/bigScreen/zdcl.png"),
+                        inverseIcon: require("@/assets/images/bigScreen/zdcl.png"),
                         name: "重点车辆",
                         value: "1",
                     }
@@ -109,8 +108,8 @@ export default {
             margin-right: 5px;
 
             .bg {
-                height: 46px;
-                width: 46px;
+                height: 27px;
+                width: 20px;
                 background-size: 100% 100%;
                 background-position: no-repeat;
             }

@@ -14,7 +14,6 @@ import router from './router'
 import permission from './directive/permission'
 import '@/assets/styles/shop.scss'
 import '@/utils/rem.js'
-
 import './assets/icons' // icon
 import './permission' // permission control
 import {

@@ -100,4 +100,71 @@ export function centerStatistics(query) {
     params: query
   })
 }
+// 追缴统计
+export function carAudit(query) {
+  return request({
+    url: '/manager/bigScreen/carAudit',
+    method: 'get',
+    params: query
+  })
+}
+// 车辆地图
+export function carLocation(query) {
+  return request({
+    url: '/manager/bigScreen/carLocation',
+    method: 'get',
+    params: query
+  })
+}
+// 重点关注车辆统计
+export function carStatistics(query) {
+  return request({
+    url: '/manager/bigScreen/carStatistics',
+    method: 'get',
+    params: query
+  })
+}
+// 重点车辆库统计
+export function carVoList(query) {
+  return request({
+    url: '/manager/bigScreen/carVoList',
+    method: 'get',
+    params: query
+  })
+}
+
+// 路段列表
+export function sectionList(query) {
+  return request({
+    url: '/manager/bigScreen/sectionList',
+    method: 'get',
+    params: query
+  })
+}
+// 收费站列表
+export function tollList(query) {
+  return request({
+    url: '/manager/bigScreen/tollList',
+    method: 'get',
+    params: query
+  })
+}
+
+// 收费站门架服务区列表
+export function tollGantryFwqList(query) {
+  return request({
+    url: '/manager/bigScreen/tollGantryFwqList',
+    method: 'get',
+    params: query
+  })
+}
+
+// 车辆预警
+export function carWarning(query) {
+  return request({
+    url: '/manager/bigScreen/carWarning',
+    method: 'get',
+    params: query
+  })
+}
 

@@ -4,7 +4,11 @@
       吉安东管理中心重点车辆监测平台
     </div>
     <div class="right-box items-center" style="margin-bottom: 30px;">
-      <el-dropdown class="avatar-container right-menu-item hover-effec select-popper"  trigger="click">
+      <div class="bigScreenHeader_fanhui" @click="goBack()">
+        <img class="bigScreenHeader_fanhui_img" src="@/assets/images/bigScreen/fhlogo.png" alt="" srcset="">
+        <span>回到系统</span>
+      </div>
+      <!-- <el-dropdown class="avatar-container right-menu-item hover-effec select-popper"  trigger="click">
         <div class="items-center pr-10 pointer dropdown_boxs">
           <i class="el-icon-user-solid fS-18 cFFF"></i>
           <div class="ml-10 mr-5 cFFF">{{ nickName }}</div>
@@ -14,7 +18,7 @@
           <el-dropdown-item> <span @click="goBack()">返回首页</span> </el-dropdown-item>
           <el-dropdown-item> <span @click="fullFn()">{{ fullScreen ? '退出全屏' : '进入全屏' }}</span> </el-dropdown-item>
         </el-dropdown-menu>
-      </el-dropdown>
+      </el-dropdown> -->
     </div>
   </div>
 </template>
@@ -125,6 +129,25 @@ export default {
 }
 </style>
 <style scoped lang="scss">
+.bigScreenHeader_fanhui{
+  width: 110px;
+  height: 30px;
+  background: url("~@/assets/images/bigScreen/fanhui.png") no-repeat center center/cover;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-family: Microsoft YaHei;
+  font-weight: 400;
+  font-size: 12px;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+.bigScreenHeader_fanhui_img{
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+}
 .bigScreenHeader {
   height: 72px;
   background: url("~@/assets/images/bigScreenBox/hender_bj.png") no-repeat center center/cover;

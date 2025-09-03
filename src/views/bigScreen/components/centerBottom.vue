@@ -31,7 +31,7 @@
 
 <script>
 import boxTitle from './boxTitle.vue';
-import { getGoodsTypeData } from '@/api/bigscreen/index.js'
+import { carWarning } from '@/api/bigscreen/index.js'
 export default {
   name: 'rightTop',
   components: { boxTitle },
@@ -44,6 +44,11 @@ export default {
   },
   computed: {},
   mounted () {
+    carWarning().then(res=>{
+      if(res.code==200){
+        console.log(res.data,'carWarning')
+      }
+    })
   },
   beforeDestroy () {
    

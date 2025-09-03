@@ -175,7 +175,7 @@ export default {
   .b {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows:80% 20%;
+    grid-template-rows:65% 35%;
     padding-top: 40px;
     padding-left: 20px;
     padding-right: 20px;

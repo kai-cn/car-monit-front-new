@@ -6,11 +6,11 @@
                 <div class="order-logo"></div>
                 <div class="order-total">
                     <div class="total-item">
-                        <div class="total-item__value total-value">{{ orderTotal }}</div>
+                        <div class="total-item__value total-value">{{ totalCount }}</div>
                         <div class="total-item__label">追缴次数</div>
                     </div>
                     <div class="total-item">
-                        <div class="total-item__value incoming-value">{{ incomingTotal }}</div>
+                        <div class="total-item__value incoming-value">{{  finishedCount }}</div>
                         <div class="total-item__label">已完成</div>
                     </div>
                 </div>
@@ -19,11 +19,11 @@
                 <div class="order-logo1"></div>
                 <div class="order-total">
                     <div class="total-item">
-                        <div class="total-item__value total-value">{{ orderTotal }}</div>
+                        <div class="total-item__value total-value">{{totalAmount}}</div>
                         <div class="total-item__label">追缴费用</div>
                     </div>
                     <div class="total-item">
-                        <div class="total-item__value outgoing-value">{{ outgoingTotal }}</div>
+                        <div class="total-item__value outgoing-value">{{finishedAmount }}</div>
                         <div class="total-item__label">已完成</div>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
 
 <script>
 import BoxTitle from './boxTitle.vue';
-import { getTodayOrderData } from '@/api/bigscreen/index.js';
+import { carAudit } from '@/api/bigscreen/index.js';
 
 export default {
     components: { BoxTitle },
@@ -79,7 +79,11 @@ export default {
             listHeight: 0,
             itemHeights: [],
             isPaused: false,
-            currentItemIndex: 0
+            currentItemIndex: 0,
+            finishedAmount:0,
+            finishedCount:0,
+            totalAmount:0,
+            totalCount:0,
         };
     },
     computed: {
@@ -88,7 +92,16 @@ export default {
         }
     },
     mounted () {
-        this.initData();
+        // this.initData();
+        carAudit().then(res=>{
+            if(res.code==200){
+                console.log(res.data,'carAudit')
+                this.finishedAmount = res.data.finishedAmount
+                this.finishedCount = res.data.finishedCount
+                this.totalAmount = res.data.totalAmount
+                this.totalCount = res.data.totalCount
+            }
+        })
     },
     beforeDestroy () {
         cancelAnimationFrame(this.animationId);

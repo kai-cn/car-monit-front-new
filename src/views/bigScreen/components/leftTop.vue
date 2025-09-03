@@ -7,16 +7,16 @@
                 </div>
                 <div class="bigScreen_keyPoint_item_pos">
                     <div class="bigScreen_keyPoint_item_info">
-                        <img class="keyPoint_img" :src="item.img" alt="" srcset="">
-                        <span class="keyPoint_img_text">{{item.imgName}}</span>
+                        <img class="keyPoint_img" :src="keyObj[item.escapedType]" alt="" srcset="">
+                        <span class="keyPoint_img_text">{{item.escapedTypeName}}</span>
                     </div>
                     <div class="bigScreen_keyPoint_item_info" style="margin-left: 30px;">
-                        <span class="keyPoint_title">{{ item.num }}</span>
-                        <span class="keyPoint_img_text" style="color: #fff;">{{item.numName }}</span>
+                        <span class="keyPoint_title">{{ item.number }}</span>
+                        <span class="keyPoint_img_text" style="color: #fff;">车辆数</span>
                     </div>
                     <div class="bigScreen_keyPoint_item_info" style="margin-left: 30px;">
-                        <span class="keyPoint_money">{{ item.money }}</span>
-                        <span class="keyPoint_img_text" style="color: #fff;">{{ item.moneyName }}</span>
+                        <span class="keyPoint_money">{{ item.escapedAmount }}</span>
+                        <span class="keyPoint_img_text" style="color: #fff;">逃费金额</span>
                     </div>
                 </div>
             </div>
@@ -27,7 +27,7 @@
 <script>
 import BoxTitle from './boxTitle.vue';
 import AmountView from './amountView.vue';
-import { getTransAmountData } from '@/api/bigscreen/index.js';
+import { carStatistics } from '@/api/bigscreen/index.js';
 export default {
     components: { BoxTitle, AmountView },
     data () {
@@ -36,6 +36,13 @@ export default {
             totalWeight: '',
             transWeight: '',
             boxCounts: '',
+            keyObj:{
+                1:require('@/assets/images/bigScreenBox/szt.png'),
+                2:require('@/assets/images/bigScreenBox/pb.png'),
+                3:require('@/assets/images/bigScreenBox/hckb.png'),
+                4:require('@/assets/images/bigScreenBox/yrwc.png'),
+                5:require('@/assets/images/bigScreenBox/lt.png'),
+            },
             keyPointList:[ //重点关注车辆统计
                 {
                     id:1,img:require('@/assets/images/bigScreenBox/szt.png'),imgName:'少轴',
@@ -59,6 +66,14 @@ export default {
                 },
             ],
         }
+    },
+    mounted(){
+        carStatistics().then(res=>{
+            if(res.code==200){
+                console.log(res.data,'carStatistics')
+                this.keyPointList =res.data 
+            }
+        })
     },
     methods: {
         initData (params) {
