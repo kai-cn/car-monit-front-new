@@ -111,7 +111,6 @@
         </div>
     </div>
 </template>
-
 <script>
 import boxTitle from './boxTitle.vue';
 import mapLegend from './mapLegend.vue';
