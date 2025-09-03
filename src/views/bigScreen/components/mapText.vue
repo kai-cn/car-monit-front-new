@@ -291,19 +291,7 @@ export default {
     this.$nextTick(() => {
       this.mapMarkerClickHandle(this.map);
     });
-    //olMapMarkers
-    // this.carLocationList.map(item=>{
-    //   let obj ={
-    //     latitude:item.lat,
-    //     longitude:item.lon,
-    //     iconStyle:{
-    //       img:require("@/assets/images/bigScreen/zdcl.png"),
-    //       size:[0,1],//图片大小 default: 1
-    //       opacity:[0,1]//图片透明度 default: 1
-    //     }
-    //   }
-    //   olMapMarkers.push(obj)
-    // })
+    
   },
   methods: {
     setPopupPosition({ longitude, latitude }) {
@@ -938,8 +926,9 @@ export default {
       var vectorSource = new VectorSource();
       var vectorLayer = new VectorLayer({
         source: vectorSource,
+        zIndex:9990
       });
-      this.addLogosToMap(vectorSource)
+    //   this.addLogosToMap(vectorSource)
       let layers = [
         new TileLayer({
           name: "ArcGIS",
@@ -963,14 +952,26 @@ export default {
           }),
           zIndex: 1
         }),
-        new TileLayer({ // 添加基础图层
-          source: new OSM()
-        }),
         vectorLayer,
         tileLayer,
         
         
       ];
+    //   var olMapMarkers=[]
+    //   this.carLocationList.map(item=>{
+    //     let obj = {
+    //       latitude:item.lat,
+    //       longitude:item.lon,
+    //       iconStyle:{
+    //         img:require("@/assets/images/bigScreen/zdcl.png"),
+    //         size:[0,1],//图片大小 default: 1
+    //         opacity:[0,1]//图片透明度 default: 1
+    //       }
+    //     }
+    //     olMapMarkers.push(obj)
+    //   })
+    //   this.markers = olMapMarkers
+    //  this.createMarkersGif(olMapMarkers)
       if (this.has3d) {
         layers.push(
           new TileLayer({
@@ -1001,7 +1002,6 @@ export default {
           maxZoom: 17,
         }),
       });
-      // this.addLogosToMap(vectorSource)
       // if (this.isPoly) {
       this.map.on("moveend", function () {
         let zoomNum = 14;
@@ -1066,8 +1066,9 @@ export default {
       });
     },
     addLogosToMap(vectorSource){
-      this.carLocationList.forEach(logo => {
-        logo.url ='../../../assets/images/bigScreen/zdcl.png'
+     var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
+      list.forEach(logo => {
+        logo.url =require("@/assets/images/bigScreen/zdcl.png")
         logo.lon=parseFloat(logo.lon)
         logo.lat=parseFloat(logo.lat)
         let iconStyle = new Style({
@@ -1086,7 +1087,20 @@ export default {
         vectorSource.addFeature(iconFeature); // 将特征添加到图层源中，以便在地图上显示。
       });
       console.log(this.carLocationList,'carLocationList')
+    //   this.addInteraction()
 
+    },
+    addInteraction() {
+      this.map.on('singleclick', (evt) => {
+        const feature = this.map.forEachFeatureAtPixel(evt.pixel, (feature) => { return feature; });
+        if (feature) {
+          this.handleFeatureClick(feature); // 处理点击事件，传递特征数据到方法中处理
+        }
+      });
+    },
+    handleFeatureClick(feature) {
+      // 这里可以根据feature做一些操作，例如传递数据到其他方法或组件中：
+      console.log('Feature clicked!岑凯', feature); // 可以替换为其他逻辑，如调用方法或发送事件等。
     },
     // 创建markers
     createMarkers(markers) {

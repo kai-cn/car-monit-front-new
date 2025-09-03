@@ -168,3 +168,29 @@ export function carWarning(query) {
   })
 }
 
+// 堵漏增收统计
+export function incomeStatistic(query) {
+  return request({
+    url: '/manager/bigScreen/incomeStatistic',
+    method: 'get',
+    params: query
+  })
+}
+
+// 机构列表
+export function orgList(query) {
+  return request({
+    url: '/manager/bigScreen/orgList',
+    method: 'get',
+    params: query
+  })
+}
+
+// 重点车辆通行前10
+export function topTen(query) {
+  return request({
+    url: '/manager/bigScreen/topTen',
+    method: 'get',
+    params: query
+  })
+}

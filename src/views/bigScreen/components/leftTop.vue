@@ -2,12 +2,12 @@
     <div class="container">
         <BoxTitle title="重点关注车辆统计" />
         <div class="trans-amount__container">
-            <div class="bigScreen_keyPoint_item_box" v-for="item in keyPointList" :key="item.id">
+            <div class="bigScreen_keyPoint_item_box" v-for="(item,i) in keyPointList" :key="item.id">
                 <div class="bigScreen_keyPoint_item">
                 </div>
                 <div class="bigScreen_keyPoint_item_pos">
                     <div class="bigScreen_keyPoint_item_info">
-                        <img class="keyPoint_img" :src="keyObj[item.escapedType]" alt="" srcset="">
+                        <img class="keyPoint_img" :src="keyObj[i+1]" alt="" srcset="">
                         <span class="keyPoint_img_text">{{item.escapedTypeName}}</span>
                     </div>
                     <div class="bigScreen_keyPoint_item_info" style="margin-left: 30px;">

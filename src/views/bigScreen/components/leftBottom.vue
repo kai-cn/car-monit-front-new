@@ -39,7 +39,7 @@
 <script>
 import boxTitle from './boxTitle.vue';
 import * as echarts from 'echarts';
-import { getSupplierRankData } from '@/api/bigscreen/index.js'
+import { incomeStatistic,orgList } from '@/api/bigscreen/index.js'
 export default {
   name: 'leftBottom',
   components: { boxTitle },
@@ -65,6 +65,12 @@ export default {
   },
   mounted(){
      this.getBlockBar(this.BoothList)
+     orgList().then(res=>{
+      if(res.code==200){
+        console.log(res.data,'orgList')
+        // this.BoothList = res.data
+      }
+     })
   },
   methods: {
     indexClass (index) {
@@ -77,6 +83,13 @@ export default {
       } else {
         return 'normal rank'
       }
+    },
+    getincomeStatistic(){
+      incomeStatistic().then(res=>{
+        if(res.code==200){
+
+        }
+      })
     },
     initData (params) {
       // getSupplierRankData(params).then(response => {
