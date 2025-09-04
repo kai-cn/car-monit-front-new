@@ -72,7 +72,7 @@ export default {
     font-weight: 400;
     font-size: 16px;
     color: #333333;
-    margin-right: 20px;
+    margin-right: 40px;
     cursor: pointer;
   }
   .carInfoIndexMain_item_active{
