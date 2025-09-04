@@ -194,3 +194,12 @@ export function topTen(query) {
     params: query
   })
 }
+
+// 异常数据
+export function exceptionCar(query) {
+  return request({
+    url: '/manager/bigScreen/exceptionCar',
+    method: 'get',
+    params: query
+  })
+}

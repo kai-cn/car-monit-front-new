@@ -59,7 +59,6 @@
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
-
     <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
       <!-- 弹窗, 新增 / 修改 -->
       <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>

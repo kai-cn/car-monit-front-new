@@ -6,47 +6,87 @@
     </div>
     <div class="goods-type">
       <div class="list-header">
-          <div>车牌号</div>
-          <div>车型</div>
-          <div>逃费类型</div>
-          <div>逃费金额</div>
-          <div>入口站</div>
-          <div>入口时间</div>
-          <div>最新经过门架</div>
-          <div>经过时间</div>
-          <div>预计下一位置</div>
-          <div>预计经过时间</div>
-          <div>操作</div>
-        </div>
-        <div class="enterprise-list">
+        <div style="width: 64px;">车牌号</div>
+        <div style="width: 60px;">车型</div>
+        <div style="width: 60px;">逃费类型</div>
+        <div style="width: 60px;">逃费金额</div>
+        <div style="flex: 1;">入口站</div>
+        <div style="flex: 1;">入口时间</div>
+        <div style="flex: 1;">最新经过门架</div>
+        <div style="flex: 1;">经过时间</div>
+        <div style="flex: 1;color: red;">预计下一位置</div>
+        <div style="flex: 1;color: red;">预计经过时间</div>
+        <div style="width: 56px;">操作</div>
+      </div>
+      <div class="enterprise-list">
+        <div class="enterprise_box">
           <div class="list-item" v-for="(item, index) in enterpriseList" :key="item.id">
-            <div :class="indexClass(index)"><span v-if="index >= 3">{{ item.rank }}</span></div>
-            <div>{{ item.carrierCompany }}</div>
-            <div>{{ item.num }}</div>
+            <div style="width: 64px;">{{ item.carNo }}</div>
+            <div style="width: 60px;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
+            <div style="width: 60px;">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
+            <div style="width: 60px;">￥{{ item.escapedAmount }}</div>
+            <div style="flex: 1;">{{ item.inStation}}</div>
+            <div style="flex: 1;">{{ item.inTime }}</div>
+            <div style="flex: 1;">{{ item.gantrytStation }}</div>
+            <div style="flex: 1;">{{ item.gantryTime }}</div>
+            <div style="flex: 1;">{{ item.nextPassAddress }}</div>
+            <div style="flex: 1;">{{ item.nextPassTime }}</div>
+            <div style="width: 56px;"><img class="list_item_img" @click="addImgDetails(item)" src="../../../assets/images/bigScreen/luxian.png" alt="" srcset=""></div>
           </div>
         </div>
+      </div>
     </div>
+    <maxTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
   </div>
 </template>
 
 <script>
 import boxTitle from './boxTitle.vue';
 import { carWarning } from '@/api/bigscreen/index.js'
+import maxTan from './maxTan.vue';
 export default {
   name: 'rightTop',
-  components: { boxTitle },
+  components: { boxTitle,maxTan },
   props: {},
   data () {
     return {
       chart: null,
-      enterpriseList:[]
+      isMaxTan:false,
+      enterpriseList:[],
+      escapedTypeObj:{
+        1:'少轴',
+        2:'屏蔽',
+        3:'货车客标',
+        4:'有入无出',
+        5:'绿通换挂',
+      },
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      escapedTypeDictList: [],
+      isSfDictList: [],
+      carColorDictList: [],
+      dataSourceDictList: [],
+      cardirectionDictList: [],
+      plateColorDictList: [],
     }
   },
   computed: {},
   mounted () {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
+        this.carTypeDictList = response.data.car_type
+        this.carVehicleDictList = response.data.car_vehicle
+        this.escapedTypeDictList = response.data.escaped_type
+        this.isSfDictList = response.data.is_sf
+        this.carColorDictList = response.data.car_color
+        this.carColorDictList = response.data.car_color
+        this.dataSourceDictList = response.data.data_source
+        this.cardirectionDictList = response.data.cardirection
+        this.plateColorDictList = response.data.plate_color
+    });
     carWarning().then(res=>{
       if(res.code==200){
         console.log(res.data,'carWarning')
+        this.enterpriseList = res.data
       }
     })
   },
@@ -54,7 +94,14 @@ export default {
    
   },
   methods: {
-    
+    // 详情
+    addImgDetails(item){
+      this.isMaxTan = true
+    },
+    getisMaxTan(row){
+      console.log(row,'getisMaxTan')
+      this.isMaxTan = row
+    }
 
   }
 }
@@ -65,6 +112,39 @@ export default {
   width: 100%;
   // height: 310px;
   height: 100%;
+}
+.enterprise-list{
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  
+  // background-color: red;
+}
+.enterprise_box{
+  width: 100%;
+  height: 5400px;
+  position:relative;
+    animation: moveUp 100s linear 1s infinite;
+    -webkit-animation: moveUp 100s linear 1s infinite;
+    &:hover{
+        animation-play-state:paused;
+        -webkit-animation-play-state:paused;
+    }
+    @keyframes moveUp{
+        0% {top:0;}
+        10% {top:-540px;}
+        20% {top:-1080px;}
+        30% {top:-1620px;}
+        40% {top:-2160px;}
+        50% {top:-2700px;}
+        60% {top:-3240px;}
+        70% {top:-3780px;}
+        80% {top:-4320px;}
+        90% {top:-4860px;}
+        100% {top:-5400px;}
+       
+    }
+  
 }
 .container_title{
   display: flex;
@@ -77,6 +157,7 @@ export default {
   width: 60px;
   font-size: 14px;
   color: #fff;
+  cursor: pointer;
 }
 .goods-type {
   width: 100%;
@@ -91,29 +172,49 @@ export default {
   background: #073654;
   font-family: Microsoft YaHei;
   font-weight: 400;
-  font-size: 14px;
+  font-size: 12px;
   padding: 0 10px;
   color: #21B9D6;
   line-height: 40px;
+  div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+  }
 }
 
 .list-item {
+  width: 100%;
+  height: 54px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-family: Microsoft YaHei;
   font-weight: 400;
-  font-size: 14px;
-  color: #FFFFFF;
+  font-size: 12px;
   padding: 0 10px;
-  gap: 10px;
-  width: 100%;
-  height: 36px;
-  background: rgba(26, 154, 236, 0.2);
-
+  color: #fff;
+  // line-height: 40px;
+  background-color: #073654;
+  div{
+    padding: 5px 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 12px;
+    line-height: 18px;
+  }
   // 偶数列换个颜色
   &:nth-child(even) {
     background: rgba(26, 154, 236, 0.4);
+  }
+  .list_item_img{
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
   }
 }
 </style>

@@ -8,7 +8,7 @@
         <div class="search-item search-time">
             <slot name="time"></slot>
         </div>
-        <div class="search-item search-fu">
+        <div class="search-item search-fu" style="flex: 1.5;">
             <slot name="fu"></slot>
         </div>
         <div class="search-item search-select">

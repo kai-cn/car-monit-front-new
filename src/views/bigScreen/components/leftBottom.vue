@@ -8,17 +8,18 @@
       <div class="bigScreen_bjTitle_box">
         <boxTitle title="堵漏增收统计" />
         <div class="bigScreen_bjTitle_from">
-            <el-select v-model="Boothval" popper-class="select-popper" placeholder="请选择">
+            <!-- <el-select v-model="Boothval" popper-class="select-popper" placeholder="请选择">
                 <el-option
                 v-for="item in BoothList"
                 :key="item.id"
                 :label="item.title"
                 :value="item.id">
                 </el-option>
-            </el-select>
+            </el-select> -->
             <div id="monthbox">
                 <el-date-picker
                     style="margin-left: 10px;"
+                    @change="getincomeStatistic"
                     v-model="BoothTime"
                     type="month"
                     placeholder="选择月份"
@@ -64,13 +65,8 @@ export default {
 
   },
   mounted(){
-     this.getBlockBar(this.BoothList)
-     orgList().then(res=>{
-      if(res.code==200){
-        console.log(res.data,'orgList')
-        // this.BoothList = res.data
-      }
-     })
+     
+     this.getincomeStatistic()
   },
   methods: {
     indexClass (index) {
@@ -85,9 +81,10 @@ export default {
       }
     },
     getincomeStatistic(){
-      incomeStatistic().then(res=>{
+      incomeStatistic({startDate:this.BoothTime}).then(res=>{
         if(res.code==200){
-
+          console.log(res.data,'incomeStatistic')
+          this.getBlockBar(res.data)
         }
       })
     },
@@ -173,8 +170,8 @@ export default {
             ]
         };
         list.map(item=>{
-            option.xAxis[0].data.push(item.title)
-            option.series[0].data.push(item.vehicle)
+            option.xAxis[0].data.push(item.orgName)
+            option.series[0].data.push(item.carNum)
             option.series[1].data.push(item.amount)
         })
         option && myChart.setOption(option);
@@ -195,7 +192,7 @@ export default {
     }
     
     #monthbox .el-input__inner{
-        padding-left: 24px;
+        padding-left: 32px;
     }
     .bigScreen_bjTitle_from .el-scrollbar .el-select-dropdown__list{
         background-color:  rgba(33,185,214,0.2);
@@ -206,7 +203,7 @@ export default {
         align-items: center;
     }
     .bigScreen_bjTitle_from .el-date-editor.el-input{
-        width: 90px;
+        width: 120px;
         color: #fff;
     }
     .bigScreen_bjTitle_from .el-input__icon{
