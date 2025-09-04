@@ -2,28 +2,36 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
+          <el-form-item label="路段名称" prop="sectionname">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+        <ColLayout :span="6">
           <el-form-item label="车牌颜色" prop="platecolor">
             <el-input class="searchWidthFixed" v-model="queryParams.platecolor" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="platenumber">
             <el-input class="searchWidthFixed" v-model="queryParams.platenumber" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="门架" prop="gantryname">
             <el-input class="searchWidthFixed" v-model="queryParams.gantryname" placeholder="请输入门架" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="抓拍时间" prop="snapshotTime">
-            <el-date-picker class="searchWidthFixed" clearable size="small" v-model="queryParams.snapshotTime" type="date" value-format="yyyy-MM-dd" placeholder="选择抓拍时间" placement="bottom-start">
+        <ColLayout :span="12">
+          <el-form-item label="抓拍时间">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
+            </el-date-picker>
+            -
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
