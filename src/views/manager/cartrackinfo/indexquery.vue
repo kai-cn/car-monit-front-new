@@ -86,8 +86,8 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
-          { label: '经度', name: 'longitude', show: true, overflowTool: true },
-          { label: '维度', name: 'latitude', show: true, overflowTool: true },
+          { label: '经度', name: 'longitudeDec', show: true, overflowTool: true },
+          { label: '维度', name: 'latitudeDec', show: true, overflowTool: true },
           {
             label: '设备类型', name: 'deviceType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.dataSourceDictList, row.deviceType);
