@@ -2,7 +2,7 @@
     <div class="container">
       <div class="container_title">
         <boxTitle title="重点车辆通行分析(前10)" />
-        <div class="container_title_gengduo">更多>></div>
+        <div class="container_title_gengduo" @click="roterInfo">更多>></div>
       </div>
       <div class="right-bottom">
         <div class="ship-list">
@@ -64,6 +64,9 @@ export default {
         this.shipData = data
       })
     },
+    roterInfo(){
+      this.$router.push('/report')
+    },
     progressClass (index) {
       console.log(index,'index')
       if (index > 3) {
@@ -113,33 +116,33 @@ export default {
 }
 
 .ship-list {
-  // height: 100%;
-  // overflow-y: scroll;
-  // display: flex;
-  // flex-direction: column;
-  // gap: 14px;
-  width: 100%;
-  height: 360px;
-  position:relative;
-    animation: moveUp 10s linear 1s infinite;
-    -webkit-animation: moveUp 10s linear 1s infinite;
-    &:hover{
-        animation-play-state:paused;
-        -webkit-animation-play-state:paused;
-    }
-    @keyframes moveUp{
-        0% {top:0;}
-        10% {top:-36px;}
-        20% {top:-72px;}
-        30% {top:-108px;}
-        40% {top:-144px;}
-        50% {top:-180px;}
-        60% {top:-216px;}
-        70% {top:-252px;}
-        80% {top:-288px;}
-        90% {top:-324px;}
-        100% {top:-360px;}
-    }
+  height: 100%;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  // width: 100%;
+  // height: 360px;
+  // position:relative;
+  //   animation: moveUp 10s linear 1s infinite;
+  //   -webkit-animation: moveUp 10s linear 1s infinite;
+  //   &:hover{
+  //       animation-play-state:paused;
+  //       -webkit-animation-play-state:paused;
+  //   }
+  //   @keyframes moveUp{
+  //       0% {top:0;}
+  //       10% {top:-36px;}
+  //       20% {top:-72px;}
+  //       30% {top:-108px;}
+  //       40% {top:-144px;}
+  //       50% {top:-180px;}
+  //       60% {top:-216px;}
+  //       70% {top:-252px;}
+  //       80% {top:-288px;}
+  //       90% {top:-324px;}
+  //       100% {top:-360px;}
+  //   }
 }
 
 .rank-label__box {

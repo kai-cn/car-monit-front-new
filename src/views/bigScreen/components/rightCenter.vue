@@ -2,7 +2,7 @@
   <div class="container">
     <div class="container_title">
       <boxTitle title="异常数据" />
-      <div class="container_title_gengduo">更多>></div>
+      <div class="container_title_gengduo" @click="roterInfo">更多>></div>
     </div>
     <div class="goods-type">
       <div class="list-header">
@@ -70,7 +70,9 @@ export default {
    
   },
   methods: {
-    
+    roterInfo(){
+      this.$router.push('/check/exceptrecord')
+    }
 
   }
 }
@@ -90,26 +92,26 @@ export default {
 .enterprise_box{
   width: 100%;
   height: 360px;
-  position:relative;
-    animation: moveUp 10s linear 1s infinite;
-    -webkit-animation: moveUp 10s linear 1s infinite;
-    &:hover{
-        animation-play-state:paused;
-        -webkit-animation-play-state:paused;
-    }
-    @keyframes moveUp{
-        0% {top:0;}
-        10% {top:-36px;}
-        20% {top:-72px;}
-        30% {top:-108px;}
-        40% {top:-144px;}
-        50% {top:-180px;}
-        60% {top:-216px;}
-        70% {top:-252px;}
-        80% {top:-288px;}
-        90% {top:-324px;}
-        100% {top:-360px;}
-    }
+  // position:relative;
+  //   animation: moveUp 10s linear 1s infinite;
+  //   -webkit-animation: moveUp 10s linear 1s infinite;
+  //   &:hover{
+  //       animation-play-state:paused;
+  //       -webkit-animation-play-state:paused;
+  //   }
+  //   @keyframes moveUp{
+  //       0% {top:0;}
+  //       10% {top:-36px;}
+  //       20% {top:-72px;}
+  //       30% {top:-108px;}
+  //       40% {top:-144px;}
+  //       50% {top:-180px;}
+  //       60% {top:-216px;}
+  //       70% {top:-252px;}
+  //       80% {top:-288px;}
+  //       90% {top:-324px;}
+  //       100% {top:-360px;}
+  //   }
 }
 .container_title{
   display: flex;

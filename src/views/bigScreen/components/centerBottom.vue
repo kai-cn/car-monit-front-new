@@ -2,7 +2,7 @@
   <div class="container">
     <div class="container_title">
       <boxTitle title="重点关注车辆预警" />
-      <div class="container_title_gengduo">更多>></div>
+      <div class="container_title_gengduo" @click="roterInfo">更多>></div>
     </div>
     <div class="goods-type">
       <div class="list-header">
@@ -101,6 +101,9 @@ export default {
     getisMaxTan(row){
       console.log(row,'getisMaxTan')
       this.isMaxTan = row
+    },
+    roterInfo(){
+      this.$router.push('/warning/carwarning')
     }
 
   }
