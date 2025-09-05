@@ -4,7 +4,7 @@
       <RowLayout>
         <ColLayout :span="6">
           <el-form-item label="路段名称" prop="sectionname">
-            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
         <ColLayout :span="6">

@@ -2,34 +2,38 @@
     <div class="app-container">
         <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent >
             <RowLayout>
-                <ColLayout isDefaultSearchLayout>
-                    <el-form-item label="入站时间" prop="entime">
-                        <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.entime"
-                                        type="date" value-format="yyyy-MM-dd" placeholder="选择入站时间" placement="bottom-start" >
-                        </el-date-picker>
-                    </el-form-item>
+                <ColLayout  :span="12">
+                  <el-form-item label="入站时间">
+                    <el-date-picker clearable size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+                    </el-date-picker>
+                    -
+                    <el-date-picker clearable size="small" v-model="queryParams.inApplyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+                    </el-date-picker>
+                  </el-form-item>
                 </ColLayout>
-                    <ColLayout isDefaultSearchLayout>
-                    <el-form-item label="入口收费站名称" prop="entollstationname">
-                        <el-input  class="searchWidthFixed" v-model="queryParams.entollstationname" placeholder="请输入入口收费站名称" clearable
-                                  size="small" @keyup.enter.native="getList"/>
-                    </el-form-item>
-                    </ColLayout>
+                <ColLayout  :span="6">
+                <el-form-item label="入口收费站名称" prop="entollstationname">
+                    <el-input  class="searchWidthFixed" v-model="queryParams.entollstationname" placeholder="请输入入口收费站名称" clearable
+                              size="small" @keyup.enter.native="getList"/>
+                </el-form-item>
+                </ColLayout>
 
-                <ColLayout isDefaultSearchLayout>
-                    <el-form-item label="出站时间" prop="extime">
-                        <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.extime"
-                                        type="date" value-format="yyyy-MM-dd" placeholder="选择出站时间" placement="bottom-start" >
-                        </el-date-picker>
-                    </el-form-item>
+                <ColLayout  :span="12">
+                  <el-form-item label="出站时间">
+                    <el-date-picker clearable size="small" v-model="queryParams.outApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+                    </el-date-picker>
+                    -
+                    <el-date-picker clearable size="small" v-model="queryParams.outApplyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+                    </el-date-picker>
+                  </el-form-item>
                 </ColLayout>
-                    <ColLayout isDefaultSearchLayout>
+                    <ColLayout  :span="6">
                     <el-form-item label="出口收费站名称" prop="extollstationname">
                         <el-input  class="searchWidthFixed" v-model="queryParams.extollstationname" placeholder="请输入出口收费站名称" clearable
                                   size="small" @keyup.enter.native="getList"/>
                     </el-form-item>
                   </ColLayout>
-            <ColLayout isDefaultSearchLayout>
+            <ColLayout :span="6" >
             <el-form-item>
                 <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
                 <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -80,77 +84,81 @@
                 queryParams: {
                     pageNum: 1,
                     pageSize: 10,
-                                actualfeeclass: null,
-                                axlecount: null,
-                                createtime: null,
-                                discountfee: null,
-                                electricalpercentage: null,
-                                enaxlecount: null,
-                                entime: null,
-                                entolllanehex: null,
-                                entolllaneid: null,
-                                entollstationid: null,
-                                entollstationname: null,
-                                envehicleclass: null,
-                                envehicleid: null,
-                                envehicleidcolor: null,
-                                envehicletype: null,
-                                enweight: null,
-                                entryoperatorid: null,
-                                extime: null,
-                                extolllaneid: null,
-                                extollstationid: null,
-                                extollstationname: null,
-                                exvehicleclass: null,
-                                exvehicleid: null,
-                                exvehicletype: null,
-                                exweight: null,
-                                exitid: null,
-                                fee: null,
-                                feeboardplay: null,
-                                feemileage: null,
-                                feerate: null,
-                                fusiondesc: null,
-                                fusionflag: null,
-                                identification: null,
-                                identifyvehicleid: null,
-                                identifyvehicleidcolor: null,
-                                lanetype: null,
-                                mediano: null,
-                                mediatype: null,
-                                nocardcount: null,
-                                obuid: null,
-                                obusign: null,
-                                obutotalamount: null,
-                                obutotaldiscountamount: null,
-                                operid: null,
-                                params: null,
-                                passid: null,
-                                paycardid: null,
-                                payfee: null,
-                                paytype: null,
-                                provfee: null,
-                                provtranscount: null,
-                                provincecount: null,
-                                receivetime: null,
-                                shift: null,
-                                shortfee: null,
-                                shortfeemileage: null,
-                                signstatus: null,
-                                spcrateversion: null,
-                                specialtype: null,
-                                splitprovince: null,
-                                tac: null,
-                                terminalno: null,
-                                terminaltransno: null,
-                                transfee: null,
-                                transpaytype: null,
-                                transtype: null,
-                                vehiclesign: null,
-                                vehiclesignid: null,
-                                vid: null,
-                                loadTime: null,
-                                gradeLevel: null,
+                    actualfeeclass: null,
+                    axlecount: null,
+                    createtime: null,
+                    discountfee: null,
+                    electricalpercentage: null,
+                    enaxlecount: null,
+                    entime: null,
+                    entolllanehex: null,
+                    entolllaneid: null,
+                    entollstationid: null,
+                    entollstationname: null,
+                    envehicleclass: null,
+                    envehicleid: null,
+                    envehicleidcolor: null,
+                    envehicletype: null,
+                    enweight: null,
+                    entryoperatorid: null,
+                    extime: null,
+                    extolllaneid: null,
+                    extollstationid: null,
+                    extollstationname: null,
+                    exvehicleclass: null,
+                    exvehicleid: null,
+                    exvehicletype: null,
+                    exweight: null,
+                    exitid: null,
+                    fee: null,
+                    feeboardplay: null,
+                    feemileage: null,
+                    feerate: null,
+                    fusiondesc: null,
+                    fusionflag: null,
+                    identification: null,
+                    identifyvehicleid: null,
+                    identifyvehicleidcolor: null,
+                    lanetype: null,
+                    mediano: null,
+                    mediatype: null,
+                    nocardcount: null,
+                    obuid: null,
+                    obusign: null,
+                    obutotalamount: null,
+                    obutotaldiscountamount: null,
+                    operid: null,
+                    params: null,
+                    passid: null,
+                    paycardid: null,
+                    payfee: null,
+                    paytype: null,
+                    provfee: null,
+                    provtranscount: null,
+                    provincecount: null,
+                    receivetime: null,
+                    shift: null,
+                    shortfee: null,
+                    shortfeemileage: null,
+                    signstatus: null,
+                    spcrateversion: null,
+                    specialtype: null,
+                    splitprovince: null,
+                    tac: null,
+                    terminalno: null,
+                    terminaltransno: null,
+                    transfee: null,
+                    transpaytype: null,
+                    transtype: null,
+                    vehiclesign: null,
+                    vehiclesignid: null,
+                    vid: null,
+                    loadTime: null,
+                    gradeLevel: null,
+                    inApplyTime1: null,
+                    inApplyTime2:null,
+                    outApplyTime1: null,
+                    outApplyTime2: null
                 },
                 /** 表单参数 */
                 fetchList: {
@@ -160,29 +168,22 @@
                     typeIndex: true,
                     tableHeader: [
                        { label: '车轴数',name: 'axlecount',show: true, overflowTool: true},
-                       { label: '创建时间',name: 'createtime',show: true, overflowTool: true},
-                       { label: '优惠金额',name: 'discountfee',show: true, overflowTool: true},
-                       { label: '入口车轴数',name: 'enaxlecount',show: true, overflowTool: true},
-                       { label: '入站时间',name: 'entime',show: true, overflowTool: true},
-                       { label: '入口收费站名称',name: 'entollstationname',show: true, overflowTool: true},
+                       { label: '入站时间',name: 'entime',show: true, minWidth: '160px', overflowTool: true},
+                       { label: '入口收费站名称',name: 'entollstationname', minWidth: '100px', show: true, overflowTool: true},
                        { label: '入口车种',name: 'envehicleclass',show: true, overflowTool: true},
-                       { label: '入口车牌号+车牌类型',name: 'envehicleid',show: true, overflowTool: true},
                        { label: '入口车牌号+颜色',name: 'envehicleidcolor',show: true, overflowTool: true},
                        { label: '入口车型',name: 'envehicletype',show: true, overflowTool: true},
                        { label: '入口称重',name: 'enweight',show: true, overflowTool: true},
-                       { label: '出站时间',name: 'extime',show: true, overflowTool: true},
-                       { label: '出口收费站名称',name: 'extollstationname',show: true, overflowTool: true},
+                       { label: '出站时间',name: 'extime',show: true, minWidth: '160px',  overflowTool: true},
+                       { label: '出口收费站名称',name: 'extollstationname',show: true, minWidth: '120px',  overflowTool: true},
                        { label: '出口车种',name: 'exvehicleclass',show: true, overflowTool: true},
                        { label: '出口车牌号+车牌类型',name: 'exvehicleid',show: true, overflowTool: true},
                        { label: '出口车型',name: 'exvehicletype',show: true, overflowTool: true},
                        { label: '出口称重',name: 'exweight',show: true, overflowTool: true},
                        { label: '费用',name: 'fee',show: true, overflowTool: true},
                        { label: '收费里程',name: 'feemileage',show: true, overflowTool: true},
-                       { label: '交易金额占比',name: 'feerate',show: true, overflowTool: true},
+                       { label: '优惠金额',name: 'discountfee',show: true, overflowTool: true},
                        { label: '融合描述',name: 'fusiondesc',show: true, overflowTool: true},
-                       { label: '出口识别车牌号+车牌类型',name: 'identifyvehicleid',show: true, overflowTool: true},
-                       { label: '出口识别车牌号+颜色',name: 'identifyvehicleidcolor',show: true, overflowTool: true},
-                       { label: '出口车道类型',name: 'lanetype',show: true, overflowTool: true},
                        { label: '应收总额',name: 'payfee',show: true, overflowTool: true},
                        { label: '支付类型',name: 'paytype',show: true, overflowTool: true},
                     ],
