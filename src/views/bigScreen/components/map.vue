@@ -51,7 +51,7 @@
         <mapLegend ref="legend" :type="legendType" @change="legendChange">
         </mapLegend>
         <div class="city-map"  style="width: 100%; height: 100%;">
-             <mapBox :markers="olMapMarkers" @onClickGif="getMapItem"></mapBox>
+             <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
         </div>
         <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
     </div>
@@ -71,6 +71,7 @@ export default {
     data() {
         return {
             markers:[],
+            isWhite:false,
             olMapMarkers:[ ],
             lineData:{},
             centerList:[115.968750, 28.619791],

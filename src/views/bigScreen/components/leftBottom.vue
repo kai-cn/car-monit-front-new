@@ -181,7 +181,7 @@ export default {
 </script>
 <style>
     .bigScreen_bjTitle_from .el-input__inner{
-        width: 90px;
+        width: 100px;
         height: 24px;
         line-height: 24px;
         padding: 0 5px;

@@ -57,6 +57,9 @@ var origin = [-400, 399.9999999999998];
 var url =
   'http://36.200.20.14:7890/' +
   "/arcgis/rest/services/jx/JxMapblue2021/MapServer/tile/{z}/{y}/{x}";
+  var urlWhite =
+  'http://36.200.20.14:7890/' +
+  "/arcgis/rest/services/jx/GTJxMap2023/MapServer/tile/{z}/{y}/{x}";
 var arcgisImgUrl =
   'http://36.200.20.14:7890/' +
   "/arcgis/rest/services/jx/rdline_theme2/MapServer";
@@ -88,6 +91,10 @@ export default {
       default() {
         return [];
       },
+    },
+    isWhite:{
+      type: Boolean,
+      default: false,
     },
     isPoly: {
       // 是否聚合
@@ -167,6 +174,14 @@ export default {
   },
   data() {
     return {
+      tileLayer:new TileLayer({
+        name: "ArcGIS",
+        source: new XYZ({
+          tileGrid,
+          projection: "EPSG:4326",
+          url:this.isWhite?urlWhite:url,
+        }),
+      }),
       map: null,
       markersLayer: null, //markers图层
       overLayer: null, //popup弹窗图层
@@ -750,7 +765,7 @@ export default {
       this.drawPostVector(filterLine, styles)
     },
     drawPostVector(allLine, styles) {
-      tileLayer.on("postrender", (evt) => {
+      this.tileLayer.on("postrender", (evt) => {
         // 获取当前画布context
         let veContext = getVectorContext(evt);
         // 过滤告警线段
@@ -761,7 +776,7 @@ export default {
             _that.moveFeature(evt, item, i, veContext, allLine, styles);
           });
           // _that.map.render();
-          tileLayer.changed();// 
+          this.tileLayer.changed();// 
         }
 
       });
@@ -827,10 +842,10 @@ export default {
       }
     },
     clearTileLayer() {// 清除流动线条监听
-      if (tileLayer.listeners_ && tileLayer.listeners_.postrender) {
-        let arr = tileLayer.listeners_.postrender;
+      if (this.tileLayer.listeners_ && this.tileLayer.listeners_.postrender) {
+        let arr = this.tileLayer.listeners_.postrender;
         arr.forEach((t, i) => {
-          tileLayer.un("postrender", tileLayer.listeners_.postrender[i]);
+          this.tileLayer.un("postrender", this.tileLayer.listeners_.postrender[i]);
         })
       }
     },
@@ -914,7 +929,7 @@ export default {
           }),
           zIndex: 1
         }),
-        tileLayer,
+        this.tileLayer,
       ];
       if (this.has3d) {
         layers.push(
