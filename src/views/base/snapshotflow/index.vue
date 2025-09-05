@@ -4,7 +4,7 @@
       <RowLayout>
         <ColLayout :span="6">
           <el-form-item label="路段名称" prop="sectionname">
-            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
         <ColLayout :span="6">
@@ -50,14 +50,6 @@
       </div>
     </el-dialog>
 
-    <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
-      <!-- 弹窗, 新增 / 修改 -->
-      <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="fileFormVisible = false">取消</el-button>
-      </span>
-    </el-dialog>
-
   </div>
 </template>
 
@@ -69,12 +61,12 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
-import CustomUploadForm from '@/components/upload/customUploadForm.vue'
+
 
 export default {
   name: "SnapshotflowIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm
+    xTable, dialogForm, RowLayout, ColLayout,
   },
   data() {
     return {
@@ -163,15 +155,15 @@ export default {
           {
             label: '图片路径', name: 'snappicturepath', show: true, overflowTool: true,
             formatter: (row, col) => {
-              if (row.snapPicturePath) {
+              if (row.snappicturepath) {
                 return `<a class="el-tag el-tag--success" style="cursor:pointer;margin:5px 2px;">查看附件</a>`;
               } else {
                 return `<a class="el-tag" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
               }
             },
             method: (row, col) => {
-              if (row.snapPicturePath) {
-                this.fileView(row, 'view')
+              if (row.snappicturepath) {
+                this.fileView(row.snappicturepath, 'view')
               }
             },
           },
@@ -182,7 +174,7 @@ export default {
         },
         total: 0,
         title: {
-          show: true,
+          show: false,
           list: [
             {
               show: true,
@@ -319,13 +311,9 @@ export default {
       this.fetchList.listQuery.page = 1;
       this.getList();
     },
-    fileView(row, flag) {
-      if (row.fileIds) {
-        this.fileFormVisible = true
-        this.fileFormTitle = '查看附件'
-        this.$nextTick(() => {
-          this.$refs.fileFormRef.init(flag, row.snappicturepath)
-        })
+    fileView(filePicUrl) {
+      if (filePicUrl) {
+        window.open(filePicUrl);
       }
     },
   }
