@@ -3,11 +3,7 @@
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
-          <!-- <el-col :span="12">
-            <el-form-item label="车辆id" prop="carId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carId" placeholder="请输入车辆id" />
-            </el-form-item>
-          </el-col> -->
+
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
@@ -35,18 +31,14 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="通行标识（1人工2ETC）" prop="passType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识（1人工2ETC）">
+            <el-form-item label="通行标识" prop="passType">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
                 <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="入口站id" prop="inStationId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStationId" placeholder="请输入入口站id" />
-            </el-form-item>
-          </el-col> -->
+
           <el-col :span="12">
             <el-form-item label="入口站" prop="inStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站" />
@@ -58,11 +50,7 @@
               </el-date-picker>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="出口站id" prop="outStationId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStationId" placeholder="请输入出口站id" />
-            </el-form-item>
-          </el-col> -->
+
           <el-col :span="12">
             <el-form-item label="出口站" prop="outStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStation" placeholder="请输入出口站" />
@@ -90,33 +78,19 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）" prop="escapedType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）">
+            <el-form-item label="逃费类型" prop="escapedType">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
                 <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="备用字段1" prop="backCol1">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="备用字段2" prop="backCol2">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol2" placeholder="请输入备用字段2" />
-            </el-form-item>
-          </el-col> -->
+
         </el-row>
       </template>
       <template v-else>
         <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              车辆id
-            </template>
-            <span>{{ form.carId }}</span>
-          </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
               车牌号
@@ -127,13 +101,13 @@
             <template slot="label">
               车型
             </template>
-            <span>{{ form.carType }}</span>
+            <span>{{ this.getTableDic(this.carTypeDictList, form.carType) }}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车种
             </template>
-            <span>{{ form.carVehicle }}</span>
+            <span>{{ this.getTableDic(this.carVehicleDictList, form.carVehicle) }}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
@@ -141,18 +115,13 @@
             </template>
             <span>{{ form.carNum }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
+          <el-descriptions-item :span="2">
             <template slot="label">
-              通行标识（1人工2ETC）
+              通行标识
             </template>
-            <span>{{ form.passType }}</span>
+            <span>{{ this.getTableDic(this.runTypeDictList, form.passType) }} </span>
           </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              入口站id
-            </template>
-            <span>{{ form.inStationId }}</span>
-          </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
               入口站
@@ -165,12 +134,7 @@
             </template>
             <span>{{ form.inTime }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              出口站id
-            </template>
-            <span>{{ form.outStationId }}</span>
-          </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
               出口站
@@ -203,22 +167,11 @@
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
-              逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）
+              逃费类型
             </template>
-            <span>{{ form.escapedType }}</span>
+            <span>{{ this.getTableDic(this.escapedTypeDictList, form.escapedType) }} </span>
           </el-descriptions-item>
-          <!-- <el-descriptions-item>
-            <template slot="label">
-              备用字段1
-            </template>
-            <span>{{ form.backCol1 }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              备用字段2
-            </template>
-            <span>{{ form.backCol2 }}</span>
-          </el-descriptions-item> -->
+
         </el-descriptions>
       </template>
     </el-form>
@@ -235,7 +188,7 @@ export default {
   components: {
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,run_type").then((response) => {
+    this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.runTypeDictList = response.data.run_type
@@ -295,7 +248,7 @@ export default {
           { required: true, message: '轴数不能为空', trigger: "blur" }
         ],
         passType: [
-          { required: true, message: '通行标识（1人工2ETC）不能为空', trigger: "change" }
+          { required: true, message: '通行标识不能为空', trigger: "change" }
         ],
         inStationId: [
           { required: true, message: '入口站id不能为空', trigger: "blur" }
@@ -325,20 +278,9 @@ export default {
           { required: true, message: '差额不能为空', trigger: "blur" }
         ],
         escapedType: [
-          { required: true, message: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）不能为空', trigger: "change" }
+          { required: true, message: '逃费类型不能为空', trigger: "change" }
         ],
-        // backCol1: [
-        //   { required: true, message: '备用字段1不能为空', trigger: "blur" }
-        // ],
-        // backCol2: [
-        //   { required: true, message: '备用字段2不能为空', trigger: "blur" }
-        // ],
-        // status: [
-        //   { required: true, message: '状态（0未补交1全部补交）不能为空', trigger: "blur" }
-        // ],
-        // tenantId: [
-        //   { required: true, message: '租户单位ID不能为空', trigger: "blur" }
-        // ],
+
       },
     }
   },
