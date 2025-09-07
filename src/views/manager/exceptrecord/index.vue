@@ -431,7 +431,7 @@ export default {
             this.zjDatFromDisabled = false;
             this.zjTitle = "确认补缴";
             this.$nextTick(() => {
-              this.$refs.dialogformZjRef.init('confimBj', response.data)
+              this.$refs.dialogformZjRef.init({ "flag": 'confimBj', "id": response.data })
             })
           }
         })

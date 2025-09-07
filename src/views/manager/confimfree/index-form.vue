@@ -27,7 +27,7 @@
         <el-row :gutter="24">
           <el-col :span="24">
             <el-divider content-position="left"><span style="font-size: 18px">异常流水</span></el-divider>
-            <editTable v-bind="exceptRecordList" />
+            <xTable v-bind="exceptRecordList" />
           </el-col>
         </el-row>
 
@@ -41,9 +41,11 @@
 import { getConfimfree, addConfimfree, updateConfimfree } from "@/api/manager/confimfree";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 
+
 export default {
   mixins: [dialogLoading],
   components: {
+
   },
   created() {
     this.getDictMore("car_type,car_vehicle,run_type").then((response) => {
@@ -171,6 +173,11 @@ export default {
         'add': () => {
           this.datFromDisabled = false
         },
+        'confimBj': () => {
+          // 确认补缴
+          this.datFromDisabled = false
+          this.getInitData(id)
+        },
         'edit': () => {
           this.datFromDisabled = false
           this.getData(id)
@@ -178,11 +185,7 @@ export default {
         'view': () => {
           this.datFromDisabled = true
           this.getData(id)
-        },
-        'confimBj': () => {
-          this.datFromDisabled = false
-          this.getInitData(id)
-        },
+        }
       }
       o[flag]()
     },
@@ -223,8 +226,9 @@ export default {
       })
     },
     // 确认追缴初始化
-    getInitData(inniData) {
-
+    getInitData(paraData) {
+      this.form = paraData;
+      this.exceptRecordList = this.form.carExceptRecordList;
     },
   },
 }
