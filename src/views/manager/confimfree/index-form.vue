@@ -1,44 +1,136 @@
 <template>
   <div>
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
-      <template>
-        <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              车牌号
-            </template>
-            <span>{{ form.carNo }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车型
-            </template>
-            <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车种
-            </template>
-            <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
-          </el-descriptions-item>
 
-          <el-descriptions-item>
-            <template slot="label">
-              逃费金额（元）
-            </template>
-            <span>{{ form.difAmount }}</span>
-          </el-descriptions-item>
+      <el-descriptions :column="2" border :label-style="{width:'200px'}">
+        <el-descriptions-item>
+          <template slot="label">
+            车牌号
+          </template>
+          <span>{{ form.carNo }}</span>
+        </el-descriptions-item>
+        <el-descriptions-item>
+          <template slot="label">
+            车型
+          </template>
+          <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
+        </el-descriptions-item>
+        <el-descriptions-item>
+          <template slot="label">
+            车种
+          </template>
+          <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
+        </el-descriptions-item>
 
-        </el-descriptions>
+        <el-descriptions-item>
+          <template slot="label">
+            逃费金额（元）
+          </template>
+          <span>{{ form.difAmount }}</span>
+        </el-descriptions-item>
+
+      </el-descriptions>
+
+      <el-row :gutter="24">
+        <el-col :span="24">
+          <el-divider content-position="left"><span style="font-size: 18px">异常流水</span></el-divider>
+          <editTable v-bind="exceptRecordList" />
+        </el-col>
+      </el-row>
+
+      <template v-if="!datFromDisabled">
+        <el-row :gutter="20">
+          <el-divider content-position="left"><span style="font-size: 18px">录入信息</span></el-divider>
+          <el-col :span="12">
+            <el-form-item label="录入单位" prop="orgId">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgId" placeholder="请输入录入单位" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="拆分金额" prop="amount">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" placeholder="请输入拆分金额" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="24">
+            <el-form-item label="备注">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+
+        <el-row :gutter="24">
+          <el-divider content-position="left"><span style="font-size: 18px">处理信息</span></el-divider>
+          <el-col :span="12">
+            <el-form-item label="司机名称" prop="linkName">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkName" placeholder="请输入司机名称" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="联系方式" prop="linkPhone">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkPhone" placeholder="请输入联系方式" />
+            </el-form-item>
+          </el-col>
+
+        </el-row>
 
         <el-row :gutter="24">
           <el-col :span="24">
-            <el-divider content-position="left"><span style="font-size: 18px">异常流水</span></el-divider>
-            <editTable v-bind="exceptRecordList" />
+            <editTable v-bind="fetchList" />
           </el-col>
         </el-row>
 
       </template>
+
+      <template v-else>
+        <el-descriptions :column="2" border :label-style="{width:'200px'}">
+          <el-descriptions-item>
+            <template slot="label">
+              录入单位
+            </template>
+            <span>{{ form.orgName }}</span>
+          </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
+              拆分金额
+            </template>
+            <span>{{ form.amount }}</span>
+          </el-descriptions-item>
+
+          <el-descriptions-item :span="2">
+            <template slot="label">
+              备注
+            </template>
+            <span>{{ form.remark }}</span>
+          </el-descriptions-item>
+
+        </el-descriptions>
+
+        <el-descriptions :column="2" border :label-style="{width:'200px'}">
+          <el-descriptions-item>
+            <template slot="label">
+              司机名称
+            </template>
+            <span>{{ form.linkName }}</span>
+          </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
+              联系方式
+            </template>
+            <span>{{ form.linkPhone }}</span>
+          </el-descriptions-item>
+        </el-descriptions>
+
+        <el-row :gutter="24">
+          <el-col :span="24">
+            <editTable v-bind="fetchListView" />
+          </el-col>
+        </el-row>
+
+      </template>
+
     </el-form>
 
   </div>
@@ -46,9 +138,10 @@
 
 <script>
 import { getConfimfree, addConfimfree, updateConfimfree } from "@/api/manager/confimfree";
-import { dialogLoading } from '@/mixins/dialogLoading.js'
-import editTable from '@/components/table/editTable'
-import xTable from "@/components/table/xTable"
+import { dialogLoading } from '@/mixins/dialogLoading.js';
+import editTable from '@/components/table/editTable';
+import xTable from "@/components/table/xTable";
+import { treeselect } from "@/api/system/dept";
 
 export default {
   mixins: [dialogLoading],
@@ -63,6 +156,19 @@ export default {
       this.escapedTypeDictList = response.data.escaped_type
     });
 
+    // 查询单位
+    treeselect().then(response => {
+      this.deptOptions = response.data;
+
+      this.fetchList.tableHeader.map((item) => {
+        if (item.name === 'orgId') {
+          // item.selectTable.Dict = this.deptOptions;
+          item.selectTable.Dict = this.carTypeDictList
+        }
+      })
+
+    });
+
   },
   mounted() {
   },
@@ -73,6 +179,8 @@ export default {
       carVehicleDictList: [],
       runTypeDictList: [],
       escapedTypeDictList: [],
+      deptOptions: [], // 单位数组
+      userList: [], // 人员数组
       datFromDisabled: false,
       form: {
         id: null,
@@ -95,7 +203,7 @@ export default {
         carAduitFreeList: [],
         carExceptRecordList: [],
       },
-      // 费用详情
+      // 异常信息
       exceptRecordList: {
         list: [],
         isMultiple: false,
@@ -132,6 +240,53 @@ export default {
           },
         ],
       },
+      // 处理信息
+      fetchList: {
+        list: [],
+        isMultiple: false,
+        typeIndex: true,
+        tableHeader: [
+          { label: '处理单位', name: 'orgId', show: true, selectTable: { show: true, Dict: [] } },
+          /*  { label: '录入人员', name: 'userIds', show: true, selectTable: { show: true, Dict: [] } }, */
+          { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'textarea' },
+          { label: '拆分金额', name: 'amount', show: true, editTable: true, type: 'number' },
+          { label: '备注', name: 'remark', show: true, editTable: true, type: 'textarea' },
+        ],
+        total: 0,
+        operates: {
+          show: true,
+          fixed: "right",
+          list: [
+            {
+              label: '删除', type: 'text', icon: 'el-icon-delete', size: 'mini', method: (index, row) => {
+                this.childDelete(index, row)
+              }
+            }
+          ]
+        },
+        title: {
+          show: true,
+          list: [
+            {
+              label: '新增', icon: 'el-cion-plus', size: 'mini', method: () => {
+                this.add()
+              }
+            },
+          ]
+        }
+      },
+      // 处理信息
+      fetchListView: {
+        list: [],
+        isMultiple: false,
+        typeIndex: true,
+        tableHeader: [
+          { label: '处理单位', name: 'orgName', show: true, overflowTool: true },
+          { label: '处理人员', name: 'userNames', show: true, overflowTool: true },
+          { label: '拆分金额', name: 'amount', show: true, overflowTool: true },
+          { label: '备注', name: 'remark', show: true, overflowTool: true },
+        ],
+      },
       // 表单校验
       rules: {
         carId: [
@@ -153,7 +308,7 @@ export default {
           { required: true, message: '联系方式不能为空', trigger: "blur" }
         ],
         orgId: [
-          { required: true, message: '录入单位id不能为空', trigger: "blur" }
+          { required: true, message: '录入单位不能为空', trigger: "blur" }
         ],
         orgName: [
           { required: true, message: '录入单位不能为空', trigger: "blur" }
@@ -180,7 +335,7 @@ export default {
           { required: true, message: '备注不能为空', trigger: "blur" }
         ],
         status: [
-          { required: true, message: '状态（0正常1停用）不能为空', trigger: "blur" }
+          { required: true, message: '状态不能为空', trigger: "blur" }
         ],
         tenantId: [
           { required: true, message: '租户单位ID不能为空', trigger: "blur" }
@@ -218,12 +373,44 @@ export default {
           if (!this.openDialogLoading('form')) {
             return false
           }
+
+          let arr = this.fetchList.list;
+          if (arr.length == 0) {
+            this.$notify.closeAll();
+            this.$notify.warning('处理单位不能为空！');
+            this.closeDialogLoading();
+            return false
+          }
+          for (let i = 0; i < arr.length; i++) {
+            if (!arr[i].orgId) {
+              this.$notify.closeAll();
+              this.$notify.warning('第' + (i + 1) + '行，处理单位不能为空！');
+              this.closeDialogLoading();
+              return false
+            }
+
+            if (!arr[i].userNames) {
+              this.$notify.closeAll();
+              this.$notify.warning('第' + (i + 1) + '行，处理人员不能为空！');
+              this.closeDialogLoading();
+              return false
+            }
+
+            if (!arr[i].amount) {
+              this.$notify.closeAll();
+              this.$notify.warning('第' + (i + 1) + '行，拆分金额不能为空！');
+              this.closeDialogLoading();
+              return false
+            }
+          }
+
           this.submitForm()
         }
       });
     },
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
+      this.form.carAduitFreeList = this.fetchList.list
       if (this.form.id) {
         updateConfimfree(this.form).then(response => {
           this.msgSuccess("修改成功");
@@ -245,12 +432,27 @@ export default {
       getConfimfree(id).then(response => {
         this.form = response.data;
         this.exceptRecordList.list = this.form.carExceptRecordList; // 异常流水
+        this.fetchList.list = this.form.carAduitFreeList;
       })
     },
     // 确认追缴初始化
     getInitData(paraData) {
       this.form = paraData;
       this.exceptRecordList.list = this.form.carExceptRecordList; // // 异常流水
+    },
+    add() {
+      this.fetchList.list.push({
+        orgId: '',
+        orgName: '',
+        userIds: '',
+        userNames: '',
+        amount: '',
+        remark: '',
+      })
+    },
+    // 子表删除当前行
+    childDelete(i, row) {
+      this.fetchList.list.splice(i, 1);
     },
   },
 }

@@ -440,7 +440,7 @@ export default {
     },
     // 表单提交
     zjSubmitForm() {
-      this.$refs.dialogformZjRef.submitForm()
+      this.$refs.dialogformZjRef.submitFormValidate()
     },
     zjResSuccess() {
       this.zjOpen = false;
