@@ -86,6 +86,12 @@
             </el-form-item>
           </el-col>
 
+          <el-col :span="24">
+            <el-form-item label="备注">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+            </el-form-item>
+          </el-col>
+
         </el-row>
       </template>
       <template v-else>
@@ -170,6 +176,13 @@
               逃费类型
             </template>
             <span>{{ this.getTableDic(this.escapedTypeDictList, form.escapedType) }} </span>
+          </el-descriptions-item>
+
+          <el-descriptions-item :span="2">
+            <template slot="label">
+              备注
+            </template>
+            <span>{{ form.remark }} </span>
           </el-descriptions-item>
 
         </el-descriptions>
