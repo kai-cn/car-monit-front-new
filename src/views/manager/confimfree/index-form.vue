@@ -13,13 +13,20 @@
             <template slot="label">
               车型
             </template>
-            <span>{{ form.carType }}</span>
+            <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车种
             </template>
-            <span>{{ form.carVehicle }}</span>
+            <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
+          </el-descriptions-item>
+
+          <el-descriptions-item>
+            <template slot="label">
+              逃费金额（元）
+            </template>
+            <span>{{ form.difAmount }}</span>
           </el-descriptions-item>
 
         </el-descriptions>
@@ -27,7 +34,7 @@
         <el-row :gutter="24">
           <el-col :span="24">
             <el-divider content-position="left"><span style="font-size: 18px">异常流水</span></el-divider>
-            <xTable v-bind="exceptRecordList" />
+            <editTable v-bind="exceptRecordList" />
           </el-col>
         </el-row>
 
@@ -40,26 +47,32 @@
 <script>
 import { getConfimfree, addConfimfree, updateConfimfree } from "@/api/manager/confimfree";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
-
+import editTable from '@/components/table/editTable'
+import xTable from "@/components/table/xTable"
 
 export default {
   mixins: [dialogLoading],
   components: {
-
+    xTable, editTable
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,run_type").then((response) => {
+    this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.runTypeDictList = response.data.run_type
+      this.escapedTypeDictList = response.data.escaped_type
     });
+
   },
   mounted() {
   },
   data() {
     return {
       flag: '',
-      carTypeList: [],
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      runTypeDictList: [],
+      escapedTypeDictList: [],
       datFromDisabled: false,
       form: {
         id: null,
@@ -88,7 +101,7 @@ export default {
         isMultiple: false,
         typeIndex: true,
         tableHeader: [
-          { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
+          { label: '车牌号', name: 'carNo', show: true, overflowTool: true, width: 100 },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.carTypeDictList, row.carType);
@@ -100,14 +113,23 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          { label: '入口站', name: 'inStation', show: true, overflowTool: true },
-          { label: '入口时间', name: 'inTime', show: true, overflowTool: true },
-          // { label: '出口站id', name: 'outStationId', show: true, overflowTool: true },
-          { label: '出口站', name: 'outStation', show: true, overflowTool: true },
-          { label: '出口时间', name: 'outTime', show: true, overflowTool: true },
-          { label: '应缴金额', name: 'totalAmount', show: true, overflowTool: true },
-          { label: '收费金额', name: 'chargeAmount', show: true, overflowTool: true },
-          { label: '差额', name: 'difAmount', show: true, overflowTool: true },
+          {
+            label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.runTypeDictList, row.passType);
+            }
+          },
+          { label: '入口站', name: 'inStation', show: true, overflowTool: true, width: 100 },
+          { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 100 },
+          { label: '出口站', name: 'outStation', show: true, overflowTool: true, width: 100 },
+          { label: '出口时间', name: 'outTime', show: true, overflowTool: true, width: 100 },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true, overflowTool: true, width: 120 },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true, overflowTool: true, width: 120 },
+          { label: '差额（元）', name: 'difAmount', show: true, overflowTool: true, width: 100 },
+          {
+            label: '逃费类型', name: 'escapedType', show: true, width: 150, overflowTool: true, formatter: (row, col) => {
+              return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            }
+          },
         ],
       },
       // 表单校验
@@ -222,13 +244,13 @@ export default {
     getData(id) {
       getConfimfree(id).then(response => {
         this.form = response.data;
-        this.exceptRecordList = this.form.carExceptRecordList;
+        this.exceptRecordList.list = this.form.carExceptRecordList; // 异常流水
       })
     },
     // 确认追缴初始化
     getInitData(paraData) {
       this.form = paraData;
-      this.exceptRecordList = this.form.carExceptRecordList;
+      this.exceptRecordList.list = this.form.carExceptRecordList; // // 异常流水
     },
   },
 }
