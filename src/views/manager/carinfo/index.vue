@@ -112,6 +112,8 @@ export default {
       dataSourceDictList: [],
       cardirectionDictList: [],
       plateColorDictList: [],
+      // 选中数组
+      selection: [],
       datFromDisabled: false,
       /** 遮罩层 */
       loading: true,

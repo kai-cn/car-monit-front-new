@@ -149,7 +149,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           { label: '车型', name: 'carType', show: true, overflowTool: true },
           { label: '车种', name: 'carVehicle', show: true, overflowTool: true },
@@ -161,11 +161,7 @@ export default {
           { label: '录入人员', name: 'userNames', show: true, overflowTool: true },
           { label: '拆分金额', name: 'amount', show: true, overflowTool: true },
           { label: '异常流水ids', name: 'exceptIds', show: true, overflowTool: true },
-          //    { label: '备用字段1',name: 'backCol1',show: true, overflowTool: true},
-          //    { label: '备用字段2',name: 'backCol2',show: true, overflowTool: true},
-          //    { label: '备注',name: 'remark',show: true, overflowTool: true},
-          //    { label: '状态（0正常1停用）',name: 'status',show: true, overflowTool: true},
-          //    { label: '租户单位ID',name: 'tenantId',show: true, overflowTool: true},
+
         ],
         listQuery: {
           page: 1,

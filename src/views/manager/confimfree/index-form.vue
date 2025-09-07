@@ -1,96 +1,8 @@
 <template>
   <div>
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
-      <template v-if="!datFromDisabled">
-        <el-row :gutter="20">
-          <el-col :span="12">
-            <el-form-item label="车辆id" prop="carId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carId" placeholder="请输入车辆id" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="车牌号" prop="carNo">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="车型" prop="carType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="车种" prop="carVehicle">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" placeholder="请输入车种" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="司机名称" prop="linkName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkName" placeholder="请输入司机名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="联系方式" prop="linkPhone">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkPhone" placeholder="请输入联系方式" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="录入单位id" prop="orgId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgId" placeholder="请输入录入单位id" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="录入单位" prop="orgName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgName" placeholder="请输入录入单位" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="录入人员ids" prop="userIds">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.userIds" type="textarea" :autosize="{minRows:2}" placeholder="请输入录入人员ids" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="录入人员" prop="userNames">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.userNames" type="textarea" :autosize="{minRows:2}" placeholder="请输入录入人员" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="拆分金额" prop="amount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" placeholder="请输入拆分金额" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="异常流水ids" prop="exceptIds">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.exceptIds" type="textarea" :autosize="{minRows:2}" placeholder="请输入异常流水ids" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="备注" prop="remark">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
-            </el-form-item>
-          </el-col>
-
-          <!-- 处理明显 aduifree-->
-
-          <el-row :gutter="24">
-            <el-col :span="24">
-              <el-divider content-position="left"><span style="font-size: 18px">异常流水</span></el-divider>
-              <xTable :disabled="!datFromDisabled" v-bind="exceptRecordList" />
-            </el-col>
-          </el-row>
-
-        </el-row>
-      </template>
-      <template v-else>
+      <template>
         <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              车辆id
-            </template>
-            <span>{{ form.carId }}</span>
-          </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车牌号
@@ -109,61 +21,16 @@
             </template>
             <span>{{ form.carVehicle }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              司机名称
-            </template>
-            <span>{{ form.linkName }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              联系方式
-            </template>
-            <span>{{ form.linkPhone }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              录入单位id
-            </template>
-            <span>{{ form.orgId }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              录入单位
-            </template>
-            <span>{{ form.orgName }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              录入人员ids
-            </template>
-            <span>{{ form.userIds }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              录入人员
-            </template>
-            <span>{{ form.userNames }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              拆分金额
-            </template>
-            <span>{{ form.amount }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              异常流水ids
-            </template>
-            <span>{{ form.exceptIds }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              备注
-            </template>
-            <span>{{ form.remark }}</span>
-          </el-descriptions-item>
+
         </el-descriptions>
+
+        <el-row :gutter="24">
+          <el-col :span="24">
+            <el-divider content-position="left"><span style="font-size: 18px">异常流水</span></el-divider>
+            <editTable v-bind="exceptRecordList" />
+          </el-col>
+        </el-row>
+
       </template>
     </el-form>
 
@@ -311,7 +178,11 @@ export default {
         'view': () => {
           this.datFromDisabled = true
           this.getData(id)
-        }
+        },
+        'confimBj': () => {
+          this.datFromDisabled = false
+          this.getInitData(id)
+        },
       }
       o[flag]()
     },
@@ -350,7 +221,11 @@ export default {
         this.form = response.data;
         this.exceptRecordList = this.form.carExceptRecordList;
       })
-    }
+    },
+    // 确认追缴初始化
+    getInitData(inniData) {
+
+    },
   },
 }
 </script>

@@ -51,3 +51,12 @@ export function exportConfimfree(query) {
     params: query
   })
 }
+
+
+// 查询确认补缴详细
+export function getConfimfreeEceptId(id) {
+  return request({
+    url: '/manager/confimfree/except/' + id,
+    method: 'get'
+  })
+}

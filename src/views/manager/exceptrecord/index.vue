@@ -2,11 +2,7 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车辆id" prop="carId">
-            <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -38,11 +34,7 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="入口站id" prop="inStationId">
-            <el-input class="searchWidthFixed" v-model="queryParams.inStationId" placeholder="请输入入口站id" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="入口站" prop="inStation">
             <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
@@ -54,11 +46,7 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="出口站id" prop="outStationId">
-            <el-input class="searchWidthFixed" v-model="queryParams.outStationId" placeholder="请输入出口站id" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="出口站" prop="outStation">
             <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口站" clearable size="small" @keyup.enter.native="getList" />
@@ -71,45 +59,13 @@
           </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
-          <el-form-item label="应缴金额" prop="totalAmount">
-            <el-input class="searchWidthFixed" v-model="queryParams.totalAmount" placeholder="请输入应缴金额" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="逃费类型" prop="escapedType">
+            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
+              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="收费金额" prop="chargeAmount">
-            <el-input class="searchWidthFixed" v-model="queryParams.chargeAmount" placeholder="请输入收费金额" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="差额" prop="difAmount">
-            <el-input class="searchWidthFixed" v-model="queryParams.difAmount" placeholder="请输入差额" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段1" prop="backCol1">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段2" prop="backCol2">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="排序" prop="sort">
-            <el-input class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="创建人所在单位或科室" prop="epsId">
-            <el-input class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="租户单位ID" prop="tenantId">
-            <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -128,6 +84,16 @@
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
+
+    <!-- 确认补缴 -->
+    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="90%" append-to-body :close-on-click-modal="false">
+      <dialogformZj v-if="zjOpen" ref="dialogformZjRef" @resSuccess="zjResSuccess" />
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="zjSubmitForm" v-if="!zjDatFromDisabled">确 定</el-button>
+        <el-button @click="zjOpen = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -140,15 +106,29 @@ import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
+import dialogformZj from '@/views/manager/confimfree/index-form.vue';
+import { getConfimfreeEceptId } from "@/api/manager/confimfree";
+
 
 export default {
   name: "ExceptrecordIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout
+    xTable, dialogForm, RowLayout, ColLayout, dialogformZj
   },
   data() {
     return {
-      carTypeDictList: [], carVehicleDictList: [], runTypeDictList: [],                /** 表单是否编辑 */
+      // 弹出层标题
+      zjTitle: "",
+      // 是否显示弹出层
+      zjOpen: false,
+      zjDatFromDisabled: false,
+      // 选中数组
+      selection: [],
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      runTypeDictList: [],
+      escapedTypeDictList: [],
+      /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
       loading: true,
@@ -190,7 +170,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
+
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
@@ -204,24 +184,23 @@ export default {
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
           {
-            label: '通行标识（1人工2ETC）', name: 'passType', show: true, formatter: (row, col) => {
+            label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.runTypeDictList, row.passType);
             }
           },
-          // { label: '入口站id', name: 'inStationId', show: true, overflowTool: true },
           { label: '入口站', name: 'inStation', show: true, overflowTool: true },
           { label: '入口时间', name: 'inTime', show: true, overflowTool: true },
-          // { label: '出口站id', name: 'outStationId', show: true, overflowTool: true },
           { label: '出口站', name: 'outStation', show: true, overflowTool: true },
           { label: '出口时间', name: 'outTime', show: true, overflowTool: true },
-          { label: '应缴金额', name: 'totalAmount', show: true, overflowTool: true },
-          { label: '收费金额', name: 'chargeAmount', show: true, overflowTool: true },
-          { label: '差额', name: 'difAmount', show: true, overflowTool: true },
-          { label: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）', name: 'escapedType', show: true, overflowTool: true },
-          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          // { label: '状态（0未补交1全部补交）', name: 'status', show: true, overflowTool: true },
-          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true, overflowTool: true, width: 120 },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true, overflowTool: true, width: 120 },
+          { label: '差额（元）', name: 'difAmount', show: true, overflowTool: true, width: 100 },
+          {
+            label: '逃费类型', name: 'escapedType', show: true, width: 150, overflowTool: true, formatter: (row, col) => {
+              return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            }
+          },
+
         ],
         listQuery: {
           page: 1,
@@ -299,16 +278,28 @@ export default {
                 this.handleExport();
               }
             },
+            {
+              show: true,
+              label: "确认追缴",
+              type: "warning",
+              icon: "el-icon-download",
+              size: "mini",
+              hasPermi: ['manager:exceptrecord:confimzj'],
+              method: () => {
+                this.confirmZj();
+              }
+            },
           ]
         }
       },
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,run_type").then((response) => {
+    this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.runTypeDictList = response.data.run_type
+      this.escapedTypeDictList = response.data.escaped_type
     });
     this.getList();
   },
@@ -426,6 +417,36 @@ export default {
       this.fetchList.listQuery.page = 1;
       this.getList();
     },
+    // 确认补缴
+    confirmZj() {
+      if (this.selection.length > 0) {
+        let exceptIds = '';
+        for (let i = 0; i < this.selection.length; i++) {
+          exceptIds += this.selection[i].id + ",";
+        }
+        getConfimfreeEceptId(exceptIds).then(response => {
+          if (response.code === 200) {
+            // 弹出界面填写
+            this.zjOpen = true;
+            this.zjDatFromDisabled = false;
+            this.zjTitle = "确认补缴";
+            this.$nextTick(() => {
+              this.$refs.dialogformZjRef.init('confimBj', response.data)
+            })
+          }
+        })
+      } else {
+        this.msgWarning('请至少选择一条异常流水！');
+      }
+    },
+    // 表单提交
+    zjSubmitForm() {
+      this.$refs.dialogformZjRef.submitForm()
+    },
+    zjResSuccess() {
+      this.zjOpen = false;
+      this.getList();
+    }
   }
 };
 </script>
