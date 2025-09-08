@@ -181,7 +181,7 @@ export default {
               return this.getTableDic(this.plateColorDictList, row.plateColor);
             }
           },
-          { label: '车牌号', name: 'carNo', show: true, width: 110, overflowTool: true },
+          { label: '车牌号', name: 'carNo', show: true, width: 100, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.carTypeDictList, row.carType);
@@ -194,13 +194,13 @@ export default {
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
           {
-            label: '逃费类型', name: 'escapedType', show: true, width: 150, overflowTool: true, formatter: (row, col) => {
+            label: '逃费类型', name: 'escapedType', show: true, width: 130, overflowTool: true, formatter: (row, col) => {
               return this.getTableDicMore(this.escapedTypeDictList, row.escapedType ? row.escapedType.split(',') : []);
             }
           },
           { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true, width: 120 },
           { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
-          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 180 },
+          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
           {
             label: '图片', name: 'fileIds', show: true, overflowTool: true,
             formatter: (row, col) => {
