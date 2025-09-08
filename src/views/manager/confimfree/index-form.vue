@@ -1,8 +1,8 @@
 <template>
   <div>
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
-
-      <el-descriptions :column="2" border :label-style="{width:'200px'}">
+      <div class="form_hander">车辆信息</div>
+      <!-- <el-descriptions :column="2" border :label-style="{width:'200px'}">
         <el-descriptions-item>
           <template slot="label">
             车牌号
@@ -29,23 +29,45 @@
           <span>{{ form.difAmount }}</span>
         </el-descriptions-item>
 
-      </el-descriptions>
-
+      </el-descriptions> -->
+       <el-row :gutter="24">
+         <el-col :span="24">
+            <div class="cheliang_list">
+              <div class="cheliang_list_item">
+                  <div class="cheliang_list_item_left">车牌号：</div>
+                  <div class="cheliang_list_item_right">{{ form.carNo}}</div>
+              </div>
+              <div class="cheliang_list_item">
+                  <div class="cheliang_list_item_left">车型：</div>
+                  <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
+              </div>
+          </div>
+          <div class="cheliang_list">
+              <div class="cheliang_list_item">
+                  <div class="cheliang_list_item_left">车种：</div>
+                  <div class="cheliang_list_item_right">{{ this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
+              </div>
+              <div class="cheliang_list_item">
+                  <div class="cheliang_list_item_left">逃费金额（元）：</div>
+                  <div class="cheliang_list_item_right">{{ form.difAmount}}</div>
+              </div>
+          </div>
+         </el-col>
+       </el-row>
+      
       <el-row :gutter="24">
+        <div class="form_hander" style="margin-top: 20px;">异常流水</div>
         <el-col :span="24">
-          <el-divider content-position="left"><span style="font-size: 18px">异常流水</span></el-divider>
           <editTable v-bind="exceptRecordList" />
         </el-col>
       </el-row>
 
       <template v-if="!datFromDisabled">
+        <div class="form_hander" style="margin-top: 20px;">录入信息</div>
         <el-row :gutter="20">
-          <el-divider content-position="left"><span style="font-size: 18px">录入信息</span></el-divider>
           <el-col :span="12">
             <el-form-item label="录入单位" prop="orgId">
               <Treeselect v-model="form.orgId" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
-              <!-- <selectTree :filterable="form.orgId" v-model="form.orgId" @getOrgId="getOrgId" :defaultProps="{children:'children',label:'label',id:'id'}" :disabled="datFromDisabled" :data="deptOptions"   /> -->
-              <!-- <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgId" placeholder="请输入录入单位" /> -->
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -61,9 +83,8 @@
           </el-col>
 
         </el-row>
-
         <el-row :gutter="24">
-          <el-divider content-position="left"><span style="font-size: 18px">处理信息</span></el-divider>
+          <div class="form_hander" style="margin-top: 20px;">处理信息</div>
           <el-col :span="12">
             <el-form-item label="司机名称" prop="linkName">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkName" placeholder="请输入司机名称" />
@@ -76,7 +97,6 @@
           </el-col>
 
         </el-row>
-
         <el-row :gutter="24">
           <el-col :span="24">
             <editTable v-bind="fetchList" />
@@ -256,9 +276,9 @@ export default {
         tableHeader: [
           { label: '处理单位', name: 'orgId', show: true, selectTreeselect: { show: true, DictTreeselect: [] } },
           /*  { label: '录入人员', name: 'userIds', show: true, selectTable: { show: true, Dict: [] } }, */
-          { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'textarea' },
+          { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'text' },
           { label: '拆分金额', name: 'amount', show: true, editTable: true, type: 'number' },
-          { label: '备注', name: 'remark', show: true, editTable: true, type: 'textarea' },
+          { label: '备注', name: 'remark', show: true, editTable: true, type: 'text' },
         ],
         total: 0,
         operates: {
@@ -451,7 +471,7 @@ export default {
     },
     add() {
       this.fetchList.list.push({
-        orgId: '',
+        orgId: null,
         orgName: '',
         userIds: '',
         userNames: '',
@@ -468,4 +488,85 @@ export default {
 </script>
 
 <style lang='scss'>
+.process_hader{
+  display: flex;
+  flex-direction: row;
+  height: 40px;
+  width: 100%;
+  color: #fff;
+  background-color: #01A2A8;
+  .process_hader_item{
+    flex: 1;
+    text-align: center;
+    line-height: 40px;
+    font-family: Microsoft YaHei;
+    font-weight: 400;
+    font-size: 14px;
+    
+  }
+  .process_hader_caozuo{
+    width: 100px;
+    text-align: center;
+    line-height: 40px;
+  }
+}
+.process_center{
+  display: flex;
+  flex-direction: row;
+  line-height: 40px;
+  margin: 10px 0;
+  // border: 1px solid #ccc;
+  .process_center_item{
+    flex: 1;
+    padding: 5px 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .process_center_caozuo{
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+.form_hander{
+  font-family: Microsoft YaHei;
+  font-weight: bold;
+  font-size: 16px;
+  color: #333333;
+  margin-bottom: 20px;
+}
+.cheliang_list{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 15px;
+    .cheliang_list_item{
+        width: 50%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        .cheliang_list_item_left{
+            width: 120px;
+            text-align: right;
+            font-family: Microsoft YaHei;
+            font-weight: 400;
+            font-size: 14px;
+            color: #666666;
+        }
+        .cheliang_list_item_right{
+            flex: 1;
+            text-align: left;
+            padding-left: 5px;
+            box-sizing: border-box;
+            font-family: Microsoft YaHei;
+            font-weight: 400;
+            font-size: 14px;
+            color: #666666;
+        }
+    }
+}
 </style>

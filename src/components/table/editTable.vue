@@ -86,7 +86,8 @@
                <el-table-column :resizable="resizable" v-else-if="col.selectTreeselect && col.selectTreeselect.show" :prop="col.slot? null : col.name || col.label" :key="c" :label="col.label"
                 :min-width="col.minWidth" :align="col.align || align" :type="col.type" :sortable="col.sortable" :show-overflow-tooltip="col.overflowTool" :width="col.width">
                 <template v-slot="scope">
-                  <Treeselect v-model="scope.row[col.name]" :key="c" :options="deptOptions" placeholder="请选择处理单位"></Treeselect>
+                   <Treeselect appendToBody="true" z-index="9999999" v-model="scope.row[col.name]"  :options="deptOptions" placeholder="请选择处理单位"></Treeselect>
+                 
                 </template>
               </el-table-column>
               <!--树形结构  结束 -->
@@ -471,6 +472,11 @@ export default {
 </script>
 
 <style lang="scss">
+.deptOptions_box{
+  height: 40px;
+  width: 100%;
+  position: relative;
+}
 .editTable {
   .thead {
     box-shadow: 0px 1px 0px 0px #dee6ee;
