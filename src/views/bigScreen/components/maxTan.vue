@@ -8,43 +8,43 @@
         <div class="max_tan_center">
             <img class="max_tan_center_img"  @click="getisMaxTan" src="@/assets/images/bigScreen/gb.png" alt="" srcset="">
             <div class="max_tan_hander">车辆详情</div>
-            <div class="max_tan_cheliang">
+            <div class="max_tan_cheliang_xq">
                 <div class="cheliang_hander">
                     <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset="">
                     <span>车辆信息</span>
                 </div>
-                <div class="cheliang_list">
-                    <div class="cheliang_list_item">
-                        <div class="cheliang_list_item_left">车牌颜色：</div>
-                        <div class="cheliang_list_item_right">黄色</div>
+                <div class="cheliang_list_tab">
+                    <div class="cheliang_list_tab_item">
+                        <div class="cheliang_list_tab_item_left">车牌颜色：</div>
+                        <div class="cheliang_list_tab_item_right">黄色</div>
                     </div>
-                    <div class="cheliang_list_item">
-                        <div class="cheliang_list_item_left">车牌号：</div>
-                        <div class="cheliang_list_item_right">粤A12345</div>
+                    <div class="cheliang_list_tab_item">
+                        <div class="cheliang_list_tab_item_left">车牌号：</div>
+                        <div class="cheliang_list_tab_item_right">粤A12345</div>
                     </div>
-                    <div class="cheliang_list_item">
-                        <div class="cheliang_list_item_left">车型：</div>
-                        <div class="cheliang_list_item_right">六型专项作业车</div>
-                    </div>
-                </div>
-                <div class="cheliang_list">
-                    <div class="cheliang_list_item">
-                        <div class="cheliang_list_item_left">车种：</div>
-                        <div class="cheliang_list_item_right">特种作业车</div>
-                    </div>
-                    <div class="cheliang_list_item">
-                        <div class="cheliang_list_item_left">轴数：</div>
-                        <div class="cheliang_list_item_right">6</div>
-                    </div>
-                    <div class="cheliang_list_item">
-                        <div class="cheliang_list_item_left">ETC卡号：</div>
-                        <div class="cheliang_list_item_right">123446546</div>
+                    <div class="cheliang_list_tab_item">
+                        <div class="cheliang_list_tab_item_left">车型：</div>
+                        <div class="cheliang_list_tab_item_right">六型专项作业车</div>
                     </div>
                 </div>
-                <div class="cheliang_list">
-                    <div class="cheliang_list_item">
-                        <div class="cheliang_list_item_left">逃费类型：</div>
-                        <div class="cheliang_list_item_right">特种作业车</div>
+                <div class="cheliang_list_tab">
+                    <div class="cheliang_list_tab_item">
+                        <div class="cheliang_list_tab_item_left">车种：</div>
+                        <div class="cheliang_list_tab_item_right">特种作业车</div>
+                    </div>
+                    <div class="cheliang_list_tab_item">
+                        <div class="cheliang_list_tab_item_left">轴数：</div>
+                        <div class="cheliang_list_tab_item_right">6</div>
+                    </div>
+                    <div class="cheliang_list_tab_item">
+                        <div class="cheliang_list_tab_item_left">ETC卡号：</div>
+                        <div class="cheliang_list_tab_item_right">123446546</div>
+                    </div>
+                </div>
+                <div class="cheliang_list_tab">
+                    <div class="cheliang_list_tab_item">
+                        <div class="cheliang_list_tab_item_left">逃费类型：</div>
+                        <div class="cheliang_list_tab_item_right">特种作业车</div>
                     </div>
                     
                 </div>
@@ -130,7 +130,7 @@ export default {
             color: #FFFFFF;
             margin-bottom: 10px;
         }
-        .max_tan_cheliang{
+        .max_tan_cheliang_xq{
             margin: 0 20px;
             padding:10px 20px;
             box-sizing: border-box;
@@ -151,17 +151,17 @@ export default {
                 }
             }
         }
-        .cheliang_list{
+        .cheliang_list_tab{
             display: flex;
             flex-direction: row;
             align-items: center;
             margin-bottom: 15px;
-            .cheliang_list_item{
+            .cheliang_list_tab_item{
                 flex: 1;
                 display: flex;
                 flex-direction: row;
                 align-items: center;
-                .cheliang_list_item_left{
+                .cheliang_list_tab_item_left{
                     width: 80px;
                     text-align: right;
                     font-family: Microsoft YaHei;
@@ -169,7 +169,7 @@ export default {
                     font-size: 12px;
                     color: rgba(255, 255, 255, 0.6);
                 }
-                .cheliang_list_item_right{
+                .cheliang_list_tab_item_right{
                     flex: 1;
                     text-align: left;
                     padding-left: 5px;
