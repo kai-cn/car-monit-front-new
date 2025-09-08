@@ -32,7 +32,7 @@
       </el-descriptions> -->
        <el-row :gutter="24">
          <el-col :span="24">
-            <div class="cheliang_list">
+          <div class="cheliang_list_free">
               <div class="cheliang_list_item">
                   <div class="cheliang_list_item_left">车牌号：</div>
                   <div class="cheliang_list_item_right">{{ form.carNo}}</div>
@@ -42,7 +42,7 @@
                   <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
               </div>
           </div>
-          <div class="cheliang_list">
+          <div class="cheliang_list_free">
               <div class="cheliang_list_item">
                   <div class="cheliang_list_item_left">车种：</div>
                   <div class="cheliang_list_item_right">{{ this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
@@ -488,85 +488,88 @@ export default {
 </script>
 
 <style lang='scss'>
-.process_hader{
-  display: flex;
-  flex-direction: row;
-  height: 40px;
-  width: 100%;
-  color: #fff;
-  background-color: #01A2A8;
-  .process_hader_item{
-    flex: 1;
-    text-align: center;
-    line-height: 40px;
-    font-family: Microsoft YaHei;
-    font-weight: 400;
-    font-size: 14px;
-    
-  }
-  .process_hader_caozuo{
-    width: 100px;
-    text-align: center;
-    line-height: 40px;
-  }
-}
-.process_center{
-  display: flex;
-  flex-direction: row;
-  line-height: 40px;
-  margin: 10px 0;
-  // border: 1px solid #ccc;
-  .process_center_item{
-    flex: 1;
-    padding: 5px 20px;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .process_center_caozuo{
-    width: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-}
-.form_hander{
-  font-family: Microsoft YaHei;
-  font-weight: bold;
-  font-size: 16px;
-  color: #333333;
-  margin-bottom: 20px;
-}
-.cheliang_list{
-    width: 100%;
+#form{
+  .process_hader{
     display: flex;
     flex-direction: row;
-    align-items: center;
-    margin-bottom: 15px;
-    .cheliang_list_item{
-        width: 50%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        .cheliang_list_item_left{
-            width: 120px;
-            text-align: right;
-            font-family: Microsoft YaHei;
-            font-weight: 400;
-            font-size: 14px;
-            color: #666666;
-        }
-        .cheliang_list_item_right{
-            flex: 1;
-            text-align: left;
-            padding-left: 5px;
-            box-sizing: border-box;
-            font-family: Microsoft YaHei;
-            font-weight: 400;
-            font-size: 14px;
-            color: #666666;
-        }
+    height: 40px;
+    width: 100%;
+    color: #fff;
+    background-color: #01A2A8;
+    .process_hader_item{
+      flex: 1;
+      text-align: center;
+      line-height: 40px;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      
     }
+    .process_hader_caozuo{
+      width: 100px;
+      text-align: center;
+      line-height: 40px;
+    }
+  }
+  .process_center{
+    display: flex;
+    flex-direction: row;
+    line-height: 40px;
+    margin: 10px 0;
+    // border: 1px solid #ccc;
+    .process_center_item{
+      flex: 1;
+      padding: 5px 20px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .process_center_caozuo{
+      width: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  .form_hander{
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333333;
+    margin-bottom: 20px;
+  }
+  .cheliang_list_free{
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin-bottom: 15px;
+      .cheliang_list_item{
+          width: 50%;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          .cheliang_list_item_left{
+              width: 120px;
+              text-align: right;
+              font-family: Microsoft YaHei;
+              font-weight: 400;
+              font-size: 14px;
+              color: #666666;
+          }
+          .cheliang_list_item_right{
+              flex: 1;
+              text-align: left;
+              padding-left: 5px;
+              box-sizing: border-box;
+              font-family: Microsoft YaHei;
+              font-weight: 400;
+              font-size: 14px;
+              color: #666666;
+          }
+      }
+  }
 }
+
 </style>
