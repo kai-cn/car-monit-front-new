@@ -2,86 +2,19 @@
     <div class="app-container">
         <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent >
             <RowLayout>
-                        <!-- <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="机构代码" prop="orgCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgCode" placeholder="请输入机构代码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="上级机构ID" prop="orgParentId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgParentId" placeholder="请输入上级机构ID" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="层级代码" prop="orgLevelCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgLevelCode" placeholder="请输入层级代码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是否虚机构 1：虚机构，0：非需机构" prop="orgIsVirtual">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgIsVirtual" placeholder="请输入是否虚机构 1：虚机构，0：非需机构" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是否是养护类" prop="orgMaintenance">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgMaintenance" placeholder="请输入是否是养护类" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="机构顺序" prop="orgSequence">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgSequence" placeholder="请输入机构顺序" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是否管理单位，主要指是否是路段管理单位(1：是,0：否)" prop="orgIsManager">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgIsManager" placeholder="请输入是否管理单位，主要指是否是路段管理单位(1：是,0：否)" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是否删除 1：是 0：否" prop="orgIsDeleted">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgIsDeleted" placeholder="请输入是否删除 1：是 0：否" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                    <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="机构分类： 01集团 02公司 03管理中心 10部门 11所 12服务区 13养护区 14站 15项目办 16信息中心 17项目部  99其它" prop="orgCategory">
-                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.orgCategory"
-                                            type="date" value-format="yyyy-MM-dd" placeholder="选择机构分类： 01集团 02公司 03管理中心 10部门 11所 12服务区 13养护区 14站 15项目办 16信息中心 17项目部  99其它" placement="bottom-start" >
-                            </el-date-picker>
-                        </el-form-item>
-                    </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是否授权机构 1：是 0：否" prop="orgIsAuthorized">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgIsAuthorized" placeholder="请输入是否授权机构 1：是 0：否" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是自营养护单位" prop="orgIsYhAutarky">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgIsYhAutarky" placeholder="请输入是自营养护单位" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                    <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="加载时间" prop="loadTime">
-                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.loadTime"
-                                            type="date" value-format="yyyy-MM-dd" placeholder="选择加载时间" placement="bottom-start" >
-                            </el-date-picker>
-                        </el-form-item>
-                    </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="分类分级" prop="gradeLevel">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.gradeLevel" placeholder="请输入分类分级" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout> -->
+             <ColLayout isDefaultSearchLayout>
+              <el-form-item label="机构名称" prop="orgName">
+                  <el-input  class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入机构名称" clearable
+                            size="small" @keyup.enter.native="getList"/>
+              </el-form-item>
+            </ColLayout>
+            <ColLayout isDefaultSearchLayout>
+                <el-form-item label="机构分类" prop="orgCategory">
+                    <el-select class="searchWidthFixed" v-model="queryParams.orgCategory" placeholder="请选择机构分类" clearable size="small">
+                      <el-option v-for="(item, key) in orgCategoryList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+                    </el-select>
+                </el-form-item>
+            </ColLayout>
             <ColLayout isDefaultSearchLayout>
             <el-form-item>
                 <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -121,6 +54,12 @@
         },
         data() {
             return {
+                orgIsVirtualList:[],
+                orgMaintenanceList:[],
+                orgIsManagerList:[],
+                orgCategoryList:[],
+                orgIsAuthorizedList:[],
+                orgIsYhAutarkyList:[],
                 /** 表单是否编辑 */
                 datFromDisabled: false,
                 /** 遮罩层 */
@@ -133,22 +72,22 @@
                 queryParams: {
                     pageNum: 1,
                     pageSize: 10,
-                                orgCode: null,
-                                orgName: null,
-                                orgShortName: null,
-                                orgParentId: null,
-                                orgLevelCode: null,
-                                orgIsVirtual: null,
-                                orgMaintenance: null,
-                                orgSequence: null,
-                                orgIsManager: null,
-                                orgIsDeleted: null,
-                                orgCategory: null,
-                                orgIsAuthorized: null,
-                                orgAddress: null,
-                                orgIsYhAutarky: null,
-                                loadTime: null,
-                                gradeLevel: null,
+                    orgCode: null,
+                    orgName: null,
+                    orgShortName: null,
+                    orgParentId: null,
+                    orgLevelCode: null,
+                    orgIsVirtual: null,
+                    orgMaintenance: null,
+                    orgSequence: null,
+                    orgIsManager: null,
+                    orgIsDeleted: null,
+                    orgCategory: null,
+                    orgIsAuthorized: null,
+                    orgAddress: null,
+                    orgIsYhAutarky: null,
+                    loadTime: null,
+                    gradeLevel: null,
                 },
                 /** 表单参数 */
                 fetchList: {
@@ -157,23 +96,39 @@
                     isMultiple: true,
                     typeIndex: true,
                     tableHeader: [
-                       { label: '主键',name: 'bigId',show: true, overflowTool: true},
-                       { label: '机构代码',name: 'orgCode',show: true, overflowTool: true},
-                       { label: '机构名称',name: 'orgName',show: true, overflowTool: true},
-                       { label: '机构简称',name: 'orgShortName',show: true, overflowTool: true},
-                       { label: '上级机构ID',name: 'orgParentId',show: true, overflowTool: true},
-                       { label: '层级代码',name: 'orgLevelCode',show: true, overflowTool: true},
-                       { label: '是否虚机构 1：虚机构，0：非需机构',name: 'orgIsVirtual',show: true, overflowTool: true},
-                       { label: '是否是养护类（1：是，0否）',name: 'orgMaintenance',show: true, overflowTool: true},
-                       { label: '机构顺序',name: 'orgSequence',show: true, overflowTool: true},
-                       { label: '是否管理单位，主要指是否是路段管理单位(1：是,0：否)',name: 'orgIsManager',show: true, overflowTool: true},
-                       { label: '是否删除 1：是 0：否',name: 'orgIsDeleted',show: true, overflowTool: true},
-                       { label: '机构分类： 01集团 02公司 03管理中心 10部门 11所 12服务区 13养护区 14站 15项目办 16信息中心 17项目部  99其它',name: 'orgCategory',show: true, overflowTool: true},
-                       { label: '是否授权机构 1：是 0：否',name: 'orgIsAuthorized',show: true, overflowTool: true},
-                       { label: '机构地址',name: 'orgAddress',show: true, overflowTool: true},
-                       { label: '是自营养护单位',name: 'orgIsYhAutarky',show: true, overflowTool: true},
-                       { label: '加载时间',name: 'loadTime',show: true, overflowTool: true},
-                       { label: '分类分级',name: 'gradeLevel',show: true, overflowTool: true},
+                       { label: '机构名称',name: 'orgName',show: true, width: '150', overflowTool: true},
+                       { label: '机构简称',name: 'orgShortName',show: true,width: '120', overflowTool: true},
+                       { label: '虚机构',name: 'orgIsVirtual',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.orgIsVirtualList, row.orgIsVirtual);
+                         }
+                       },
+                       { label: '养护类',name: 'orgMaintenance',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.orgMaintenanceList, row.orgMaintenance);
+                         }
+                       },
+                       { label: '管理单位',name: 'orgIsManager',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.orgIsManagerList, row.orgIsManager);
+                         }
+                       },
+                       { label: '机构分类',name: 'orgCategory',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.orgCategoryList, row.orgCategory);
+                         }
+                       },
+                       { label: '授权机构',name: 'orgIsAuthorized',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.orgIsAuthorizedList, row.orgIsAuthorized);
+                         }
+                       },
+                       { label: '机构地址',name: 'orgAddress',show: true, width: '200', overflowTool: true},
+                       { label: '营养护单位',name: 'orgIsYhAutarky',show: true, width: '100',overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.orgIsYhAutarkyList, row.orgIsYhAutarky);
+                         }
+                         },
                     ],
                     listQuery: {
                         page: 1,
@@ -197,66 +152,37 @@
                                 method: (index, row) => {
                                     this.handleView(row)
                                 }
-                            },
-                            {
-                                label: '修改',
-                                type: 'text',
-                                icon: 'el-icon-edit',
-                                size: 'mini',
-                                filter: (row) => {
-                                    return true
-                                },
-                                hasPermi: ['base:org:edit'],
-                                method: (index, row) => {
-                                    this.handleUpdate(row)
-                                }
-                            },
-                            {
-                                label: '删除',
-                                type: 'text',
-                                icon: 'el-icon-delete',
-                                size: 'mini',
-                                filter: (row) => {
-                                    return true
-                                },
-                                hasPermi: ['base:org:remove'],
-                                method: (index, row) => {
-                                    this.handleDelete(row)
-                                }
                             }
                         ]
                     },
                     title: {
                         show: true,
                         list: [
-                            {
-                                show: true,
-                                label: "新增",
-                                type: "primary",
-                                icon: "el-icon-plus",
-                                size: "mini",
-                                hasPermi: ['base:org:add'],
-                                method: () => {
-                                    this.handleAdd();
-                                }
-                            },
                             // {
                             //     show: true,
-                            //     label: "导出",
-                            //     type: "warning",
-                            //     icon: "el-icon-download",
+                            //     label: "新增",
+                            //     type: "primary",
+                            //     icon: "el-icon-plus",
                             //     size: "mini",
-                            //     hasPermi: ['base:org:export'],
+                            //     hasPermi: ['base:org:add'],
                             //     method: () => {
-                            //         this.handleExport();
+                            //         this.handleAdd();
                             //     }
-                            // },
+                            // }
                         ]
                     }
                 },
             };
         },
         created() {
+          this.getDictMore("org_is_virtual,org_maintenance,org_is_manager,org_category,org_is_authorized,org_is_yhAutarky").then((response) => {
+            this.orgIsVirtualList = response.data.org_is_virtual
+            this.orgMaintenanceList = response.data.org_maintenance
+            this.orgIsManagerList = response.data.org_is_manager
+            this.orgCategoryList = response.data.org_category
+            this.orgIsAuthorizedList = response.data.org_is_authorized
+            this.orgIsYhAutarkyList = response.data.org_is_yhAutarky
+          });
             this.getList();
         },
         methods: {
@@ -315,7 +241,7 @@
                 this.open = true;
                 this.datFromDisabled = true
                 this.title = "查看机构信息"
-                const id = row.id
+                const id = row.bigId
                 this.$nextTick(() => {
                     this.$refs.dialogForm.init({"flag": 'view', "id": id})
                 })

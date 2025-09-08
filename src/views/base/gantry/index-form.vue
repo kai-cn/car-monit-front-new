@@ -137,34 +137,22 @@
                         <span>{{ form.roadCode }}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
-                        <template slot="label">
-                            所属路段编码
-                        </template>
-                        <span>{{ form.sectionCode }}</span>
+                      <template slot="label">
+                        城市编码
+                      </template>
+                      <span>{{ form.cityCode }}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
-                        <template slot="label">
-                            所属收费站编码
-                        </template>
-                        <span>{{ form.tollCode }}</span>
+                      <template slot="label">
+                        行政区名称
+                      </template>
+                      <span>{{ form.districtName }}</span>
                     </el-descriptions-item>
-                    <el-descriptions-item >
+                  <el-descriptions-item >
                         <template slot="label">
-                            所属管理中心机构编码
+                            方向
                         </template>
-                        <span>{{ form.orgCode }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            门架二进制编号
-                        </template>
-                        <span>{{ form.hexCode }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            方向（0: 上行，1: 下行）
-                        </template>
-                        <span>{{ form.direction }}</span>
+                        <span>{{ this.getTableDic(this.gantryDirectionList, form.direction)}}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
@@ -186,15 +174,9 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            备注
+                            是否虚门架
                         </template>
-                        <span>{{ form.remark }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            是否虚门架（0：否，1：是）
-                        </template>
-                        <span>{{ form.isVirtual }}</span>
+                        <span>{{ this.getTableDic(this.isVirtualList, form.isVirtual)}}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
@@ -204,46 +186,22 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            边界门架类型（0：边界入口门架，1：边界出口门架）
+                            边界门架类型
                         </template>
-                        <span>{{ form.boundaryGantryType }}</span>
+                        <span>{{ this.getTableDic(this.boundaryGantryTypeList, form.boundaryGantryType)}}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            门架类型（0：收费门架，1：交调门架）
+                            门架类型
                         </template>
-                        <span>{{ form.gantryType }}</span>
+                        <span>{{ this.getTableDic(this.gantryTypeList, form.gantryType)}}</span>
                     </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            城市编码
-                        </template>
-                        <span>{{ form.cityCode }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            行政区名称
-                        </template>
-                        <span>{{ form.districtName }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            是否属于集团，0：否；1：是
-                        </template>
-                        <span>{{ form.belongGroup }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            门架编号
-                        </template>
-                        <span>{{ form.gantryCodeMerge }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            门架别名
-                        </template>
-                        <span>{{ form.gantryNameAlias }}</span>
-                    </el-descriptions-item>
+                  <el-descriptions-item >
+                    <template slot="label">
+                      备注
+                    </template>
+                    <span>{{ form.remark }}</span>
+                  </el-descriptions-item>
                 </el-descriptions>
             </template>
         </el-form>
@@ -260,14 +218,22 @@
         components: {
         },
         created() {
+          this.getDictMore("gantry_direction,is_virtual,boundary_gantry_type,gantry_type").then((response) => {
+            this.gantryDirectionList = response.data.gantry_direction
+            this.isVirtualList = response.data.is_virtual
+            this.boundaryGantryTypeList = response.data.boundary_gantry_type
+            this.gantryTypeList = response.data.gantry_type
+          });
         },
         mounted() {
         },
         data() {
             return {
+                gantryDirectionList:[],
+                isVirtualList:[],
+                boundaryGantryTypeList:[],
+                gantryTypeList:[],
                 flag: '',
-                                boundaryGantryTypeList:[],
-                                gantryTypeList:[],
                 datFromDisabled: false,
                 form: {
                                 id: null,

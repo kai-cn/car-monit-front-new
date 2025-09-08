@@ -6,30 +6,27 @@
 
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.carNo" placeholder="请选择">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="suspiciousShow = true"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="车型" prop="carType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                </el-option>
-              </el-select>
+            <el-form-item label="车型">
+              {{ this.getTableDic(this.carTypeDictList, form.carType) }}
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="车种" prop="carVehicle">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
-                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                </el-option>
-              </el-select>
+            <el-form-item label="车种">
+              {{ this.getTableDic(this.carVehicleDictList, form.carVehicle) }}
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="轴数" prop="carNum">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
+            <el-form-item label="轴数">
+              {{ this.getTableDic(this.carVehicleDictList, form.carVehicle) }}
             </el-form-item>
           </el-col>
+
           <el-col :span="12">
             <el-form-item label="通行标识" prop="passType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
@@ -41,40 +38,44 @@
 
           <el-col :span="12">
             <el-form-item label="入口站" prop="inStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation" placeholder="请输入入口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('rkz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入口时间" prop="inTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="入口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="出口站" prop="outStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStation" placeholder="请输入出口站" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation" placeholder="请输入出口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('ckz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="出口时间" prop="outTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="出口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="应缴金额" prop="totalAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.totalAmount" placeholder="请输入应缴金额" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.totalAmount" type="numner" placeholder="请输入应缴金额" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="收费金额" prop="chargeAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.chargeAmount" placeholder="请输入收费金额" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.chargeAmount" type="numner" placeholder="请输入收费金额" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="差额" prop="difAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.difAmount" placeholder="请输入差额" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.difAmount" type="numner" placeholder="请输入差额" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -189,16 +190,25 @@
       </template>
     </el-form>
 
+    <!--选可疑车俩-->
+    <suspiciousDialog :show="suspiciousShow" @beforClose="suspiciousShow=false" @getSuspiciousData="getSuspiciousData" />
+
+    <!--选选择收费站-->
+    <szdntollDialog :show="szdntollShow" @beforClose="szdntollShow=false" @getSzdntollData="getSzdntollData" />
+
   </div>
 </template>
 
 <script>
 import { getExceptrecord, addExceptrecord, updateExceptrecord } from "@/api/manager/exceptrecord";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
+import suspiciousDialog from "@/components/dialog/suspicious-radio";
+import szdntollDialog from "@/components/dialog/szdntoll-radio";
 
 export default {
   mixins: [dialogLoading],
   components: {
+    suspiciousDialog, szdntollDialog
   },
   created() {
     this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
@@ -212,6 +222,9 @@ export default {
   },
   data() {
     return {
+      szdntollType: null,
+      szdntollShow: false,
+      suspiciousShow: false,
       flag: '',
       carTypeDictList: [],
       carVehicleDictList: [],
@@ -349,6 +362,32 @@ export default {
       getExceptrecord(id).then(response => {
         this.form = response.data;
       })
+    },
+    // 选择可疑车俩
+    getSuspiciousData(row) {
+      this.form.carId = row.id
+      this.form.carNo = row.carNo
+      this.form.carType = row.carType
+      this.form.carVehicle = row.carVehicle
+      this.form.carNum = row.carNum
+      this.suspiciousShow = false
+    },
+    // 选择可疑车俩
+    selectSzdntoll(stype) {
+      this.szdntollType = stype;
+      this.szdntollShow = true
+    },
+    getSzdntollData(row) {
+      if (this.szdntollType === 'rkz') {
+        // 入口站
+        this.form.inStationId = row.tollCode
+        this.form.inStation = row.tollName
+      } else if (this.szdntollType === 'ckz') {
+        // 出口站
+        this.form.outStationId = row.tollCode
+        this.form.outStation = row.tollName
+      }
+      this.szdntollShow = false
     }
   },
 }

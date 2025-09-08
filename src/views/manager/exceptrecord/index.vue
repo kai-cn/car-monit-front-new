@@ -188,9 +188,9 @@ export default {
             }
           },
           { label: '入口站', name: 'inStation', show: true, overflowTool: true, width: 100 },
-          { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 100 },
+          { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 160 },
           { label: '出口站', name: 'outStation', show: true, overflowTool: true, width: 100 },
-          { label: '出口时间', name: 'outTime', show: true, overflowTool: true, width: 100 },
+          { label: '出口时间', name: 'outTime', show: true, overflowTool: true, width: 160 },
           { label: '应缴金额（元）', name: 'totalAmount', show: true, overflowTool: true, width: 120 },
           { label: '收费金额（元）', name: 'chargeAmount', show: true, overflowTool: true, width: 120 },
           { label: '差额（元）', name: 'difAmount', show: true, overflowTool: true, width: 100 },
