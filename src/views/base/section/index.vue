@@ -2,49 +2,24 @@
     <div class="app-container">
         <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent >
             <RowLayout>
-                        <!-- <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="起点桩号" prop="startPileNo">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.startPileNo" placeholder="请输入起点桩号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="终点桩号" prop="endPileNo">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.endPileNo" placeholder="请输入终点桩号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="机构代码" prop="orgCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgCode" placeholder="请输入机构代码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="层级代码" prop="orgLevelCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgLevelCode" placeholder="请输入层级代码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="机构分类" prop="orgCategory">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.orgCategory" placeholder="请输入机构分类" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="里程" prop="mileage">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.mileage" placeholder="请输入里程" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                    <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="通车日期" prop="openDate">
-                            <el-date-picker  class="searchWidthFixed"  clearable size="small" v-model="queryParams.openDate"
-                                            type="date" value-format="yyyy-MM-dd" placeholder="选择通车日期" placement="bottom-start" >
-                            </el-date-picker>
-                        </el-form-item>
-                    </ColLayout> -->
+                 <ColLayout isDefaultSearchLayout>
+                <el-form-item label="路线编码" prop="roadCode">
+                    <el-input  class="searchWidthFixed" v-model="queryParams.roadCode" placeholder="请输入路线编码" clearable
+                              size="small" @keyup.enter.native="getList"/>
+                </el-form-item>
+                </ColLayout>
+                <ColLayout isDefaultSearchLayout>
+                <el-form-item label="路线名称" prop="roadName">
+                    <el-input  class="searchWidthFixed" v-model="queryParams.roadName" placeholder="请输入路线名称" clearable
+                              size="small" @keyup.enter.native="getList"/>
+                </el-form-item>
+                </ColLayout>
+                <ColLayout isDefaultSearchLayout>
+                <el-form-item label="路段名称" prop="sectionName">
+                    <el-input  class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入路段名称" clearable
+                              size="small" @keyup.enter.native="getList"/>
+                </el-form-item>
+                </ColLayout>
             <ColLayout isDefaultSearchLayout>
             <el-form-item>
                 <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -84,6 +59,7 @@
         },
         data() {
             return {
+                orgCategoryList:[],
                 /** 表单是否编辑 */
                 datFromDisabled: false,
                 /** 遮罩层 */
@@ -96,18 +72,18 @@
                 queryParams: {
                     pageNum: 1,
                     pageSize: 10,
-                                roadCode: null,
-                                roadName: null,
-                                sectionCode: null,
-                                sectionName: null,
-                                startPileNo: null,
-                                endPileNo: null,
-                                orgCode: null,
-                                orgName: null,
-                                orgLevelCode: null,
-                                orgCategory: null,
-                                mileage: null,
-                                openDate: null,
+                    roadCode: null,
+                    roadName: null,
+                    sectionCode: null,
+                    sectionName: null,
+                    startPileNo: null,
+                    endPileNo: null,
+                    orgCode: null,
+                    orgName: null,
+                    orgLevelCode: null,
+                    orgCategory: null,
+                    mileage: null,
+                    openDate: null,
                 },
                 /** 表单参数 */
                 fetchList: {
@@ -118,14 +94,14 @@
                     tableHeader: [
                        { label: '路线编码',name: 'roadCode',show: true, overflowTool: true},
                        { label: '路线名称',name: 'roadName',show: true, overflowTool: true},
-                       { label: '路段编码',name: 'sectionCode',show: true, overflowTool: true},
                        { label: '路段名称',name: 'sectionName',show: true, overflowTool: true},
                        { label: '起点桩号',name: 'startPileNo',show: true, overflowTool: true},
                        { label: '终点桩号',name: 'endPileNo',show: true, overflowTool: true},
-                       { label: '机构代码',name: 'orgCode',show: true, overflowTool: true},
                        { label: '机构名称',name: 'orgName',show: true, overflowTool: true},
-                       { label: '层级代码',name: 'orgLevelCode',show: true, overflowTool: true},
-                       { label: '机构分类',name: 'orgCategory',show: true, overflowTool: true},
+                       { label: '机构分类',name: 'orgCategory',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.orgCategoryList, row.orgCategory);
+                         }},
                        { label: '里程',name: 'mileage',show: true, overflowTool: true},
                        { label: '通车日期',name: 'openDate',show: true, overflowTool: true},
                     ],
@@ -152,48 +128,22 @@
                                     this.handleView(row)
                                 }
                             },
-                            {
-                                label: '修改',
-                                type: 'text',
-                                icon: 'el-icon-edit',
-                                size: 'mini',
-                                filter: (row) => {
-                                    return true
-                                },
-                                hasPermi: ['base:section:edit'],
-                                method: (index, row) => {
-                                    this.handleUpdate(row)
-                                }
-                            },
-                            {
-                                label: '删除',
-                                type: 'text',
-                                icon: 'el-icon-delete',
-                                size: 'mini',
-                                filter: (row) => {
-                                    return true
-                                },
-                                hasPermi: ['base:section:remove'],
-                                method: (index, row) => {
-                                    this.handleDelete(row)
-                                }
-                            }
                         ]
                     },
                     title: {
                         show: true,
                         list: [
-                            {
-                                show: true,
-                                label: "新增",
-                                type: "primary",
-                                icon: "el-icon-plus",
-                                size: "mini",
-                                hasPermi: ['base:section:add'],
-                                method: () => {
-                                    this.handleAdd();
-                                }
-                            },
+                            // {
+                            //     show: true,
+                            //     label: "新增",
+                            //     type: "primary",
+                            //     icon: "el-icon-plus",
+                            //     size: "mini",
+                            //     hasPermi: ['base:section:add'],
+                            //     method: () => {
+                            //         this.handleAdd();
+                            //     }
+                            // },
                             // {
                             //     show: true,
                             //     label: "导出",
@@ -211,6 +161,9 @@
             };
         },
         created() {
+            this.getDictMore("org_category").then((response) => {
+              this.orgCategoryList = response.data.org_category
+            });
             this.getList();
         },
         methods: {
