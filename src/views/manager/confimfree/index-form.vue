@@ -43,13 +43,14 @@
           <el-divider content-position="left"><span style="font-size: 18px">录入信息</span></el-divider>
           <el-col :span="12">
             <el-form-item label="录入单位" prop="orgId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgId" placeholder="请输入录入单位" />
+              <Treeselect v-model="form.orgId" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
+              <!-- <selectTree :filterable="form.orgId" v-model="form.orgId" @getOrgId="getOrgId" :defaultProps="{children:'children',label:'label',id:'id'}" :disabled="datFromDisabled" :data="deptOptions"   /> -->
+              <!-- <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgId" placeholder="请输入录入单位" /> -->
             </el-form-item>
           </el-col>
-
           <el-col :span="12">
-            <el-form-item label="拆分金额" prop="amount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" type="number" placeholder="请输入拆分金额" />
+            <el-form-item label="拆分金额" prop="amount"> 
+              <el-input style="width:100%;" :disabled="datFromDisabled"  v-model="form.amount" type="number" placeholder="请输入拆分金额" />
             </el-form-item>
           </el-col>
 
@@ -142,11 +143,13 @@ import { dialogLoading } from '@/mixins/dialogLoading.js';
 import editTable from '@/components/table/editTable';
 import xTable from "@/components/table/xTable";
 import { treeselect } from "@/api/system/dept";
-
+import Treeselect from "@riophae/vue-treeselect";
+import "@riophae/vue-treeselect/dist/vue-treeselect.css";
+// import selectTree from './selectTree.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    xTable, editTable
+    xTable, editTable,Treeselect
   },
   created() {
     this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
@@ -162,10 +165,11 @@ export default {
 
       this.fetchList.tableHeader.map((item) => {
         if (item.name === 'orgId') {
-          item.selectTable.Dict = this.deptOptions;
+          item.selectTreeselect.DictTreeselect = this.deptOptions;
           // item.selectTable.Dict = this.carTypeDictList
         }
       })
+      console.log(this.fetchList.tableHeader,'tableHeader')
 
     });
 
@@ -174,6 +178,10 @@ export default {
   },
   data() {
     return {
+      defaultProps: {
+        children: 'children',
+        label: 'label'
+      },
       flag: '',
       carTypeDictList: [],
       carVehicleDictList: [],
@@ -246,7 +254,7 @@ export default {
         isMultiple: false,
         typeIndex: true,
         tableHeader: [
-          { label: '处理单位', name: 'orgId', show: true, selectTable: { show: true, Dict: [] } },
+          { label: '处理单位', name: 'orgId', show: true, selectTreeselect: { show: true, DictTreeselect: [] } },
           /*  { label: '录入人员', name: 'userIds', show: true, selectTable: { show: true, Dict: [] } }, */
           { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'textarea' },
           { label: '拆分金额', name: 'amount', show: true, editTable: true, type: 'number' },
@@ -433,6 +441,7 @@ export default {
         this.form = response.data;
         this.exceptRecordList.list = this.form.carExceptRecordList; // 异常流水
         this.fetchList.list = this.form.carAduitFreeList;
+        this.fetchListView.list = this.form.carAduitFreeList;
       })
     },
     // 确认追缴初始化

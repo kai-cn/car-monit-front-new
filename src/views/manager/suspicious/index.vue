@@ -156,7 +156,13 @@ export default {
   },
   data() {
     return {
-      carTypeDictList: [], carVehicleDictList: [], escapedTypeDictList: [], isSfDictList: [],                /** 表单是否编辑 */
+      fileBtnloading: false,
+      fileFormTitle: '',
+      fileFormVisible: false,
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      escapedTypeDictList: [],
+      isSfDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
       loading: true,

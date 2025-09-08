@@ -207,7 +207,7 @@ export default {
               if (row.fileIds) {
                 return `<a class="el-tag el-tag--success" style="cursor:pointer;margin:5px 2px;">查看附件</a>`;
               } else {
-                return `<a class="el-tag" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
+                return `<a class="el-tag el-tag--info" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
               }
             },
             method: (row, col) => {
@@ -455,3 +455,4 @@ export default {
   }
 };
 </script>
+

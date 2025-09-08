@@ -566,7 +566,7 @@ export default {
             text-align: right;
             font-family: Microsoft YaHei;
             font-weight: 400;
-            font-size: 12px;
+            font-size: 14px;
             color: #666666;
         }
         .cheliang_list_item_right{
@@ -576,7 +576,7 @@ export default {
             box-sizing: border-box;
             font-family: Microsoft YaHei;
             font-weight: 400;
-            font-size: 12px;
+            font-size: 14px;
             color: #666666;
         }
     }
