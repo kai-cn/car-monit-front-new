@@ -2,66 +2,24 @@
     <div class="app-container">
         <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent >
             <RowLayout>
-                        <!-- <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="门架编号" prop="gantryCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.gantryCode" placeholder="请输入门架编号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="所属路线编码" prop="roadCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.roadCode" placeholder="请输入所属路线编码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="所属路段编码" prop="sectionCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.sectionCode" placeholder="请输入所属路段编码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="所属收费站编码" prop="tollCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.tollCode" placeholder="请输入所属收费站编码" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="门架二进制编号" prop="hexCode">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.hexCode" placeholder="请输入门架二进制编号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="方向" prop="direction">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.direction" placeholder="请输入方向" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="桩号" prop="pileNo">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.pileNo" placeholder="请输入桩号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是否虚门架" prop="isVirtual">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.isVirtual" placeholder="请输入是否虚门架" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="是否属于集团，0：否；1：是" prop="belongGroup">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.belongGroup" placeholder="请输入是否属于集团，0：否；1：是" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="门架编号" prop="gantryCodeMerge">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.gantryCodeMerge" placeholder="请输入门架编号" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout> -->
+              <ColLayout isDefaultSearchLayout>
+                <el-form-item label="门架名称" prop="gantryName">
+                  <el-input  class="searchWidthFixed" v-model="queryParams.gantryName" placeholder="请输入门架名称" clearable
+                             size="small" @keyup.enter.native="getList"/>
+                </el-form-item>
+              </ColLayout>
+            <ColLayout isDefaultSearchLayout>
+            <el-form-item label="所属路线编码" prop="roadCode">
+                <el-input  class="searchWidthFixed" v-model="queryParams.roadCode" placeholder="请输入所属路线编码" clearable
+                          size="small" @keyup.enter.native="getList"/>
+            </el-form-item>
+            </ColLayout>
+            <ColLayout isDefaultSearchLayout>
+            <el-form-item label="桩号" prop="pileNo">
+                <el-input  class="searchWidthFixed" v-model="queryParams.pileNo" placeholder="请输入桩号" clearable
+                          size="small" @keyup.enter.native="getList"/>
+            </el-form-item>
+            </ColLayout>
             <ColLayout isDefaultSearchLayout>
             <el-form-item>
                 <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -101,6 +59,10 @@
         },
         data() {
             return {
+              gantryDirectionList:[],
+              isVirtualList:[],
+              boundaryGantryTypeList:[],
+              gantryTypeList:[],
                 /** 表单是否编辑 */
                 datFromDisabled: false,
                 /** 遮罩层 */
@@ -113,26 +75,26 @@
                 queryParams: {
                     pageNum: 1,
                     pageSize: 10,
-                                gantryCode: null,
-                                gantryName: null,
-                                roadCode: null,
-                                sectionCode: null,
-                                tollCode: null,
-                                orgCode: null,
-                                hexCode: null,
-                                direction: null,
-                                pileNo: null,
-                                lon: null,
-                                lat: null,
-                                isVirtual: null,
-                                mileage: null,
-                                boundaryGantryType: null,
-                                gantryType: null,
-                                cityCode: null,
-                                districtName: null,
-                                belongGroup: null,
-                                gantryCodeMerge: null,
-                                gantryNameAlias: null,
+                    gantryCode: null,
+                    gantryName: null,
+                    roadCode: null,
+                    sectionCode: null,
+                    tollCode: null,
+                    orgCode: null,
+                    hexCode: null,
+                    direction: null,
+                    pileNo: null,
+                    lon: null,
+                    lat: null,
+                    isVirtual: null,
+                    mileage: null,
+                    boundaryGantryType: null,
+                    gantryType: null,
+                    cityCode: null,
+                    districtName: null,
+                    belongGroup: null,
+                    gantryCodeMerge: null,
+                    gantryNameAlias: null,
                 },
                 /** 表单参数 */
                 fetchList: {
@@ -141,27 +103,33 @@
                     isMultiple: true,
                     typeIndex: true,
                     tableHeader: [
-                       { label: '门架编号（分离）',name: 'gantryCode',show: true, overflowTool: true},
-                       { label: '门架名称',name: 'gantryName',show: true, overflowTool: true},
-                       { label: '所属路线编码',name: 'roadCode',show: true, overflowTool: true},
-                       { label: '所属路段编码',name: 'sectionCode',show: true, overflowTool: true},
-                       { label: '所属收费站编码',name: 'tollCode',show: true, overflowTool: true},
-                       { label: '所属管理中心机构编码',name: 'orgCode',show: true, overflowTool: true},
-                       { label: '门架二进制编号',name: 'hexCode',show: true, overflowTool: true},
-                       { label: '方向（0: 上行，1: 下行）',name: 'direction',show: true, overflowTool: true},
-                       { label: '桩号',name: 'pileNo',show: true, overflowTool: true},
-                       { label: '经度',name: 'lon',show: true, overflowTool: true},
-                       { label: '纬度',name: 'lat',show: true, overflowTool: true},
-                       { label: '备注',name: 'remark',show: true, overflowTool: true},
-                       { label: '是否虚门架（0：否，1：是）',name: 'isVirtual',show: true, overflowTool: true},
+                       { label: '门架编号（分离）',name: 'gantryCode',show: true,  width: 180,overflowTool: true},
+                       { label: '门架名称',name: 'gantryName',show: true,  width: 200, overflowTool: true},
+                        { label: '城市编码',name: 'cityCode',show: true, overflowTool: true},
+                        { label: '行政区名称',name: 'districtName',show: true, width:150, overflowTool: true},
+                       { label: '路线编码',name: 'roadCode',show: true, width: 120, overflowTool: true},
+                       { label: '方向',name: 'direction',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.gantryDirectionList, row.direction);
+                         }
+                       },
+                       { label: '桩号',name: 'pileNo',show: true, width: 120, overflowTool: true},
+                       { label: '经度',name: 'lon',show: true, width: 120,overflowTool: true},
+                       { label: '纬度',name: 'lat',show: true, width: 120,overflowTool: true},
+                       { label: '是否虚门架',name: 'isVirtual',show: true, width: 120, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.isVirtualList, row.isVirtual);
+                         }},
                        { label: '里程',name: 'mileage',show: true, overflowTool: true},
-                       { label: '边界门架类型（0：边界入口门架，1：边界出口门架）',name: 'boundaryGantryType',show: true, overflowTool: true},
-                       { label: '门架类型（0：收费门架，1：交调门架）',name: 'gantryType',show: true, overflowTool: true},
-                       { label: '城市编码',name: 'cityCode',show: true, overflowTool: true},
-                       { label: '行政区名称',name: 'districtName',show: true, overflowTool: true},
-                       { label: '是否属于集团，0：否；1：是',name: 'belongGroup',show: true, overflowTool: true},
-                       { label: '门架编号',name: 'gantryCodeMerge',show: true, overflowTool: true},
-                       { label: '门架别名',name: 'gantryNameAlias',show: true, overflowTool: true},
+                       { label: '边界门架类型',name: 'boundaryGantryType',show: true,  width: 120, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.boundaryGantryTypeList, row.boundaryGantryType);
+                         }},
+                       { label: '门架类型',name: 'gantryType',show: true, overflowTool: true,
+                         formatter: (row, col) => {
+                           return this.getTableDic(this.gantryTypeList, row.gantryType);
+                         }},
+                       { label: '备注',name: 'remark',show: true, overflowTool: true},
                     ],
                     listQuery: {
                         page: 1,
@@ -186,57 +154,20 @@
                                     this.handleView(row)
                                 }
                             },
-                            {
-                                label: '修改',
-                                type: 'text',
-                                icon: 'el-icon-edit',
-                                size: 'mini',
-                                filter: (row) => {
-                                    return true
-                                },
-                                hasPermi: ['base:gantry:edit'],
-                                method: (index, row) => {
-                                    this.handleUpdate(row)
-                                }
-                            },
-                            {
-                                label: '删除',
-                                type: 'text',
-                                icon: 'el-icon-delete',
-                                size: 'mini',
-                                filter: (row) => {
-                                    return true
-                                },
-                                hasPermi: ['base:gantry:remove'],
-                                method: (index, row) => {
-                                    this.handleDelete(row)
-                                }
-                            }
                         ]
                     },
                     title: {
                         show: true,
                         list: [
-                            {
-                                show: true,
-                                label: "新增",
-                                type: "primary",
-                                icon: "el-icon-plus",
-                                size: "mini",
-                                hasPermi: ['base:gantry:add'],
-                                method: () => {
-                                    this.handleAdd();
-                                }
-                            },
                             // {
                             //     show: true,
-                            //     label: "导出",
-                            //     type: "warning",
-                            //     icon: "el-icon-download",
+                            //     label: "新增",
+                            //     type: "primary",
+                            //     icon: "el-icon-plus",
                             //     size: "mini",
-                            //     hasPermi: ['base:gantry:export'],
+                            //     hasPermi: ['base:gantry:add'],
                             //     method: () => {
-                            //         this.handleExport();
+                            //         this.handleAdd();
                             //     }
                             // },
                         ]
@@ -245,6 +176,12 @@
             };
         },
         created() {
+          this.getDictMore("gantry_direction,is_virtual,boundary_gantry_type,gantry_type").then((response) => {
+            this.gantryDirectionList = response.data.gantry_direction
+            this.isVirtualList = response.data.is_virtual
+            this.boundaryGantryTypeList = response.data.boundary_gantry_type
+            this.gantryTypeList = response.data.gantry_type
+          });
             this.getList();
         },
         methods: {
