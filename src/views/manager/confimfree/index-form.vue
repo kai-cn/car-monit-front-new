@@ -49,7 +49,7 @@
 
           <el-col :span="12">
             <el-form-item label="拆分金额" prop="amount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" placeholder="请输入拆分金额" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" type="number" placeholder="请输入拆分金额" />
             </el-form-item>
           </el-col>
 
@@ -162,8 +162,8 @@ export default {
 
       this.fetchList.tableHeader.map((item) => {
         if (item.name === 'orgId') {
-          // item.selectTable.Dict = this.deptOptions;
-          item.selectTable.Dict = this.carTypeDictList
+          item.selectTable.Dict = this.deptOptions;
+          // item.selectTable.Dict = this.carTypeDictList
         }
       })
 
