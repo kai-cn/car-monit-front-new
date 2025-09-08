@@ -24,7 +24,7 @@
   </el-dialog>
 </template>
 <script>
-import { listSuspicious } from "@/api/manager/suspicious";
+import { listSuspiciousAll } from "@/api/manager/suspicious";
 import xTable from "@/components/table/xTable";
 export default {
   props: {
@@ -108,7 +108,7 @@ export default {
       let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
-      listSuspicious(query).then(response => {
+      listSuspiciousAll(query).then(response => {
         this.fetchList.list = response.rows
         this.fetchList.total = response.total
         this.dataListLoading = false;

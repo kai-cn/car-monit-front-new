@@ -9,6 +9,15 @@ export function listSuspicious(query) {
   })
 }
 
+// 查询可疑车辆列表
+export function listSuspiciousAll(query) {
+  return request({
+    url: '/manager/suspicious/listAll',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询可疑车辆详细
 export function getSuspicious(id) {
   return request({
