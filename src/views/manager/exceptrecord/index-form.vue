@@ -38,24 +38,28 @@
 
           <el-col :span="12">
             <el-form-item label="入口站" prop="inStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation" placeholder="请输入入口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('rkz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入口时间" prop="inTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="入口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="出口站" prop="outStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStation" placeholder="请输入出口站" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation" placeholder="请输入出口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('ckz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="出口时间" prop="outTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="出口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -186,8 +190,11 @@
       </template>
     </el-form>
 
-    <!--选合同-->
+    <!--选可疑车俩-->
     <suspiciousDialog :show="suspiciousShow" @beforClose="suspiciousShow=false" @getSuspiciousData="getSuspiciousData" />
+
+    <!--选选择收费站-->
+    <szdntollDialog :show="szdntollShow" @beforClose="szdntollShow=false" @getSzdntollData="getSzdntollData" />
 
   </div>
 </template>
@@ -196,11 +203,12 @@
 import { getExceptrecord, addExceptrecord, updateExceptrecord } from "@/api/manager/exceptrecord";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import suspiciousDialog from "@/components/dialog/suspicious-radio";
+import szdntollDialog from "@/components/dialog/szdntoll-radio";
 
 export default {
   mixins: [dialogLoading],
   components: {
-    suspiciousDialog
+    suspiciousDialog, szdntollDialog
   },
   created() {
     this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
@@ -214,6 +222,8 @@ export default {
   },
   data() {
     return {
+      szdntollType: null,
+      szdntollShow: false,
       suspiciousShow: false,
       flag: '',
       carTypeDictList: [],
@@ -362,6 +372,23 @@ export default {
       this.form.carNum = row.carNum
       this.suspiciousShow = false
     },
+    // 选择可疑车俩
+    selectSzdntoll(stype) {
+      this.szdntollType = stype;
+      this.szdntollShow = true
+    },
+    getSzdntollData(row) {
+      if (this.szdntollType === 'rkz') {
+        // 入口站
+        this.form.inStationId = row.tollCode
+        this.form.inStation = row.tollName
+      } else if (this.szdntollType === 'ckz') {
+        // 出口站
+        this.form.outStationId = row.tollCode
+        this.form.outStation = row.tollName
+      }
+      this.szdntollShow = false
+    }
   },
 }
 </script>

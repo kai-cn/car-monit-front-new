@@ -9,6 +9,15 @@ export function listToll(query) {
   })
 }
 
+// 查询收费站基础信息列表
+export function listTollAll(query) {
+  return request({
+    url: '/base/toll/listAll',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询收费站基础信息详细
 export function getToll(id) {
   return request({

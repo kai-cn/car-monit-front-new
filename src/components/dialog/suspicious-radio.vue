@@ -42,7 +42,6 @@ export default {
       queryParams: {
         orderByCol: "", // 要排序的字段
         orderByRule: "", // @params{desc}:降序 or @params{asc}:升序
-        id: "",
         carNo: "",
       },
       dataListLoading: false,
