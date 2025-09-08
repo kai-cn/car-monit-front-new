@@ -82,7 +82,14 @@
                   </el-select>
                 </template>
               </el-table-column>
-
+              <!-- 树形结构  开始-->
+               <el-table-column :resizable="resizable" v-else-if="col.selectTreeselect && col.selectTreeselect.show" :prop="col.slot? null : col.name || col.label" :key="c" :label="col.label"
+                :min-width="col.minWidth" :align="col.align || align" :type="col.type" :sortable="col.sortable" :show-overflow-tooltip="col.overflowTool" :width="col.width">
+                <template v-slot="scope">
+                  <Treeselect v-model="scope.row[col.name]" :key="c" :options="deptOptions" placeholder="请选择处理单位"></Treeselect>
+                </template>
+              </el-table-column>
+              <!--树形结构  结束 -->
               <el-table-column :resizable="resizable" v-else-if="col.dateTable && col.dateTable.show" :prop="col.slot? null : col.name || col.label" :key="c" :label="col.label"
                 :min-width="col.minWidth" :align="col.align || align" :type="col.type" :sortable="col.sortable" :show-overflow-tooltip="col.overflowTool" :width="col.width">
                 <template v-slot="scope">
@@ -203,6 +210,9 @@
 </template>
 
 <script>
+import { treeselect } from "@/api/system/dept";
+import Treeselect from "@riophae/vue-treeselect";
+import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 export default {
   props: {
     height: {
@@ -310,6 +320,7 @@ export default {
       EditTableKey: Math.floor(Math.random(10) * 10000) + new Date().getTime(),
       resizable: true,
       radioVal: null,
+      deptOptions: [], // 单位数组
       pickerOptions: {
         // disabledDate(time) {
         //   return time.getTime() > Date.now();
@@ -338,8 +349,13 @@ export default {
     }
   },
   created() {
+    // 查询单位
+    treeselect().then(response => {
+      this.deptOptions = response.data;
+    });
   },
   components: {
+    Treeselect,
     expandDom: {
       functional: true,
       props: {
