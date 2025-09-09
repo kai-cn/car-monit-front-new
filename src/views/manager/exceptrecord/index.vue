@@ -128,6 +128,7 @@ export default {
       carVehicleDictList: [],
       runTypeDictList: [],
       escapedTypeDictList: [],
+      supplementaryStatusList:[],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -197,6 +198,11 @@ export default {
           {
             label: '逃费类型', name: 'escapedType', show: true, width: 150, overflowTool: true, formatter: (row, col) => {
               return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            }
+          },
+          {
+            label: '状态', name: 'status', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.supplementaryStatusList, row.status);
             }
           },
 
@@ -294,11 +300,12 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
+    this.getDictMore("car_type,car_vehicle,run_type,escaped_type,supplementary_status").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.runTypeDictList = response.data.run_type
       this.escapedTypeDictList = response.data.escaped_type
+      this.supplementaryStatusList = response.data.supplementary_status
     });
     this.getList();
   },
