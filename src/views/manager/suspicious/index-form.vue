@@ -271,8 +271,8 @@
 import { getSuspicious, addSuspicious, updateSuspicious } from "@/api/manager/suspicious";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
-import gantryDialog from "@/components/dialog/suspicious-radio";
-import sectionDialog from "@/components/dialog/szdntoll-radio";
+import gantryDialog from "@/components/dialog/gantry-radio";
+import sectionDialog from "@/components/dialog/section-radio";
 
 export default {
   mixins: [dialogLoading],
