@@ -3,11 +3,7 @@
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
-          <!-- <el-col :span="12">
-            <el-form-item label="车辆id" prop="carId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carId" placeholder="请输入车辆id" />
-            </el-form-item>
-          </el-col> -->
+
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
@@ -34,11 +30,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="入口站id" prop="inStationId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStationId" placeholder="请输入入口站id" />
-            </el-form-item>
-          </el-col> -->
+
           <el-col :span="12">
             <el-form-item label="入口站" prop="inStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站" />
@@ -50,13 +42,9 @@
               </el-date-picker>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="门架id" prop="gantryStationId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryStationId" placeholder="请输入门架id" />
-            </el-form-item>
-          </el-col> -->
+
           <el-col :span="12">
-            <el-form-item label="门架名称" prop="gantrytStation">
+            <el-form-item label="最新经过门架" prop="gantrytStation">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" placeholder="请输入门架名称" />
             </el-form-item>
           </el-col>
@@ -67,64 +55,28 @@
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="图片">
-              <CustomUpload ref="uploadRef" v-bind="uploadData" />
+            <el-form-item label="图片地址">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fileIds" placeholder="请输入图片" />
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="24">
-            <el-form-item label="图片(附件ids)" prop="fileIds">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fileIds" type="textarea" :autosize="{minRows:2}" placeholder="请输入图片(附件ids)" />
-            </el-form-item>
-          </el-col> -->
-          <!-- <el-col :span="12">
-            <el-form-item label="预计下一个通行时间" prop="nextPassTime">
+
+          <el-col :span="12">
+            <el-form-item label="预计下一个通行时间">
               <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="预计下一个通行时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
+
           <el-col :span="12">
-            <el-form-item label="预计下一个通行类型" prop="nextPassType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassType" :clearable="true" filterable placeholder="请选择预计下一个通行类型">
-                <el-option v-for="(item, index) in nextPassTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="预计下一个通行地址" prop="nextPassAddress">
+            <el-form-item label="预计下一个通行地址">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassAddress" placeholder="请输入预计下一个通行地址" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="预计下一个通行经度" prop="nextPassLongitude">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassLongitude" placeholder="请输入预计下一个通行经度" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="预计下一个通行维度" prop="nextPassLatitude">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassLatitude" placeholder="请输入预计下一个通行维度" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="备用字段1" prop="backCol1">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="备用字段2" prop="backCol2">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol2" placeholder="请输入备用字段2" />
-            </el-form-item>
-          </el-col> -->
+
         </el-row>
       </template>
       <template v-else>
         <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              车辆id
-            </template>
-            <span>{{ form.carId }}</span>
-          </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车牌号
@@ -135,13 +87,13 @@
             <template slot="label">
               车型
             </template>
-            <span>{{ form.carType }}</span>
+            <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车种
             </template>
-            <span>{{ form.carVehicle }}</span>
+            <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
@@ -149,12 +101,7 @@
             </template>
             <span>{{ form.carNum }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              入口站id
-            </template>
-            <span>{{ form.inStationId }}</span>
-          </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
               入口站
@@ -167,15 +114,10 @@
             </template>
             <span>{{ form.inTime }}</span>
           </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
-              门架id
-            </template>
-            <span>{{ form.gantryStationId }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              门架名称
+              最新经过门架
             </template>
             <span>{{ form.gantrytStation }}</span>
           </el-descriptions-item>
@@ -190,51 +132,23 @@
               图片
             </template>
             <span>
-              <CustomUpload ref="uploadRef" v-bind="uploadData" />
+              {{ form.fileIds }}
             </span>
           </el-descriptions-item>
-          <!-- <el-descriptions-item>
+          <el-descriptions-item>
             <template slot="label">
               预计下一个通行时间
             </template>
             <span>{{ form.nextPassTime }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              预计下一个通行类型
-            </template>
-            <span>{{ form.nextPassType }}</span>
-          </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
               预计下一个通行地址
             </template>
             <span>{{ form.nextPassAddress }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              预计下一个通行经度
-            </template>
-            <span>{{ form.nextPassLongitude }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              预计下一个通行维度
-            </template>
-            <span>{{ form.nextPassLatitude }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              备用字段1
-            </template>
-            <span>{{ form.backCol1 }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              备用字段2
-            </template>
-            <span>{{ form.backCol2 }}</span>
-          </el-descriptions-item> -->
+
         </el-descriptions>
       </template>
     </el-form>
@@ -245,12 +159,12 @@
 <script>
 import { getCarwarning, addCarwarning, updateCarwarning } from "@/api/manager/carwarning";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
-import CustomUpload from '@/components/upload/customUpload.vue'
+
 
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload
+
   },
   created() {
     this.getDictMore("car_type,car_vehicle,pass_type").then((response) => {
@@ -374,20 +288,14 @@ export default {
       let o = {
         'add': () => {
           this.datFromDisabled = false
-          // 附件
-          this.uploadData.isView = false
           this.uploadData.ids = ''
         },
         'edit': () => {
           this.datFromDisabled = false
-          // 附件
-          this.uploadData.isView = false
           this.getData(id)
         },
         'view': () => {
           this.datFromDisabled = true
-          // 附件
-          this.uploadData.isView = true
           this.getData(id)
         }
       }
@@ -400,12 +308,7 @@ export default {
           if (!this.openDialogLoading('form')) {
             return false
           }
-          this.$refs.uploadRef.submitUpload().then((ids) => {
-            this.form.fileIds = ids || "";
-            this.submitForm();
-          }).catch((err) => {
-            this.closeDialogLoading();
-          });
+          this.submitForm();
         }
       });
     },
@@ -431,8 +334,6 @@ export default {
     getData(id) {
       getCarwarning(id).then(response => {
         this.form = response.data;
-        // 回显附件
-        this.uploadData.ids = this.form.fileIds || ''
       })
     }
   },
