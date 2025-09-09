@@ -57,12 +57,14 @@
 
           <el-col :span="12">
             <el-form-item label="起始门架编码">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryStationId" placeholder="请输入起始门架编码" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryStationId" readonly  placeholder="请输入起始门架编码" >
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectGantry('ckz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="起始门架">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" placeholder="请输入起始门架" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" readonly  placeholder="请输入起始门架" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -75,12 +77,14 @@
 
           <el-col :span="12">
             <el-form-item label="终止门架编码">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryStationId" placeholder="请输入终止门架编码" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryStationId" readonly  placeholder="请输入终止门架编码" >
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectGantry('ckz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="终止门架">
-              <el-input style=" width:100%;" :disabled="datFromDisabled" v-model="form.outGantrytStation" placeholder="请输入终止门架" />
+              <el-input style=" width:100%;" :disabled="datFromDisabled" v-model="form.outGantrytStation" readonly placeholder="请输入终止门架" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -99,12 +103,14 @@
 
           <el-col :span="12">
             <el-form-item label="所属路段编码" prop="sectionCode">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionCode" placeholder="请输入所属路段编码" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionCode" readonly placeholder="请输入所属路段编码" >
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSection('ckz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所属路段" prop="sectionName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionName" placeholder="请输入所属路段名称" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionName" readonly placeholder="请输入所属路段名称" />
             </el-form-item>
           </el-col>
 
@@ -253,6 +259,11 @@
       </template>
     </el-form>
 
+    <!--选门架-->
+    <gantryDialog :show="gantryShow" @beforClose="gantryShow=false" @getGantryData="getGantryData" />
+
+    <!--选选择收费站-->
+    <sectionDialog :show="sectionShow" @beforClose="sectionShow=false" @getSectionData="getSectionData" />
   </div>
 </template>
 
@@ -260,11 +271,15 @@
 import { getSuspicious, addSuspicious, updateSuspicious } from "@/api/manager/suspicious";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
+import gantryDialog from "@/components/dialog/suspicious-radio";
+import sectionDialog from "@/components/dialog/szdntoll-radio";
 
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload
+    CustomUpload,
+    gantryDialog,
+    sectionDialog
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -283,6 +298,8 @@ export default {
   },
   data() {
     return {
+      gantryShow: false,
+      sectionShow: false,
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
         uploadBtnShow: false,
@@ -535,6 +552,21 @@ export default {
         this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
       })
+    },
+    getGantryData(row) {
+
+      this.gantryShow = false
+    },
+    getSectionData(row){
+      this.sectionShow = false
+    },
+    // 选择可疑车俩
+    selectGantry(stype) {
+      this.gantryShow = true
+    },
+    selectSection(row) {
+
+      this.sectionShow = true
     }
   },
 }
