@@ -110,7 +110,6 @@
 
           <el-col :span="12">
             <el-form-item label="是否在白名单" prop="isWhite">
-
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.isWhite" :clearable="true" filterable placeholder="请选择车种">
                 <el-option v-for="(item, index) in isSfDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
