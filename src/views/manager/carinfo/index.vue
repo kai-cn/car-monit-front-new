@@ -62,6 +62,7 @@
       </div>
     </el-dialog>
 
+    <!-- 附件查看 -->
     <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
       <!-- 弹窗, 新增 / 修改 -->
       <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
@@ -311,12 +312,11 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
       this.isSfDictList = response.data.is_sf
-      this.carColorDictList = response.data.car_color
       this.carColorDictList = response.data.car_color
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection

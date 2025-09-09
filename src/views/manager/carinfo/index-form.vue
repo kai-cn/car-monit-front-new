@@ -47,6 +47,17 @@
           </el-col>
 
           <el-col :span="12">
+            <el-form-item label="最后通行经度" prop="lastPassLongitude">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLongitude" placeholder="请输入最后通行经度" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="最后通行维度" prop="lastPassLatitude">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLatitude" placeholder="请输入最后通行维度" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
             <el-form-item label="逃费金额（元）" prop="escapedAmount">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedAmount" placeholder="请输入逃费金额（元）" type="number" />
             </el-form-item>
@@ -67,111 +78,53 @@
       </template>
       <template v-else>
         <div class="max_tan_cheliang">
-            <div class="cheliang_hander">
-                <!-- <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset=""> -->
-                <span>车辆信息</span>
+          <div class="cheliang_hander">
+            <!-- <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset=""> -->
+            <span>车辆信息</span>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车牌颜色：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
             </div>
-            <div class="cheliang_list">
-                <div class="cheliang_list_item">
-                    <div class="cheliang_list_item_left">车牌颜色：</div>
-                    <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
-                </div>
-                <div class="cheliang_list_item">
-                    <div class="cheliang_list_item_left">车牌号：</div>
-                    <div class="cheliang_list_item_right">{{ form.carNo }}</div>
-                </div>
-                <div class="cheliang_list_item">
-                    <div class="cheliang_list_item_left">车型：</div>
-                    <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
-                </div>
-                <div class="cheliang_list_item">
-                    <div class="cheliang_list_item_left">车种：</div>
-                    <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
-                </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车牌号：</div>
+              <div class="cheliang_list_item_right">{{ form.carNo }}</div>
             </div>
-            <div class="cheliang_list">
-                <div class="cheliang_list_item">
-                    <div class="cheliang_list_item_left">轴数：</div>
-                    <div class="cheliang_list_item_right">{{ form.carNum }}</div>
-                </div>
-                
-                <div class="cheliang_list_item">
-                    <div class="cheliang_list_item_left">逃费类型：</div>
-                    <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
-                </div>
-                <div class="cheliang_list_item" style="width: 50%;">
-                    <div class="cheliang_list_item_left">备注：</div>
-                    <div class="cheliang_list_item_right">{{ form.remark }}</div>
-                </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车型：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
             </div>
-            <div class="cheliang_list">
-              <div class="cheliang_list_item" style="width: 100%;">
-                    <div class="cheliang_list_item_left">图片：</div>
-                    <div class="cheliang_list_item_right"><CustomUpload ref="uploadRef" v-bind="uploadData" /></div>
-                </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车种：</div>
+              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
             </div>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">轴数：</div>
+              <div class="cheliang_list_item_right">{{ form.carNum }}</div>
+            </div>
+
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">逃费类型：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 50%;">
+              <div class="cheliang_list_item_left">备注：</div>
+              <div class="cheliang_list_item_right">{{ form.remark }}</div>
+            </div>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">图片：</div>
+              <div class="cheliang_list_item_right">
+                <CustomUpload ref="uploadRef" v-bind="uploadData" />
+              </div>
+            </div>
+          </div>
         </div>
-        <!-- <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              车牌颜色
-            </template>
-            <span>{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车牌号
-            </template>
-            <span>{{ form.carNo }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车型
-            </template>
-            <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车种
-            </template>
-            <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
-          </el-descriptions-item>
-          <el-descriptions-item :span="2">
-            <template slot="label">
-              轴数
-            </template>
-            <span>{{ form.carNum }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              逃费类型
-            </template>
-            <span>{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</span>
-          </el-descriptions-item>
 
-          <el-descriptions-item>
-            <template slot="label">
-              逃费金额（元）
-            </template>
-            <span>{{ form.escapedAmount }}</span>
-          </el-descriptions-item>
-
-          <el-descriptions-item :span="2">
-            <template slot="label">
-              图片
-            </template>
-            <span>
-              <CustomUpload ref="uploadRef" v-bind="uploadData" />
-            </span>
-          </el-descriptions-item>
-
-          <el-descriptions-item :span="2">
-            <template slot="label">
-              备注
-            </template>
-            <span>{{ form.remark }}</span>
-          </el-descriptions-item>
-        </el-descriptions> -->
       </template>
 
       <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag =='edit' || flag =='view'">
@@ -195,12 +148,11 @@ export default {
     CustomUpload, tab1
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
       this.isSfDictList = response.data.is_sf
-      this.carColorDictList = response.data.car_color
       this.carColorDictList = response.data.car_color
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection
@@ -528,57 +480,56 @@ export default {
 </script>
 
 <style lang='scss'>
-.max_tan_cheliang{
-    padding:10px 20px;
-    box-sizing: border-box;
-    background: #FFFFFF;
-    box-shadow: 0px 2px 10px 0px rgba(153,153,153,0.2);
-    border-radius: 2px;
-    .cheliang_hander{
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        font-family: Microsoft YaHei;
-        font-weight: bold;
-        font-size: 14px;
-        color: #000;
-        margin-bottom: 20px;
-        .cheliang_hander_img{
-            width: 21px;
-            height: 16px;
-            margin-right: 8px;
-            
-        }
-    }
-}
-.cheliang_list{
+.max_tan_cheliang {
+  padding: 10px 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
+  border-radius: 2px;
+  .cheliang_hander {
     display: flex;
     flex-direction: row;
     align-items: center;
-    margin-bottom: 15px;
-    .cheliang_list_item{
-        width: 25%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        .cheliang_list_item_left{
-            width: 80px;
-            text-align: right;
-            font-family: Microsoft YaHei;
-            font-weight: 400;
-            font-size: 14px;
-            color: #666666;
-        }
-        .cheliang_list_item_right{
-            flex: 1;
-            text-align: left;
-            padding-left: 5px;
-            box-sizing: border-box;
-            font-family: Microsoft YaHei;
-            font-weight: 400;
-            font-size: 14px;
-            color: #666666;
-        }
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 14px;
+    color: #000;
+    margin-bottom: 20px;
+    .cheliang_hander_img {
+      width: 21px;
+      height: 16px;
+      margin-right: 8px;
     }
+  }
+}
+.cheliang_list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 15px;
+  .cheliang_list_item {
+    width: 25%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    .cheliang_list_item_left {
+      width: 80px;
+      text-align: right;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666666;
+    }
+    .cheliang_list_item_right {
+      flex: 1;
+      text-align: left;
+      padding-left: 5px;
+      box-sizing: border-box;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666666;
+    }
+  }
 }
 </style>

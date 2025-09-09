@@ -2,7 +2,15 @@
   <div>
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <template v-if="!datFromDisabled">
-        <el-row :gutter="24">
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="车牌颜色" prop="plateColor">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
@@ -18,7 +26,10 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="车种" prop="carVehicle">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" placeholder="请输入车种" />
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
+                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                </el-option>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -26,224 +37,233 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="入口站id" prop="inStationId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStationId" placeholder="请输入入口站id" />
-            </el-form-item>
-          </el-col> -->
-          <el-col :span="12">
-            <el-form-item label="入口站" prop="inStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="通行时间" prop="inTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="通行时间">
-              </el-date-picker>
-            </el-form-item>
-          </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="门架id" prop="gantryStationId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryStationId" placeholder="请输入门架id" />
-            </el-form-item>
-          </el-col> -->
-          <el-col :span="12">
-            <el-form-item label="门架名称" prop="gantrytStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" placeholder="请输入门架名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="经过时间" prop="gantryTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="经过时间">
-              </el-date-picker>
-            </el-form-item>
-          </el-col>
-          <!-- <el-col :span="24">
-            <el-form-item label="图片(附件ids)" prop="fileIds">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fileIds" type="textarea" :autosize="{minRows:2}" placeholder="请输入图片(附件ids)" />
-            </el-form-item>
-          </el-col> -->
           <el-col :span="12">
             <el-form-item label="逃费类型" prop="escapedType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）">
+              <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
                 <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
+
           <el-col :span="12">
-            <el-form-item label="逃费类型名称" prop="escapedTypeName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedTypeName" placeholder="请输入逃费类型名称" />
+            <el-form-item label="通行标识" prop="passType">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
+                <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="起始门架编码">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryStationId" readonly  placeholder="请输入起始门架编码" >
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectGantry('ckz')"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="是否为可疑车辆" prop="isExcept">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.isExcept" :clearable="true" filterable placeholder="请选择是否为可疑车辆">
+            <el-form-item label="起始门架">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" readonly  placeholder="请输入起始门架" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="起始经过时间" prop="gantryTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
+                placeholder="请输入起始经过时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="终止门架编码">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryStationId" readonly  placeholder="请输入终止门架编码" >
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectGantry('ckz')"></el-button>
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="终止门架">
+              <el-input style=" width:100%;" :disabled="datFromDisabled" v-model="form.outGantrytStation" readonly placeholder="请输入终止门架" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="终止经过时间" prop="outGantryTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
+                placeholder="请输入终止经过时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="异常通行门架次数" prop="escapedNum">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedNum" placeholder="请输入异常通行门架次数" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="所属路段编码" prop="sectionCode">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionCode" readonly placeholder="请输入所属路段编码" >
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSection('ckz')"></el-button>
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="所属路段" prop="sectionName">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionName" readonly placeholder="请输入所属路段名称" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="是否在白名单" prop="isWhite">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.isWhite" :clearable="true" filterable placeholder="请选择车种">
                 <el-option v-for="(item, index) in isSfDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="管理中心id" prop="orgId">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgId" placeholder="请输入管理中心id" />
-            </el-form-item>
-          </el-col> -->
-          <el-col :span="12">
-            <el-form-item label="管理中心名称" prop="orgName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.orgName" placeholder="请输入管理中心名称" />
+          <el-col :span="24">
+            <el-form-item label="白名单原因">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.whiteRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入白名单原因" />
             </el-form-item>
           </el-col>
+
           <el-col :span="24">
             <el-form-item label="图片">
               <CustomUpload ref="uploadRef" v-bind="uploadData" />
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
-            <el-form-item label="备用字段1" prop="backCol1">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" placeholder="请输入备用字段1" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="备用字段2" prop="backCol2">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol2" placeholder="请输入备用字段2" />
-            </el-form-item>
-          </el-col>
+
           <el-col :span="24">
-            <el-form-item label="备注" prop="remark">
+            <el-form-item label="备注">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
-          </el-col> -->
+          </el-col>
+
         </el-row>
       </template>
       <template v-else>
-        <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              车牌号
-            </template>
-            <span>{{ form.carNo }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车型
-            </template>
-            <span>{{ form.carType }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车种
-            </template>
-            <span>{{ form.carVehicle }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              轴数
-            </template>
-            <span>{{ form.carNum }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              入口站id
-            </template>
-            <span>{{ form.inStationId }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              入口站
-            </template>
-            <span>{{ form.inStation }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              通行时间
-            </template>
-            <span>{{ form.inTime }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              门架id
-            </template>
-            <span>{{ form.gantryStationId }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              门架名称
-            </template>
-            <span>{{ form.gantrytStation }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              经过时间
-            </template>
-            <span>{{ form.gantryTime }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              图片(附件ids)
-            </template>
-            <span>{{ form.fileIds }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）
-            </template>
-            <span>{{ form.escapedType }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              逃费类型名称
-            </template>
-            <span>{{ form.escapedTypeName }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              是否为可疑车辆
-            </template>
-            <span>{{ form.isExcept }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              管理中心id
-            </template>
-            <span>{{ form.orgId }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item :span="2">
-            <template slot="label">
-              图片
-            </template>
-            <span>
-              <CustomUpload ref="uploadRef" v-bind="uploadData" />
-            </span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              管理中心名称
-            </template>
-            <span>{{ form.orgName }}</span>
-          </el-descriptions-item>
-          <!-- <el-descriptions-item>
-            <template slot="label">
-              备用字段1
-            </template>
-            <span>{{ form.backCol1 }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              备用字段2
-            </template>
-            <span>{{ form.backCol2 }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              备注
-            </template>
-            <span>{{ form.remark }}</span>
-          </el-descriptions-item> -->
-        </el-descriptions>
+        <div class="max_tan_cheliang">
+          <div class="cheliang_hander">
+            <span>车辆信息</span>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">车牌颜色：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">车牌号：</div>
+              <div class="cheliang_list_item_right">{{ form.carNo }}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">车型：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">车种：</div>
+              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
+            </div>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">轴数：</div>
+              <div class="cheliang_list_item_right">{{ form.carNum }}</div>
+            </div>
+
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">逃费类型：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
+            </div>
+
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">是否可疑车俩：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isExcept)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">是否核实：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.checkStatus)}}</div>
+            </div>
+
+          </div>
+
+          <div class="cheliang_list">
+
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">是否白名单：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isWhite)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 75%;">
+              <div class="cheliang_list_item_left">白名单原因：</div>
+              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.whiteRemark)}}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">备注：</div>
+              <div class="cheliang_list_item_right">{{ form.remark }}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">图片：</div>
+              <div class="cheliang_list_item_right">
+                <CustomUpload ref="uploadRef" v-bind="uploadData" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="max_tan_cheliang">
+          <div class="cheliang_hander">
+            <span>通行信息</span>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">所属路段：</div>
+              <div class="cheliang_list_item_right">{{ form.sectionName}}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">通行标识：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.runTypeDictList, form.passType)}}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">异常通行门架次数：</div>
+              <div class="cheliang_list_item_right">{{ form.escapedNum }}</div>
+            </div>
+
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">起始门架：</div>
+              <div class="cheliang_list_item_right">{{ form.gantrytStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">起始经过时间：</div>
+              <div class="cheliang_list_item_right">{{ form.gantryTime }}</div>
+            </div>
+
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">终止门架：</div>
+              <div class="cheliang_list_item_right">{{ form.outGantrytStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">终止经过时间：</div>
+              <div class="cheliang_list_item_right">{{ form.outGantryTime }}</div>
+            </div>
+          </div>
+
+        </div>
       </template>
     </el-form>
 
+    <!--选门架-->
+    <gantryDialog :show="gantryShow" @beforClose="gantryShow=false" @getGantryData="getGantryData" />
+
+    <!--选选择收费站-->
+    <sectionDialog :show="sectionShow" @beforClose="sectionShow=false" @getSectionData="getSectionData" />
   </div>
 </template>
 
@@ -251,24 +271,35 @@
 import { getSuspicious, addSuspicious, updateSuspicious } from "@/api/manager/suspicious";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
+import gantryDialog from "@/components/dialog/gantry-radio";
+import sectionDialog from "@/components/dialog/section-radio";
 
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload
+    CustomUpload,
+    gantryDialog,
+    sectionDialog
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
       this.isSfDictList = response.data.is_sf
+      this.carColorDictList = response.data.car_color
+      this.dataSourceDictList = response.data.data_source
+      this.cardirectionDictList = response.data.cardirection
+      this.plateColorDictList = response.data.plate_color
+      this.runTypeDictList = response.data.run_type
     });
   },
   mounted() {
   },
   data() {
     return {
+      gantryShow: false,
+      sectionShow: false,
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
         uploadBtnShow: false,
@@ -281,30 +312,48 @@ export default {
       carVehicleDictList: [],
       escapedTypeDictList: [],
       isSfDictList: [],
-      carTypeList: [],
-      escapedTypeList: [],
-      isExceptList: [],
+      carColorDictList: [],
+      dataSourceDictList: [],
+      cardirectionDictList: [],
+      plateColorDictList: [],
+      runTypeDictList: [],
       datFromDisabled: false,
       form: {
         id: null,
+        plateColor: null,
         carNo: null,
         carType: null,
         carVehicle: null,
         carNum: null,
+        passType: null,
         inStationId: null,
         inStation: null,
         inTime: null,
+        outStationId: null,
+        outStation: null,
+        outTime: null,
         gantryStationId: null,
         gantrytStation: null,
         gantryTime: null,
         fileIds: null,
-        escapedType: null,
+        outGantryStationId: null,
+        outGantrytStation: null,
+        outGantryTime: null,
+        outFileIds: null,
+        escapedType: [],
         escapedTypeName: null,
+        escapedNum: null,
         isExcept: null,
+        checkStatus: null,
         orgId: null,
         orgName: null,
         isWhite: null,
         whiteRemark: null,
+        roadCode: null,
+        roadName: null,
+        sectionCode: null,
+        sectionName: null,
+        trackJosn: null,
         backCol1: null,
         backCol2: null,
         remark: null,
@@ -312,6 +361,9 @@ export default {
       },
       // 表单校验
       rules: {
+        plateColor: [
+          { required: true, message: '车牌颜色不能为空', trigger: "blur" }
+        ],
         carNo: [
           { required: true, message: '车牌号不能为空', trigger: "blur" }
         ],
@@ -324,6 +376,9 @@ export default {
         carNum: [
           { required: true, message: '轴数不能为空', trigger: "blur" }
         ],
+        passType: [
+          { required: true, message: '通行标识不能为空', trigger: "change" }
+        ],
         inStationId: [
           { required: true, message: '入口站id不能为空', trigger: "blur" }
         ],
@@ -332,6 +387,15 @@ export default {
         ],
         inTime: [
           { required: true, message: '通行时间不能为空', trigger: "blur" }
+        ],
+        outStationId: [
+          { required: true, message: '出口站id不能为空', trigger: "blur" }
+        ],
+        outStation: [
+          { required: true, message: '出口站不能为空', trigger: "blur" }
+        ],
+        outTime: [
+          { required: true, message: '出口时间不能为空', trigger: "blur" }
         ],
         gantryStationId: [
           { required: true, message: '门架id不能为空', trigger: "blur" }
@@ -343,22 +407,61 @@ export default {
           { required: true, message: '经过时间不能为空', trigger: "blur" }
         ],
         fileIds: [
-          { required: true, message: '图片(附件ids)不能为空', trigger: "blur" }
+          { required: true, message: '图片不能为空', trigger: "blur" }
+        ],
+        outGantryStationId: [
+          { required: true, message: '终止门架id不能为空', trigger: "blur" }
+        ],
+        outGantrytStation: [
+          { required: true, message: '终止门架名称不能为空', trigger: "blur" }
+        ],
+        outGantryTime: [
+          { required: true, message: '终止经过时间不能为空', trigger: "blur" }
+        ],
+        outFileIds: [
+          { required: true, message: '终止图片不能为空', trigger: "blur" }
         ],
         escapedType: [
-          { required: true, message: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）不能为空', trigger: "change" }
+          { required: true, message: '逃费类型不能为空', trigger: "change" }
         ],
         escapedTypeName: [
           { required: true, message: '逃费类型名称不能为空', trigger: "blur" }
         ],
+        escapedNum: [
+          { required: true, message: '异常通行门架次数不能为空', trigger: "blur" }
+        ],
         isExcept: [
-          { required: true, message: '是否为可疑车辆不能为空', trigger: "change" }
+          { required: true, message: '是否为可疑车辆不能为空', trigger: "blur" }
+        ],
+        checkStatus: [
+          { required: true, message: '核实状态不能为空', trigger: "blur" }
         ],
         orgId: [
           { required: true, message: '管理中心id不能为空', trigger: "blur" }
         ],
         orgName: [
           { required: true, message: '管理中心名称不能为空', trigger: "blur" }
+        ],
+        isWhite: [
+          { required: true, message: '是否在白名单不能为空', trigger: "blur" }
+        ],
+        whiteRemark: [
+          { required: true, message: '白名单原因不能为空', trigger: "blur" }
+        ],
+        roadCode: [
+          { required: true, message: '所属路线编码不能为空', trigger: "blur" }
+        ],
+        roadName: [
+          { required: true, message: '所属路线名称不能为空', trigger: "blur" }
+        ],
+        sectionCode: [
+          { required: true, message: '所属路段编码不能为空', trigger: "blur" }
+        ],
+        sectionName: [
+          { required: true, message: '所属路段名称不能为空', trigger: "blur" }
+        ],
+        trackJosn: [
+          { required: true, message: '行驶轨迹josn不能为空', trigger: "blur" }
         ],
         backCol1: [
           { required: true, message: '备用字段1不能为空', trigger: "blur" }
@@ -370,11 +473,9 @@ export default {
           { required: true, message: '备注不能为空', trigger: "blur" }
         ],
         status: [
-          { required: true, message: '状态（0正常1停用）不能为空', trigger: "blur" }
+          { required: true, message: '状态不能为空', trigger: "blur" }
         ],
-        tenantId: [
-          { required: true, message: '租户单位ID不能为空', trigger: "blur" }
-        ],
+
       },
     }
   },
@@ -384,13 +485,20 @@ export default {
       let o = {
         'add': () => {
           this.datFromDisabled = false
+          // 附件
+          this.uploadData.isView = false
+          this.uploadData.ids = ''
         },
         'edit': () => {
           this.datFromDisabled = false
+          // 附件
+          this.uploadData.isView = false
           this.getData(id)
         },
         'view': () => {
           this.datFromDisabled = true
+          // 附件
+          this.uploadData.isView = true
           this.getData(id)
         }
       }
@@ -414,15 +522,21 @@ export default {
     },
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
+      let paras = { ...this.form };
+      if (paras.escapedType && paras.escapedType.length > 0) {
+        paras.escapedType = paras.escapedType.join(",");
+      } else {
+        paras.escapedType = '';
+      }
       if (this.form.id) {
-        updateSuspicious(this.form).then(response => {
+        updateSuspicious(paras).then(response => {
           this.msgSuccess("修改成功");
           this.$emit('resSuccess')
         }).catch(err => {
           this.closeDialogLoading()
         });
       } else {
-        addSuspicious(this.form).then(response => {
+        addSuspicious(paras).then(response => {
           this.msgSuccess("新增成功");
           this.$emit('resSuccess')
         }).catch(err => {
@@ -435,12 +549,80 @@ export default {
       getSuspicious(id).then(response => {
         this.form = response.data;
         // 回显附件
-        this.uploadData.ids = this.form.fileIds || ''
+        this.uploadData.ids = this.form.fileIds || '';
+        this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
       })
+    },
+    getGantryData(row) {
+
+      this.gantryShow = false
+    },
+    getSectionData(row){
+      this.sectionShow = false
+    },
+    // 选择可疑车俩
+    selectGantry(stype) {
+      this.gantryShow = true
+    },
+    selectSection(row) {
+
+      this.sectionShow = true
     }
   },
 }
 </script>
 
 <style lang='scss'>
+.max_tan_cheliang {
+  padding: 10px 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
+  border-radius: 2px;
+  .cheliang_hander {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 14px;
+    color: #000;
+    margin-bottom: 20px;
+    .cheliang_hander_img {
+      width: 21px;
+      height: 16px;
+      margin-right: 8px;
+    }
+  }
+}
+.cheliang_list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 15px;
+  .cheliang_list_item {
+    width: 25%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    .cheliang_list_item_left {
+      width: 140px;
+      text-align: right;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666666;
+    }
+    .cheliang_list_item_right {
+      flex: 1;
+      text-align: left;
+      padding-left: 5px;
+      box-sizing: border-box;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666666;
+    }
+  }
+}
 </style>
