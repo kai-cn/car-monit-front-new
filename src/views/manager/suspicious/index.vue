@@ -51,7 +51,7 @@
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改可疑车辆对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" :visible.sync="open" width="85%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
@@ -59,6 +59,7 @@
       </div>
     </el-dialog>
 
+    <!-- 附件查看 -->
     <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
       <!-- 弹窗, 新增 / 修改 -->
       <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
@@ -66,6 +67,7 @@
         <el-button @click="fileFormVisible = false">取消</el-button>
       </span>
     </el-dialog>
+
   </div>
 </template>
 
@@ -78,11 +80,12 @@ import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
+import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm
   },
   data() {
     return {

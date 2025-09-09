@@ -62,6 +62,7 @@
       </div>
     </el-dialog>
 
+    <!-- 附件查看 -->
     <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
       <!-- 弹窗, 新增 / 修改 -->
       <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
