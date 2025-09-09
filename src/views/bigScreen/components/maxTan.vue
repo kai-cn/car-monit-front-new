@@ -58,7 +58,13 @@
                 <abnormal v-else-if="navIndex==2"></abnormal>
                 <evidence v-else-if="navIndex==3"></evidence>
             </div>
+            <!-- <el-pagination
+                background
+                layout="prev, pager, next"
+                :total="1000">
+            </el-pagination> -->
         </div>
+        
     </div>
 </template>
 

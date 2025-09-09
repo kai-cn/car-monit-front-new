@@ -133,7 +133,7 @@ export default {
 .keyPoint_img_text{
     font-family: Microsoft YaHei;
     font-weight: 400;
-    font-size: 10px;
+    font-size: 12px;
     color: #21B9D6;
     margin-top: 3px;
     width: 52px;
@@ -148,13 +148,13 @@ export default {
 .keyPoint_title{
     font-family: YouSheBiaoTiHei;
     font-weight: 400;
-    font-size: 14px;
+    font-size: 18px;
     color: #21B9D6;
 }
 .keyPoint_money{
     font-family: YouSheBiaoTiHei;
     font-weight: 400;
-    font-size: 14px;
+    font-size: 18px;
     color: #FF9915;
 }
 .trans-amount__container {
