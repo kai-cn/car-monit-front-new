@@ -114,42 +114,67 @@
       <template v-else>
         <div class="max_tan_cheliang">
           <div class="cheliang_hander">
-            <!-- <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset=""> -->
             <span>车辆信息</span>
           </div>
           <div class="cheliang_list">
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 25%;">
               <div class="cheliang_list_item_left">车牌颜色：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 25%;">
               <div class="cheliang_list_item_left">车牌号：</div>
               <div class="cheliang_list_item_right">{{ form.carNo }}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 25%;">
               <div class="cheliang_list_item_left">车型：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 25%;">
               <div class="cheliang_list_item_left">车种：</div>
               <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
             </div>
           </div>
           <div class="cheliang_list">
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 25%;">
               <div class="cheliang_list_item_left">轴数：</div>
               <div class="cheliang_list_item_right">{{ form.carNum }}</div>
             </div>
 
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 25%;">
               <div class="cheliang_list_item_left">逃费类型：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
             </div>
-            <div class="cheliang_list_item" style="width: 50%;">
+
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">是否可疑车俩：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isExcept)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">是否核实：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.checkStatus)}}</div>
+            </div>
+
+          </div>
+
+          <div class="cheliang_list">
+
+            <div class="cheliang_list_item" style="width: 25%;">
+              <div class="cheliang_list_item_left">是否白名单：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isWhite)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 75%;">
+              <div class="cheliang_list_item_left">白名单原因：</div>
+              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.whiteRemark)}}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">备注：</div>
               <div class="cheliang_list_item_right">{{ form.remark }}</div>
             </div>
           </div>
+
           <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">图片：</div>
@@ -158,6 +183,44 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="max_tan_cheliang">
+          <div class="cheliang_hander">
+            <span>通行信息</span>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">通行标识：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.runTypeDictList, form.passType)}}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">起始门架：</div>
+              <div class="cheliang_list_item_right">{{ form.gantrytStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">起始经过时间：</div>
+              <div class="cheliang_list_item_right">{{ form.gantryTime }}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list">
+
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">终止门架：</div>
+              <div class="cheliang_list_item_right">{{ form.outGantrytStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">终止经过时间：</div>
+              <div class="cheliang_list_item_right">{{ form.outGantryTime }}</div>
+            </div>
+
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">异常通行门架次数：</div>
+              <div class="cheliang_list_item_right">{{ form.escapedNum }}</div>
+            </div>
+          </div>
+
         </div>
       </template>
     </el-form>
@@ -450,4 +513,56 @@ export default {
 </script>
 
 <style lang='scss'>
+.max_tan_cheliang {
+  padding: 10px 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
+  border-radius: 2px;
+  .cheliang_hander {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 14px;
+    color: #000;
+    margin-bottom: 20px;
+    .cheliang_hander_img {
+      width: 21px;
+      height: 16px;
+      margin-right: 8px;
+    }
+  }
+}
+.cheliang_list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 15px;
+  .cheliang_list_item {
+    width: 33%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    .cheliang_list_item_left {
+      width: 140px;
+      text-align: right;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666666;
+    }
+    .cheliang_list_item_right {
+      flex: 1;
+      text-align: left;
+      padding-left: 5px;
+      box-sizing: border-box;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666666;
+    }
+  }
+}
 </style>
