@@ -3,6 +3,11 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
         <ColLayout :span="6">
+          <el-form-item label="所属路段" prop="sectionName">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNoQuery">
             <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -164,6 +169,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
+          { label: '所属路段', name: 'sectionName', show: true, width: 100, overflowTool: true },
           {
             label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
               return this.getTableDic(this.plateColorDictList, row.plateColor);
@@ -247,6 +253,7 @@ export default {
               return this.getTableDic(this.isSfDictList, row.isWhite);
             }
           },
+          { label: '白名单原因', name: 'whiteRemark', show: true, width: 120, overflowTool: true },
           { label: '备注', name: 'remark', show: true, width: 120, overflowTool: true },
         ],
         listQuery: {

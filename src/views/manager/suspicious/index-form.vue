@@ -97,6 +97,32 @@
             </el-form-item>
           </el-col>
 
+          <el-col :span="12">
+            <el-form-item label="所属路段编码" prop="sectionCode">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionCode" placeholder="请输入所属路段编码" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="所属路段" prop="sectionName">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionName" placeholder="请输入所属路段名称" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="是否在白名单" prop="isWhite">
+
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.isWhite" :clearable="true" filterable placeholder="请选择车种">
+                <el-option v-for="(item, index) in isSfDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="24">
+            <el-form-item label="白名单原因">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.whiteRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入白名单原因" />
+            </el-form-item>
+          </el-col>
+
           <el-col :span="24">
             <el-form-item label="图片">
               <CustomUpload ref="uploadRef" v-bind="uploadData" />
@@ -191,9 +217,20 @@
           </div>
           <div class="cheliang_list">
             <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">所属路段：</div>
+              <div class="cheliang_list_item_right">{{ form.sectionName}}</div>
+            </div>
+            <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">通行标识：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.runTypeDictList, form.passType)}}</div>
             </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">异常通行门架次数：</div>
+              <div class="cheliang_list_item_right">{{ form.escapedNum }}</div>
+            </div>
+
+          </div>
+          <div class="cheliang_list">
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">起始门架：</div>
               <div class="cheliang_list_item_right">{{ form.gantrytStation }}</div>
@@ -202,9 +239,6 @@
               <div class="cheliang_list_item_left">起始经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.gantryTime }}</div>
             </div>
-          </div>
-
-          <div class="cheliang_list">
 
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">终止门架：</div>
@@ -213,11 +247,6 @@
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">终止经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.outGantryTime }}</div>
-            </div>
-
-            <div class="cheliang_list_item">
-              <div class="cheliang_list_item_left">异常通行门架次数：</div>
-              <div class="cheliang_list_item_right">{{ form.escapedNum }}</div>
             </div>
           </div>
 
@@ -541,7 +570,7 @@ export default {
   align-items: center;
   margin-bottom: 15px;
   .cheliang_list_item {
-    width: 33%;
+    width: 25%;
     display: flex;
     flex-direction: row;
     align-items: center;
