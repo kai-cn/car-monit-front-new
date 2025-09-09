@@ -46,6 +46,57 @@
             </el-form-item>
           </el-col>
 
+          <el-col :span="12">
+            <el-form-item label="通行标识" prop="passType">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
+                <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="起始门架编码">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryStationId" placeholder="请输入起始门架编码" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="起始门架">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" placeholder="请输入起始门架" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="起始经过时间" prop="gantryTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
+                placeholder="请输入起始经过时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="终止门架编码">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryStationId" placeholder="请输入终止门架编码" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="终止门架">
+              <el-input style=" width:100%;" :disabled="datFromDisabled" v-model="form.outGantrytStation" placeholder="请输入终止门架" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="终止经过时间" prop="outGantryTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
+                placeholder="请输入终止经过时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="异常通行门架次数" prop="escapedNum">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedNum" placeholder="请输入异常通行门架次数" />
+            </el-form-item>
+          </el-col>
+
           <el-col :span="24">
             <el-form-item label="图片">
               <CustomUpload ref="uploadRef" v-bind="uploadData" />
@@ -57,6 +108,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
+
         </el-row>
       </template>
       <template v-else>
