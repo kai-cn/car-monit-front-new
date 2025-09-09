@@ -110,7 +110,7 @@ export default {
     height: 100%;
     width: 100%;
     background-color: rgba(33, 33, 33, 0.7);
-    z-index: 99;
+    z-index: 99999;
     display: flex;
     justify-content: center;
     align-items: center;

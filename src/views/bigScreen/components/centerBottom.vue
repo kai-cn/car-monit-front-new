@@ -6,10 +6,10 @@
     </div>
     <div class="goods-type">
       <div class="list-header">
-        <div style="width: 64px;">车牌号</div>
-        <div style="width: 60px;">车型</div>
-        <div style="width: 60px;">逃费类型</div>
-        <div style="width: 60px;">逃费金额</div>
+        <div style="flex: 0.7;">车牌号</div>
+        <div style="flex: 0.7;">车型</div>
+        <div style="flex: 0.7;">逃费类型</div>
+        <div style="flex: 0.7;">逃费金额</div>
         <div style="flex: 1;">入口站</div>
         <div style="flex: 1;">入口时间</div>
         <div style="flex: 1;">最新经过门架</div>
@@ -21,10 +21,10 @@
       <div class="enterprise-list">
         <div class="enterprise_box">
           <div class="list-item" v-for="(item, index) in enterpriseList" :key="item.id">
-            <div style="width: 64px;">{{ item.carNo }}</div>
-            <div style="width: 60px;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
-            <div style="width: 60px;">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
-            <div style="width: 60px;">￥{{ item.escapedAmount }}</div>
+            <div style="flex: 0.7;">{{ item.carNo }}</div>
+            <div style="flex: 0.7;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
+            <div style="flex: 0.7;">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
+            <div style="flex: 0.7;">￥{{ item.escapedAmount }}</div>
             <div style="flex: 1;">{{ item.inStation}}</div>
             <div style="flex: 1;">{{ item.inTime }}</div>
             <div style="flex: 1;">{{ item.gantrytStation }}</div>

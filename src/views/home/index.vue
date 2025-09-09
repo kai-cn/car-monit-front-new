@@ -1,153 +1,494 @@
 <template>
-  <div class="home-parent-box" v-if="isGq">
-    <div class="home flex-box">
-      <div class="home-card-box-left">
-        <div class="home-top-left-box">
-          <template1 />
-        </div>
-        <div class="home-bottom-left-box">
-          <template3 />
-        </div>
-      </div>
-      <div class="home-card-box-right">
-        <div class="home-top-right-box">
-          <template2 />
-        </div>
-        <div class="home-bottom-right-box">
-          <template4 />
-        </div>
-      </div>
+  <div class="home-parent-box">
+    <div class="home_hander">
+      <searchBox ref="searchBox">
+          <template #time>
+              <div class="search-label">路段</div>
+              <el-select v-model="luduanType" clearable filterable @change="getLuduan" style="width: 158px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                  <el-option
+                  v-for="item in luduanTypeList"
+                  :key="item.sectionCode"
+                  :label="item.sectionName"
+                  :value="item.sectionCode">
+                  </el-option>
+              </el-select>
+          </template>
+          <template #fu>
+              
+              <el-select v-model="mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 90px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                  <el-option
+                  v-for="item in mapTypeList"
+                  :key="item.id"
+                  :label="item.title"
+                  :value="item.id">
+                  </el-option>
+              </el-select>
+              <el-select v-model="mapItemValue" clearable filterable style="width: 240px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                  <el-option
+                  v-for="item in mapTypeItemList"
+                  :key="item.code"
+                  :label="item.name"
+                  :value="item.code">
+                  </el-option>
+              </el-select>
+          </template>
+          <template #select>
+              <div class="search-label">逃费类型</div>
+              <el-select v-model="escapedType"  style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                  <el-option
+                  v-for="item in escapedTypeDictList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue">
+                  </el-option>
+              </el-select>
+          </template>
+      </searchBox>
     </div>
-    <Updatenotify
-      @show="isShowUpDataNotify"
-      ref="updateNotifyRef"
-      :show="UpdatenotifyShow"
-      @close="UpdatenotifyShow = false"
-    />
+    
+      <mapLegend ref="legend" :type="legendType" @change="legendChange">
+      </mapLegend>
+      <div class="city-map"  style="width: 100%; height: 100%;">
+            <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
+      </div>
+      <div class="home_bottom">
+        <centerBottom ></centerBottom>
+      </div>
+      <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
   </div>
 </template>
 
 <script>
-import Updatenotify from "./update-Notify.vue";
-import template1 from "./template1.vue";
-import template2 from "./template2.vue";
-import template3 from "./template3.vue";
-import template4 from "./template4.vue";
+// import Updatenotify from "./update-Notify.vue";
+import mapBox from '../bigScreen/components/mapBox.vue'
+import boxTitle from '../bigScreen/components/boxTitle.vue';
+import mapLegend from '../bigScreen/components/mapLegend.vue';
+import mapTan from '../bigScreen/components/maxTan.vue'
+import searchBox from '../bigScreen/components/searchBox.vue';
+import centerBottom from '../bigScreen/components/centerBottom.vue'
+import { sectionList, carLocation,tollGantryFwqList } from '@/api/bigscreen'
 export default {
   name: "index",
   components: {
-    template1,
-    template2,
-    template3,
-    template4,
-    Updatenotify,
+    boxTitle, mapLegend, searchBox,mapBox,mapTan,centerBottom
   },
   data() {
     return {
-      UpdatenotifyShow: false,
+      markers:[],
+      isWhite:false,
+      olMapMarkers:[ ],
+      lineData:{},
+      centerList:[115.968750, 28.619791],
+      isPoly:false,
+      isFit:false,
+      isLineFit:false,
+      lineNoClick:false,
+      showTitle:false,
+      notGif:false,
+      isMarks:false,
+      has3d:false,
+      isScale:false,
+      hasWay:false,
+      hasDynamic:false,
+      zoom:7.4,
+      mapPadding:[100,100,100,100],
+      visiblePopup: false,
+      luduanType:'',
+      escapedType:'',
+      luduanTypeList:[],
+      isMaxTan:false,
+      
+      mapTypeList:[
+          
+      ],
+      mapValue:'',
+      mapItemValue:'',
+      mapTypeItemList:[],
+      legendType: 1,
+      carLocationList:[],
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      escapedTypeDictList: [],
+      isSfDictList: [],
+      carColorDictList: [],
+      dataSourceDictList: [],
+      cardirectionDictList: [],
+      plateColorDictList: [],
     };
   },
   computed: {
-    isGq() {
-      if (this.$store.state.user.overdue !== undefined) {
-        return !this.$store.state.user.overdue;
-      }
-      return true;
-    },
-    deliveryTimeAbnormal() {
-      if (this.$store.state.user.deliveryTimeAbnormal) {
-        return this.$store.state.user.deliveryTimeAbnormal;
-      }
-      return {};
-    },
+    
+  },
+  created(){
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
+        this.carTypeDictList = response.data.car_type
+        this.carVehicleDictList = response.data.car_vehicle
+        this.escapedTypeDictList = response.data.escaped_type
+        this.isSfDictList = response.data.is_sf
+        this.carColorDictList = response.data.car_color
+        this.carColorDictList = response.data.car_color
+        this.dataSourceDictList = response.data.data_source
+        this.cardirectionDictList = response.data.cardirection
+        this.plateColorDictList = response.data.plate_color
+    });
+    sectionList({}).then(res=>{
+        console.log(res,'sectionList')
+        if(res.code==200){
+            this.luduanTypeList = res.data
+        }
+    })
+    this.getTollGantryFwqList()
+    this.getCarLocation()
   },
   mounted() {
-    let _this = this;
-    this.$nextTick(function () {
-      _this.$refs.updateNotifyRef.init();
-      // this.isShowUpDataNotify()
-      // XXX项目，XXX清单预计到货时间XXX号，到货时间已过半请尽快立项
-    });
-    if (this.deliveryTimeAbnormal.noticeId) {
-      this.openMessage(this.deliveryTimeAbnormal);
-    }
-    this.$store.dispatch("setDelivery", {});
+    
   },
   methods: {
-    /**
-     * 判断是否有更新要提示
-     */
-    isShowUpDataNotify(isShow) {
-      if (isShow) {
-        this.UpdatenotifyShow = true;
-      }
+    legendChange(row){
+        this.getCarLocation()
     },
-    openMessage(data) {
-      // data.noticeId
-      this.$alert(
-        `<div style="color:#3F71E4;">${data.content}</div>`,
-        data.title,
-        {
-          dangerouslyUseHTMLString: true,
-          confirmButtonText: "查看更多",
-          callback: (action) => {
-            if (action == "confirm") {
-              this.$router.push({
-                path: "/cggl/system/noticequery", //招标公告
-                query: { noticeId: data.noticeId },
-              });
+    getisMaxTan(row){
+        this.isMaxTan = row
+    },
+    // 获取路段数据
+    getLuduan(){
+        this.mapValue = ''
+        this.mapTypeList=[
+            {id:1,title:'收费站'},
+            {id:2,title:'门架'},
+            {id:3,title:'服务区'},
+        ]
+    },
+    
+    // 获取图层传来信息
+    getMapItem(row){
+        console.log(row,'获取图层传来信息')
+        this.isMaxTan = true
+    },
+    //获取收费站门架服务区列表
+    getTollGantryFwqList(){
+        this.mapItemValue = ''
+        tollGantryFwqList({type:this.mapValue}).then(res=>{
+            if(res.code==200){
+                console.log(res.data,'getTollGantryFwqList')
+                this.mapTypeItemList = res.data
             }
-          },
+        })
+    },
+    //获取车辆地图
+    getCarLocation(){
+        let obj = {
+            escapedType:this.escapedType,
+            sectionCode:this.luduanType,
+            code:this.mapItemValue,
+            type:this.mapValue,
         }
-      );
-    },
-    toLink(id) {
-      console.log(id);
-    },
-    clickMsg() {
-      console.log("dianji");
+        carLocation(obj).then(res=>{
+            if(res.code==200){
+                this.carLocationList = res.data
+                var olMapMarkers=[]
+                // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
+                this.carLocationList.map(item=>{
+                    let obj = {
+                    latitude:item.lat,
+                    longitude:item.lon,
+                    id:item.id,
+                    iconStyle:{
+                        img:require("@/assets/images/bigScreen/zdcl.png"),
+                        size:[0,1],//图片大小 default: 1
+                        opacity:[0,1]//图片透明度 default: 1
+                    }
+                    }
+                    olMapMarkers.push(obj)
+                })
+                
+                this.olMapMarkers = olMapMarkers
+            }
+        })
     },
   },
 };
 </script>
-
 <style lang="scss" scoped>
-.home-parent-box {
-  width: 100%;
-  height: 100%;
-}
-.home {
-  padding: 10px;
-  height: 100%;
+.select-popper {
+    .el-month-table td.disabled .cell {
+        background-color: #083856;
+        color: #666
+    }
 
-  .home-card-box {
-    &-left {
-      width: calc(100% - 460px - 10px);
-      margin-right: 10px;
-      height: 100%;
-      .home-top-left-box {
-        height: calc(100% - 330px - 14px);
-        background: #fff;
-        margin-bottom: 14px;
-      }
-      .home-bottom-left-box {
-        height: 330px;
-        background: #fff;
-      }
+    .el-month-table td .cell {
+        color: #fff;
     }
-    &-right {
-      width: 460px;
-      height: 100%;
-      .home-top-right-box {
-        height: 360px;
-        background: #fff;
-      }
-      .home-bottom-right-box {
-        height: calc(100% - 360px - 10px);
-        margin-top: 10px;
-        background: #fff;
-      }
+
+    &.el-picker-panel {
+        background-color: #083856;
+        color: #fff;
+        border-color: #1a8ea9;
     }
-  }
+
+    &.el-popper .popper__arrow::after {
+        border-bottom-color: #1a8ea9;
+    }
+
+    &.el-cascader__dropdown {
+        border-color: #1a8ea9;
+    }
+
+    .el-cascader-node:not(.is-disabled):focus,
+    .el-cascader-node:not(.is-disabled):hover {
+        background: #1a8ea9
+    }
+
+    .el-cascader-node__label {
+        color: #fff;
+    }
+
+    .el-date-picker__header {
+        span {
+            color: #fff;
+        }
+
+        button {
+            color: #fff;
+        }
+    }
+
+    .el-date-table th {
+        color: #fff;
+    }
+
+    .el-date-table td.next-month,
+    .el-date-table td.prev-month {
+        color: #999;
+    }
+
+    &.el-select-dropdown {
+        border-color: #1a8ea9;
+    }
+
+    .el-scrollbar__wrap {
+        background-color: #083856;
+        color: #fff;
+        border-color: #1a8ea9;
+    }
+
+    .el-select-dropdown__item {
+        color: #fff;
+
+        &.selected {}
+
+        &.hover {
+            background-color: #235f85;
+        }
+    }
+
+    .el-cascader-node {
+        &:hover {
+            background-color: #235f85;
+        }
+    }
 }
 </style>
+
+<style  lang="scss" scoped>
+#boxMap .el-date-editor.el-input{
+        width: 160px;
+    }
+.home_hander{
+  position: absolute;
+  top: 10px;
+  left: 100px;
+  width: 60%;
+  position: relative;
+}
+.home_bottom{
+  position: absolute;
+  left: 0;
+  bottom:0;
+  width: 100%;
+  height: 230px;
+}
+.home-parent-box {
+    width: 100%;
+    height: 100%;
+    position: relative;
+   // background: url('~@/assets/images/bigScreen/oracle.png') center center/100% no-repeat;
+
+    .mask {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: 9;
+        pointer-events: none;
+        left: 0;
+        top: 0;
+    }
+
+    .city-map {
+        filter: drop-shadow(2px 4px 6px #1C9AB6);
+    }
+}
+
+
+.city-select {
+    cursor: pointer;
+
+    ::v-deep .el-input__inner {
+        background-color: transparent;
+        border: 1px solid transparent;
+        color: #fff;
+        font-weight: 400;
+        font-size: 14px;
+    }
+
+    ::v-deep .el-input.is-focus .el-input__inner {
+        border-color: transparent;
+    }
+
+    /* 修改 el-select 下拉菜单背景为透明 */
+    ::v-deep .el-select-dropdown {
+        background-color: transparent !important;
+        border: 1px solid #dcdfe6;
+        /* 可选：保留边框 */
+    }
+
+    /* 修改下拉菜单选项背景 */
+    ::v-deep .el-select-dropdown__item {
+        background-color: rgba(255, 255, 255, 0.7) !important;
+        /* 半透明白色背景 */
+    }
+
+    /* 鼠标悬停时选项背景 */
+    ::v-deep .el-select-dropdown__item.hover {
+        background-color: rgba(255, 255, 255, 0.9) !important;
+    }
+}
+
+.date-select {
+    cursor: pointer;
+
+    /* 修改 date-picker 输入框背景为透明 */
+    ::v-deep .el-input__prefix {
+        color: #fff
+    }
+
+    /* 修改 date-picker 下拉面板背景为透明 */
+    ::v-deep .el-input__inner {
+        background-color: transparent;
+        border: 1px solid transparent;
+        color: #fff;
+        font-weight: 400;
+        font-size: 14px;
+    }
+
+    /* 修改日期表格背景 */
+    ::v-deep .el-picker-panel__body {
+        background-color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    /* 修改日期单元格背景 */
+    ::v-deep .el-date-table td {
+        background-color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* 修改当前日期样式 */
+    ::v-deep .el-date-table td.current:not(.disabled) span {
+        background-color: rgba(64, 158, 255, 0.7) !important;
+    }
+}
+
+.search-label {
+    padding: 0 10px;
+    width: 80px;
+    font-family: Microsoft YaHei;
+    font-weight: 400;
+    text-align: center;
+    font-size: 14px;
+    color: #FFFFFF;
+    line-height: 28px;
+    border-right: 1px solid #1e476c;
+    margin-right: 10px;
+}
+
+.btn-back {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    z-index: 99;
+    width: 82px;
+    height: 38px;
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: url('~@/assets/images/bigScreen/legend_bg.png') center center / 100% 100% no-repeat;
+
+    img {
+        width: 16px;
+        margin-right: 10px;
+    }
+}
+
+
+
+.select-dialog {
+    position: fixed;
+    width: 452px;
+    height: 322px;
+    background: url('~@/assets/images/bigScreen/popup1.png') center/ 100% 100% no-repeat;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px;
+
+    .select-title {
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 16px;
+        color: #FFFFFF;
+        line-height: 40px;
+        background: linear-gradient(90deg, #21B9D6, transparent);
+        margin-left: -16px;
+        padding-left: 16px;
+        margin-bottom: 10px;
+    }
+
+    .dg-cnt {
+        flex: 1;
+        overflow: auto;
+    }
+
+    .dg-item {
+        // background-color: #083856;
+        border-bottom: 1px solid #1e476c;
+        font-family: Microsoft YaHei;
+        padding: 10px 20px;
+        font-weight: 400;
+        font-size: 16px;
+        color: #FFFFFF;
+        line-height: 24px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #083856;
+        }
+    }
+
+    .close-btn {
+        width: 25px;
+        height: 25px;
+        cursor: pointer;
+        transition: color 0.2s;
+        position: absolute;
+        right: 30px;
+        top: 25px;
+        background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100% no-repeat;
+    }
+
+}
+</style>
+
