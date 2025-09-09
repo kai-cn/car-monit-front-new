@@ -2,59 +2,31 @@
   <div>
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <div class="form_hander">车辆信息</div>
-      <!-- <el-descriptions :column="2" border :label-style="{width:'200px'}">
-        <el-descriptions-item>
-          <template slot="label">
-            车牌号
-          </template>
-          <span>{{ form.carNo }}</span>
-        </el-descriptions-item>
-        <el-descriptions-item>
-          <template slot="label">
-            车型
-          </template>
-          <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
-        </el-descriptions-item>
-        <el-descriptions-item>
-          <template slot="label">
-            车种
-          </template>
-          <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
-        </el-descriptions-item>
-
-        <el-descriptions-item>
-          <template slot="label">
-            逃费金额（元）
-          </template>
-          <span>{{ form.difAmount }}</span>
-        </el-descriptions-item>
-
-      </el-descriptions> -->
-       <el-row :gutter="24">
-         <el-col :span="24">
+      <el-row :gutter="24">
+        <el-col :span="24">
           <div class="cheliang_list_free">
-              <div class="cheliang_list_item">
-                  <div class="cheliang_list_item_left">车牌号：</div>
-                  <div class="cheliang_list_item_right">{{ form.carNo}}</div>
-              </div>
-              <div class="cheliang_list_item">
-                  <div class="cheliang_list_item_left">车型：</div>
-                  <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
-              </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车牌号：</div>
+              <div class="cheliang_list_item_right">{{ form.carNo}}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车型：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
+            </div>
           </div>
           <div class="cheliang_list_free">
-              <div class="cheliang_list_item">
-                  <div class="cheliang_list_item_left">车种：</div>
-                  <div class="cheliang_list_item_right">{{ this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
-              </div>
-              <div class="cheliang_list_item">
-                  <div class="cheliang_list_item_left">逃费金额（元）：</div>
-                  <div class="cheliang_list_item_right">{{ form.difAmount}}</div>
-              </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车种：</div>
+              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">逃费金额（元）：</div>
+              <div class="cheliang_list_item_right">{{ form.difAmount }}</div>
+            </div>
           </div>
-         </el-col>
-       </el-row>
-      
+        </el-col>
+      </el-row>
+
       <el-row :gutter="24">
         <div class="form_hander" style="margin-top: 20px;">异常流水</div>
         <el-col :span="24">
@@ -71,8 +43,8 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="拆分金额" prop="amount"> 
-              <el-input style="width:100%;" :disabled="datFromDisabled"  v-model="form.amount" type="number" placeholder="请输入拆分金额" />
+            <el-form-item label="拆分金额" prop="amount">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" type="number" placeholder="请输入拆分金额" />
             </el-form-item>
           </el-col>
 
@@ -169,7 +141,7 @@ import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 export default {
   mixins: [dialogLoading],
   components: {
-    xTable, editTable,Treeselect
+    xTable, editTable, Treeselect
   },
   created() {
     this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
@@ -186,10 +158,9 @@ export default {
       this.fetchList.tableHeader.map((item) => {
         if (item.name === 'orgId') {
           item.selectTreeselect.DictTreeselect = this.deptOptions;
-          // item.selectTable.Dict = this.carTypeDictList
         }
       })
-      console.log(this.fetchList.tableHeader,'tableHeader')
+      console.log(this.fetchList.tableHeader, 'tableHeader')
 
     });
 
@@ -275,7 +246,6 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '处理单位', name: 'orgId', show: true, selectTreeselect: { show: true, DictTreeselect: [] } },
-          /*  { label: '录入人员', name: 'userIds', show: true, selectTable: { show: true, Dict: [] } }, */
           { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'text' },
           { label: '拆分金额', name: 'amount', show: true, editTable: true, type: 'number' },
           { label: '备注', name: 'remark', show: true, editTable: true, type: 'text' },
@@ -488,36 +458,35 @@ export default {
 </script>
 
 <style lang='scss'>
-#form{
-  .process_hader{
+#form {
+  .process_hader {
     display: flex;
     flex-direction: row;
     height: 40px;
     width: 100%;
     color: #fff;
-    background-color: #01A2A8;
-    .process_hader_item{
+    background-color: #01a2a8;
+    .process_hader_item {
       flex: 1;
       text-align: center;
       line-height: 40px;
       font-family: Microsoft YaHei;
       font-weight: 400;
       font-size: 14px;
-      
     }
-    .process_hader_caozuo{
+    .process_hader_caozuo {
       width: 100px;
       text-align: center;
       line-height: 40px;
     }
   }
-  .process_center{
+  .process_center {
     display: flex;
     flex-direction: row;
     line-height: 40px;
     margin: 10px 0;
     // border: 1px solid #ccc;
-    .process_center_item{
+    .process_center_item {
       flex: 1;
       padding: 5px 20px;
       box-sizing: border-box;
@@ -525,51 +494,50 @@ export default {
       justify-content: center;
       align-items: center;
     }
-    .process_center_caozuo{
+    .process_center_caozuo {
       width: 100px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
   }
-  .form_hander{
+  .form_hander {
     font-family: Microsoft YaHei;
     font-weight: bold;
     font-size: 16px;
     color: #333333;
     margin-bottom: 20px;
   }
-  .cheliang_list_free{
-      width: 100%;
+  .cheliang_list_free {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 15px;
+    .cheliang_list_item {
+      width: 50%;
       display: flex;
       flex-direction: row;
       align-items: center;
-      margin-bottom: 15px;
-      .cheliang_list_item{
-          width: 50%;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          .cheliang_list_item_left{
-              width: 120px;
-              text-align: right;
-              font-family: Microsoft YaHei;
-              font-weight: 400;
-              font-size: 14px;
-              color: #666666;
-          }
-          .cheliang_list_item_right{
-              flex: 1;
-              text-align: left;
-              padding-left: 5px;
-              box-sizing: border-box;
-              font-family: Microsoft YaHei;
-              font-weight: 400;
-              font-size: 14px;
-              color: #666666;
-          }
+      .cheliang_list_item_left {
+        width: 120px;
+        text-align: right;
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 14px;
+        color: #666666;
       }
+      .cheliang_list_item_right {
+        flex: 1;
+        text-align: left;
+        padding-left: 5px;
+        box-sizing: border-box;
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 14px;
+        color: #666666;
+      }
+    }
   }
 }
-
 </style>
