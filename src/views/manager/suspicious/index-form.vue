@@ -248,7 +248,7 @@
     <!--选门架-->
     <gantryDialog :show="gantryShow" @beforClose="gantryShow=false" @getGantryData="getGantryData" />
 
-    <!--选选择收费站-->
+    <!--选择路段-->
     <sectionDialog :show="sectionShow" @beforClose="sectionShow=false" @getSectionData="getSectionData" />
 
   </div>
@@ -562,6 +562,8 @@ export default {
     },
     getSectionData(row) {
       this.sectionShow = false
+      this.form.sectionCode = row.sectionCode
+      this.form.sectionName = row.sectionName
     },
 
   },

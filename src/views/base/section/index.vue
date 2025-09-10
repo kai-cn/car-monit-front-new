@@ -89,6 +89,7 @@ export default {
         tableHeader: [
           { label: '路线编码', name: 'roadCode', show: true, overflowTool: true },
           { label: '路线名称', name: 'roadName', show: true, overflowTool: true },
+          { label: '路段编码', name: 'sectionCode', show: true, overflowTool: true },
           { label: '路段名称', name: 'sectionName', show: true, overflowTool: true },
           { label: '起点桩号', name: 'startPileNo', show: true, overflowTool: true },
           { label: '终点桩号', name: 'endPileNo', show: true, overflowTool: true },

@@ -9,6 +9,15 @@ export function listSection(query) {
   })
 }
 
+// 查询路段信息列表
+export function listSectionAll(query) {
+  return request({
+    url: '/base/section/listAll',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询路段信息详细
 export function getSection(id) {
   return request({
