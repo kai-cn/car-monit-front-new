@@ -7,8 +7,8 @@
     <div class="container" id="boxMap">
         <searchBox ref="searchBox">
             <template #time>
-                <div class="search-label">路段</div>
-                <el-select v-model="luduanType" clearable filterable @change="getLuduan" style="width: 158px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                <div class="search-label" style="width: 50px;">路段</div>
+                <el-select size="mini" v-model="luduanType" clearable filterable @change="getLuduan" style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
                     <el-option
                     v-for="item in luduanTypeList"
                     :key="item.sectionCode"
@@ -19,7 +19,7 @@
             </template>
             <template #fu>
                 
-                <el-select v-model="mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 90px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                <el-select size="mini" v-model="mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 100px;" placeholder="请选择" class="date-select" popper-class="select-popper">
                     <el-option
                     v-for="item in mapTypeList"
                     :key="item.id"
@@ -27,7 +27,7 @@
                     :value="item.id">
                     </el-option>
                 </el-select>
-                <el-select v-model="mapItemValue" clearable filterable style="width: 240px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                <el-select size="mini" v-model="mapItemValue" clearable filterable style="width: 140px;" placeholder="请选择" class="date-select" popper-class="select-popper">
                     <el-option
                     v-for="item in mapTypeItemList"
                     :key="item.code"
@@ -38,7 +38,7 @@
             </template>
             <template #select>
                 <div class="search-label">逃费类型</div>
-                <el-select v-model="escapedType"  style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+                <el-select size="mini" v-model="escapedType" clearable filterable  style="width: 110px;" placeholder="请选择" class="date-select" popper-class="select-popper">
                     <el-option
                     v-for="item in escapedTypeDictList"
                     :key="item.dictValue"
@@ -46,6 +46,10 @@
                     :value="item.dictValue">
                     </el-option>
                 </el-select>
+            </template>
+            <template #sou>
+                <el-input size="mini"  v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" popper-class="select-popper"  style="width: 100px;margin-right: 20px;"  />
+                <el-button size="mini" style="width: 56px;" type="primary" icon="el-icon-search"  @click="getCarLocation">搜索</el-button>
             </template>
         </searchBox>
         <mapLegend ref="legend" :type="legendType" @change="legendChange">
@@ -91,6 +95,7 @@ export default {
             visiblePopup: false,
             luduanType:'',
             escapedType:'',
+            carNoQuery:'',
             luduanTypeList:[],
             isMaxTan:false,
             
@@ -185,6 +190,7 @@ export default {
                 escapedType:this.escapedType,
                 sectionCode:this.luduanType,
                 code:this.mapItemValue,
+                carNoQuery:this.carNoQuery,
                 type:this.mapValue,
             }
             carLocation(obj).then(res=>{
@@ -292,6 +298,9 @@ export default {
             background-color: #235f85;
         }
     }
+}
+.el-button--mini{
+    padding: 7px 8px;
 }
 </style>
 

@@ -118,7 +118,7 @@ export default {
 }
 .enterprise-list{
   width: 100%;
-  height: 150px;
+  height: 190px;
   overflow: hidden;
   
   // background-color: red;

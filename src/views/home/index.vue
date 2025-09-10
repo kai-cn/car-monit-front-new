@@ -1,60 +1,54 @@
 <template>
   <div class="home-parent-box">
     <div class="home_hander">
-      <searchBox ref="searchBox">
-          <template #time>
-              <div class="search-label">路段</div>
-              <el-select v-model="luduanType" clearable filterable @change="getLuduan" style="width: 158px;" placeholder="请选择" class="date-select" popper-class="select-popper">
-                  <el-option
-                  v-for="item in luduanTypeList"
-                  :key="item.sectionCode"
-                  :label="item.sectionName"
-                  :value="item.sectionCode">
-                  </el-option>
-              </el-select>
-          </template>
-          <template #fu>
-              
-              <el-select v-model="mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 90px;" placeholder="请选择" class="date-select" popper-class="select-popper">
-                  <el-option
-                  v-for="item in mapTypeList"
-                  :key="item.id"
-                  :label="item.title"
-                  :value="item.id">
-                  </el-option>
-              </el-select>
-              <el-select v-model="mapItemValue" clearable filterable style="width: 240px;" placeholder="请选择" class="date-select" popper-class="select-popper">
-                  <el-option
-                  v-for="item in mapTypeItemList"
-                  :key="item.code"
-                  :label="item.name"
-                  :value="item.code">
-                  </el-option>
-              </el-select>
-          </template>
-          <template #select>
-              <div class="search-label">逃费类型</div>
-              <el-select v-model="escapedType"  style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
-                  <el-option
-                  v-for="item in escapedTypeDictList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue">
-                  </el-option>
-              </el-select>
-          </template>
-      </searchBox>
+        <div class="search-label">路段</div>
+        <el-select size="mini" v-model="luduanType" clearable filterable @change="getLuduan" style="width: 120px;margin-right: 10px;" placeholder="请选择" class="date-select" >
+            <el-option
+            v-for="item in luduanTypeList"
+            :key="item.sectionCode"
+            :label="item.sectionName"
+            :value="item.sectionCode">
+            </el-option>
+        </el-select>
+        <el-select size="mini" v-model="mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 90px;margin: 0 10px;" placeholder="请选择" class="date-select">
+            <el-option
+            v-for="item in mapTypeList"
+            :key="item.id"
+            :label="item.title"
+            :value="item.id">
+            </el-option>
+        </el-select>
+        <el-select size="mini" v-model="mapItemValue" clearable filterable style="width: 240px;margin: 0 10px;margin-right: 20px;" placeholder="请选择" class="date-select">
+            <el-option
+            v-for="item in mapTypeItemList"
+            :key="item.code"
+            :label="item.name"
+            :value="item.code">
+            </el-option>
+        </el-select>
+        <div class="search-label">逃费类型</div>
+        <el-select size="mini" v-model="escapedType" clearable filterable style="width: 120px;margin-right: 20px;" placeholder="请选择" class="date-select">
+            <el-option
+            v-for="item in escapedTypeDictList"
+            :key="item.dictValue"
+            :label="item.dictLabel"
+            :value="item.dictValue">
+            </el-option>
+        </el-select>
+        <el-input size="mini"  v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px;margin-right: 20px;"  />
+        <el-button size="mini" type="primary" icon="el-icon-search"  @click="getCarLocation">搜索</el-button>
     </div>
-    
-      <mapLegend ref="legend" :type="legendType" @change="legendChange">
-      </mapLegend>
-      <div class="city-map"  style="width: 100%; height: 100%;">
-            <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
-      </div>
-      <div class="home_bottom">
-        <centerBottom ></centerBottom>
-      </div>
-      <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
+    <div class="map_legend">
+        <img class="map_legend_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset="">
+        <span>重点车辆</span>
+    </div>
+    <div class="city-map"  style="width: 100%; height: 100%;">
+        <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
+    </div>
+    <div class="home_bottom">
+         <homeBottom ></homeBottom>
+    </div>
+    <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
   </div>
 </template>
 
@@ -65,17 +59,17 @@ import boxTitle from '../bigScreen/components/boxTitle.vue';
 import mapLegend from '../bigScreen/components/mapLegend.vue';
 import mapTan from '../bigScreen/components/maxTan.vue'
 import searchBox from '../bigScreen/components/searchBox.vue';
-import centerBottom from '../bigScreen/components/centerBottom.vue'
+import homeBottom from './homeBottom.vue'
 import { sectionList, carLocation,tollGantryFwqList } from '@/api/bigscreen'
 export default {
   name: "index",
   components: {
-    boxTitle, mapLegend, searchBox,mapBox,mapTan,centerBottom
+    boxTitle, mapLegend, searchBox,mapBox,mapTan,homeBottom
   },
   data() {
     return {
       markers:[],
-      isWhite:false,
+      isWhite:true,
       olMapMarkers:[ ],
       lineData:{},
       centerList:[115.968750, 28.619791],
@@ -95,6 +89,7 @@ export default {
       visiblePopup: false,
       luduanType:'',
       escapedType:'',
+      carNoQuery:'',
       luduanTypeList:[],
       isMaxTan:false,
       
@@ -180,6 +175,7 @@ export default {
         let obj = {
             escapedType:this.escapedType,
             sectionCode:this.luduanType,
+            carNoQuery:this.carNoQuery,
             code:this.mapItemValue,
             type:this.mapValue,
         }
@@ -293,13 +289,40 @@ export default {
 <style  lang="scss" scoped>
 #boxMap .el-date-editor.el-input{
         width: 160px;
+}
+.map_legend{
+    position: absolute;
+    right: 20px;
+    top: 60px;
+    z-index: 7777;
+    width: 120px;
+    height: 60px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #000;
+    .map_legend_img{
+        width: 20px;
+        height: 26px;
+        margin-right: 10px;
     }
+}
 .home_hander{
   position: absolute;
-  top: 10px;
-  left: 100px;
-  width: 60%;
+  top: 0px;
+  left: 0px;
+  height: 50px;
+  width: 100%;
   position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #FFFFFF;
+  z-index: 333;
 }
 .home_bottom{
   position: absolute;
@@ -310,23 +333,9 @@ export default {
 }
 .home-parent-box {
     width: 100%;
-    height: 100%;
+    height: 90%;
     position: relative;
    // background: url('~@/assets/images/bigScreen/oracle.png') center center/100% no-repeat;
-
-    .mask {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        z-index: 9;
-        pointer-events: none;
-        left: 0;
-        top: 0;
-    }
-
-    .city-map {
-        filter: drop-shadow(2px 4px 6px #1C9AB6);
-    }
 }
 
 
@@ -369,14 +378,14 @@ export default {
 
     /* 修改 date-picker 输入框背景为透明 */
     ::v-deep .el-input__prefix {
-        color: #fff
+        color: #333;
     }
 
     /* 修改 date-picker 下拉面板背景为透明 */
     ::v-deep .el-input__inner {
         background-color: transparent;
-        border: 1px solid transparent;
-        color: #fff;
+        border: 1px solid #999;
+        color: #000;
         font-weight: 400;
         font-size: 14px;
     }
@@ -404,9 +413,9 @@ export default {
     font-weight: 400;
     text-align: center;
     font-size: 14px;
-    color: #FFFFFF;
+    color: #000;
     line-height: 28px;
-    border-right: 1px solid #1e476c;
+    // border-right: 1px solid #1e476c;
     margin-right: 10px;
 }
 
