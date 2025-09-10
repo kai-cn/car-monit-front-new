@@ -24,9 +24,9 @@
   </el-dialog>
 </template>
 <script>
-import { listSuspiciousAll } from "@/api/manager/suspicious";
+
 import xTable from "@/components/table/xTable";
-import {listGantry} from "../../api/base/gantry";
+import { listGantryAll } from "@/api/base/gantry";
 export default {
   props: {
     show: {
@@ -43,7 +43,7 @@ export default {
       queryParams: {
         orderByCol: "", // 要排序的字段
         orderByRule: "", // @params{desc}:降序 or @params{asc}:升序
-        carNo: "",
+        gantryName: "",
       },
       dataListLoading: false,
       fetchList: {
@@ -53,8 +53,8 @@ export default {
         typeIndex: true,
         rightTool: false,
         tableHeader: [
-          { label: '门架编号（分离）',name: 'gantryCode',show: true,  width: 180,overflowTool: true},
-          { label: '门架名称',name: 'gantryName',show: true,  width: 200, overflowTool: true},
+          { label: '门架编号', name: 'gantryCode', show: true, overflowTool: true },
+          { label: '门架名称', name: 'gantryName', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -96,7 +96,7 @@ export default {
       let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
-      listGantry(query).then(response => {
+      listGantryAll(query).then(response => {
         this.fetchList.list = response.rows
         this.fetchList.total = response.total
         this.dataListLoading = false;

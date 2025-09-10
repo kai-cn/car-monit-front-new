@@ -9,6 +9,16 @@ export function listGantry(query) {
   })
 }
 
+
+// 查询门架信息列表
+export function listGantryAll(query) {
+  return request({
+    url: '/base/gantry/listAll',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询门架信息详细
 export function getGantry(id) {
   return request({

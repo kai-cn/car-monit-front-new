@@ -21,10 +21,10 @@
         </ColLayout>
         <ColLayout :span="12">
           <el-form-item label="经过时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期"  placement="bottom-start">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
             -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期"  placement="bottom-start">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
@@ -139,6 +139,8 @@ export default {
   },
   data() {
     return {
+      fileFormTitle: '',
+      fileFormVisible: false,
       carTypeDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */

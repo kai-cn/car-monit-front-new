@@ -1,13 +1,11 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form"
-             @submit.native.prevent>
+    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-         <ColLayout isDefaultSearchLayout>
-        <el-form-item label="收费站名称" prop="tollNameMerge">
-            <el-input  class="searchWidthFixed" v-model="queryParams.tollNameMerge" placeholder="请输入收费站名称" clearable
-                      size="small" @keyup.enter.native="getList"/>
-        </el-form-item>
+        <ColLayout isDefaultSearchLayout>
+          <el-form-item label="收费站名称" prop="tollNameMerge">
+            <el-input class="searchWidthFixed" v-model="queryParams.tollNameMerge" placeholder="请输入收费站名称" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
@@ -18,12 +16,10 @@
       </RowLayout>
     </el-form>
 
-
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange"
-            @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange"/>
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改收费站基础信息对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
-      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess"/>
+      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
@@ -34,9 +30,9 @@
 
 <script>
 
-import {listToll, delToll, exportToll} from "@/api/base/toll";
+import { listToll, delToll, exportToll } from "@/api/base/toll";
 import dialogForm from './index-form'
-import {resetForm} from "@/utils/srx.js";
+import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
@@ -48,7 +44,7 @@ export default {
   },
   data() {
     return {
-      isAccessList:[],
+      isAccessList: [],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -92,16 +88,18 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          {label: '收费站名称', name: 'tollNameMerge', show: true, overflowTool: true},
-          {label: '所属机构名称', name: 'orgName', show: true, overflowTool: true},
-          {label: '桩号', name: 'pileNo', show: true, overflowTool: true},
-          {label: '经度', name: 'longitude', show: true, overflowTool: true},
-          {label: '纬度', name: 'latitude', show: true, overflowTool: true},
-          {label: '开通日期', name: 'openDate', show: true, overflowTool: true},
-          {label: '流水是否接入', name: 'isAccess', show: true, overflowTool: true,
+          { label: '收费站名称', name: 'tollNameMerge', show: true, overflowTool: true },
+          { label: '所属机构名称', name: 'orgName', show: true, overflowTool: true },
+          { label: '桩号', name: 'pileNo', show: true, overflowTool: true },
+          { label: '经度', name: 'longitude', show: true, overflowTool: true },
+          { label: '纬度', name: 'latitude', show: true, overflowTool: true },
+          { label: '开通日期', name: 'openDate', show: true, overflowTool: true },
+          {
+            label: '流水是否接入', name: 'isAccess', show: true, overflowTool: true,
             formatter: (row, col) => {
               return this.getTableDic(this.isAccessList, row.isAccess);
-            }},
+            }
+          },
         ],
         listQuery: {
           page: 1,
@@ -168,7 +166,7 @@ export default {
     /** 查询收费站基础信息列表 */
     getList() {
       this.loading = true;
-      let query = {...this.queryParams}
+      let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
       listToll(query).then(response => {
@@ -202,7 +200,7 @@ export default {
       this.datFromDisabled = false
       this.title = "添加收费站基础信息";
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({"flag": 'add', "id": ''})
+        this.$refs.dialogForm.init({ "flag": 'add', "id": '' })
       })
     },
     /** 修改按钮操作 */
@@ -212,7 +210,7 @@ export default {
       this.title = "修改收费站基础信息"
       const id = row.id
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({"flag": 'edit', "id": id})
+        this.$refs.dialogForm.init({ "flag": 'edit', "id": id })
       })
     },
     /** 查看按钮操作 */
@@ -222,7 +220,7 @@ export default {
       this.title = "查看收费站基础信息"
       const id = row.id
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({"flag": 'view', "id": id})
+        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
       })
     },
     /** 删除按钮操作 */
