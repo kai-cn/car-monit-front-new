@@ -1,13 +1,11 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form"
-             @submit.native.prevent>
+    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
         <ColLayout isDefaultSearchLayout>
-        <el-form-item label="收费所名称" prop="sfsmc">
-            <el-input  class="searchWidthFixed" v-model="queryParams.sfsmc" placeholder="请输入收费所名称" clearable
-                      size="small" @keyup.enter.native="getList"/>
-        </el-form-item>
+          <el-form-item label="收费所名称" prop="sfsmc">
+            <el-input class="searchWidthFixed" v-model="queryParams.sfsmc" placeholder="请输入收费所名称" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
@@ -18,12 +16,10 @@
       </RowLayout>
     </el-form>
 
-
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange"
-            @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange"/>
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改收费所基础信息对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
-      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess"/>
+      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
@@ -34,9 +30,9 @@
 
 <script>
 
-import {listSfsjcxx, delSfsjcxx, exportSfsjcxx} from "@/api/base/sfsjcxx";
+import { listSfsjcxx, delSfsjcxx, exportSfsjcxx } from "@/api/base/sfsjcxx";
 import dialogForm from './index-form'
-import {resetForm} from "@/utils/srx.js";
+import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
@@ -84,13 +80,13 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          {label: '收费所名称', name: 'sfsmc', show: true, overflowTool: true},
-          {label: '所属路线编号', name: 'sslxbh', show: true, overflowTool: true},
-          {label: '所属路线名称', name: 'sslxmc', show: true, overflowTool: true},
-          {label: '所属路段名称', name: 'ssldmc', show: true, overflowTool: true},
-          {label: '所处桩号', name: 'sczhK', show: true, overflowTool: true},
-          {label: '经度', name: 'jd', show: true, overflowTool: true},
-          {label: '纬度', name: 'wd', show: true, overflowTool: true},
+          { label: '收费所名称', name: 'sfsmc', show: true, overflowTool: true },
+          { label: '所属路线编号', name: 'sslxbh', show: true, overflowTool: true },
+          { label: '所属路线名称', name: 'sslxmc', show: true, overflowTool: true },
+          { label: '所属路段名称', name: 'ssldmc', show: true, overflowTool: true },
+          { label: '所处桩号', name: 'sczhK', show: true, overflowTool: true },
+          { label: '经度', name: 'jd', show: true, overflowTool: true },
+          { label: '纬度', name: 'wd', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -154,7 +150,7 @@ export default {
     /** 查询收费所基础信息列表 */
     getList() {
       this.loading = true;
-      let query = {...this.queryParams}
+      let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
       listSfsjcxx(query).then(response => {
@@ -188,7 +184,7 @@ export default {
       this.datFromDisabled = false
       this.title = "添加收费所基础信息";
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({"flag": 'add', "id": ''})
+        this.$refs.dialogForm.init({ "flag": 'add', "id": '' })
       })
     },
     /** 修改按钮操作 */
@@ -198,7 +194,7 @@ export default {
       this.title = "修改收费所基础信息"
       const id = row.id
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({"flag": 'edit', "id": id})
+        this.$refs.dialogForm.init({ "flag": 'edit', "id": id })
       })
     },
     /** 查看按钮操作 */
@@ -208,7 +204,7 @@ export default {
       this.title = "查看收费所基础信息"
       const id = row.agentPk
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({"flag": 'view', "id": id})
+        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
       })
     },
     /** 删除按钮操作 */

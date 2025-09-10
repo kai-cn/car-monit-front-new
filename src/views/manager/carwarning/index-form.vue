@@ -38,7 +38,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="入口时间" prop="inTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="入口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -50,7 +50,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="经过时间" prop="gantryTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="经过时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="经过时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -62,7 +62,8 @@
 
           <el-col :span="12">
             <el-form-item label="预计下一个通行时间">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassTime" type="date" value-format="yyyy-MM-dd" placement="bottom-start" placeholder="预计下一个通行时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
+                placeholder="预计下一个通行时间">
               </el-date-picker>
             </el-form-item>
           </el-col>

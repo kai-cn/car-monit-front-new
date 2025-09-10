@@ -24,9 +24,9 @@
   </el-dialog>
 </template>
 <script>
-import { listTollAll } from "@/api/base/toll";
+
 import xTable from "@/components/table/xTable";
-import {listSection} from "../../api/base/section";
+import { listSectionAll } from "@/api/base/section";
 export default {
   props: {
     show: {
@@ -39,7 +39,7 @@ export default {
       queryParams: {
         orderByCol: "", // 要排序的字段
         orderByRule: "", // @params{desc}:降序 or @params{asc}:升序
-        tollName: "",
+        sectionName: "",
       },
       dataListLoading: false,
       fetchList: {
@@ -49,8 +49,11 @@ export default {
         typeIndex: true,
         rightTool: false,
         tableHeader: [
-          { label: '路段编号',name: 'sectionCode',show: true, overflowTool: true},
-          { label: '路段名称',name: 'sectionName',show: true, overflowTool: true},
+          { label: '路线编码', name: 'roadCode', show: true, overflowTool: true },
+          { label: '路线名称', name: 'roadName', show: true, overflowTool: true },
+          { label: '路段编码', name: 'sectionCode', show: true, overflowTool: true },
+          { label: '路段名称', name: 'sectionName', show: true, overflowTool: true },
+          { label: '机构名称', name: 'orgName', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -87,7 +90,7 @@ export default {
       let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
-      listSection(query).then(response => {
+      listSectionAll(query).then(response => {
         this.fetchList.list = response.rows
         this.fetchList.total = response.total
         this.dataListLoading = false;
