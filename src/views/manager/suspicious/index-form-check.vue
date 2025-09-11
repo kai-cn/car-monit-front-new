@@ -313,28 +313,28 @@ export default {
               return false
             }
             for (let i = 0; i < arr.length; i++) {
-              if (!arr[i].escapedType) {
+              if (arr[i].escapedType === '') {
                 this.$notify.closeAll();
                 this.$notify.warning('第' + (i + 1) + '行，逃费类型不能为空！');
                 this.closeDialogLoading();
                 return false
               }
 
-              if (!arr[i].chargeAmount) {
+              if (arr[i].chargeAmount === null || arr[i].chargeAmount === '') {
                 this.$notify.closeAll();
                 this.$notify.warning('第' + (i + 1) + '行，收费金额不能为空！');
                 this.closeDialogLoading();
                 return false
               }
 
-              if (!arr[i].totalAmount) {
+              if (arr[i].totalAmount === null || arr[i].totalAmount === '') {
                 this.$notify.closeAll();
                 this.$notify.warning('第' + (i + 1) + '行，应缴金额不能为空！');
                 this.closeDialogLoading();
                 return false
               }
 
-              if (!arr[i].difAmount) {
+              if (arr[i].difAmount === null || arr[i].difAmount === '') {
                 this.$notify.closeAll();
                 this.$notify.warning('第' + (i + 1) + '行，差额不能为空！');
                 this.closeDialogLoading();
@@ -363,7 +363,7 @@ export default {
       checkSuspicious(this.form).then(response => {
         this.msgSuccess("核实成功");
         this.$emit('zjResSuccess')
-      }).catch(err => {
+      }).finally(err => {
         this.closeDialogLoading()
       });
     },
