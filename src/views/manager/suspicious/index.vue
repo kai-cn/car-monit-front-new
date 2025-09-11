@@ -73,6 +73,15 @@
       </span>
     </el-dialog>
 
+    <!-- 确认核实 -->
+    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="90%" append-to-body :close-on-click-modal="false">
+      <dialogformZj v-if="zjOpen" ref="dialogformZjRef" @resSuccess="zjResSuccess" />
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="zjSubmitForm" v-if="!zjDatFromDisabled">确 定</el-button>
+        <el-button @click="zjOpen = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -80,6 +89,7 @@
 
 import { listSuspicious, delSuspicious, exportSuspicious } from "@/api/manager/suspicious";
 import dialogForm from './index-form'
+import dialogformZj from './index-form-check'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
@@ -90,10 +100,15 @@ import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj
   },
   data() {
     return {
+      // 弹出层标题
+      zjTitle: "",
+      // 是否显示弹出层
+      zjOpen: false,
+      zjDatFromDisabled: false,
       fileBtnloading: false,
       fileFormTitle: '',
       fileFormVisible: false,
@@ -264,8 +279,21 @@ export default {
         operates: {
           show: true,
           fixed: "right",
-          width: '220px',
+          width: '265px',
           list: [
+            {
+              label: '核实',
+              type: 'text',
+              icon: 'el-icon-edit',
+              size: 'mini',
+              filter: (row) => {
+                return true
+              },
+              hasPermi: ['manager:suspicious:check'],
+              method: (index, row) => {
+                this.handleCheck(row)
+              }
+            },
             {
               label: '查看',
               type: 'text',
@@ -304,7 +332,8 @@ export default {
               method: (index, row) => {
                 this.handleDelete(row)
               }
-            }
+            },
+
           ]
         },
         title: {
@@ -474,6 +503,24 @@ export default {
         })
       }
     },
+    /** 修改按钮操作 */
+    handleCheck(row) {
+      this.zjOpen = true;
+      this.zjDatFromDisabled = false;
+      this.zjTitle = "核实";
+      const id = row.id
+      this.$nextTick(() => {
+        this.$refs.dialogformZjRef.init({ "flag": 'check', "id": id })
+      })
+    },
+    // 表单提交
+    zjSubmitForm() {
+      this.$refs.dialogformZjRef.submitFormValidate()
+    },
+    zjResSuccess() {
+      this.zjOpen = false;
+      this.getList();
+    }
   }
 };
 </script>
