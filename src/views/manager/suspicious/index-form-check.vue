@@ -89,42 +89,31 @@
 
       </template>
 
-      <template v-if="!datFromDisabled">
-        <div class="form_hander" style="margin-top: 20px;">录入信息</div>
-        <el-row :gutter="20">
-          <el-col :span="12">
-            <el-form-item label="录入单位" prop="orgId">
-              <Treeselect v-model="form.orgId" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="拆分金额" prop="amount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" type="number" placeholder="请输入拆分金额" />
-            </el-form-item>
-          </el-col>
+      <template>
 
+        <el-row :gutter="24">
+          <div class="form_hander" style="margin-top: 20px;">核实信息</div>
           <el-col :span="24">
-            <el-form-item label="备注">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+            <el-form-item label="核实结果" prop="isExcept">
+              <el-radio-group v-model="form.isExcept" class="check-radio-group">
+                <el-radio v-for="(item, index) in checkResultArr" :key="index" :label="item.value">{{ item.label }}
+                </el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+          <el-col :span="24" v-if="form.isExcept === '1'">
+            <el-form-item label="备注" prop="exceptRemark">
+              <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="24" v-if="form.isExcept === '1'">
+            <el-form-item label="证明材料">
+              <CustomUpload ref="uploadRef" v-bind="uploadData" />
             </el-form-item>
           </el-col>
 
         </el-row>
-        <el-row :gutter="24">
-          <div class="form_hander" style="margin-top: 20px;">处理信息</div>
-          <el-col :span="12">
-            <el-form-item label="司机名称" prop="linkName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkName" placeholder="请输入司机名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="联系方式" prop="linkPhone">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkPhone" placeholder="请输入联系方式" />
-            </el-form-item>
-          </el-col>
-
-        </el-row>
-        <el-row :gutter="24">
+        <el-row :gutter="24" v-if="form.isExcept === '1'">
           <el-col :span="24">
             <editTable v-bind="fetchList" />
           </el-col>
@@ -160,12 +149,23 @@ export default {
       this.cardirectionDictList = response.data.cardirection
       this.plateColorDictList = response.data.plate_color
       this.runTypeDictList = response.data.run_type
+
+      this.fetchList.tableHeader.map((item) => {
+        if (item.name === 'escapedType') {
+          item.selectTable.Dict = this.escapedTypeDictList
+        }
+      })
+
     });
   },
   mounted() {
   },
   data() {
     return {
+      checkResultArr: [
+        { label: "确认逃费", value: "1" },
+        { label: "无逃费", value: "0" },
+      ],
       selectGantryType: '',
       gantryShow: false,
       sectionShow: false,
@@ -230,6 +230,7 @@ export default {
         backCol2: null,
         remark: null,
         status: null,
+        checkList: [],
       },
       // 处理信息
       fetchList: {
@@ -237,10 +238,10 @@ export default {
         isMultiple: false,
         typeIndex: true,
         tableHeader: [
-          { label: '处理单位', name: 'orgId', show: true, selectTreeselect: { show: true, DictTreeselect: [] } },
-          { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'text' },
-          { label: '拆分金额', name: 'amount', show: true, editTable: true, type: 'number' },
-          { label: '备注', name: 'remark', show: true, editTable: true, type: 'text' },
+          { label: '逃费类型', name: 'escapedType', show: true, selectTable: { show: true, Dict: [] } },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true, editTable: true, type: 'number' },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true, editTable: true, type: 'number' },
+          { label: '差额（元）', name: 'difAmount', show: true, editTable: true, type: 'number' },
         ],
         total: 0,
         operates: {
@@ -267,11 +268,12 @@ export default {
       },
       // 表单校验
       rules: {
-
         isExcept: [
-          { required: true, message: '是否为可疑车辆不能为空', trigger: "blur" }
+          { required: true, message: '核实结果不能为空', trigger: "blur" }
         ],
-
+        exceptRemark: [
+          { required: true, message: '备注不能为空', trigger: "blur" }
+        ],
       },
     }
   },
@@ -301,17 +303,66 @@ export default {
           if (!this.openDialogLoading('form')) {
             return false
           }
-          this.submitForm();
+          if (this.form.isExcept === '1') {
+
+            let arr = this.fetchList.list;
+            if (arr.length == 0) {
+              this.$notify.closeAll();
+              this.$notify.warning('逃费列表不能为空！');
+              this.closeDialogLoading();
+              return false
+            }
+            for (let i = 0; i < arr.length; i++) {
+              if (!arr[i].escapedType) {
+                this.$notify.closeAll();
+                this.$notify.warning('第' + (i + 1) + '行，逃费类型不能为空！');
+                this.closeDialogLoading();
+                return false
+              }
+
+              if (!arr[i].chargeAmount) {
+                this.$notify.closeAll();
+                this.$notify.warning('第' + (i + 1) + '行，收费金额不能为空！');
+                this.closeDialogLoading();
+                return false
+              }
+
+              if (!arr[i].totalAmount) {
+                this.$notify.closeAll();
+                this.$notify.warning('第' + (i + 1) + '行，应缴金额不能为空！');
+                this.closeDialogLoading();
+                return false
+              }
+
+              if (!arr[i].difAmount) {
+                this.$notify.closeAll();
+                this.$notify.warning('第' + (i + 1) + '行，差额不能为空！');
+                this.closeDialogLoading();
+                return false
+              }
+            }
+
+            this.$refs.uploadRef.submitUpload().then((ids) => {
+              this.form.exceptFileIds = ids || "";
+              this.submitForm();
+            }).catch((err) => {
+              this.closeDialogLoading();
+            });
+          } else {
+            this.form.exceptRemark = '';
+            this.form.exceptFileIds = '';
+            this.submitForm();
+          }
         }
       });
     },
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
-      let paras = { ...this.form };
-      paras.escapedType = '';
-      checkSuspicious(paras).then(response => {
+      this.form.checkList = this.fetchList.list
+      this.form.escapedType = '';
+      checkSuspicious(this.form).then(response => {
         this.msgSuccess("核实成功");
-        this.$emit('resSuccess')
+        this.$emit('zjResSuccess')
       }).catch(err => {
         this.closeDialogLoading()
       });
@@ -323,32 +374,21 @@ export default {
         // 回显附件
         this.uploadData.ids = this.form.exceptFileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
-
+        this.fetchList.list = this.form.checkList;
       })
     },
-    // 选择门架
-    selectGantry(stype) {
-      this.selectGantryType = stype;
-      this.gantryShow = true
+
+    add() {
+      this.fetchList.list.push({
+        escapedType: '',
+        chargeAmount: '',
+        totalAmount: '',
+        difAmount: '',
+      })
     },
-    getGantryData(row) {
-      if (this.selectGantryType === 'qsmj') {
-        this.form.gantryStationId = row.gantryCode
-        this.form.gantrytStation = row.gantryName
-      } else if (this.selectGantryType === 'zzmj') {
-        this.form.outGantryStationId = row.gantryCode
-        this.form.outGantrytStation = row.gantryName
-      }
-      this.gantryShow = false
-    },
-    // 选择路段
-    selectSection(row) {
-      this.sectionShow = true
-    },
-    getSectionData(row) {
-      this.sectionShow = false
-      this.form.sectionCode = row.sectionCode
-      this.form.sectionName = row.sectionName
+    // 子表删除当前行
+    childDelete(i, row) {
+      this.fetchList.list.splice(i, 1);
     },
 
   },

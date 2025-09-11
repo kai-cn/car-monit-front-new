@@ -43,7 +43,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="拆分金额" prop="amount">
+            <el-form-item label="拆分金额（元）" prop="amount">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" type="number" placeholder="请输入拆分金额" />
             </el-form-item>
           </el-col>
@@ -87,7 +87,7 @@
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
-              拆分金额
+              拆分金额（元）
             </template>
             <span>{{ form.amount }}</span>
           </el-descriptions-item>
@@ -247,7 +247,7 @@ export default {
         tableHeader: [
           { label: '处理单位', name: 'orgId', show: true, selectTreeselect: { show: true, DictTreeselect: [] } },
           { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'text' },
-          { label: '拆分金额', name: 'amount', show: true, editTable: true, type: 'number' },
+          { label: '拆分金额（元）', name: 'amount', show: true, editTable: true, type: 'number' },
           { label: '备注', name: 'remark', show: true, editTable: true, type: 'text' },
         ],
         total: 0,
@@ -281,7 +281,7 @@ export default {
         tableHeader: [
           { label: '处理单位', name: 'orgName', show: true, overflowTool: true },
           { label: '处理人员', name: 'userNames', show: true, overflowTool: true },
-          { label: '拆分金额', name: 'amount', show: true, overflowTool: true },
+          { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true },
           { label: '备注', name: 'remark', show: true, overflowTool: true },
         ],
       },

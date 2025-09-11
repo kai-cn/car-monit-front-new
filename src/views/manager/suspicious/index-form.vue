@@ -535,8 +535,6 @@ export default {
     getData(id) {
       getSuspicious(id).then(response => {
         this.form = response.data;
-        // 回显附件
-        // this.uploadData.ids = this.form.exceptFileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
       })
     },
