@@ -114,11 +114,11 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="24">
+          <!--    <el-col :span="24">
             <el-form-item label="图片">
               <CustomUpload ref="uploadRef" v-bind="uploadData" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
           <el-col :span="24">
             <el-form-item label="备注">
@@ -192,14 +192,15 @@
             </div>
           </div>
 
-          <div class="cheliang_list">
+          <!--   <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">图片：</div>
               <div class="cheliang_list_item_right">
                 <CustomUpload ref="uploadRef" v-bind="uploadData" />
               </div>
             </div>
-          </div>
+          </div> -->
+
         </div>
 
         <div class="max_tan_cheliang">
@@ -328,15 +329,18 @@ export default {
         outGantrytStation: null,
         outGantryTime: null,
         outFileIds: null,
-        escapedType: [],
+        escapedType: null,
         escapedTypeName: null,
         escapedNum: null,
         isExcept: null,
+        exceptRemark: null,
+        exceptFileIds: null,
         checkStatus: null,
         orgId: null,
         orgName: null,
         isWhite: null,
         whiteRemark: null,
+        whiteFileIds: null,
         roadCode: null,
         roadName: null,
         sectionCode: null,
@@ -499,12 +503,7 @@ export default {
           if (!this.openDialogLoading('form')) {
             return false
           }
-          this.$refs.uploadRef.submitUpload().then((ids) => {
-            this.form.fileIds = ids || "";
-            this.submitForm();
-          }).catch((err) => {
-            this.closeDialogLoading();
-          });
+          this.submitForm();
         }
       });
     },
@@ -537,7 +536,7 @@ export default {
       getSuspicious(id).then(response => {
         this.form = response.data;
         // 回显附件
-        this.uploadData.ids = this.form.fileIds || '';
+        // this.uploadData.ids = this.form.exceptFileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
       })
     },
