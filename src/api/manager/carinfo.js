@@ -9,6 +9,15 @@ export function listCarinfo(query) {
   })
 }
 
+// 查询车辆信息列表
+export function listCarinfoAll(query) {
+  return request({
+    url: '/manager/carinfo/listAll',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询车辆信息详细
 export function getCarinfo(id) {
   return request({
