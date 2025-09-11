@@ -380,21 +380,21 @@ export default {
             return false
           }
           for (let i = 0; i < arr.length; i++) {
-            if (!arr[i].orgId) {
+            if (arr[i].orgId === '') {
               this.$notify.closeAll();
               this.$notify.warning('第' + (i + 1) + '行，处理单位不能为空！');
               this.closeDialogLoading();
               return false
             }
 
-            if (!arr[i].userNames) {
+            if (arr[i].userNames === '') {
               this.$notify.closeAll();
               this.$notify.warning('第' + (i + 1) + '行，处理人员不能为空！');
               this.closeDialogLoading();
               return false
             }
 
-            if (!arr[i].amount) {
+            if (arr[i].amount === null || arr[i].amount === '') {
               this.$notify.closeAll();
               this.$notify.warning('第' + (i + 1) + '行，拆分金额不能为空！');
               this.closeDialogLoading();
@@ -412,15 +412,15 @@ export default {
       if (this.form.id) {
         updateConfimfree(this.form).then(response => {
           this.msgSuccess("修改成功");
-          this.$emit('resSuccess')
-        }).catch(err => {
+          this.$emit('zjResSuccess')
+        }).finally(err => {
           this.closeDialogLoading()
         });
       } else {
         addConfimfree(this.form).then(response => {
           this.msgSuccess("新增成功");
-          this.$emit('resSuccess')
-        }).catch(err => {
+          this.$emit('zjResSuccess')
+        }).finally(err => {
           this.closeDialogLoading()
         });
       }
