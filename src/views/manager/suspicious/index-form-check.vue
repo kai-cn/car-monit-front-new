@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
+    <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="formBox" @submit.native.prevent>
 
       <template>
         <div class="max_tan_cheliang">
@@ -86,6 +86,50 @@
           </div>
 
         </div>
+
+      </template>
+
+      <template v-if="!datFromDisabled">
+        <div class="form_hander" style="margin-top: 20px;">录入信息</div>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="录入单位" prop="orgId">
+              <Treeselect v-model="form.orgId" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="拆分金额" prop="amount">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" type="number" placeholder="请输入拆分金额" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="24">
+            <el-form-item label="备注">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+        <el-row :gutter="24">
+          <div class="form_hander" style="margin-top: 20px;">处理信息</div>
+          <el-col :span="12">
+            <el-form-item label="司机名称" prop="linkName">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkName" placeholder="请输入司机名称" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="联系方式" prop="linkPhone">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.linkPhone" placeholder="请输入联系方式" />
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+        <el-row :gutter="24">
+          <el-col :span="24">
+            <editTable v-bind="fetchList" />
+          </el-col>
+        </el-row>
+
       </template>
 
     </el-form>
@@ -97,11 +141,13 @@
 import { getSuspicious, checkSuspicious } from "@/api/manager/suspicious";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
+import editTable from '@/components/table/editTable';
+import xTable from "@/components/table/xTable";
 
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload
+    CustomUpload, editTable, xTable
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -184,6 +230,40 @@ export default {
         backCol2: null,
         remark: null,
         status: null,
+      },
+      // 处理信息
+      fetchList: {
+        list: [],
+        isMultiple: false,
+        typeIndex: true,
+        tableHeader: [
+          { label: '处理单位', name: 'orgId', show: true, selectTreeselect: { show: true, DictTreeselect: [] } },
+          { label: '处理人员', name: 'userNames', show: true, editTable: true, type: 'text' },
+          { label: '拆分金额', name: 'amount', show: true, editTable: true, type: 'number' },
+          { label: '备注', name: 'remark', show: true, editTable: true, type: 'text' },
+        ],
+        total: 0,
+        operates: {
+          show: true,
+          fixed: "right",
+          list: [
+            {
+              label: '删除', type: 'text', icon: 'el-icon-delete', size: 'mini', method: (index, row) => {
+                this.childDelete(index, row)
+              }
+            }
+          ]
+        },
+        title: {
+          show: true,
+          list: [
+            {
+              label: '新增', icon: 'el-cion-plus', size: 'mini', method: () => {
+                this.add()
+              }
+            },
+          ]
+        }
       },
       // 表单校验
       rules: {
@@ -275,57 +355,88 @@ export default {
 }
 </script>
 
-<style lang='scss'>
-.max_tan_cheliang {
-  padding: 10px 20px;
-  box-sizing: border-box;
-  background: #ffffff;
-  box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
-  border-radius: 2px;
-  .cheliang_hander {
+ <style lang='scss'>
+#formBox {
+  .process_hader {
     display: flex;
     flex-direction: row;
-    align-items: center;
-    font-family: Microsoft YaHei;
-    font-weight: bold;
-    font-size: 14px;
-    color: #000;
-    margin-bottom: 20px;
-    .cheliang_hander_img {
-      width: 21px;
-      height: 16px;
-      margin-right: 8px;
+    height: 40px;
+    width: 100%;
+    color: #fff;
+
+    .process_hader_item {
+      flex: 1;
+      text-align: center;
+      line-height: 40px;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .process_hader_caozuo {
+      width: 100px;
+      text-align: center;
+      line-height: 40px;
     }
   }
-}
-.cheliang_list {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-bottom: 15px;
-  .cheliang_list_item {
-    width: 25%;
+  .process_center {
+    display: flex;
+    flex-direction: row;
+    line-height: 40px;
+    margin: 10px 0;
+    // border: 1px solid #ccc;
+    .process_center_item {
+      flex: 1;
+      padding: 5px 20px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .process_center_caozuo {
+      width: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  .form_hander {
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333333;
+    margin-bottom: 20px;
+  }
+  .cheliang_list_free {
+    width: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
-    .cheliang_list_item_left {
-      width: 140px;
-      text-align: right;
-      font-family: Microsoft YaHei;
-      font-weight: 400;
-      font-size: 14px;
-      color: #666666;
-    }
-    .cheliang_list_item_right {
-      flex: 1;
-      text-align: left;
-      padding-left: 5px;
-      box-sizing: border-box;
-      font-family: Microsoft YaHei;
-      font-weight: 400;
-      font-size: 14px;
-      color: #666666;
+    margin-bottom: 15px;
+    .cheliang_list_item {
+      width: 50%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      .cheliang_list_item_left {
+        width: 120px;
+        text-align: right;
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 14px;
+        color: #666666;
+      }
+      .cheliang_list_item_right {
+        flex: 1;
+        text-align: left;
+        padding-left: 5px;
+        box-sizing: border-box;
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 14px;
+        color: #666666;
+      }
     }
   }
 }
 </style>
+ 

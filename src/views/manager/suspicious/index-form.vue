@@ -574,7 +574,7 @@ export default {
   padding: 10px 20px;
   box-sizing: border-box;
   background: #ffffff;
-  box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
+  // box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
   border-radius: 2px;
   .cheliang_hander {
     display: flex;
