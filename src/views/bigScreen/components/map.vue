@@ -177,7 +177,7 @@ export default {
         //获取收费站门架服务区列表
         getTollGantryFwqList(){
             this.mapItemValue = ''
-            tollGantryFwqList({type:this.mapValue}).then(res=>{
+            tollGantryFwqList({type:this.mapValue,sectionCode:this.luduanType}).then(res=>{
                 if(res.code==200){
                     console.log(res.data,'getTollGantryFwqList')
                     this.mapTypeItemList = res.data
