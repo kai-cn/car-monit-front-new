@@ -263,7 +263,7 @@
             </div>
           </div>
 
-          <div class="cheliang_list" v-if="form.isExcept === '1'">
+          <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">备注：</div>
               <div class="cheliang_list_item_right">{{ form.exceptRemark }}</div>

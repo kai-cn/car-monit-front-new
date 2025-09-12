@@ -101,8 +101,8 @@
               </el-radio-group>
             </el-form-item>
           </el-col>
-          <el-col :span="24" v-if="form.isExcept === '1'">
-            <el-form-item label="备注" prop="exceptRemark">
+          <el-col :span="24">
+            <el-form-item label="备注">
               <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
@@ -349,8 +349,6 @@ export default {
               this.closeDialogLoading();
             });
           } else {
-            this.form.exceptRemark = '';
-            this.form.exceptFileIds = '';
             this.submitForm();
           }
         }
