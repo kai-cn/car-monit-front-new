@@ -119,7 +119,7 @@ export default {
               return this.getTableDic(this.isSfDictList, row.suspicousFlag);
             }
           },
-          { label: '逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）',name: 'escapedType',show: true, overflowTool: true},
+          { label: '逃费类型',name: 'escapedType',show: true, overflowTool: true},
           { label: '收费金额',name: 'chargeAmount',show: true, overflowTool: true},
           { label: '应缴金额',name: 'totalAmount',show: true, overflowTool: true},
           // { label: '附件', name: 'attachments', show: true, overflowTool: true },

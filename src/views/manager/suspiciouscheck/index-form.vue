@@ -27,8 +27,8 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）" prop="escapedType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）">
+            <el-form-item label="逃费类型" prop="escapedType">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
                 <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
@@ -94,7 +94,7 @@
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
-              逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）
+              逃费类型
             </template>
             <span>{{ form.escapedType }}</span>
           </el-descriptions-item>
@@ -214,7 +214,7 @@ export default {
           {
             required: true,
             message:
-              "逃费类型（字典：1少轴2屏蔽3货车客标4有入无出5绿通换挂）不能为空",
+              "逃费类型不能为空",
             trigger: "change",
           },
         ],

@@ -38,6 +38,11 @@
           </el-form-item>
 
         </ColLayout>
+        <ColLayout :span="6">
+          <el-form-item label="路段" prop="sectionName">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入路段" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
 
         <ColLayout :span="12">
           <el-form-item>
@@ -142,6 +147,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
+          { label: '路段名称', name: 'sectionName', show: true, overflowTool: true, width: 100 },
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true, width: 100 },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
