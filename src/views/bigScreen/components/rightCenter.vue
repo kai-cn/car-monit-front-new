@@ -71,7 +71,7 @@ export default {
   },
   methods: {
     roterInfo(){
-      this.$router.push('/check/exceptrecord')
+      this.$router.push('/check/suspicious')
     }
 
   }
