@@ -17,7 +17,7 @@
     <div class="changxian_map">
       <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
-    
+
     <!-- <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" /> -->
     <!-- 添加或修改车辆行驶轨迹对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
@@ -60,7 +60,7 @@
             <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
             <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
             <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
-            
+
           </div>
         </div>
       </div>
@@ -80,11 +80,12 @@ export default {
   },
   data() {
     return {
-      olMapMarkers:[],
-      isWhite:true,
-      isMaxTan:false,
+      olMapMarkers: [],
+      isWhite: true,
+      isMaxTan: false,
       optFlag: 'view',
       carId: '',
+      carNo: '',
       dataSourceDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -178,39 +179,40 @@ export default {
   },
   methods: {
     // 地图显示隐藏
-    getMapItem(row){
-        console.log(row,'获取图层传来信息')
-        this.isMaxTan = true
+    getMapItem(row) {
+      console.log(row, '获取图层传来信息')
+      this.isMaxTan = true
     },
     openTable(data) {
       this.optFlag = 'view';
       if (data) {
         this.optFlag = data.optFlag;
-        this.carId = data.carId
+        this.carId = data.carId;
+        this.carNo = data.carNo;
       }
       this.getList();
     },
     /** 查询车辆行驶轨迹列表 */
     getList() {
       this.loading = true;
-      this.queryParams.carId = this.carId;
+      this.queryParams.carNo = this.carNo;
       let query = { ...this.queryParams }
       listByCarId(query).then(response => {
         this.fetchList.list = response.data;
         var list = response.data
         var olMapMarkers = []
-        list.map(item=>{
+        list.map(item => {
           let obj = {
-              latitude:item.latitudeDec,
-              longitude:item.longitudeDec,
-              id:item.carId,
-              iconStyle:{
-                  img:require("@/assets/images/bigScreen/zdcl.png"),
-                  size:[0,1],//图片大小 default: 1
-                  opacity:[0,1]//图片透明度 default: 1
-              }
-              }
-              olMapMarkers.push(obj)
+            latitude: item.latitudeDec,
+            longitude: item.longitudeDec,
+            id: item.carId,
+            iconStyle: {
+              img: require("@/assets/images/bigScreen/zdcl.png"),
+              size: [0, 1],//图片大小 default: 1
+              opacity: [0, 1]//图片透明度 default: 1
+            }
+          }
+          olMapMarkers.push(obj)
         })
         this.olMapMarkers = olMapMarkers
         this.loading = false;
@@ -320,79 +322,78 @@ export default {
 };
 </script>
 <style scoped lang="scss">
-  .changxian_map{
-    width: 100%;
-    height: 400px;
-  }
-  .quey_pof{
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    background: rgba(33,33,33,0.4);
-    z-index: 99999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    .quey_pof_center{
-      // height: 500px;
-      width: 860px;
-      background-color: #fff;
-      padding: 20px;
+.changxian_map {
+  width: 100%;
+  height: 400px;
+}
+.quey_pof {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(33, 33, 33, 0.4);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .quey_pof_center {
+    // height: 500px;
+    width: 860px;
+    background-color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    .pof_hander {
+      padding-bottom: 10px;
       box-sizing: border-box;
-      border-radius:10px;
-      .pof_hander{
-        padding-bottom: 10px;
-        box-sizing: border-box;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-        .pof_hander_size{
-          font-family: Microsoft YaHei;
-          font-weight: bold;
-          font-size: 16px;
-          color: #333333;
-        }
-        .pof_hander_img{
-          height: 15px;
-          width: 15px;
-          cursor: pointer;
-        }
-      }
-      .pof_list{
-        display: flex;
-        flex-direction: row;
-        margin-bottom: 20px;
-      }
-      .pof_list_left{
-        width: 100px;
-        text-align: right;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      .pof_hander_size {
         font-family: Microsoft YaHei;
-        font-weight: 400;
-        font-size: 14px;
-        color: #444;
-        margin-right: 10px;
-
-      }
-      .pof_list_right{
-        flex: 1;
-        text-align: left;
-        font-family: Microsoft YaHei;
-        font-weight: 400;
-        font-size: 14px;
+        font-weight: bold;
+        font-size: 16px;
         color: #333333;
-        display: flex;
-        flex-wrap: wrap;
-        .pof_list_right_img{
-          width: 120px;
-          height: 120px;
-          margin-right: 20px;
-          margin-bottom: 20px;
-          border-radius: 10px;
-        }
+      }
+      .pof_hander_img {
+        height: 15px;
+        width: 15px;
+        cursor: pointer;
+      }
+    }
+    .pof_list {
+      display: flex;
+      flex-direction: row;
+      margin-bottom: 20px;
+    }
+    .pof_list_left {
+      width: 100px;
+      text-align: right;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #444;
+      margin-right: 10px;
+    }
+    .pof_list_right {
+      flex: 1;
+      text-align: left;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
+      display: flex;
+      flex-wrap: wrap;
+      .pof_list_right_img {
+        width: 120px;
+        height: 120px;
+        margin-right: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
       }
     }
   }
+}
 </style>

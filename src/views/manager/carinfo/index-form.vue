@@ -142,6 +142,7 @@ import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import tab1 from '@/views/manager/cartrackinfo/indexquery.vue'
+import tab3 from '@/views/manager/cartrackinfo/indexquery.vue'
 export default {
   mixins: [dialogLoading],
   components: {
@@ -463,7 +464,7 @@ export default {
       })
     },
     handleTabsClick() {
-      let paras = { "optFlag": this.flag, "carId": this.form.id };
+      let paras = { "optFlag": this.flag, "carId": this.form.id, "carNo": this.form.carNo };
       if (this.$refs[this.activeName]) {
         this.$refs[this.activeName].openTable(paras);
       } else {
