@@ -6,9 +6,10 @@
 
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
-              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.carNo" placeholder="请选择">
-                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="suspiciousShow = true"></el-button>
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.carNo" placeholder="请选择" v-if="flag ==='add'">
+                <el-button slot="append" icon="el-icon-search" @click="suspiciousShow = true"></el-button>
               </el-input>
+              <span v-else> {{  form.carNo }}</span>
             </el-form-item>
           </el-col>
           <el-col :span="12">
