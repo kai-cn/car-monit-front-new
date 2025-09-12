@@ -56,6 +56,34 @@
           </el-col>
 
           <el-col :span="12">
+            <el-form-item label="入口站" prop="inStation">
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation" placeholder="请输入入口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('rkz')"></el-button>
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="入口时间" prop="inTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="出口站" prop="outStation">
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation" placeholder="请输入出口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('ckz')"></el-button>
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="出口时间" prop="outTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
             <el-form-item label="起始门架">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" readonly placeholder="请输入起始门架">
                 <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectGantry('qsmj')"></el-button>
@@ -247,6 +275,9 @@
     <!--选择路段-->
     <sectionDialog :show="sectionShow" @beforClose="sectionShow=false" @getSectionData="getSectionData" />
 
+    <!--选选择收费站-->
+    <szdntollDialog :show="szdntollShow" @beforClose="szdntollShow=false" @getSzdntollData="getSzdntollData" />
+
   </div>
 </template>
 
@@ -256,6 +287,7 @@ import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import gantryDialog from "@/components/dialog/gantry-radio.vue";
 import sectionDialog from "@/components/dialog/section-radio.vue";
+import szdntollDialog from "@/components/dialog/szdntoll-radio";
 import editTable from '@/components/table/editTable';
 import xTable from "@/components/table/xTable";
 
@@ -266,7 +298,8 @@ export default {
     gantryDialog,
     sectionDialog,
     editTable,
-    xTable
+    xTable,
+    szdntollDialog
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -285,6 +318,8 @@ export default {
   },
   data() {
     return {
+      szdntollType: null,
+      szdntollShow: false,
       checkResultArr: [
         { label: "确认逃费", value: "1" },
         { label: "无逃费", value: "0" },
@@ -585,6 +620,23 @@ export default {
       this.form.sectionCode = row.sectionCode
       this.form.sectionName = row.sectionName
     },
+    // 选择入站
+    selectSzdntoll(stype) {
+      this.szdntollType = stype;
+      this.szdntollShow = true
+    },
+    getSzdntollData(row) {
+      if (this.szdntollType === 'rkz') {
+        // 入口站
+        this.form.inStationId = row.tollCode
+        this.form.inStation = row.tollName
+      } else if (this.szdntollType === 'ckz') {
+        // 出口站
+        this.form.outStationId = row.tollCode
+        this.form.outStation = row.tollName
+      }
+      this.szdntollShow = false
+    }
 
   },
 }

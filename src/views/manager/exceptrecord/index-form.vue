@@ -372,7 +372,7 @@ export default {
       this.form.carNum = row.carNum
       this.suspiciousShow = false
     },
-    // 选择可疑车俩
+    // 选择入站
     selectSzdntoll(stype) {
       this.szdntollType = stype;
       this.szdntollShow = true
