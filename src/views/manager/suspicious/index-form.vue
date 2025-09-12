@@ -37,14 +37,14 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!--  <el-col :span="12">
             <el-form-item label="逃费类型" prop="escapedType">
               <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
                 <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
           <el-col :span="12">
             <el-form-item label="通行标识" prop="passType">
@@ -209,6 +209,27 @@
             </div>
 
           </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">入口站：</div>
+              <div class="cheliang_list_item_right">{{ form.inStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">入口时间：</div>
+              <div class="cheliang_list_item_right">{{ form.inTime }}</div>
+            </div>
+
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">出口站：</div>
+              <div class="cheliang_list_item_right">{{ form.outStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">出口时间：</div>
+              <div class="cheliang_list_item_right">{{ form.outTime }}</div>
+            </div>
+          </div>
+
           <div class="cheliang_list">
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">起始门架：</div>
