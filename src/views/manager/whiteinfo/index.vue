@@ -151,10 +151,9 @@ export default {
         typeIndex: true,
         tableHeader: [
           {
-            label: "车牌颜色",
-            name: "plateColor",
-            show: true,
-            overflowTool: true,
+            label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.plateColorDictList, row.plateColor);
+            }
           },
           { label: "车牌号", name: "carNo", show: true, overflowTool: true },
           {

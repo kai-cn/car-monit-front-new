@@ -150,6 +150,19 @@
             <span>{{ form.nextPassAddress }}</span>
           </el-descriptions-item>
 
+          <el-descriptions-item>
+            <template slot="label">
+              路线名称
+            </template>
+            <span>{{ form.roadName}}</span>
+          </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
+              路段名称
+            </template>
+            <span>{{ form.sectionName }}</span>
+          </el-descriptions-item>
+
         </el-descriptions>
       </template>
     </el-form>
