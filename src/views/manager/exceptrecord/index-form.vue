@@ -6,9 +6,10 @@
 
           <el-col :span="12">
             <el-form-item label="车牌号" prop="carNo">
-              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.carNo" placeholder="请选择">
-                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="suspiciousShow = true"></el-button>
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.carNo" placeholder="请选择" v-if="flag ==='add'">
+                <el-button slot="append" icon="el-icon-search" @click="suspiciousShow = true"></el-button>
               </el-input>
+              <span v-else> {{  form.carNo }}</span>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -23,7 +24,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="轴数">
-              {{ this.getTableDic(this.carVehicleDictList, form.carVehicle) }}
+              {{  form.carNum }}
             </el-form-item>
           </el-col>
 
@@ -190,7 +191,7 @@
       </template>
     </el-form>
 
-    <!--选可疑车俩-->
+    <!--选车俩-->
     <suspiciousDialog :show="suspiciousShow" @beforClose="suspiciousShow=false" @getSuspiciousData="getSuspiciousData" />
 
     <!--选选择收费站-->
@@ -202,7 +203,7 @@
 <script>
 import { getExceptrecord, addExceptrecord, updateExceptrecord } from "@/api/manager/exceptrecord";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
-import suspiciousDialog from "@/components/dialog/suspicious-radio";
+import suspiciousDialog from "@/components/dialog/car-radio";
 import szdntollDialog from "@/components/dialog/szdntoll-radio";
 
 export default {
@@ -363,7 +364,7 @@ export default {
         this.form = response.data;
       })
     },
-    // 选择可疑车俩
+    // 选择车俩
     getSuspiciousData(row) {
       this.form.carId = row.id
       this.form.carNo = row.carNo
@@ -372,7 +373,7 @@ export default {
       this.form.carNum = row.carNum
       this.suspiciousShow = false
     },
-    // 选择可疑车俩
+    // 选择入站
     selectSzdntoll(stype) {
       this.szdntollType = stype;
       this.szdntollShow = true

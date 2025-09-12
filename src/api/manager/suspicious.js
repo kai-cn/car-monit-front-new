@@ -60,3 +60,12 @@ export function exportSuspicious(query) {
     params: query
   })
 }
+
+// 核实
+export function checkSuspicious(data) {
+  return request({
+    url: '/manager/suspicious/check',
+    method: 'put',
+    data: data
+  })
+}

@@ -37,14 +37,14 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!--  <el-col :span="12">
             <el-form-item label="逃费类型" prop="escapedType">
               <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
                 <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
           <el-col :span="12">
             <el-form-item label="通行标识" prop="passType">
@@ -52,6 +52,34 @@
                 <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="入口站" prop="inStation">
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation" placeholder="请输入入口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('rkz')"></el-button>
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="入口时间" prop="inTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="出口站" prop="outStation">
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation" placeholder="请输入出口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('ckz')"></el-button>
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="出口时间" prop="outTime">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
+              </el-date-picker>
             </el-form-item>
           </el-col>
 
@@ -97,26 +125,6 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionName" readonly placeholder="请输入所属路段名称">
                 <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSection()"></el-button>
               </el-input>
-            </el-form-item>
-          </el-col>
-
-          <el-col :span="12">
-            <el-form-item label="是否在白名单" prop="isWhite">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.isWhite" :clearable="true" filterable placeholder="请选择车种">
-                <el-option v-for="(item, index) in isSfDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="白名单原因">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.whiteRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入白名单原因" />
-            </el-form-item>
-          </el-col>
-
-          <el-col :span="24">
-            <el-form-item label="图片">
-              <CustomUpload ref="uploadRef" v-bind="uploadData" />
             </el-form-item>
           </el-col>
 
@@ -174,32 +182,12 @@
           </div>
 
           <div class="cheliang_list">
-
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">是否白名单：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isWhite)}}</div>
-            </div>
-            <div class="cheliang_list_item" style="width: 75%;">
-              <div class="cheliang_list_item_left">白名单原因：</div>
-              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.whiteRemark)}}</div>
-            </div>
-          </div>
-
-          <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">备注：</div>
               <div class="cheliang_list_item_right">{{ form.remark }}</div>
             </div>
           </div>
 
-          <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 100%;">
-              <div class="cheliang_list_item_left">图片：</div>
-              <div class="cheliang_list_item_right">
-                <CustomUpload ref="uploadRef" v-bind="uploadData" />
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="max_tan_cheliang">
@@ -221,6 +209,27 @@
             </div>
 
           </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">入口站：</div>
+              <div class="cheliang_list_item_right">{{ form.inStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">入口时间：</div>
+              <div class="cheliang_list_item_right">{{ form.inTime }}</div>
+            </div>
+
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">出口站：</div>
+              <div class="cheliang_list_item_right">{{ form.outStation }}</div>
+            </div>
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">出口时间：</div>
+              <div class="cheliang_list_item_right">{{ form.outTime }}</div>
+            </div>
+          </div>
+
           <div class="cheliang_list">
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">起始门架：</div>
@@ -242,6 +251,42 @@
           </div>
 
         </div>
+
+        <div class="max_tan_cheliang">
+          <div class="cheliang_hander">
+            <span>核实信息</span>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">核实结果：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDicCustom(this.checkResultArr, form.isExcept,'label','value')}}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">备注：</div>
+              <div class="cheliang_list_item_right">{{ form.exceptRemark }}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list" v-if="form.isExcept === '1'">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">证明材料：</div>
+              <div class="cheliang_list_item_right">
+                <CustomUpload ref="uploadRef" v-bind="uploadData" />
+              </div>
+            </div>
+          </div>
+
+          <el-row :gutter="24" v-if="form.isExcept === '1'">
+            <el-col :span="24">
+              <editTable v-bind="fetchList" />
+            </el-col>
+          </el-row>
+
+        </div>
+
       </template>
     </el-form>
 
@@ -250,6 +295,9 @@
 
     <!--选择路段-->
     <sectionDialog :show="sectionShow" @beforClose="sectionShow=false" @getSectionData="getSectionData" />
+
+    <!--选选择收费站-->
+    <szdntollDialog :show="szdntollShow" @beforClose="szdntollShow=false" @getSzdntollData="getSzdntollData" />
 
   </div>
 </template>
@@ -260,13 +308,19 @@ import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import gantryDialog from "@/components/dialog/gantry-radio.vue";
 import sectionDialog from "@/components/dialog/section-radio.vue";
+import szdntollDialog from "@/components/dialog/szdntoll-radio";
+import editTable from '@/components/table/editTable';
+import xTable from "@/components/table/xTable";
 
 export default {
   mixins: [dialogLoading],
   components: {
     CustomUpload,
     gantryDialog,
-    sectionDialog
+    sectionDialog,
+    editTable,
+    xTable,
+    szdntollDialog
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -285,6 +339,12 @@ export default {
   },
   data() {
     return {
+      szdntollType: null,
+      szdntollShow: false,
+      checkResultArr: [
+        { label: "确认逃费", value: "1" },
+        { label: "无逃费", value: "0" },
+      ],
       selectGantryType: '',
       gantryShow: false,
       sectionShow: false,
@@ -328,15 +388,18 @@ export default {
         outGantrytStation: null,
         outGantryTime: null,
         outFileIds: null,
-        escapedType: [],
+        escapedType: null,
         escapedTypeName: null,
         escapedNum: null,
         isExcept: null,
+        exceptRemark: null,
+        exceptFileIds: null,
         checkStatus: null,
         orgId: null,
         orgName: null,
         isWhite: null,
         whiteRemark: null,
+        whiteFileIds: null,
         roadCode: null,
         roadName: null,
         sectionCode: null,
@@ -346,6 +409,23 @@ export default {
         backCol2: null,
         remark: null,
         status: null,
+        checkList: [],
+      },
+      // 处理信息
+      fetchList: {
+        list: [],
+        isMultiple: false,
+        typeIndex: true,
+        tableHeader: [
+          {
+            label: '逃费类型', name: 'escapedType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            }
+          },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true },
+          { label: '差额（元）', name: 'difAmount', show: true },
+        ],
       },
       // 表单校验
       rules: {
@@ -499,12 +579,7 @@ export default {
           if (!this.openDialogLoading('form')) {
             return false
           }
-          this.$refs.uploadRef.submitUpload().then((ids) => {
-            this.form.fileIds = ids || "";
-            this.submitForm();
-          }).catch((err) => {
-            this.closeDialogLoading();
-          });
+          this.submitForm();
         }
       });
     },
@@ -536,9 +611,10 @@ export default {
     getData(id) {
       getSuspicious(id).then(response => {
         this.form = response.data;
-        // 回显附件
-        this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
+        // 回显附件
+        this.uploadData.ids = this.form.exceptFileIds || '';
+        this.fetchList.list = this.form.checkList;
       })
     },
     // 选择门架
@@ -565,6 +641,23 @@ export default {
       this.form.sectionCode = row.sectionCode
       this.form.sectionName = row.sectionName
     },
+    // 选择入站
+    selectSzdntoll(stype) {
+      this.szdntollType = stype;
+      this.szdntollShow = true
+    },
+    getSzdntollData(row) {
+      if (this.szdntollType === 'rkz') {
+        // 入口站
+        this.form.inStationId = row.tollCode
+        this.form.inStation = row.tollName
+      } else if (this.szdntollType === 'ckz') {
+        // 出口站
+        this.form.outStationId = row.tollCode
+        this.form.outStation = row.tollName
+      }
+      this.szdntollShow = false
+    }
 
   },
 }
@@ -575,7 +668,7 @@ export default {
   padding: 10px 20px;
   box-sizing: border-box;
   background: #ffffff;
-  box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
+  // box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
   border-radius: 2px;
   .cheliang_hander {
     display: flex;
