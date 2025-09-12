@@ -190,6 +190,7 @@ export default {
       return "custom-upload-icon-" + str;
     },
     uploadFile(file) {
+      console.log(file,'tempFiles')
       this.fileData.append("files", file.file);
     },
 

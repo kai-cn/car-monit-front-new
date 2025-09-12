@@ -1,9 +1,9 @@
 <template>
-  <div class="map"  :id="mapid">
-    <div :id="mapid + 'popup'" class="ol-popup">
+  <div class="map"  :id="mapid_text">
+    <div :id="mapid_text + 'popup'" class="ol-popup">
       <slot></slot>
     </div>
-    <div :id="mapid + 'overlayBox'" class="ol-popup">
+    <div :id="mapid_text + 'overlayBox'" class="ol-popup">
       <slot name="overlay"></slot>
     </div>
     <div :id="'markersGif'"></div>
@@ -34,7 +34,7 @@ import LineString from "ol/geom/LineString";
 import Image from "ol/layer/Image";
 import ImageArcGISRest from "ol/source/ImageArcGISRest";
 import { getVectorContext } from "ol/render";
-
+import $ from "jquery";
 import { cloneDeep } from "lodash";
 import { fill } from "lodash";
 import { color } from "echarts/lib/export";
@@ -92,112 +92,95 @@ let tileLayer = new TileLayer({
 let _that = null
 export default {
   props: {
-    // mapid: {
-    //   type: String,
-    //   default: "map",
-    // },
-    carLocationList: {
-      // 车辆列表
+    mapid_text: {
+      type: String,
+      default: "mapText",
+    },
+    markers: {
+      // 点列表
       type: Array,
       default() {
         return [];
       },
     },
-    // isPoly: {
-    //   // 是否聚合
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // lineData: {
-    //   //线数据
-    //   type: Object,
-    //   default() {
-    //     return {};
-    //   },
-    // },
-    // center: {
-    //   //设置在中心位置-经纬度
-    //   type: Array,
-    //   default() {
-    //     return [];
-    //   },
-    // },
-    // isFit: {
-    //   // 是否显示在中心
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // isLineFit: {
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // lineNoClick: {
-    //   type: Boolean,
-    //   default: false
-    // },
-    // showTitle: {
-    //   // 是否显示标题
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // notGif: {
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // isMarks: {
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // has3d: {
-    //   // 江西省地图时候有3d效果？
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // isScale: {
-    //   // 图标是否跟随地图缩放
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // hasWay: {
-    //   // 是否显示高速路线图
-    //   type: Boolean,
-    //   default: true,
-    // },
-    // hasDynamic: {
-    //   // 是否监听显示流动线条
-    //   type: Boolean,
-    //   default: false,
-    // },
-    // zoom: {
-    //   type: Number,
-    //   default: 7.4,
-    // },
-    // mapPadding: {
-    //   type: Array,
-    //   default() {
-    //     return [100, 100, 100, 100]
-    //   }
-    //}
+    isPoly: {
+      // 是否聚合
+      type: Boolean,
+      default: false,
+    },
+    lineData: {
+      //线数据
+      type: Object,
+      default() {
+        return {};
+      },
+    },
+    center: {
+      //设置在中心位置-经纬度
+      type: Array,
+      default() {
+        return [];
+      },
+    },
+    isFit: {
+      // 是否显示在中心
+      type: Boolean,
+      default: false,
+    },
+    isLineFit: {
+      type: Boolean,
+      default: false,
+    },
+    lineNoClick: {
+      type: Boolean,
+      default: false
+    },
+    showTitle: {
+      // 是否显示标题
+      type: Boolean,
+      default: false,
+    },
+    notGif: {
+      type: Boolean,
+      default: false,
+    },
+    isMarks: {
+      type: Boolean,
+      default: false,
+    },
+    has3d: {
+      // 江西省地图时候有3d效果？
+      type: Boolean,
+      default: false,
+    },
+    isScale: {
+      // 图标是否跟随地图缩放
+      type: Boolean,
+      default: false,
+    },
+    hasWay: {
+      // 是否显示高速路线图
+      type: Boolean,
+      default: true,
+    },
+    hasDynamic: {
+      // 是否监听显示流动线条
+      type: Boolean,
+      default: false,
+    },
+    zoom: {
+      type: Number,
+      default: 7.4,
+    },
+    mapPadding: {
+      type: Array,
+      default() {
+        return [100, 100, 100, 100]
+      }
+    }
   },
   data() {
     return {
-      markers:[],
-      mapid:'mapid',
-      lineData:{},
-      centerList:[114.953921, 26.662304],
-      isPoly:false,
-      isFit:false,
-      isLineFit:false,
-      lineNoClick:false,
-      showTitle:false,
-      notGif:false,
-      isMarks:false,
-      has3d:false,
-      isScale:false,
-      hasWay:true,
-      hasDynamic:true,
-      zoom:7.4,
-      mapPadding:[100,100,100,100],
       map: null,
       markersLayer: null, //markers图层
       overLayer: null, //popup弹窗图层
@@ -870,8 +853,8 @@ export default {
     addPopup() {
       this.clearLayer();
       // 使用变量存储弹窗所需的 DOM 对象
-      let container = document.getElementById(this.mapid + "popup"); //单个弹窗
-      let divArr = $(`#${this.mapid + "overlayBox > div"}`); //多个弹窗
+      let container = document.getElementById(this.mapid_text + "popup"); //单个弹窗
+      let divArr = $(`#${this.mapid_text + "overlayBox > div"}`); //多个弹窗
       $.each(divArr, (i, v) => {
         let dom = $(v);
         let longitude = dom.attr("longitude");
@@ -905,10 +888,10 @@ export default {
       this.map.addOverlay(this.overLayer);
     },
     addPopupAagin(html) {
-      let thisMap = document.getElementById(this.mapid);
+      let thisMap = document.getElementById(this.mapid_text);
       thisMap.append(html);
       // 使用变量存储弹窗所需的 DOM 对象
-      let container = document.getElementById(this.mapid + "popup");
+      let container = document.getElementById(this.mapid_text + "popup");
       // 创建一个弹窗 Overlay 对象
       this.overLayer = new Overlay({
         element: container, //绑定 Overlay 对象和 DOM 对象的
@@ -923,12 +906,6 @@ export default {
     //初始化地图
     init_map() {
       var _this = this;
-      var vectorSource = new VectorSource();
-      var vectorLayer = new VectorLayer({
-        source: vectorSource,
-        zIndex:9990
-      });
-    //   this.addLogosToMap(vectorSource)
       let layers = [
         new TileLayer({
           name: "ArcGIS",
@@ -952,25 +929,10 @@ export default {
           }),
           zIndex: 1
         }),
-        vectorLayer,
         tileLayer,
         
         
       ];
-    //   var olMapMarkers=[]
-    //   this.carLocationList.map(item=>{
-    //     let obj = {
-    //       latitude:item.lat,
-    //       longitude:item.lon,
-    //       iconStyle:{
-    //         img:require("@/assets/images/bigScreen/zdcl.png"),
-    //         size:[0,1],//图片大小 default: 1
-    //         opacity:[0,1]//图片透明度 default: 1
-    //       }
-    //     }
-    //     olMapMarkers.push(obj)
-    //   })
-    //   this.markers = olMapMarkers
     //  this.createMarkersGif(olMapMarkers)
       if (this.has3d) {
         layers.push(
@@ -993,7 +955,7 @@ export default {
       }
       this.map = new Map({
         layers: layers,
-        target: this.mapid,
+        target: this.mapid_text,
         view: new View({
           center,
           zoom: this.zoom || 7.4,
@@ -1086,7 +1048,6 @@ export default {
         iconFeature.setStyle(iconStyle); // 应用样式到特征对象上
         vectorSource.addFeature(iconFeature); // 将特征添加到图层源中，以便在地图上显示。
       });
-      console.log(this.carLocationList,'carLocationList')
     //   this.addInteraction()
 
     },
@@ -1666,7 +1627,7 @@ export default {
       this.$refs.hoverTitleRef.style.display = "inline-block";
     },
     onResize() {
-      const map = document.getElementById(this.mapid);
+      const map = document.getElementById(this.mapid_text);
       const resizeFn = function () {
         if (map) {
           let backX = 1;

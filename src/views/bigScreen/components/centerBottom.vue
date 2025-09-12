@@ -36,17 +36,17 @@
         </div>
       </div>
     </div>
-    <maxTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
+    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
   </div>
 </template>
 
 <script>
 import boxTitle from './boxTitle.vue';
 import { carWarning } from '@/api/bigscreen/index.js'
-import maxTan from './maxTan.vue';
+import maxWarning from './maxWarning.vue';
 export default {
   name: 'rightTop',
-  components: { boxTitle,maxTan },
+  components: { boxTitle,maxWarning },
   props: {},
   data () {
     return {
