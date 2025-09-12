@@ -411,14 +411,14 @@ export default {
       this.form.carAduitFreeList = this.fetchList.list
       if (this.form.id) {
         updateConfimfree(this.form).then(response => {
-          this.msgSuccess("修改成功");
+          this.msgSuccess("追缴成功");
           this.$emit('zjResSuccess')
         }).finally(err => {
           this.closeDialogLoading()
         });
       } else {
         addConfimfree(this.form).then(response => {
-          this.msgSuccess("新增成功");
+          this.msgSuccess("追缴成功");
           this.$emit('zjResSuccess')
         }).finally(err => {
           this.closeDialogLoading()

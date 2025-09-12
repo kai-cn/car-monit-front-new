@@ -239,21 +239,6 @@ export default {
             }
           },
           {
-            label: '图片', name: 'fileIds', show: true, overflowTool: true,
-            formatter: (row, col) => {
-              if (row.fileIds) {
-                return `<a class="el-tag el-tag--success" style="cursor:pointer;margin:5px 2px;">查看附件</a>`;
-              } else {
-                return `<a class="el-tag el-tag--info" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
-              }
-            },
-            method: (row, col) => {
-              if (row.fileIds) {
-                this.fileView(row, 'view')
-              }
-            },
-          },
-          {
             label: '是否可疑车俩', name: 'isExcept', show: true, width: 120, formatter: (row, col) => {
               return this.getTableDic(this.isSfDictList, row.isExcept);
             }
@@ -263,12 +248,11 @@ export default {
               return this.getTableDic(this.isSfDictList, row.checkStatus);
             }
           },
-          {
-            label: '是否白名单', name: 'isWhite', show: true, width: 120, formatter: (row, col) => {
-              return this.getTableDic(this.isSfDictList, row.isWhite);
-            }
-          },
-          { label: '白名单原因', name: 'whiteRemark', show: true, width: 120, overflowTool: true },
+          /*   {
+              label: '是否追缴', name: 'isWhite', show: true, width: 120, formatter: (row, col) => {
+                return this.getTableDic(this.isSfDictList, row.status);
+              }
+            }, */
           { label: '备注', name: 'remark', show: true, width: 120, overflowTool: true },
         ],
         listQuery: {
@@ -287,7 +271,7 @@ export default {
               icon: 'el-icon-edit',
               size: 'mini',
               filter: (row) => {
-                return true
+                return row.status === '0'
               },
               hasPermi: ['manager:suspicious:check'],
               method: (index, row) => {
@@ -313,7 +297,7 @@ export default {
               icon: 'el-icon-edit',
               size: 'mini',
               filter: (row) => {
-                return true
+                return row.status === '0'
               },
               hasPermi: ['manager:suspicious:edit'],
               method: (index, row) => {
@@ -326,7 +310,7 @@ export default {
               icon: 'el-icon-delete',
               size: 'mini',
               filter: (row) => {
-                return true
+                return row.status === '0'
               },
               hasPermi: ['manager:suspicious:remove'],
               method: (index, row) => {

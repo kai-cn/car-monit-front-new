@@ -100,26 +100,6 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="12">
-            <el-form-item label="是否在白名单" prop="isWhite">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.isWhite" :clearable="true" filterable placeholder="请选择车种">
-                <el-option v-for="(item, index) in isSfDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="白名单原因">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.whiteRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入白名单原因" />
-            </el-form-item>
-          </el-col>
-
-          <!--    <el-col :span="24">
-            <el-form-item label="图片">
-              <CustomUpload ref="uploadRef" v-bind="uploadData" />
-            </el-form-item>
-          </el-col> -->
-
           <el-col :span="24">
             <el-form-item label="备注">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
@@ -174,32 +154,11 @@
           </div>
 
           <div class="cheliang_list">
-
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">是否白名单：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isWhite)}}</div>
-            </div>
-            <div class="cheliang_list_item" style="width: 75%;">
-              <div class="cheliang_list_item_left">白名单原因：</div>
-              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.whiteRemark)}}</div>
-            </div>
-          </div>
-
-          <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">备注：</div>
               <div class="cheliang_list_item_right">{{ form.remark }}</div>
             </div>
           </div>
-
-          <!--   <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 100%;">
-              <div class="cheliang_list_item_left">图片：</div>
-              <div class="cheliang_list_item_right">
-                <CustomUpload ref="uploadRef" v-bind="uploadData" />
-              </div>
-            </div>
-          </div> -->
 
         </div>
 
@@ -243,6 +202,42 @@
           </div>
 
         </div>
+
+        <div class="max_tan_cheliang">
+          <div class="cheliang_hander">
+            <span>核实信息</span>
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">核实结果：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDicCustom(this.checkResultArr, form.isExcept,'label','value')}}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list" v-if="form.isExcept === '1'">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">备注：</div>
+              <div class="cheliang_list_item_right">{{ form.exceptRemark }}</div>
+            </div>
+          </div>
+
+          <div class="cheliang_list" v-if="form.isExcept === '1'">
+            <div class="cheliang_list_item" style="width: 100%;">
+              <div class="cheliang_list_item_left">证明材料：</div>
+              <div class="cheliang_list_item_right">
+                <CustomUpload ref="uploadRef" v-bind="uploadData" />
+              </div>
+            </div>
+          </div>
+
+          <el-row :gutter="24" v-if="form.isExcept === '1'">
+            <el-col :span="24">
+              <editTable v-bind="fetchList" />
+            </el-col>
+          </el-row>
+
+        </div>
+
       </template>
     </el-form>
 
@@ -261,13 +256,17 @@ import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import gantryDialog from "@/components/dialog/gantry-radio.vue";
 import sectionDialog from "@/components/dialog/section-radio.vue";
+import editTable from '@/components/table/editTable';
+import xTable from "@/components/table/xTable";
 
 export default {
   mixins: [dialogLoading],
   components: {
     CustomUpload,
     gantryDialog,
-    sectionDialog
+    sectionDialog,
+    editTable,
+    xTable
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -286,6 +285,10 @@ export default {
   },
   data() {
     return {
+      checkResultArr: [
+        { label: "确认逃费", value: "1" },
+        { label: "无逃费", value: "0" },
+      ],
       selectGantryType: '',
       gantryShow: false,
       sectionShow: false,
@@ -350,6 +353,23 @@ export default {
         backCol2: null,
         remark: null,
         status: null,
+        checkList: [],
+      },
+      // 处理信息
+      fetchList: {
+        list: [],
+        isMultiple: false,
+        typeIndex: true,
+        tableHeader: [
+          {
+            label: '逃费类型', name: 'escapedType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            }
+          },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true },
+          { label: '差额（元）', name: 'difAmount', show: true },
+        ],
       },
       // 表单校验
       rules: {
@@ -536,6 +556,9 @@ export default {
       getSuspicious(id).then(response => {
         this.form = response.data;
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
+        // 回显附件
+        this.uploadData.ids = this.form.exceptFileIds || '';
+        this.fetchList.list = this.form.checkList;
       })
     },
     // 选择门架

@@ -371,9 +371,9 @@ export default {
     getData(id) {
       getSuspicious(id).then(response => {
         this.form = response.data;
+        this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
         // 回显附件
         this.uploadData.ids = this.form.exceptFileIds || '';
-        this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
         this.fetchList.list = this.form.checkList;
       })
     },
