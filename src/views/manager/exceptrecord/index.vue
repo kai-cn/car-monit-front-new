@@ -4,8 +4,8 @@
       <RowLayout>
 
         <ColLayout :span="6">
-          <el-form-item label="车牌号" prop="carNo">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="车牌号" prop="carNoQuery">
+            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
         <ColLayout :span="6">
@@ -171,6 +171,7 @@ export default {
         applyTime2: null,
         applyTime3: null,
         applyTime4: null,
+        carNoQuery: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -271,6 +272,17 @@ export default {
           list: [
             {
               show: true,
+              label: "确认追缴",
+              type: "warning",
+              icon: "el-icon-download",
+              size: "mini",
+              hasPermi: ['manager:exceptrecord:confimzj'],
+              method: () => {
+                this.confirmZj();
+              }
+            },
+            {
+              show: true,
               label: "新增",
               type: "primary",
               icon: "el-icon-plus",
@@ -291,17 +303,7 @@ export default {
                 this.handleExport();
               }
             },
-            {
-              show: true,
-              label: "确认追缴",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              hasPermi: ['manager:exceptrecord:confimzj'],
-              method: () => {
-                this.confirmZj();
-              }
-            },
+
           ]
         }
       },

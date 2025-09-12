@@ -263,7 +263,7 @@ export default {
         operates: {
           show: true,
           fixed: "right",
-          width: '265px',
+          width: '275px',
           list: [
             {
               label: '核实',
