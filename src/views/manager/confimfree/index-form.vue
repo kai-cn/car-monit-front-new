@@ -380,7 +380,7 @@ export default {
             return false
           }
           for (let i = 0; i < arr.length; i++) {
-            if (arr[i].orgId === '') {
+            if (!arr[i].orgId) {
               this.$notify.closeAll();
               this.$notify.warning('第' + (i + 1) + '行，处理单位不能为空！');
               this.closeDialogLoading();
