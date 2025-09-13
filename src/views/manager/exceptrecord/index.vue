@@ -90,7 +90,7 @@
     </el-dialog>
 
     <!-- 确认补缴 -->
-    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="90%" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="88%" append-to-body :close-on-click-modal="false">
       <dialogformZj v-if="zjOpen" ref="dialogformZjRef" @zjResSuccess="zjResSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="zjSubmitForm" v-if="!zjDatFromDisabled">确 定</el-button>

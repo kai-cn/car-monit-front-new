@@ -464,14 +464,18 @@ export default {
       })
     },
     handleTabsClick() {
+      let paraFlag = 'view';
+      if (this.flag === 'add' || this.flag === 'edit') {
+        paraFlag = 'opt'
+      }
       let paras = {
-        "optFlag": this.flag,
+        "optFlag": paraFlag,
         "carId": this.form.id,
         "carNo": this.form.carNo,
         "plateColor": this.form.plateColor,
         "carType": this.form.carType,
         "carVehicle": this.form.carVehicle,
-        "carNum": this.form.carNum,
+        "carNum": this.form.carNum
       };
       if (this.$refs[this.activeName]) {
         this.$refs[this.activeName].openTable(paras);

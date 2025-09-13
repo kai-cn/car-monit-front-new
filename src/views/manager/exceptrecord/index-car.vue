@@ -90,7 +90,7 @@
     </el-dialog>
 
     <!-- 确认补缴 -->
-    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="90%" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="88%" append-to-body :close-on-click-modal="false">
       <dialogformZj v-if="zjOpen" ref="dialogformZjRef" @zjResSuccess="zjResSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="zjSubmitForm" v-if="!zjDatFromDisabled">确 定</el-button>
@@ -244,7 +244,6 @@ export default {
               filter: (row) => {
                 return true
               },
-              hasPermi: ['manager:exceptrecord:query'],
               method: (index, row) => {
                 this.handleView(row)
               }
@@ -255,9 +254,8 @@ export default {
               icon: 'el-icon-edit',
               size: 'mini',
               filter: (row) => {
-                return true
+                return this.paras.optFlag === 'opt'
               },
-              hasPermi: ['manager:exceptrecord:edit'],
               method: (index, row) => {
                 this.handleUpdate(row)
               }
@@ -268,9 +266,8 @@ export default {
               icon: 'el-icon-delete',
               size: 'mini',
               filter: (row) => {
-                return true
+                return this.paras.optFlag === 'opt'
               },
-              hasPermi: ['manager:exceptrecord:remove'],
               method: (index, row) => {
                 this.handleDelete(row)
               }
@@ -286,7 +283,9 @@ export default {
               type: "warning",
               icon: "el-icon-download",
               size: "mini",
-              hasPermi: ['manager:exceptrecord:confimzj'],
+              filter: (row) => {
+                return this.paras.optFlag === 'opt'
+              },
               method: () => {
                 this.confirmZj();
               }
@@ -297,7 +296,9 @@ export default {
               type: "primary",
               icon: "el-icon-plus",
               size: "mini",
-              hasPermi: ['manager:exceptrecord:add'],
+              filter: (row) => {
+                return this.paras.optFlag === 'opt'
+              },
               method: () => {
                 this.handleAdd();
               }
@@ -308,7 +309,6 @@ export default {
               type: "warning",
               icon: "el-icon-download",
               size: "mini",
-              hasPermi: ['manager:exceptrecord:export'],
               method: () => {
                 this.handleExport();
               }
