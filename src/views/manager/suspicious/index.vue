@@ -254,6 +254,7 @@ export default {
               }
             }, */
           { label: '备注', name: 'remark', show: true, width: 120, overflowTool: true },
+          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
         ],
         listQuery: {
           page: 1,

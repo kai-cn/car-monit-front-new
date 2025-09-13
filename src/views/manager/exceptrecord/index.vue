@@ -214,7 +214,8 @@ export default {
               return this.getTableDic(this.supplementaryStatusList, row.status);
             }
           },
-
+          { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
+          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
         ],
         listQuery: {
           page: 1,
