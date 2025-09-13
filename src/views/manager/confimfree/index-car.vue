@@ -58,6 +58,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "ConfimfreeIndex",
@@ -119,6 +120,7 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true, width: 100 },
+
           /*  {
              label: '车型', name: 'carType', show: true, formatter: (row, col) => {
                return this.getTableDic(this.carTypeDictList, row.carType);
@@ -129,6 +131,8 @@ export default {
                return this.getTableDic(this.carVehicleDictList, row.carVehicle);
              }
            }, */
+          { label: '司机名称', name: 'linkName', show: true, overflowTool: true },
+          { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true },
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
           { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true },
           { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true },
@@ -298,9 +302,10 @@ export default {
     },
     exportFn() {
       this.queryParams.carNo = this.paras.carNo;
-      exportConfimfree(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/confimfree/export";
+      let fileName = "异常流水.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
