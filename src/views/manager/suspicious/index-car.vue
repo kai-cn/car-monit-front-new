@@ -353,7 +353,6 @@ export default {
     },
     /** 导出按钮操作 */
     handleExport() {
-      this.queryParams.carNo = this.paras.carNo;
       const queryParams = this.queryParams;
       this.$confirm('是否确认导出所有可疑车辆数据项?', "警告", {
         confirmButtonText: "确定",
@@ -366,6 +365,7 @@ export default {
       });
     },
     exportFn() {
+      this.queryParams.carNo = this.paras.carNo;
       const queryParams = this.queryParams;
       let surl = "/manager/suspicious/export";
       let fileName = "可疑车辆.xlsx";

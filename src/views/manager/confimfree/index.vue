@@ -2,12 +2,7 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="车辆id" prop="carId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -18,61 +13,13 @@
             <el-input class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请输入车种" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="司机名称" prop="linkName">
-            <el-input class="searchWidthFixed" v-model="queryParams.linkName" placeholder="请输入司机名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="联系方式" prop="linkPhone">
-            <el-input class="searchWidthFixed" v-model="queryParams.linkPhone" placeholder="请输入联系方式" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="录入单位id" prop="orgId">
-            <el-input class="searchWidthFixed" v-model="queryParams.orgId" placeholder="请输入录入单位id" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="录入单位" prop="orgName">
             <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="拆分金额" prop="amount">
-            <el-input class="searchWidthFixed" v-model="queryParams.amount" placeholder="请输入拆分金额" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段1" prop="backCol1">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段2" prop="backCol2">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="排序" prop="sort">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="创建人所在单位或科室" prop="epsId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="租户单位ID" prop="tenantId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -149,19 +96,12 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
           { label: '车型', name: 'carType', show: true, overflowTool: true },
           { label: '车种', name: 'carVehicle', show: true, overflowTool: true },
-          { label: '司机名称', name: 'linkName', show: true, overflowTool: true },
-          { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true },
-          { label: '录入单位id', name: 'orgId', show: true, overflowTool: true },
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
-          { label: '录入人员ids', name: 'userIds', show: true, overflowTool: true },
           { label: '录入人员', name: 'userNames', show: true, overflowTool: true },
           { label: '拆分金额', name: 'amount', show: true, overflowTool: true },
-          { label: '异常流水ids', name: 'exceptIds', show: true, overflowTool: true },
-
         ],
         listQuery: {
           page: 1,

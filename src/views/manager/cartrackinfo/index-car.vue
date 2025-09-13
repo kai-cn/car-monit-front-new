@@ -301,6 +301,7 @@ export default {
       });
     },
     exportFn() {
+      this.queryParams.carNo = this.paras.carNo;
       exportCartrackinfo(this.queryParams).then((response) => {
         this.download(response.msg);
       });
