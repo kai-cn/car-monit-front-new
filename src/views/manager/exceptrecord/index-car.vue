@@ -82,7 +82,7 @@
     <div>
       <el-button size="mini" type="primary" icon="el-icon-download" @click="confirmZj()" v-if="this.paras.optFlag === 'opt'">确认追缴</el-button>
       <el-button size="mini" type="primary" icon="el-icon-plus" @click="handleAdd" v-if="this.paras.optFlag === 'opt'">新增</el-button>
-      <el-button size="mini" type="primary" icon="el-icon-download" @click="handleExport()" v-if="this.paras.optFlag === 'opt'">导出</el-button>
+      <el-button size="mini" type="primary" icon="el-icon-download" @click="handleExport()">导出</el-button>
     </div>
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />

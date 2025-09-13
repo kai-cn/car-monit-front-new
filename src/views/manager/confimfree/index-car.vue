@@ -30,15 +30,13 @@
     </el-form>
 
     <div>
-
-      <el-button size="mini" type="primary" icon="el-icon-plus" @click="handleAdd" v-if="this.paras.optFlag === 'opt'">新增</el-button>
-      <el-button size="mini" type="primary" icon="el-icon-download" @click="handleExport()" v-if="this.paras.optFlag === 'opt'">导出</el-button>
+      <el-button size="mini" type="primary" icon="el-icon-download" @click="handleExport()">导出</el-button>
     </div>
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改确认补缴对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
-      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
+    <el-dialog :title="title" :visible.sync="open" width="88%" append-to-body :close-on-click-modal="false">
+      <dialogForm v-if="open" ref="dialogForm" @zjResSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
@@ -114,18 +112,22 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true, width: 100 },
-          {
-            label: '车型', name: 'carType', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carTypeDictList, row.carType);
-            }
-          },
-          {
-            label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carVehicleDictList, row.carVehicle);
-            }
-          },
+          /*  {
+             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.carTypeDictList, row.carType);
+             }
+           },
+           {
+             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+             }
+           }, */
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
-          { label: '拆分金额', name: 'amount', show: true, overflowTool: true },
+          { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true },
+          { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
+          { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
+          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
+
         ],
         listQuery: {
           page: 1,
@@ -145,7 +147,6 @@ export default {
               filter: (row) => {
                 return true
               },
-              hasPermi: ['manager:confimfree:query'],
               method: (index, row) => {
                 this.handleView(row)
               }
@@ -156,9 +157,8 @@ export default {
               icon: 'el-icon-edit',
               size: 'mini',
               filter: (row) => {
-                return true
+                return this.paras.optFlag === 'opt'
               },
-              hasPermi: ['manager:confimfree:edit'],
               method: (index, row) => {
                 this.handleUpdate(row)
               }
@@ -169,9 +169,8 @@ export default {
               icon: 'el-icon-delete',
               size: 'mini',
               filter: (row) => {
-                return true
+                return this.paras.optFlag === 'opt'
               },
-              hasPermi: ['manager:confimfree:remove'],
               method: (index, row) => {
                 this.handleDelete(row)
               }
@@ -181,7 +180,6 @@ export default {
         title: {
           show: false,
           list: [
-
           ]
         }
       },
