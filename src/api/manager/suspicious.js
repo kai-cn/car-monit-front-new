@@ -9,6 +9,16 @@ export function listSuspicious(query) {
   })
 }
 
+
+// 查询可疑车辆列表
+export function listSuspiciousFileCarNo(query) {
+  return request({
+    url: '/manager/suspicious/listFileCarNo',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询可疑车辆列表
 export function listSuspiciousAll(query) {
   return request({

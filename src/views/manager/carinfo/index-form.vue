@@ -178,20 +178,21 @@ export default {
           color: '#7CB5EC'
         }, */
         {
-          label: '异常车俩流水',
+          label: '异常流水',
           name: "tab3",
           color: '#7ACC95'
         },
         {
-          label: '证据资料',
+          label: '补缴明细',
           name: "tab4",
           color: '#848DCA'
         },
         {
-          label: '补交明细',
+          label: '证据资料',
           name: "tab5",
           color: '#848DCA'
         },
+
       ],
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
