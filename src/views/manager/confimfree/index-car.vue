@@ -288,7 +288,6 @@ export default {
     },
     /** 导出按钮操作 */
     handleExport() {
-
       const queryParams = this.queryParams;
       this.$confirm('是否确认导出所有确认补缴数据项?', "警告", {
         confirmButtonText: "确定",
@@ -304,7 +303,7 @@ export default {
       this.queryParams.carNo = this.paras.carNo;
       const queryParams = this.queryParams;
       let surl = "/manager/confimfree/export";
-      let fileName = "异常流水.xlsx";
+      let fileName = "确认补缴.xlsx";
       doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */

@@ -3,24 +3,37 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
 
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车种" prop="carVehicle">
-            <el-input class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请输入车种" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
 
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="录入单位" prop="orgName">
             <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
 
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="12">
+          <el-form-item label="录入时间" prop="inTime">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+            </el-date-picker>
+            -
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+            </el-date-picker>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="车型" prop="carType">
+            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
+              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="18">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -31,8 +44,8 @@
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改确认补缴对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
-      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
+    <el-dialog :title="title" :visible.sync="open" width="88%" append-to-body :close-on-click-modal="false">
+      <dialogForm v-if="open" ref="dialogForm" @zjResSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
@@ -49,6 +62,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "ConfimfreeIndex",
@@ -57,7 +71,9 @@ export default {
   },
   data() {
     return {
-      carTypeDictList: [], carVehicleDictList: [], runTypeDictList: [],                /** 表单是否编辑 */
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      runTypeDictList: [],                /** 表单是否编辑 */
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -96,12 +112,24 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
-          { label: '车型', name: 'carType', show: true, overflowTool: true },
-          { label: '车种', name: 'carVehicle', show: true, overflowTool: true },
+          { label: '车牌号', name: 'carNo', show: true, overflowTool: true, width: 100 },
+          {
+            label: '车型', name: 'carType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.carTypeDictList, row.carType);
+            }
+          },
+          {
+            label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+            }
+          },
+          { label: '司机名称', name: 'linkName', show: true, overflowTool: true },
+          { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true },
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
-          { label: '录入人员', name: 'userNames', show: true, overflowTool: true },
-          { label: '拆分金额', name: 'amount', show: true, overflowTool: true },
+          { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true, width: 120 },
+          { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true, width: 120 },
+          { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
+          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
         ],
         listQuery: {
           page: 1,
@@ -185,6 +213,10 @@ export default {
     };
   },
   created() {
+    this.getDictMore("car_type,car_vehicle ").then((response) => {
+      this.carTypeDictList = response.data.car_type
+      this.carVehicleDictList = response.data.car_vehicle
+    });
     this.getList();
   },
   methods: {
@@ -281,9 +313,10 @@ export default {
       });
     },
     exportFn() {
-      exportConfimfree(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/manager/confimfree/export";
+      let fileName = "确认补缴.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
