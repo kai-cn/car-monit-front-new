@@ -143,10 +143,11 @@ import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import tab1 from '@/views/manager/cartrackinfo/index-car.vue'
 import tab3 from '@/views/manager/exceptrecord/index-car.vue'
+import tab5 from '@/views/manager/suspicious/index-car.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, tab1, tab3
+    CustomUpload, tab1, tab3, tab5
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color").then((response) => {
