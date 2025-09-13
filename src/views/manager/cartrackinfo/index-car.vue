@@ -80,12 +80,19 @@ export default {
   },
   data() {
     return {
+      paras: {
+        "optFlag": null,
+        "carId": null,
+        "carNo": null,
+        "plateColor": null,
+        "carType": null,
+        "carVehicle": null,
+        "carNum": null
+      },
       olMapMarkers: [],
       isWhite: true,
       isMaxTan: false,
-      optFlag: 'view',
-      carId: '',
-      carNo: '',
+
       dataSourceDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -183,19 +190,14 @@ export default {
       console.log(row, '获取图层传来信息')
       this.isMaxTan = true
     },
-    openTable(data) {
-      this.optFlag = 'view';
-      if (data) {
-        this.optFlag = data.optFlag;
-        this.carId = data.carId;
-        this.carNo = data.carNo;
-      }
+    openTable(paraData) {
+      this.paras = paraData;
       this.getList();
     },
     /** 查询车辆行驶轨迹列表 */
     getList() {
       this.loading = true;
-      this.queryParams.carNo = this.carNo;
+      this.queryParams.carNo = this.paras.carNo;
       let query = { ...this.queryParams }
       listByCarId(query).then(response => {
         this.fetchList.list = response.data;

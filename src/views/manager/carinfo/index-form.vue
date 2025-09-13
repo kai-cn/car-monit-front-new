@@ -141,12 +141,12 @@
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
-import tab1 from '@/views/manager/cartrackinfo/indexquery.vue'
-import tab3 from '@/views/manager/cartrackinfo/indexquery.vue'
+import tab1 from '@/views/manager/cartrackinfo/index-car.vue'
+import tab3 from '@/views/manager/exceptrecord/index-car.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, tab1
+    CustomUpload, tab1, tab3
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color").then((response) => {
@@ -172,11 +172,11 @@ export default {
           color: '#F7A35C'
 
         },
-        {
+        /* {
           label: '收费流水',
           name: "tab2",
           color: '#7CB5EC'
-        },
+        }, */
         {
           label: '异常车俩流水',
           name: "tab3",
@@ -464,7 +464,15 @@ export default {
       })
     },
     handleTabsClick() {
-      let paras = { "optFlag": this.flag, "carId": this.form.id, "carNo": this.form.carNo };
+      let paras = {
+        "optFlag": this.flag,
+        "carId": this.form.id,
+        "carNo": this.form.carNo,
+        "plateColor": this.form.plateColor,
+        "carType": this.form.carType,
+        "carVehicle": this.form.carVehicle,
+        "carNum": this.form.carNum,
+      };
       if (this.$refs[this.activeName]) {
         this.$refs[this.activeName].openTable(paras);
       } else {

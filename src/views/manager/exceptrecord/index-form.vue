@@ -346,14 +346,14 @@ export default {
         updateExceptrecord(this.form).then(response => {
           this.msgSuccess("修改成功");
           this.$emit('resSuccess')
-        }).catch(err => {
+        }).finally(err => {
           this.closeDialogLoading()
         });
       } else {
         addExceptrecord(this.form).then(response => {
           this.msgSuccess("新增成功");
           this.$emit('resSuccess')
-        }).catch(err => {
+        }).finally(err => {
           this.closeDialogLoading()
         });
       }
