@@ -312,11 +312,19 @@ export default {
     }
   },
   methods: {
-    init({ flag, id }) {
+    init({ flag, id, paras }) {
       this.flag = flag
       let o = {
         'add': () => {
           this.datFromDisabled = false
+        },
+        'addNew': () => {
+          this.datFromDisabled = false
+          this.form.carId = paras.carId
+          this.form.carNo = paras.carNo
+          this.form.carType = paras.carType
+          this.form.carVehicle = paras.carVehicle
+          this.form.carNum = paras.carNum
         },
         'edit': () => {
           this.datFromDisabled = false

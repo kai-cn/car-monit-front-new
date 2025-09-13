@@ -79,6 +79,12 @@
       </RowLayout>
     </el-form>
 
+    <div>
+      <el-button size="mini" type="primary" icon="el-icon-download" @click="confirmZj()" v-if="this.paras.optFlag === 'opt'">确认追缴</el-button>
+      <el-button size="mini" type="primary" icon="el-icon-plus" @click="handleAdd" v-if="this.paras.optFlag === 'opt'">新增</el-button>
+      <el-button size="mini" type="primary" icon="el-icon-download" @click="handleExport()" v-if="this.paras.optFlag === 'opt'">导出</el-button>
+    </div>
+
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改异常车辆流水对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
@@ -275,44 +281,8 @@ export default {
           ]
         },
         title: {
-          show: true,
+          show: false,
           list: [
-            {
-              show: true,
-              label: "确认追缴",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              filter: (row) => {
-                return this.paras.optFlag === 'opt'
-              },
-              method: () => {
-                this.confirmZj();
-              }
-            },
-            {
-              show: true,
-              label: "新增",
-              type: "primary",
-              icon: "el-icon-plus",
-              size: "mini",
-              filter: (row) => {
-                return this.paras.optFlag === 'opt'
-              },
-              method: () => {
-                this.handleAdd();
-              }
-            },
-            {
-              show: true,
-              label: "导出",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              method: () => {
-                this.handleExport();
-              }
-            },
 
           ]
         }
@@ -372,7 +342,7 @@ export default {
       this.datFromDisabled = false
       this.title = "添加异常车辆流水";
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'add', "id": '' })
+        this.$refs.dialogForm.init({ "flag": 'addNew', "id": '', "paras": this.paras })
       })
     },
     /** 修改按钮操作 */
@@ -416,6 +386,7 @@ export default {
     },
     /** 导出按钮操作 */
     handleExport() {
+      this.queryParams.carNo = this.paras.carNo;
       const queryParams = this.queryParams;
       this.$confirm('是否确认导出所有异常车辆流水数据项?', "警告", {
         confirmButtonText: "确定",
