@@ -4,8 +4,8 @@
       <RowLayout>
 
         <ColLayout :span="6">
-          <el-form-item label="车牌号" prop="carNo">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="车牌号" prop="carNoQuery">
+            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
 
@@ -104,6 +104,7 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
+        carNoQuery: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -185,7 +186,7 @@ export default {
         title: {
           show: true,
           list: [
-            {
+            /* {
               show: true,
               label: "新增",
               type: "primary",
@@ -195,7 +196,7 @@ export default {
               method: () => {
                 this.handleAdd();
               }
-            },
+            }, */
             {
               show: true,
               label: "导出",
