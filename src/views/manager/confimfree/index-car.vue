@@ -3,24 +3,29 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
 
-        <ColLayout isDefaultSearchLayout>
+        <!-- <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车种" prop="carVehicle">
-            <el-input class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请输入车种" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="录入单位" prop="orgName">
             <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
 
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="12">
+          <el-form-item label="录入时间" prop="inTime">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+            </el-date-picker>
+            -
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+            </el-date-picker>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -62,13 +67,13 @@ export default {
   data() {
     return {
       paras: {
-        "optFlag": null,
-        "carId": null,
-        "carNo": null,
-        "plateColor": null,
-        "carType": null,
-        "carVehicle": null,
-        "carNum": null
+        optFlag: null,
+        carId: null,
+        carNo: null,
+        plateColor: null,
+        carType: null,
+        carVehicle: null,
+        carNum: null,
       },
       carTypeDictList: [],
       carVehicleDictList: [],
@@ -103,6 +108,8 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
+        applyTime1: null,
+        applyTime2: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -124,10 +131,9 @@ export default {
            }, */
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
           { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true },
+          { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true },
           { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
-          { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
           { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
-
         ],
         listQuery: {
           page: 1,

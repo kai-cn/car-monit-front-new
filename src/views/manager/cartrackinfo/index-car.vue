@@ -81,13 +81,13 @@ export default {
   data() {
     return {
       paras: {
-        "optFlag": null,
-        "carId": null,
-        "carNo": null,
-        "plateColor": null,
-        "carType": null,
-        "carVehicle": null,
-        "carNum": null
+        optFlag: null,
+        carId: null,
+        carNo: null,
+        plateColor: null,
+        carType: null,
+        carVehicle: null,
+        carNum: null,
       },
       olMapMarkers: [],
       isWhite: true,

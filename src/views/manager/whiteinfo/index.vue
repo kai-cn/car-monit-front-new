@@ -9,55 +9,26 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
+        <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌号" prop="carNoQuery">
             <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
+        <ColLayout isDefaultSearchLayout>
           <el-form-item label="车型" prop="carType">
             <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
               <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
+        <!--  <ColLayout isDefaultSearchLayout>
           <el-form-item label="车种" prop="carVehicle">
             <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
               <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段1" prop="backCol1">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="备用字段2" prop="backCol2">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="排序" prop="sort">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="创建人所在单位或科室" prop="epsId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout>
-                        <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="租户单位ID" prop="tenantId">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable
-                                      size="small" @keyup.enter.native="getList"/>
-                        </el-form-item>
-                        </ColLayout> -->
+        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -183,30 +154,7 @@ export default {
               }
             },
           },
-          /* {
-            label: "备用字段1",
-            name: "backCol1",
-            show: true,
-            overflowTool: true,
-          },
-          {
-            label: "备用字段2",
-            name: "backCol2",
-            show: true,
-            overflowTool: true,
-          },
-          {
-            label: "状态（0正常1停用）",
-            name: "status",
-            show: true,
-            overflowTool: true,
-          },
-          {
-            label: "租户单位ID",
-            name: "tenantId",
-            show: true,
-            overflowTool: true,
-          }, */
+
         ],
         listQuery: {
           page: 1,
