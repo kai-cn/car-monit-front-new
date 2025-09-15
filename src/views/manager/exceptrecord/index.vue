@@ -282,17 +282,17 @@ export default {
                 this.confirmZj();
               }
             },
-            {
-              show: true,
-              label: "新增",
-              type: "primary",
-              icon: "el-icon-plus",
-              size: "mini",
-              hasPermi: ['manager:exceptrecord:add'],
-              method: () => {
-                this.handleAdd();
-              }
-            },
+            /*  {
+               show: true,
+               label: "新增",
+               type: "primary",
+               icon: "el-icon-plus",
+               size: "mini",
+               hasPermi: ['manager:exceptrecord:add'],
+               method: () => {
+                 this.handleAdd();
+               }
+             }, */
             {
               show: true,
               label: "导出",
