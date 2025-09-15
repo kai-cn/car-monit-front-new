@@ -2,6 +2,13 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="路段名称" prop="sectionName">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入路段" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -38,13 +45,8 @@
           </el-form-item>
 
         </ColLayout>
-        <ColLayout :span="6">
-          <el-form-item label="路段" prop="sectionName">
-            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入路段" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
 
-        <ColLayout :span="12">
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>

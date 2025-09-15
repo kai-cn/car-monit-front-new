@@ -78,6 +78,19 @@
       </template>
       <template v-else>
         <el-descriptions :column="2" border :label-style="{width:'200px'}">
+          <!--  <el-descriptions-item>
+            <template slot="label">
+              路线名称
+            </template>
+            <span>{{ form.roadName}}</span>
+          </el-descriptions-item> -->
+          <el-descriptions-item :span="2">
+            <template slot="label">
+              路段名称
+            </template>
+            <span>{{ form.sectionName }}</span>
+          </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
               车牌号
@@ -148,19 +161,6 @@
               预计下一个通行地址
             </template>
             <span>{{ form.nextPassAddress }}</span>
-          </el-descriptions-item>
-
-          <el-descriptions-item>
-            <template slot="label">
-              路线名称
-            </template>
-            <span>{{ form.roadName}}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              路段名称
-            </template>
-            <span>{{ form.sectionName }}</span>
           </el-descriptions-item>
 
         </el-descriptions>
