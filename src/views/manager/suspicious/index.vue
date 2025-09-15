@@ -324,17 +324,17 @@ export default {
         title: {
           show: true,
           list: [
-            {
-              show: true,
-              label: "新增",
-              type: "primary",
-              icon: "el-icon-plus",
-              size: "mini",
-              hasPermi: ['manager:suspicious:add'],
-              method: () => {
-                this.handleAdd();
-              }
-            },
+            /*  {
+               show: true,
+               label: "新增",
+               type: "primary",
+               icon: "el-icon-plus",
+               size: "mini",
+               hasPermi: ['manager:suspicious:add'],
+               method: () => {
+                 this.handleAdd();
+               }
+             }, */
             {
               show: true,
               label: "导出",

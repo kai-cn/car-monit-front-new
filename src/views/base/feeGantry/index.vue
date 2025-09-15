@@ -2,6 +2,19 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="车牌号" prop="envehicleid">
+            <el-input class="searchWidthFixed" v-model="queryParams.envehicleid" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="入口收费站" prop="entollstationname">
+            <el-input class="searchWidthFixed" v-model="queryParams.entollstationname" placeholder="请输入入口收费站" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
         <ColLayout :span="12">
           <el-form-item label="入站时间">
             <el-date-picker clearable size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
@@ -11,9 +24,10 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
+
         <ColLayout :span="6">
-          <el-form-item label="入口收费站名称" prop="entollstationname">
-            <el-input class="searchWidthFixed" v-model="queryParams.entollstationname" placeholder="请输入入口收费站名称" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="出口收费站" prop="extollstationname">
+            <el-input class="searchWidthFixed" v-model="queryParams.extollstationname" placeholder="请输入出口收费站" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
 
@@ -26,11 +40,7 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
-          <el-form-item label="出口收费站名称" prop="extollstationname">
-            <el-input class="searchWidthFixed" v-model="queryParams.extollstationname" placeholder="请输入出口收费站名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
+
         <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -163,23 +173,23 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '入口车轴数', name: 'enaxlecount', show: true, overflowTool: true, width: 150 },
-          { label: '入站时间', name: 'entime', show: true, overflowTool: true },
-          { label: '入口收费站名称', name: 'entollstationname', show: true, overflowTool: true },
-          { label: '入口车牌号+车牌类型', name: 'envehicleid', show: true, overflowTool: true },
-          { label: '入口车牌号+颜色', name: 'envehicleidcolor', show: true, overflowTool: true },
+          { label: '入口车轴数', name: 'enaxlecount', show: true, overflowTool: true, width: 100 },
+          { label: '入站时间', name: 'entime', show: true, overflowTool: true, width: 150 },
+          { label: '入口收费站', name: 'entollstationname', show: true, overflowTool: true, width: 120 },
+          { label: '入口车牌号+车牌类型', name: 'envehicleid', show: true, overflowTool: true, width: 150 },
+          { label: '入口车牌号+颜色', name: 'envehicleidcolor', show: true, overflowTool: true, width: 150 },
           { label: '入口车型', name: 'envehicletype', show: true, overflowTool: true },
           { label: '入口称重', name: 'enweight', show: true, overflowTool: true },
-          { label: '出站时间', name: 'extime', show: true, overflowTool: true },
-          { label: '出口收费站名称', name: 'extollstationname', show: true, overflowTool: true },
-          { label: '出口车牌号+车牌类型', name: 'exvehicleid', show: true, overflowTool: true },
+          { label: '出站时间', name: 'extime', show: true, overflowTool: true, width: 150 },
+          { label: '出口收费站', name: 'extollstationname', show: true, overflowTool: true, width: 120 },
+          { label: '出口车牌号+车牌类型', name: 'exvehicleid', show: true, overflowTool: true, width: 150 },
           { label: '出口车型', name: 'exvehicletype', show: true, overflowTool: true },
           { label: '出口称重', name: 'exweight', show: true, overflowTool: true },
           { label: '费用', name: 'fee', show: true, overflowTool: true },
 
-          { label: '费显显示信息', name: 'feeboardplay', show: true, overflowTool: true },
+          { label: '费显显示信息', name: 'feeboardplay', show: true, overflowTool: true, width: 120 },
           { label: '收费里程', name: '收费里程', show: true, overflowTool: true },
-          { label: '交易金额占比', name: 'feerate', show: true, overflowTool: true },
+          { label: '交易金额占比', name: 'feerate', show: true, overflowTool: true, width: 120 },
           { label: '融合描述', name: 'fusiondesc', show: true, overflowTool: true },
           /*  { label: '通行介质', name: 'mediatype', show: true, overflowTool: true }, */
         ],
