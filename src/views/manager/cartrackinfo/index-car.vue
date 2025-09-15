@@ -15,7 +15,7 @@
       </el-form-item>
     </el-form>
     <div class="changxian_map">
-      <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
+      <mapText :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
     </div>
 
     <!-- <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" /> -->
@@ -71,12 +71,12 @@
 <script>
 
 import { listCartrackinfo, delCartrackinfo, exportCartrackinfo, listByCarId } from "@/api/manager/cartrackinfo";
-import mapBox from '../../bigScreen/components/mapBox.vue'
+import mapText from '../../bigScreen/components/mapText.vue'
 import { resetForm } from "@/utils/srx.js";
 export default {
   name: "CartrackinfoIndex",
   components: {
-    mapBox
+    mapText
   },
   data() {
     return {

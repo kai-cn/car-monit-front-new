@@ -57,20 +57,27 @@
         <div class="city-map"  style="width: 100%; height: 100%;">
              <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
         </div>
-        <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
+        <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
+            <dialogForm  ref="dialogForm" @resSuccess="resSuccess" />
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="open = false">取 消</el-button>
+            </div>
+        </el-dialog>
+        <!-- <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" /> -->
     </div>
 </template>
 <script>
 import boxTitle from './boxTitle.vue';
+import dialogForm from '../../manager/carinfo/index-form.vue'
 import mapLegend from './mapLegend.vue';
 import mapBox from './mapBox.vue';
-import mapTan from './maxTan.vue'
+// import mapTan from './maxTan.vue'
 import searchBox from './searchBox.vue';
 import detailPopup from './detailPopup.vue';
 import { sectionList, carLocation,tollGantryFwqList } from '@/api/bigscreen'
 export default {
     name: 'leftTop',
-    components: { boxTitle, mapLegend, searchBox, detailPopup,mapBox,mapTan },
+    components: { boxTitle, mapLegend, searchBox, detailPopup,mapBox,dialogForm },
     props: {},
     data() {
         return {
@@ -93,6 +100,9 @@ export default {
             zoom:7.4,
             mapPadding:[100,100,100,100],
             visiblePopup: false,
+            open:false,
+            title:'',
+            datFromDisabled:false,
             luduanType:'',
             escapedType:'',
             carNoQuery:'',
@@ -153,6 +163,9 @@ export default {
         }
     },
     methods: {  
+        resSuccess(){
+            this.getCarLocation()
+        },
         legendChange(row){
             this.getCarLocation()
         },
@@ -172,7 +185,15 @@ export default {
         // 获取图层传来信息
         getMapItem(row){
             console.log(row,'获取图层传来信息')
-            this.isMaxTan = true
+            this.open = true;
+            this.datFromDisabled = true
+            this.title = "查看重点车辆库"
+            const id = row.id
+            console.log(id,'ididididid')
+            this.$nextTick(() => {
+                this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+            })
+            
         },
         //获取收费站门架服务区列表
         getTollGantryFwqList(){

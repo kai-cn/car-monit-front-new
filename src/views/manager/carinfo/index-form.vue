@@ -406,6 +406,7 @@ export default {
           this.getData(id)
         },
         'view': () => {
+          console.log('走了')
           this.datFromDisabled = true
           // 附件
           this.uploadData.isView = true

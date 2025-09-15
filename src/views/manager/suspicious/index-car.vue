@@ -1,45 +1,77 @@
 <template>
-  <div class="app-container">
+  <div>
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
-      <RowLayout>
-        <ColLayout :span="6">
-          <el-form-item label="所属路段" prop="sectionName">
-            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="6">
-          <el-form-item label="逃费类型" prop="escapedType">
-            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
-              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="12">
-          <el-form-item label="通行时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
-            </el-date-picker>
-            -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
-            </el-date-picker>
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="6">
-          <el-form-item>
-            <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
-            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </ColLayout>
-      </RowLayout>
+      <el-form-item label="所属路段" prop="sectionName">
+        <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+      </el-form-item>
+      <el-form-item label="逃费类型" prop="escapedType">
+        <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
+          <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="通行时间">
+        <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+        </el-date-picker>
+        至
+        <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+        </el-date-picker>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" icon="el-icon-search" style="margin-right: 10px;" size="mini" @click="doQuery">搜索</el-button>
+        <el-button icon="el-icon-refresh" size="mini" style="margin-right: 10px;" @click="resetQuery">重置</el-button>
+        <el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport()">导出</el-button>
+      </el-form-item>
     </el-form>
-
-    <div>
-      <el-button size="mini" type="primary" icon="el-icon-download" @click="handleExport()">导出</el-button>
+    <div class="evidence_box" v-for="(item,index) in fetchList.list">
+      <div class="evidence_hander">通行异常{{ index+1 }}</div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">起始门架：</div>
+          <div class="evidence_list_right">{{ item.gantrytStation }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">经过时间：</div>
+          <div class="evidence_list_right">{{ item.inTime }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">终止门架：</div>
+          <div class="evidence_list_right">{{ item.outGantrytStation }}</div>
+        </div>
+      </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">核验结果：</div>
+          <div class="evidence_list_right">{{ getTableDic(isSfDictList, item.checkStatus) }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">逃费类型：</div>
+          <div class="evidence_list_right">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">交易金额：</div>
+          <div class="evidence_list_right">{{ item.totalAmount }}</div>
+        </div>
+      </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">差额：</div>
+          <div class="evidence_list_right">{{ item.difAmount }}</div>
+        </div>
+        <div class="evidence_list_item" style="width: 66%;">
+          <div class="evidence_list_left">备注：</div>
+          <div class="evidence_list_right">{{ item.remark }}</div>
+        </div>
+      </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">图片：</div>
+          <div class="evidence_list_right">
+            <CustomUpload ref="uploadRef" v-bind="item.uploadData" />
+          </div>
+        </div>
+      </div>
     </div>
-
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+    <!-- <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" /> -->
     <!-- 添加或修改可疑车辆对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
@@ -62,12 +94,14 @@ import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
+import CustomUpload from '@/components/upload/customUpload.vue'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
+import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj,CustomUpload
   },
   data() {
     return {
@@ -152,6 +186,13 @@ export default {
         applyTime1: '',
         applyTime2: '',
         carNoQuery: null
+      },
+      uploadData: {
+        accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
+        uploadBtnShow: false,
+        isView: true,
+        ids: '',
+        limit: 5,
       },
       /** 表单参数 */
       fetchList: {
@@ -266,6 +307,62 @@ export default {
     });
   },
   methods: {
+    init({ flag, id }) {
+      this.flag = flag
+      let o = {
+        'add': () => {
+          this.datFromDisabled = false
+          // 附件
+          this.uploadData.isView = false
+          this.uploadData.ids = ''
+        },
+        'edit': () => {
+          this.datFromDisabled = false
+          // 附件
+          this.uploadData.isView = false
+          this.getData(id)
+        },
+        'view': () => {
+          this.datFromDisabled = true
+          // 附件
+          this.uploadData.isView = true
+          this.getData(id)
+        }
+      }
+      o[flag]()
+    },
+    // 修改时回显数据
+    getData(id) {
+      getCarinfo(id).then(response => {
+        this.form = response.data;
+        // 回显附件
+        this.uploadData.ids = this.form.fileIds || '';
+        this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
+        this.handleTabsClick();
+      })
+    },
+    handleTabsClick() {
+      let paraFlag = 'view';
+      if (this.flag === 'add' || this.flag === 'edit') {
+        paraFlag = 'opt'
+      }
+      let paras = {
+        "optFlag": paraFlag,
+        "carId": this.form.id,
+        "carNo": this.form.carNo,
+        "plateColor": this.form.plateColor,
+        "carType": this.form.carType,
+        "carVehicle": this.form.carVehicle,
+        "carNum": this.form.carNum
+      };
+      if (this.$refs[this.activeName]) {
+        this.$refs[this.activeName].openTable(paras);
+      } else {
+        this.$nextTick(() => {
+          this.$refs[this.activeName].openTable(paras);
+        })
+      }
+    },
     openTable(paraData) {
       this.paras = paraData;
       this.getList();
@@ -279,6 +376,15 @@ export default {
       query.pageSize = this.fetchList.listQuery.pageSize
       listSuspiciousFileCarNo(query).then(response => {
         this.fetchList.list = response.rows;
+        this.fetchList.list.map(item=>{
+          item.uploadData={
+            accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
+            uploadBtnShow: false,
+            isView: true,
+            ids: item.fileIds|| '',
+            limit: 5,
+          }
+        })
         this.fetchList.total = response.total;
         this.loading = false;
       });
@@ -415,3 +521,55 @@ export default {
   }
 };
 </script>
+<style lang="scss" scoped>
+  .app-form{
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .app-form .el-form-item{
+    margin-right: 20px;
+    margin-bottom: 10px;
+  }
+  .evidence_box{
+    padding: 20px;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border-radius: 2px;
+    border: 1px solid #DDDDDD;
+    margin-bottom: 20px;
+    .evidence_hander{
+      font-family: Microsoft YaHei;
+      font-weight: bold;
+      font-size: 16px;
+      color: #333333;
+    }
+    .evidence_list{
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin:10px 0;
+      .evidence_list_item{
+        width: 33%;
+        display: flex;
+        flex-direction: row;
+      }
+      .evidence_list_left{
+        width: 72px;
+        font-family: Microsoft YaHei;
+        text-align: right;
+        font-weight: 400;
+        font-size: 14px;
+        color: #666666;
+        margin-right: 10px;
+      }
+      .evidence_list_right{
+        flex: 1;
+        text-align: left;
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+      }
+    }
+  }
+</style>

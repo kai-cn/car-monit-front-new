@@ -362,6 +362,7 @@ export default {
       width: auto !important;
       padding-left: 54px !important;
       height: 42px !important;
+      line-height: 42px;
       background-image: url(~@/assets/images/upload/upload-icon-default.png);
       background-size: 35px 42px;
       background-repeat: no-repeat;

@@ -48,7 +48,13 @@
     <div class="home_bottom">
          <homeBottom ></homeBottom>
     </div>
-    <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
+    <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
+        <dialogForm  ref="dialogForm" @resSuccess="resSuccess" />
+        <div slot="footer" class="dialog-footer">
+            <el-button @click="open = false">取 消</el-button>
+        </div>
+    </el-dialog>
+    <!-- <mapTan v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" /> -->
   </div>
 </template>
 
@@ -57,14 +63,15 @@
 import mapBox from '../bigScreen/components/mapBox.vue'
 import boxTitle from '../bigScreen/components/boxTitle.vue';
 import mapLegend from '../bigScreen/components/mapLegend.vue';
-import mapTan from '../bigScreen/components/maxTan.vue'
+// import mapTan from '../bigScreen/components/maxTan.vue'
 import searchBox from '../bigScreen/components/searchBox.vue';
+import dialogForm from '../manager/carinfo/index-form.vue'
 import homeBottom from './homeBottom.vue'
 import { sectionList, carLocation,tollGantryFwqList } from '@/api/bigscreen'
 export default {
   name: "index",
   components: {
-    boxTitle, mapLegend, searchBox,mapBox,mapTan,homeBottom
+    boxTitle, mapLegend, searchBox,mapBox,homeBottom,dialogForm
   },
   data() {
     return {
@@ -91,6 +98,9 @@ export default {
       escapedType:'',
       carNoQuery:'',
       luduanTypeList:[],
+      open:false,
+      title:'',
+      datFromDisabled:false,
       isMaxTan:false,
       
       mapTypeList:[
@@ -158,7 +168,15 @@ export default {
     // 获取图层传来信息
     getMapItem(row){
         console.log(row,'获取图层传来信息')
-        this.isMaxTan = true
+        // this.isMaxTan = true
+        this.open = true;
+        this.datFromDisabled = true
+        this.title = "查看重点车辆库"
+        const id = row.id
+        console.log(id,'ididididid')
+        this.$nextTick(() => {
+            this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+        })
     },
     //获取收费站门架服务区列表
     getTollGantryFwqList(){
@@ -294,7 +312,7 @@ export default {
     position: absolute;
     right: 20px;
     top: 60px;
-    z-index: 7777;
+    z-index: 7;
     width: 120px;
     height: 60px;
     background-color: #fff;

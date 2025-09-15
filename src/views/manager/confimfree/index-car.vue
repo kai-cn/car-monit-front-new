@@ -1,43 +1,35 @@
 <template>
-  <div class="app-container">
+  <div>
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
-      <RowLayout>
-
-        <!-- <ColLayout :span="6">
-          <el-form-item label="车牌号" prop="carNo">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
-
-        <ColLayout :span="6">
-          <el-form-item label="录入单位" prop="orgName">
-            <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="12">
-          <el-form-item label="录入时间" prop="inTime">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
-            </el-date-picker>
-            -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
-            </el-date-picker>
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="6">
-          <el-form-item>
-            <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
-            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </ColLayout>
-      </RowLayout>
+        <el-form-item label="录入单位" prop="orgName">
+          <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
+        </el-form-item>
+        <el-form-item label="录入时间" prop="inTime">
+          <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+          </el-date-picker>
+          至
+          <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" icon="el-icon-search" style="margin-right: 10px;" size="mini" @click="doQuery">搜索</el-button>
+          <el-button icon="el-icon-refresh" size="mini" style="margin-right: 10px;" @click="resetQuery">重置</el-button>
+          <el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport()">导出</el-button>
+        </el-form-item>
     </el-form>
-
-    <div>
-      <el-button size="mini" type="primary" icon="el-icon-download" @click="handleExport()">导出</el-button>
+    <div class="abnormal_hander">
+      <div class="abnormal_hander_bj"></div>
+      <div class="abnormal_hander_pos">
+        <div>
+          <span>补缴次数：</span>
+          <span style="color: #01A2A8; font-size: 20px;margin-left: 10px;">6</span>
+        </div>
+        <div>
+          <span>补缴金额：</span>
+          <span style="color: #01A2A8; font-size: 20px;margin-left: 10px;">￥15,963.20</span>
+        </div>
+      </div>
     </div>
-
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改确认补缴对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="88%" append-to-body :close-on-click-modal="false">
@@ -324,3 +316,48 @@ export default {
   }
 };
 </script>
+<style lang="scss" scoped>
+ .app-form{
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .app-form .el-form-item{
+    margin-right: 20px;
+    margin-bottom: 10px;
+  }
+  .abnormal_hander{
+    height: 44px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    position: relative;
+    .abnormal_hander_bj{
+      width: 100%;
+      height: 100%;
+      background: #01A2A8;
+      opacity: 0.06;
+    }
+    .abnormal_hander_pos{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      padding-left: 20px;
+      box-sizing: border-box;
+      flex-direction: row;
+      align-items: center;
+      div{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-right: 50px;
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 14px;
+        font-weight: 800;
+        color: #333333;
+      }
+    }
+  }
+</style>
