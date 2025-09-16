@@ -136,10 +136,14 @@ import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj,CustomUpload,editTable
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable
   },
   data() {
     return {
+      checkResultArr: [
+        { label: "确认逃费", value: "1" },
+        { label: "无逃费", value: "0" },
+      ],
       paras: {
         optFlag: null,
         carId: null,
@@ -313,10 +317,7 @@ export default {
           page: 1,
           pageSize: 10
         },
-        checkResultArr: [
-          { label: "确认逃费", value: "1" },
-          { label: "无逃费", value: "0" },
-        ],
+
         total: 0,
         operates: {
           show: false,
@@ -416,12 +417,12 @@ export default {
       query.pageSize = this.fetchList.listQuery.pageSize
       listSuspiciousFileCarNo(query).then(response => {
         this.fetchList.list = response.rows;
-        this.fetchList.list.map(item=>{
-          item.uploadData={
+        this.fetchList.list.map(item => {
+          item.uploadData = {
             accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
             uploadBtnShow: false,
             isView: true,
-            ids: item.fileIds|| '',
+            ids: item.fileIds || '',
             limit: 5,
           }
           item.fetchListInfo = {
@@ -578,62 +579,62 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-  .app-form{
-    padding: 10px;
-    box-sizing: border-box;
-  }
-  .app-form .el-form-item{
-    margin-right: 20px;
-    margin-bottom: 10px;
-  }
-  .evidence_box_wu{
-    width: 100%;
-    height: 100px;
-    text-align: center;
-    line-height: 100px;
-    font-size: 18px;
+.app-form {
+  padding: 10px;
+  box-sizing: border-box;
+}
+.app-form .el-form-item {
+  margin-right: 20px;
+  margin-bottom: 10px;
+}
+.evidence_box_wu {
+  width: 100%;
+  height: 100px;
+  text-align: center;
+  line-height: 100px;
+  font-size: 18px;
+  color: #333333;
+}
+.evidence_box {
+  padding: 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 2px;
+  border: 1px solid #dddddd;
+  margin-bottom: 20px;
+  .evidence_hander {
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 16px;
     color: #333333;
   }
-  .evidence_box{
-    padding: 20px;
-    box-sizing: border-box;
-    background: #FFFFFF;
-    border-radius: 2px;
-    border: 1px solid #DDDDDD;
-    margin-bottom: 20px;
-    .evidence_hander{
-      font-family: Microsoft YaHei;
-      font-weight: bold;
-      font-size: 16px;
-      color: #333333;
-    }
-    .evidence_list{
+  .evidence_list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 20px 0;
+    .evidence_list_item {
+      width: 25%;
       display: flex;
       flex-direction: row;
-      align-items: center;
-      margin:20px 0;
-      .evidence_list_item{
-        width: 25%;
-        display: flex;
-        flex-direction: row;
-      }
-      .evidence_list_left{
-        width: 132px;
-        font-family: Microsoft YaHei;
-        text-align: right;
-        font-weight: 400;
-        font-size: 14px;
-        color: #666666;
-        margin-right: 10px;
-      }
-      .evidence_list_right{
-        flex: 1;
-        text-align: left;
-        font-family: Microsoft YaHei;
-        font-weight: 400;
-        font-size: 14px;
-        color: #333333;
-      }
+    }
+    .evidence_list_left {
+      width: 132px;
+      font-family: Microsoft YaHei;
+      text-align: right;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666666;
+      margin-right: 10px;
+    }
+    .evidence_list_right {
+      flex: 1;
+      text-align: left;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
     }
   }
+}
 </style>
