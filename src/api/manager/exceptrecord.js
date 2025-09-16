@@ -60,3 +60,12 @@ export function exportExceptrecord(query) {
     params: query
   })
 }
+
+// 查询异常车辆流水统计
+export function exceptRecordCount(query) {
+  return request({
+    url: '/manager/exceptrecord/exceptRecordCount',
+    method: 'get',
+    params: query
+  })
+}
