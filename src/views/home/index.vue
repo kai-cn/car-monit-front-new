@@ -149,6 +149,9 @@ export default {
     
   },
   methods: {
+    resSuccess(){
+        this.getCarLocation()
+    },
     legendChange(row){
         this.getCarLocation()
     },

@@ -15,38 +15,27 @@
                 </div>
                 <div class="cheliang_list_tab">
                     <div class="cheliang_list_tab_item">
-                        <div class="cheliang_list_tab_item_left">车牌颜色：</div>
-                        <div class="cheliang_list_tab_item_right">黄色</div>
+                        <div class="cheliang_list_tab_item_left">路段名称：</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.sectionName }}</div>
                     </div>
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">车牌号：</div>
-                        <div class="cheliang_list_tab_item_right">粤A12345</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.carNo }}</div>
                     </div>
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">车型：</div>
-                        <div class="cheliang_list_tab_item_right">六型专项作业车</div>
+                        <div class="cheliang_list_tab_item_right">{{ getTableDic(carTypeDictList, warningInfo.carType) }}</div>
                     </div>
                 </div>
                 <div class="cheliang_list_tab">
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">车种：</div>
-                        <div class="cheliang_list_tab_item_right">特种作业车</div>
+                        <div class="cheliang_list_tab_item_right">{{getTableDic(carVehicleDictList,warningInfo.carVehicle)}}</div>
                     </div>
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">轴数：</div>
-                        <div class="cheliang_list_tab_item_right">6</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.carNum }}</div>
                     </div>
-                    <div class="cheliang_list_tab_item">
-                        <div class="cheliang_list_tab_item_left">ETC卡号：</div>
-                        <div class="cheliang_list_tab_item_right">123446546</div>
-                    </div>
-                </div>
-                <div class="cheliang_list_tab">
-                    <div class="cheliang_list_tab_item">
-                        <div class="cheliang_list_tab_item_left">逃费类型：</div>
-                        <div class="cheliang_list_tab_item_right">特种作业车</div>
-                    </div>
-                    
                 </div>
             </div>
             <div class="max_warning_cheliang_xq">
@@ -57,35 +46,37 @@
                 <div class="cheliang_list_tab">
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">经过门架：</div>
-                        <div class="cheliang_list_tab_item_right">南昌南收费门架001</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.gantrytStation }}</div>
                     </div>
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">过门架时间：</div>
-                        <div class="cheliang_list_tab_item_right">2025-05-01 10:00:02</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.gantryTime }}</div>
                     </div>
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">入口站：</div>
-                        <div class="cheliang_list_tab_item_right">南昌南收费站</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.inStation }}</div>
                     </div>
                 </div>
                 <div class="cheliang_list_tab">
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">入口时间：</div>
-                        <div class="cheliang_list_tab_item_right">2025-05-01 10:00:02</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.inTime }}</div>
                     </div>
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">预计下一位置：</div>
-                        <div class="cheliang_list_tab_item_right">南昌南收费门架001</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.nextPassTime }}</div>
                     </div>
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">预计经过时间：</div>
-                        <div class="cheliang_list_tab_item_right">2025-05-01 10:00:02</div>
+                        <div class="cheliang_list_tab_item_right">{{ warningInfo.nextPassAddress }}</div>
                     </div>
                 </div>
                 <div class="cheliang_list_tab">
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">图片：</div>
-                        <div class="cheliang_list_tab_item_right"></div>
+                        <div class="cheliang_list_tab_item_right">
+                            <img style="width: 120px;height: 120px;" src="../../../assets/images/bigScreen/cz.jpeg" alt="" srcset="">
+                        </div>
                     </div>
                     
                 </div>
@@ -98,7 +89,7 @@
             </div>
             <div class="max_warning_list">
                <div class="city-map"  style="width: 100%; height: 100%;">
-                    <mapText   @onClickGif="getMapItem" />
+                    <mapText   @onClickGif="getMapItem" :isWhite="isWhite" />
                 </div>
             </div>
         </div>
@@ -108,19 +99,61 @@
 
 <script>
 import mapText from './mapText.vue';
+import { getCarwarning} from "@/api/manager/carwarning";
 export default {
     name: 'search',
     components: {mapText},
-    props: {},
+    props: {
+        ids:{
+            types:String,
+            default:''
+        }
+    },
     data() {
         return {
             olMapMarkers:[],
-            isWhite:true
+            imgUrl:'https://pics7.baidu.com/feed/cc11728b4710b9128efcc0023bec7b0c92452229.jpeg@f_auto?token=b2cbccf160bb90e84705b496148cc682',
+            warningInfo:{
+                sectionName:null,
+                carNo:null,
+                carType:null,
+                carVehicle:null,
+                carNum:null,
+                gantrytStation:null,
+                gantryTime:null,
+                inStation:null,
+                inTime:null,
+                nextPassTime:null,
+                nextPassAddress:null,
+               
+            },
+            isWhite:false,
+            carTypeDictList:[],
+            carVehicleDictList:[],
+            runTypeDictList:[],
+            escapedTypeDictList:[],
         }
     },
     computed: {},
-    created() { },
+    created() {
+        this.getDictMore("car_type,car_vehicle,run_type,escaped_type").then((response) => {
+            this.carTypeDictList = response.data.car_type
+            this.carVehicleDictList = response.data.car_vehicle
+            this.runTypeDictList = response.data.run_type
+            this.escapedTypeDictList = response.data.escaped_type
+        });
+        this.getInit()
+    },
     methods: {
+        getInit(){
+            getCarwarning(this.ids).then(res=>{
+                if(res.code==200){
+                    console.log(res.data)
+                    this.warningInfo = res.data
+
+                }
+            })
+        },
         getMapItem(row){
             console.log(row)
         },
@@ -194,10 +227,10 @@ export default {
             align-items: center;
             margin-bottom: 15px;
             .cheliang_list_tab_item{
-                flex: 1;
+                width: 33%;
                 display: flex;
                 flex-direction: row;
-                align-items: center;
+                // align-items: center;
                 .cheliang_list_tab_item_left{
                     width: 100px;
                     text-align: right;

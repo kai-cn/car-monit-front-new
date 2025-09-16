@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" />
+    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" />
   </div>
 </template>
 
@@ -60,6 +60,7 @@ export default {
         4:'有入无出',
         5:'绿通换挂',
       },
+      detailsId:'',
       carTypeDictList: [],
       carVehicleDictList: [],
       escapedTypeDictList: [],
@@ -96,7 +97,10 @@ export default {
   methods: {
     // 详情
     addImgDetails(item){
+      this.detailsId = item.id
       this.isMaxTan = true
+      console.log(item,'item')
+      
     },
     getisMaxTan(row){
       console.log(row,'getisMaxTan')

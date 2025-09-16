@@ -80,6 +80,7 @@ export default {
   },
   data() {
     return {
+      isWhite:true,
       paras: {
         optFlag: null,
         carId: null,

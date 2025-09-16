@@ -369,6 +369,7 @@ export default {
     // 修改时回显数据
     getData(id) {
       getExceptrecord(id).then(response => {
+        console.log(response.data,'getExceptrecord')
         this.form = response.data;
       })
     },

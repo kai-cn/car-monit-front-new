@@ -1,431 +1,460 @@
 <template>
-  <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
-      <RowLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车辆id" prop="carId">
-            <el-input class="searchWidthFixed" v-model="queryParams.carId" placeholder="请输入车辆id" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车牌号" prop="carNo">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车型" prop="carType">
-            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
-              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="12">
-          <el-form-item label="经过时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
-            </el-date-picker>
-            -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
-            </el-date-picker>
-          </el-form-item>
-        </ColLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="车种" prop="carVehicle">
-            <el-input class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请输入车种" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="轴数" prop="carNum">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNum" placeholder="请输入轴数" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="起点通行地址" prop="startAddress">
-            <el-input class="searchWidthFixed" v-model="queryParams.startAddress" placeholder="请输入起点通行地址" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="最后通行经度" prop="startLongitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.startLongitude" placeholder="请输入最后通行经度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="起点通行维度" prop="startLatitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.startLatitude" placeholder="请输入起点通行维度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="终点通行地址" prop="endAddress">
-            <el-input class="searchWidthFixed" v-model="queryParams.endAddress" placeholder="请输入终点通行地址" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="终点通行经度" prop="endLongitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.endLongitude" placeholder="请输入终点通行经度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="终点通行维度" prop="endLatitude">
-            <el-input class="searchWidthFixed" v-model="queryParams.endLatitude" placeholder="请输入终点通行维度" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段1" prop="backCol1">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段2" prop="backCol2">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="排序" prop="sort">
-            <el-input class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="创建人所在单位或科室" prop="epsId">
-            <el-input class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="租户单位ID" prop="tenantId">
-            <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item>
-            <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
-            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </ColLayout>
-      </RowLayout>
-    </el-form>
-
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
-    <!-- 添加或修改常用路线对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
-      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
-      <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
-        <el-button @click="open = false">取 消</el-button>
-      </div>
-    </el-dialog>
-
-    <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
-      <!-- 弹窗, 新增 / 修改 -->
-      <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="fileFormVisible = false">取消</el-button>
-      </span>
+  <div class="home-parent-box">
+    <div class="home_hander">
+        <div class="search-label">车牌号</div>
+        <el-input size="mini"  v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px;margin-right: 20px;"  />
+         <div class="search-label">通行时间</div>
+         <el-date-picker clearable size="small" v-model="applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+        </el-date-picker>
+        -
+        <el-date-picker clearable size="small" v-model="applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" style="margin-right: 20px;" placeholder="结束日期" placement="bottom-start">
+        </el-date-picker>
+        <el-button size="mini" type="primary" icon="el-icon-search"  @click="getCarLocation">搜索</el-button>
+    </div>
+    <div class="city-map"  style="width: 100%; height: 100%;">
+        <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
+    </div>
+    <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
+        <dialogForm  ref="dialogForm" @resSuccess="resSuccess" />
+        <div slot="footer" class="dialog-footer">
+            <el-button @click="open = false">取 消</el-button>
+        </div>
     </el-dialog>
   </div>
 </template>
 
 <script>
-
-import { listRouteinfo, delRouteinfo, exportRouteinfo } from "@/api/manager/routeinfo";
-import dialogForm from './index-form'
-import { resetForm } from "@/utils/srx.js";
-import xTable from "@/components/table/xTable";
-import RowLayout from "@/layout/components/Cell/Row.vue";
-import ColLayout from "@/layout/components/Cell/Col.vue";
-import { doExport } from '@/utils/ruoyi.js'
-
+import mapBox from '../../bigScreen/components/mapBox.vue'
+import dialogForm from '../carinfo/index-form.vue'
+import { sectionList, carLocation,tollGantryFwqList } from '@/api/bigscreen'
 export default {
-  name: "RouteinfoIndex",
+  name: "index",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout
+    mapBox,dialogForm
   },
   data() {
     return {
-      fileFormTitle: '',
-      fileFormVisible: false,
-      carTypeDictList: [],                /** 表单是否编辑 */
-      datFromDisabled: false,
-      /** 遮罩层 */
-      loading: true,
-      /** 弹出层标题 */
-      title: "",
-      /** 是否显示弹出层 */
-      open: false,
-      /** 查询参数 */
-      queryParams: {
-        pageNum: 1,
-        pageSize: 10,
-        carId: null,
-        carNo: null,
-        carType: null,
-        carVehicle: null,
-        carNum: null,
-        startAddress: null,
-        startLongitude: null,
-        startLatitude: null,
-        endAddress: null,
-        endLongitude: null,
-        endLatitude: null,
-        routeDetail: null,
-        backCol1: null,
-        backCol2: null,
-        status: null,
-        sort: null,
-        epsId: null,
-        tenantId: null,
-      },
-      /** 表单参数 */
-      fetchList: {
-        rightTool: false,
-        list: [],
-        isMultiple: true,
-        typeIndex: true,
-        tableHeader: [
-          // { label: '车辆id', name: 'carId', show: true, overflowTool: true },
-          { label: '车牌号', name: 'carNo', show: true, overflowTool: true },
-          {
-            label: '车型', name: 'carType', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carTypeDictList, row.carType);
-            }
-          },
-          { label: '车种', name: 'carVehicle', show: true, overflowTool: true },
-          { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          { label: '起点通行地址', name: 'startAddress', show: true, overflowTool: true },
-          { label: '最后通行经度', name: 'startLongitude', show: true, overflowTool: true },
-          { label: '起点通行维度', name: 'startLatitude', show: true, overflowTool: true },
-          { label: '终点通行地址', name: 'endAddress', show: true, overflowTool: true },
-          { label: '终点通行经度', name: 'endLongitude', show: true, overflowTool: true },
-          { label: '终点通行维度', name: 'endLatitude', show: true, overflowTool: true },
-          { label: '路线明细JOSN', name: 'routeDetail', show: true, overflowTool: true },
-          {
-            label: '图片', name: 'fileIds', show: true, overflowTool: true,
-            formatter: (row, col) => {
-              if (row.fileIds) {
-                return `<a class="el-tag el-tag--success" style="cursor:pointer;margin:5px 2px;">查看附件</a>`;
-              } else {
-                return `<a class="el-tag" style="cursor:default;margin:5px 2px;">暂无附件</a>`;
-              }
-            },
-            method: (row, col) => {
-              if (row.fileIds) {
-                this.fileView(row, 'view')
-              }
-            },
-          },
-          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          // { label: '备注', name: 'remark', show: true, overflowTool: true },
-          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
-        ],
-        listQuery: {
-          page: 1,
-          pageSize: 10
-        },
-        total: 0,
-        operates: {
-          show: true,
-          fixed: "right",
-          width: '220px',
-          list: [
-            {
-              label: '查看',
-              type: 'text',
-              icon: 'el-icon-view',
-              size: 'mini',
-              filter: (row) => {
-                return true
-              },
-              hasPermi: ['manager:routeinfo:query'],
-              method: (index, row) => {
-                this.handleView(row)
-              }
-            },
-            {
-              label: '修改',
-              type: 'text',
-              icon: 'el-icon-edit',
-              size: 'mini',
-              filter: (row) => {
-                return true
-              },
-              hasPermi: ['manager:routeinfo:edit'],
-              method: (index, row) => {
-                this.handleUpdate(row)
-              }
-            },
-            {
-              label: '删除',
-              type: 'text',
-              icon: 'el-icon-delete',
-              size: 'mini',
-              filter: (row) => {
-                return true
-              },
-              hasPermi: ['manager:routeinfo:remove'],
-              method: (index, row) => {
-                this.handleDelete(row)
-              }
-            }
-          ]
-        },
-        title: {
-          show: true,
-          list: [
-            {
-              show: true,
-              label: "新增",
-              type: "primary",
-              icon: "el-icon-plus",
-              size: "mini",
-              hasPermi: ['manager:routeinfo:add'],
-              method: () => {
-                this.handleAdd();
-              }
-            },
-            {
-              show: true,
-              label: "导出",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              hasPermi: ['manager:routeinfo:export'],
-              method: () => {
-                this.handleExport();
-              }
-            },
-          ]
-        }
-      },
+      isWhite:true,
+      applyTime1:'',
+      applyTime2:'',
+      olMapMarkers:[ ],
+      visiblePopup: false,
+      luduanType:'',
+      escapedType:'',
+      carNoQuery:'',
+      luduanTypeList:[],
+      open:false,
+      title:'',
+      datFromDisabled:false,
+      isMaxTan:false,
+      mapTypeList:[],
+      mapValue:'',
+      mapItemValue:'',
+      mapTypeItemList:[],
+      legendType: 1,
+      carLocationList:[],
+      carTypeDictList: [],
+      carVehicleDictList: [],
+      escapedTypeDictList: [],
+      isSfDictList: [],
+      carColorDictList: [],
+      dataSourceDictList: [],
+      cardirectionDictList: [],
+      plateColorDictList: [],
     };
   },
-  created() {
-    this.getDictMore("car_type").then((response) => {
-      this.carTypeDictList = response.data.car_type
+  computed: {
+    
+  },
+  created(){
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,car_color,data_source,cardirection,plate_color").then((response) => {
+        this.carTypeDictList = response.data.car_type
+        this.carVehicleDictList = response.data.car_vehicle
+        this.escapedTypeDictList = response.data.escaped_type
+        this.isSfDictList = response.data.is_sf
+        this.carColorDictList = response.data.car_color
+        this.carColorDictList = response.data.car_color
+        this.dataSourceDictList = response.data.data_source
+        this.cardirectionDictList = response.data.cardirection
+        this.plateColorDictList = response.data.plate_color
     });
-    this.getList();
+    sectionList({}).then(res=>{
+        console.log(res,'sectionList')
+        if(res.code==200){
+            this.luduanTypeList = res.data
+        }
+    })
+    this.getTollGantryFwqList()
+    this.getCarLocation()
+  },
+  mounted() {
+    
   },
   methods: {
-    /** 查询常用路线列表 */
-    getList() {
-      this.loading = true;
-      let query = { ...this.queryParams }
-      query.pageNum = this.fetchList.listQuery.page
-      query.pageSize = this.fetchList.listQuery.pageSize
-      listRouteinfo(query).then(response => {
-        this.fetchList.list = response.rows;
-        this.fetchList.total = response.total;
-        this.loading = false;
-      });
+    legendChange(row){
+        this.getCarLocation()
     },
-    /** 每页数 */
-    handleSizeChange(val) {
-      this.fetchList.listQuery.pageSize = val
-      this.doQuery()
+    getisMaxTan(row){
+        this.isMaxTan = row
     },
-    /** 当前页 */
-    handleCurrentChange(val) {
-      this.fetchList.listQuery.page = val
-      this.getList()
+    // 获取路段数据
+    getLuduan(){
+        this.mapValue = ''
+        this.mapTypeList=[
+            {id:1,title:'收费站'},
+            {id:2,title:'门架'},
+            {id:3,title:'服务区'},
+        ]
     },
-    /** 重置按钮操作 */
-    resetQuery() {
-      this.queryParams = resetForm(this.queryParams);
-      this.doQuery();
-    },
-    /** 多选框选中数据 */
-    handleSelectionChange(selection) {
-      this.selection = selection;
-    },
-    /** 新增按钮操作 */
-    handleAdd() {
-      this.open = true;
-      this.datFromDisabled = false
-      this.title = "添加常用路线";
-      this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'add', "id": '' })
-      })
-    },
-    /** 修改按钮操作 */
-    handleUpdate(row) {
-      this.open = true;
-      this.datFromDisabled = false
-      this.title = "修改常用路线"
-      const id = row.id
-      this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'edit', "id": id })
-      })
-    },
-    /** 查看按钮操作 */
-    handleView(row) {
-      this.open = true;
-      this.datFromDisabled = true
-      this.title = "查看常用路线"
-      const id = row.id
-      this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
-      })
-    },
-    /** 删除按钮操作 */
-    handleDelete(row) {
-      const ids = row.id || this.ids;
-      this.$confirm('是否确认删除该数据吗?', "警告", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning"
-      }).then(() => {
-        this.delFn(row.id);
-      }).catch(() => {
-        this.msgInfo("已取消删除");
-      });
-    },
-    delFn(id) {
-      delRouteinfo(id).then(() => {
-        this.doQuery();
-        this.msgSuccess("删除成功");
-      });
-    },
-    /** 导出按钮操作 */
-    handleExport() {
-      const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有常用路线数据项?', "警告", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning"
-      }).then(() => {
-        this.exportFn();
-      }).catch(() => {
-        this.msgInfo("已取消导出操作");
-      });
-    },
-    exportFn() {
-      const queryParams = this.queryParams;
-      let surl = "/manager/routeinfo/export";
-      let fileName = "车辆路径查询.xlsx";
-      doExport(surl, queryParams, fileName)
-    },
-    /** 表单提交 */
-    submitForm() {
-      this.$refs.dialogForm.submitFormValidate()
-    },
-    /** 接口请求成功回调 */
-    resSuccess() {
-      this.open = false
-      this.fetchList.listQuery.page = 1
-      this.getList()
-    },
-    /** 查询 */
-    doQuery() {
-      this.fetchList.listQuery.page = 1;
-      this.getList();
-    },
-    fileView(row, flag) {
-      if (row.fileIds) {
-        this.fileFormVisible = true
-        this.fileFormTitle = '查看附件'
+    
+    // 获取图层传来信息
+    getMapItem(row){
+        this.open = true;
+        this.datFromDisabled = true
+        this.title = "查看重点车辆库"
+        const id = row.id
         this.$nextTick(() => {
-          this.$refs.fileFormRef.init(flag, row.fileIds)
+            this.$refs.dialogForm.init({ "flag": 'view', "id": id })
         })
-      }
     },
-  }
+    //获取收费站门架服务区列表
+    getTollGantryFwqList(){
+        this.mapItemValue = ''
+        tollGantryFwqList({type:this.mapValue}).then(res=>{
+            if(res.code==200){
+                console.log(res.data,'getTollGantryFwqList')
+                this.mapTypeItemList = res.data
+            }
+        })
+    },
+    //获取车辆地图
+    getCarLocation(){
+        let obj = {
+            escapedType:this.escapedType,
+            sectionCode:this.luduanType,
+            carNoQuery:this.carNoQuery,
+            code:this.mapItemValue,
+            type:this.mapValue,
+        }
+        carLocation(obj).then(res=>{
+            if(res.code==200){
+                this.carLocationList = res.data
+                var olMapMarkers=[]
+                // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
+                this.carLocationList.map(item=>{
+                    let obj = {
+                    latitude:item.lat,
+                    longitude:item.lon,
+                    id:item.id,
+                    iconStyle:{
+                        img:require("@/assets/images/bigScreen/zdcl.png"),
+                        size:[0,1],//图片大小 default: 1
+                        opacity:[0,1]//图片透明度 default: 1
+                    }
+                    }
+                    olMapMarkers.push(obj)
+                })
+                
+                this.olMapMarkers = olMapMarkers
+            }
+        })
+    },
+  },
 };
 </script>
+<style lang="scss" scoped>
+.select-popper {
+    .el-month-table td.disabled .cell {
+        background-color: #083856;
+        color: #666
+    }
+
+    .el-month-table td .cell {
+        color: #fff;
+    }
+
+    &.el-picker-panel {
+        background-color: #083856;
+        color: #fff;
+        border-color: #1a8ea9;
+    }
+
+    &.el-popper .popper__arrow::after {
+        border-bottom-color: #1a8ea9;
+    }
+
+    &.el-cascader__dropdown {
+        border-color: #1a8ea9;
+    }
+
+    .el-cascader-node:not(.is-disabled):focus,
+    .el-cascader-node:not(.is-disabled):hover {
+        background: #1a8ea9
+    }
+
+    .el-cascader-node__label {
+        color: #fff;
+    }
+
+    .el-date-picker__header {
+        span {
+            color: #fff;
+        }
+
+        button {
+            color: #fff;
+        }
+    }
+
+    .el-date-table th {
+        color: #fff;
+    }
+
+    .el-date-table td.next-month,
+    .el-date-table td.prev-month {
+        color: #999;
+    }
+
+    &.el-select-dropdown {
+        border-color: #1a8ea9;
+    }
+
+    .el-scrollbar__wrap {
+        background-color: #083856;
+        color: #fff;
+        border-color: #1a8ea9;
+    }
+
+    .el-select-dropdown__item {
+        color: #fff;
+
+        &.selected {}
+
+        &.hover {
+            background-color: #235f85;
+        }
+    }
+
+    .el-cascader-node {
+        &:hover {
+            background-color: #235f85;
+        }
+    }
+}
+</style>
+
+<style  lang="scss" scoped>
+#boxMap .el-date-editor.el-input{
+        width: 160px;
+}
+.map_legend{
+    position: absolute;
+    right: 20px;
+    top: 60px;
+    z-index: 7;
+    width: 120px;
+    height: 60px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #000;
+    .map_legend_img{
+        width: 20px;
+        height: 26px;
+        margin-right: 10px;
+    }
+}
+.home_hander{
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  height: 50px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #FFFFFF;
+  z-index: 333;
+}
+.home_bottom{
+  position: absolute;
+  left: 0;
+  bottom:0;
+  width: 100%;
+  height: 230px;
+}
+.home-parent-box {
+    width: 100%;
+    height: 90%;
+    position: relative;
+   // background: url('~@/assets/images/bigScreen/oracle.png') center center/100% no-repeat;
+}
+
+
+.city-select {
+    cursor: pointer;
+
+    ::v-deep .el-input__inner {
+        background-color: transparent;
+        border: 1px solid transparent;
+        color: #fff;
+        font-weight: 400;
+        font-size: 14px;
+    }
+
+    ::v-deep .el-input.is-focus .el-input__inner {
+        border-color: transparent;
+    }
+
+    /* 修改 el-select 下拉菜单背景为透明 */
+    ::v-deep .el-select-dropdown {
+        background-color: transparent !important;
+        border: 1px solid #dcdfe6;
+        /* 可选：保留边框 */
+    }
+
+    /* 修改下拉菜单选项背景 */
+    ::v-deep .el-select-dropdown__item {
+        background-color: rgba(255, 255, 255, 0.7) !important;
+        /* 半透明白色背景 */
+    }
+
+    /* 鼠标悬停时选项背景 */
+    ::v-deep .el-select-dropdown__item.hover {
+        background-color: rgba(255, 255, 255, 0.9) !important;
+    }
+}
+
+.date-select {
+    cursor: pointer;
+
+    /* 修改 date-picker 输入框背景为透明 */
+    ::v-deep .el-input__prefix {
+        color: #333;
+    }
+
+    /* 修改 date-picker 下拉面板背景为透明 */
+    ::v-deep .el-input__inner {
+        background-color: transparent;
+        border: 1px solid #999;
+        color: #000;
+        font-weight: 400;
+        font-size: 14px;
+    }
+
+    /* 修改日期表格背景 */
+    ::v-deep .el-picker-panel__body {
+        background-color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    /* 修改日期单元格背景 */
+    ::v-deep .el-date-table td {
+        background-color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* 修改当前日期样式 */
+    ::v-deep .el-date-table td.current:not(.disabled) span {
+        background-color: rgba(64, 158, 255, 0.7) !important;
+    }
+}
+
+.search-label {
+    padding: 0 10px;
+    width: 80px;
+    font-family: Microsoft YaHei;
+    font-weight: 400;
+    text-align: center;
+    font-size: 14px;
+    color: #000;
+    line-height: 28px;
+    // border-right: 1px solid #1e476c;
+    margin-right: 10px;
+}
+
+.btn-back {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    z-index: 99;
+    width: 82px;
+    height: 38px;
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: url('~@/assets/images/bigScreen/legend_bg.png') center center / 100% 100% no-repeat;
+
+    img {
+        width: 16px;
+        margin-right: 10px;
+    }
+}
+
+
+
+.select-dialog {
+    position: fixed;
+    width: 452px;
+    height: 322px;
+    background: url('~@/assets/images/bigScreen/popup1.png') center/ 100% 100% no-repeat;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px;
+
+    .select-title {
+        font-family: Microsoft YaHei;
+        font-weight: 400;
+        font-size: 16px;
+        color: #FFFFFF;
+        line-height: 40px;
+        background: linear-gradient(90deg, #21B9D6, transparent);
+        margin-left: -16px;
+        padding-left: 16px;
+        margin-bottom: 10px;
+    }
+
+    .dg-cnt {
+        flex: 1;
+        overflow: auto;
+    }
+
+    .dg-item {
+        // background-color: #083856;
+        border-bottom: 1px solid #1e476c;
+        font-family: Microsoft YaHei;
+        padding: 10px 20px;
+        font-weight: 400;
+        font-size: 16px;
+        color: #FFFFFF;
+        line-height: 24px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #083856;
+        }
+    }
+
+    .close-btn {
+        width: 25px;
+        height: 25px;
+        cursor: pointer;
+        transition: color 0.2s;
+        position: absolute;
+        right: 30px;
+        top: 25px;
+        background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100% no-repeat;
+    }
+
+}
+</style>
+

@@ -1,14 +1,14 @@
 <template>
   <div>
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
-      <el-form-item label="所属路段" prop="sectionName">
+      <!-- <el-form-item label="所属路段" prop="sectionName">
         <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
       </el-form-item>
       <el-form-item label="逃费类型" prop="escapedType">
         <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
           <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="通行时间">
         <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
@@ -22,55 +22,89 @@
         <el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport()">导出</el-button>
       </el-form-item>
     </el-form>
-    <div class="evidence_box" v-for="(item,index) in fetchList.list">
+    <div class="evidence_box" v-for="(form,index) in fetchList.list">
       <div class="evidence_hander">通行异常{{ index+1 }}</div>
       <div class="evidence_list">
         <div class="evidence_list_item">
-          <div class="evidence_list_left">起始门架：</div>
-          <div class="evidence_list_right">{{ item.gantrytStation }}</div>
+          <div class="evidence_list_left">所属路段：</div>
+          <div class="evidence_list_right">{{ form.sectionName}}</div>
         </div>
         <div class="evidence_list_item">
-          <div class="evidence_list_left">经过时间：</div>
-          <div class="evidence_list_right">{{ item.inTime }}</div>
+          <div class="evidence_list_left">通行标识：</div>
+          <div class="evidence_list_right">{{ getTableDic(runTypeDictList, form.passType)}}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">异常通行门架次数：</div>
+          <div class="evidence_list_right">{{ form.escapedNum }}</div>
+        </div>
+      </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">入口站：</div>
+          <div class="evidence_list_right">{{ form.inStation }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">入口时间：</div>
+          <div class="evidence_list_right">{{ form.inTime }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">出口站：</div>
+          <div class="evidence_list_right">{{ form.outStation }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">出口时间：</div>
+          <div class="evidence_list_right">{{ form.outTime }}</div>
+        </div>
+      </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">起始门架：</div>
+          <div class="evidence_list_right">{{ form.gantrytStation }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">起始经过时间：</div>
+          <div class="evidence_list_right">{{ form.gantryTime }}</div>
         </div>
         <div class="evidence_list_item">
           <div class="evidence_list_left">终止门架：</div>
-          <div class="evidence_list_right">{{ item.outGantrytStation }}</div>
+          <div class="evidence_list_right">{{ form.outGantrytStation }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">终止经过时间：</div>
+          <div class="evidence_list_right">{{ form.outGantryTime }}</div>
         </div>
       </div>
       <div class="evidence_list">
-        <div class="evidence_list_item">
-          <div class="evidence_list_left">核验结果：</div>
-          <div class="evidence_list_right">{{ getTableDic(isSfDictList, item.checkStatus) }}</div>
-        </div>
-        <div class="evidence_list_item">
-          <div class="evidence_list_left">逃费类型：</div>
-          <div class="evidence_list_right">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
-        </div>
-        <div class="evidence_list_item">
-          <div class="evidence_list_left">交易金额：</div>
-          <div class="evidence_list_right">{{ item.totalAmount }}</div>
+        <div class="evidence_list_item" style="width: 100%;">
+          <div class="evidence_list_left">核实结果：</div>
+          <div class="evidence_list_right">
+            {{ getTableDicCustom(checkResultArr, form.isExcept,'label','value')}}
+          </div>
         </div>
       </div>
       <div class="evidence_list">
-        <div class="evidence_list_item">
-          <div class="evidence_list_left">差额：</div>
-          <div class="evidence_list_right">{{ item.difAmount }}</div>
-        </div>
-        <div class="evidence_list_item" style="width: 66%;">
+        <div class="evidence_list_item" style="width: 100%;">
           <div class="evidence_list_left">备注：</div>
-          <div class="evidence_list_right">{{ item.remark }}</div>
+          <div class="evidence_list_right">
+            {{ form.exceptRemark}}
+          </div>
         </div>
       </div>
       <div class="evidence_list">
         <div class="evidence_list_item">
           <div class="evidence_list_left">图片：</div>
           <div class="evidence_list_right">
-            <CustomUpload ref="uploadRef" v-bind="item.uploadData" />
+            <CustomUpload ref="uploadRef" v-bind="form.uploadData" />
           </div>
         </div>
       </div>
+      <el-row :gutter="24" v-if="form.isExcept === '1'">
+        <el-col :span="24">
+          <editTable v-bind="form.fetchListInfo" />
+        </el-col>
+      </el-row>
     </div>
+    <div class="evidence_box_wu" v-show="fetchList.list.length==0">暂无数据</div>
     <!-- <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" /> -->
     <!-- 添加或修改可疑车辆对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
@@ -88,6 +122,7 @@
 
 import { listSuspiciousFileCarNo, delSuspicious, exportSuspicious } from "@/api/manager/suspicious";
 import dialogForm from './index-form'
+import editTable from '@/components/table/editTable';
 import dialogformZj from './index-form-check'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
@@ -101,7 +136,7 @@ import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj,CustomUpload
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj,CustomUpload,editTable
   },
   data() {
     return {
@@ -194,6 +229,7 @@ export default {
         ids: '',
         limit: 5,
       },
+      // 处理信息
       /** 表单参数 */
       fetchList: {
         rightTool: false,
@@ -277,6 +313,10 @@ export default {
           page: 1,
           pageSize: 10
         },
+        checkResultArr: [
+          { label: "确认逃费", value: "1" },
+          { label: "无逃费", value: "0" },
+        ],
         total: 0,
         operates: {
           show: false,
@@ -384,8 +424,24 @@ export default {
             ids: item.fileIds|| '',
             limit: 5,
           }
+          item.fetchListInfo = {
+            list: item.checkList,
+            isMultiple: false,
+            typeIndex: true,
+            tableHeader: [
+              {
+                label: '逃费类型', name: 'escapedType', show: true, formatter: (row, col) => {
+                  return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+                }
+              },
+              { label: '收费金额（元）', name: 'chargeAmount', show: true },
+              { label: '应缴金额（元）', name: 'totalAmount', show: true },
+              { label: '差额（元）', name: 'difAmount', show: true },
+            ],
+          }
         })
         this.fetchList.total = response.total;
+        // this.fetchListInfo.list = response.rows.
         this.loading = false;
       });
     },
@@ -530,6 +586,14 @@ export default {
     margin-right: 20px;
     margin-bottom: 10px;
   }
+  .evidence_box_wu{
+    width: 100%;
+    height: 100px;
+    text-align: center;
+    line-height: 100px;
+    font-size: 18px;
+    color: #333333;
+  }
   .evidence_box{
     padding: 20px;
     box-sizing: border-box;
@@ -547,14 +611,14 @@ export default {
       display: flex;
       flex-direction: row;
       align-items: center;
-      margin:10px 0;
+      margin:20px 0;
       .evidence_list_item{
-        width: 33%;
+        width: 25%;
         display: flex;
         flex-direction: row;
       }
       .evidence_list_left{
-        width: 72px;
+        width: 132px;
         font-family: Microsoft YaHei;
         text-align: right;
         font-weight: 400;
