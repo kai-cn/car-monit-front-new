@@ -91,7 +91,7 @@
         </div>
       </div>
       <div class="evidence_list">
-        <div class="evidence_list_item">
+        <div class="evidence_list_item" style="width: 100%;">
           <div class="evidence_list_left">图片：</div>
           <div class="evidence_list_right">
             <CustomUpload ref="uploadRef" v-bind="form.uploadData" />
@@ -422,7 +422,7 @@ export default {
             accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
             uploadBtnShow: false,
             isView: true,
-            ids: item.fileIds || '',
+            ids: item.exceptFileIds || '',
             limit: 5,
           }
           item.fetchListInfo = {
