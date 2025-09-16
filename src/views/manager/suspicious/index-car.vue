@@ -74,6 +74,7 @@
           <div class="evidence_list_right">{{ form.outGantryTime }}</div>
         </div>
       </div>
+      <div class="evidence_hander">核实信息</div>
       <div class="evidence_list">
         <div class="evidence_list_item" style="width: 100%;">
           <div class="evidence_list_left">核实结果：</div>
@@ -315,7 +316,7 @@ export default {
         ],
         listQuery: {
           page: 1,
-          pageSize: 10
+          pageSize: 100
         },
 
         total: 0,
@@ -586,6 +587,15 @@ export default {
 .app-form .el-form-item {
   margin-right: 20px;
   margin-bottom: 10px;
+}
+.evidence_hander_text{
+  margin-top: 20px;
+  padding-left: 20px;
+  font-family: Microsoft YaHei;
+  font-weight: bold;
+  font-size: 16px;
+  color: #000;
+  margin-bottom: 20px;
 }
 .evidence_box_wu {
   width: 100%;
