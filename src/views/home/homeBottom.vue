@@ -68,6 +68,7 @@ export default {
       dataSourceDictList: [],
       cardirectionDictList: [],
       plateColorDictList: [],
+      interbottom:null
     }
   },
   computed: {},
@@ -83,17 +84,21 @@ export default {
         this.cardirectionDictList = response.data.cardirection
         this.plateColorDictList = response.data.plate_color
     });
-    carWarning().then(res=>{
-      if(res.code==200){
-        console.log(res.data,'carWarning')
-        this.enterpriseList = res.data
-      }
-    })
+    this.getcarWarning()
+    this.interbottom = setInterval(this.getcarWarning, 120000);
   },
   beforeDestroy () {
-   
+   clearInterval(this.interbottom);
   },
   methods: {
+    getcarWarning(){
+      carWarning().then(res=>{
+        if(res.code==200){
+          console.log(res.data,'carWarning')
+          this.enterpriseList = res.data
+        }
+      })
+    },
     // 详情
     addImgDetails(item){
       this.isMaxTan = true

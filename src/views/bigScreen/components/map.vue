@@ -125,6 +125,9 @@ export default {
             dataSourceDictList: [],
             cardirectionDictList: [],
             plateColorDictList: [],
+            timeLeft: 300, // 初始倒计时时间，例如10秒
+            timer: null, // 用于存储setInterval的返回值，以便可以清除定时器
+            interval:null,
         }
     },
     watch: {
@@ -153,7 +156,7 @@ export default {
         })
         this.getTollGantryFwqList()
         this.getCarLocation()
-
+       
     },
     mounted() {
     },
@@ -161,13 +164,15 @@ export default {
         if (this.chart) {
             this.chart.dispose()
         }
+         clearInterval(this.interval); // 清除间隔
     },
     methods: {  
         resSuccess(){
             this.getCarLocation()
+           
         },
         legendChange(row){
-            this.getCarLocation()
+            console.log(row)
         },
         getisMaxTan(row){
             this.isMaxTan = row
@@ -205,8 +210,7 @@ export default {
                 }
             })
         },
-        //获取车辆地图
-        getCarLocation(){
+        getinit(){
             let obj = {
                 escapedType:this.escapedType,
                 sectionCode:this.luduanType,
@@ -236,6 +240,12 @@ export default {
                     this.olMapMarkers = olMapMarkers
                 }
             })
+        },
+        //获取车辆地图
+        getCarLocation(){
+            this.getinit()
+            clearInterval(this.interval);
+            this.interval = setInterval(this.getinit, 120000);
         },
     },
 

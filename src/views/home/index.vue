@@ -119,6 +119,7 @@ export default {
       dataSourceDictList: [],
       cardirectionDictList: [],
       plateColorDictList: [],
+      intervalIndex:null
     };
   },
   computed: {
@@ -143,10 +144,13 @@ export default {
         }
     })
     this.getTollGantryFwqList()
-    this.getCarLocation()
+   
   },
   mounted() {
-    
+     this.getCarLocation()
+  },
+  beforeDestroy() {
+    clearInterval(this.intervalIndex); // 清除间隔
   },
   methods: {
     resSuccess(){
@@ -191,8 +195,7 @@ export default {
             }
         })
     },
-    //获取车辆地图
-    getCarLocation(){
+    getListInfo(){
         let obj = {
             escapedType:this.escapedType,
             sectionCode:this.luduanType,
@@ -222,6 +225,12 @@ export default {
                 this.olMapMarkers = olMapMarkers
             }
         })
+    },
+    //获取车辆地图
+    getCarLocation(){
+        this.getListInfo()
+        clearInterval(this.intervalIndex);
+        this.intervalIndex = setInterval(this.getListInfo, 120000);
     },
   },
 };
