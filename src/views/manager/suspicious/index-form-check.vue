@@ -115,7 +115,7 @@
         </el-row>
         <el-row :gutter="24" v-if="form.isExcept === '1'">
           <el-col :span="24">
-            <editTable v-bind="fetchList" />
+            <editTable v-bind="fetchList" @inputFn="inputChange" />
           </el-col>
         </el-row>
 
@@ -132,6 +132,7 @@ import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import editTable from '@/components/table/editTable';
 import xTable from "@/components/table/xTable";
+import { transformZero } from '@/utils'
 
 export default {
   mixins: [dialogLoading],
@@ -241,7 +242,7 @@ export default {
           { label: '逃费类型', name: 'escapedType', show: true, selectTable: { show: true, Dict: [] } },
           { label: '收费金额（元）', name: 'chargeAmount', show: true, editTable: true, type: 'number' },
           { label: '应缴金额（元）', name: 'totalAmount', show: true, editTable: true, type: 'number' },
-          { label: '差额（元）', name: 'difAmount', show: true, editTable: true, type: 'number' },
+          { label: '差额（元）', name: 'difAmount', show: true },
         ],
         total: 0,
         operates: {
@@ -278,6 +279,9 @@ export default {
     }
   },
   methods: {
+    inputChange(obj) {
+      this.fetchList.list[obj.$index]["difAmount"] = (transformZero(obj.row.totalAmount) - transformZero(obj.row.chargeAmount)).toFixed(2);
+    },
     init({ flag, id }) {
       this.flag = flag
       let o = {

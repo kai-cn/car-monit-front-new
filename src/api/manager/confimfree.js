@@ -18,6 +18,15 @@ export function listConfimfreeCarNo(query) {
   })
 }
 
+// 查询确认补缴列表
+export function listCount(query) {
+  return request({
+    url: '/manager/confimfree/listCount',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询确认补缴详细
 export function getConfimfree(id) {
   return request({
