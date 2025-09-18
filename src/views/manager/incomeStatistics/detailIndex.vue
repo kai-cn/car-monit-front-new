@@ -2,7 +2,7 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -14,29 +14,21 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
+        <!--   <ColLayout :span="6">
           <el-form-item label="车种" prop="carVehicle">
             <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
               <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
-<!--        <ColLayout isDefaultSearchLayout>-->
-<!--          <el-form-item label="处理单位id" prop="orgId">-->
-<!--            <el-input class="searchWidthFixed" v-model="queryParams.orgId" placeholder="请输入处理单位id" clearable size="small" @keyup.enter.native="getList" />-->
-<!--          </el-form-item>-->
-<!--        </ColLayout>-->
-        <ColLayout isDefaultSearchLayout>
+        </ColLayout> -->
+
+        <ColLayout :span="6">
           <el-form-item label="处理单位" prop="orgName">
             <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入处理单位" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-<!--        <ColLayout isDefaultSearchLayout>-->
-<!--          <el-form-item label="拆分金额" prop="amount">-->
-<!--            <el-input class="searchWidthFixed" v-model="queryParams.amount" placeholder="请输入拆分金额" clearable size="small" @keyup.enter.native="getList" />-->
-<!--          </el-form-item>-->
-<!--        </ColLayout>-->
-        <ColLayout isDefaultSearchLayout>
+
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -48,7 +40,7 @@
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改补缴处理对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
-<!--      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />-->
+      <!--      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />-->
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
@@ -212,7 +204,7 @@ export default {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
     });
-   
+
   },
   methods: {
     init({ orgId }) {
