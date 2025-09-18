@@ -18,7 +18,7 @@
         </div>
       </div>
     </div>
-    <el-form :model="queryParams" ref="queryForm" label-width="74px"  class="app-form" @submit.native.prevent label-position="left">
+    <el-form :model="queryParams" ref="queryForm" label-width="80px"  class="app-form" @submit.native.prevent label-position="left">
       <div class="queryForm_list">
         <el-form-item label="录入单位:" prop="orgId">
           <Treeselect v-model="queryParams.orgId" style="width: 190px;height: 30px !important;line-height: 30px;" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
@@ -242,7 +242,7 @@ export default {
     // 点击导出
     handleExport(){
       // this.exportFn();
-      this.$confirm('是否确认导出所有重点关注车辆统计?', "警告", {
+      this.$confirm('是否确认导出重点关注车辆统计?', "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning"

@@ -15,7 +15,7 @@
       </el-form-item>
     </el-form>
     <div class="changxian_map">
-      <mapText :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
+      <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
     </div>
 
     <!-- <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" /> -->
@@ -90,10 +90,19 @@ export default {
         carVehicle: null,
         carNum: null,
       },
-      olMapMarkers: [],
+      olMapMarkers:[],
       isWhite: true,
       isMaxTan: false,
-
+      lineData:{
+        lineList:[{
+          points:[
+            {latitude:26.874154,longitude:114.777625},
+            {latitude:26.705154,longitude:114.977625},
+            {latitude:27.074154,longitude:115.777625}
+          ],
+          color:'#000000'
+        }],
+      },
       dataSourceDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */

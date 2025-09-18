@@ -1,6 +1,10 @@
 <template>
     <div class="container">
-        <BoxTitle title="追缴统计" />
+        <div class="container_title">
+           <BoxTitle title="追缴统计" />
+           <div class="container_title_gengduo" @click="roterInfo">更多>></div>
+        </div>
+        
         <div class="order-container">
             <div class="order-header">
                 <div class="order-logo"></div>
@@ -107,6 +111,9 @@ export default {
         cancelAnimationFrame(this.animationId);
     },
     methods: {
+        roterInfo(){
+            this.$router.push('/report/statistics')
+        },
         initData (params) {
             // getTodayOrderData(params).then(res => {
             //     const data = res.data;
@@ -190,6 +197,19 @@ export default {
 
 
 <style lang="scss" scoped>
+.container_title{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+.container_title_gengduo{
+  width: 60px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+}
 .container {
     width: 100%;
     height: 100%;

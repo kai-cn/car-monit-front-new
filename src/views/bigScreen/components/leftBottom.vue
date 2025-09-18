@@ -6,7 +6,9 @@
   <template>
     <div class="container">
       <div class="bigScreen_bjTitle_box">
-        <boxTitle title="堵漏增收统计" />
+         <boxTitle title="堵漏增收统计" />
+        
+        
         <div class="bigScreen_bjTitle_from">
             <!-- <el-select v-model="Boothval" popper-class="select-popper" placeholder="请选择">
                 <el-option
@@ -69,6 +71,9 @@ export default {
      this.getincomeStatistic()
   },
   methods: {
+    roterInfo(){
+        this.$router.push('/report/statistics')
+    },
     indexClass (index) {
       if (index === 0) {
         return 'first rank'
@@ -292,6 +297,7 @@ export default {
 }
 </style>
 <style scoped lang="scss">
+
 .container {
   width: 100%;
   height: 100%;

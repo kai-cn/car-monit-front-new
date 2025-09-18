@@ -1,6 +1,9 @@
 <template>
     <div class="container">
-        <BoxTitle title="重点关注车辆统计" />
+        <div class="container_title">
+            <BoxTitle title="重点关注车辆统计" />
+            <div class="container_title_gengduo" @click="roterInfo">更多>></div>
+        </div>
         <div class="trans-amount__container">
             <div class="bigScreen_keyPoint_item_box" v-for="(item,i) in keyPointList" :key="item.id">
                 <div class="bigScreen_keyPoint_item">
@@ -84,6 +87,9 @@ export default {
             //     this.transWeight = data.bulkCargoTradingTonnage;
             //     this.boxCounts = data.containersNum
             // })
+        },
+        roterInfo(){
+            this.$router.push('/report/statistics')
         }
     }
 }
@@ -93,6 +99,19 @@ export default {
 .container {
     width: 100%;
     height: 100%;
+}
+.container_title{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+.container_title_gengduo{
+  width: 60px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
 }
 .bigScreen_keyPoint_item_box{
     height: 52px;
