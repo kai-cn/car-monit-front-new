@@ -9,6 +9,15 @@ export function listAduitfree(query) {
   })
 }
 
+// 堵漏增收
+export function incomeStatics(query) {
+  return request({
+    url: '/manager/aduitfree/incomeStatics',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询补缴处理详细
 export function getAduitfree(id) {
   return request({

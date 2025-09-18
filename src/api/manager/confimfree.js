@@ -9,6 +9,15 @@ export function listConfimfree(query) {
   })
 }
 
+// 待关注列表
+export function concernedListConfimfree(query) {
+  return request({
+    url: '/manager/confimfree/concernedList',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询确认补缴列表
 export function listConfimfreeCarNo(query) {
   return request({
