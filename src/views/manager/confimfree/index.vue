@@ -15,7 +15,7 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="12">
+        <!-- <ColLayout :span="12">
           <el-form-item label="录入时间" prop="inTime">
             <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
@@ -23,7 +23,7 @@
             <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <ColLayout :span="6">
           <el-form-item label="车型" prop="carType">
@@ -56,7 +56,7 @@
 
 <script>
 
-import { listConfimfree, delConfimfree, exportConfimfree } from "@/api/manager/confimfree";
+import { listConfimfree, delConfimfree, exportConfimfree, concernedListConfimfree } from "@/api/manager/confimfree";
 import dialogForm from './index-form.vue'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable.vue";
@@ -129,8 +129,8 @@ export default {
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
           { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true, width: 120 },
           { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true, width: 120 },
-          { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
-          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
+          // { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
+          // { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
         ],
         listQuery: {
           page: 1,
@@ -155,7 +155,7 @@ export default {
                 this.handleView(row)
               }
             },
-            {
+            /* {
               label: '修改',
               type: 'text',
               icon: 'el-icon-edit',
@@ -180,7 +180,7 @@ export default {
               method: (index, row) => {
                 this.handleDelete(row)
               }
-            }
+            } */
           ]
         },
         title: {
@@ -227,7 +227,7 @@ export default {
       let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
-      listConfimfree(query).then(response => {
+      concernedListConfimfree(query).then(response => {
         this.fetchList.list = response.rows;
         this.fetchList.total = response.total;
         this.loading = false;
