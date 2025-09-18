@@ -112,7 +112,7 @@ export default {
     },
     methods: {
         roterInfo(){
-            this.$router.push('/report/statistics')
+            this.$router.push('/report/incomeStatistics')
         },
         initData (params) {
             // getTodayOrderData(params).then(res => {
