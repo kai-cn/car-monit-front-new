@@ -71,9 +71,7 @@ export default {
      this.getincomeStatistic()
   },
   methods: {
-    roterInfo(){
-        this.$router.push('/report/statistics')
-    },
+    
     indexClass (index) {
       if (index === 0) {
         return 'first rank'

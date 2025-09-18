@@ -34,7 +34,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="轴数" prop="carNum">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" type="number" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -142,13 +142,14 @@ import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import tab1 from '@/views/manager/cartrackinfo/index-car.vue'
+import tab6 from '@/views/manager/cartrackinfo/index-car.vue'
 import tab3 from '@/views/manager/exceptrecord/index-car.vue'
 import tab4 from '@/views/manager/confimfree/index-car.vue'
 import tab5 from '@/views/manager/suspicious/index-car.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, tab1, tab3, tab4, tab5
+    CustomUpload, tab1, tab3, tab4, tab5,tab6
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color").then((response) => {
@@ -169,8 +170,14 @@ export default {
       activeName: 'tab1',
       options: [
         {
-          label: '常用路线',
+          label: '实时路线',
           name: "tab1",
+          color: '#F7A35C'
+
+        },
+        {
+          label: '历史路线',
+          name: "tab6",
           color: '#F7A35C'
 
         },
