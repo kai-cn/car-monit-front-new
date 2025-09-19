@@ -142,47 +142,47 @@
             <span>车辆信息</span>
           </div>
           <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 25%;">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">车牌颜色：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
             </div>
-            <div class="cheliang_list_item" style="width: 25%;">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">车牌号：</div>
               <div class="cheliang_list_item_right">{{ form.carNo }}</div>
             </div>
-            <div class="cheliang_list_item" style="width: 25%;">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">车型：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
             </div>
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">车种：</div>
-              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
-            </div>
+            
           </div>
+           <div class="cheliang_list">
+              <div class="cheliang_list_item" style="width: 33%;">
+                <div class="cheliang_list_item_left">车种：</div>
+                <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
+              </div>
+              <div class="cheliang_list_item" style="width: 33%;">
+                <div class="cheliang_list_item_left">轴数：</div>
+                <div class="cheliang_list_item_right">{{ form.carNum }}</div>
+              </div>
+
+              <div class="cheliang_list_item" style="width: 33%;">
+                <div class="cheliang_list_item_left">逃费类型：</div>
+                <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
+              </div>
+           </div>
           <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">轴数：</div>
-              <div class="cheliang_list_item_right">{{ form.carNum }}</div>
-            </div>
+            
 
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">逃费类型：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
-            </div>
-
-            <div class="cheliang_list_item" style="width: 25%;">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">是否可疑车俩：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isExcept)}}</div>
             </div>
-            <div class="cheliang_list_item" style="width: 25%;">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">是否核实：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.checkStatus)}}</div>
             </div>
-
-          </div>
-
-          <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 100%;">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">备注：</div>
               <div class="cheliang_list_item_right">{{ form.remark }}</div>
             </div>
@@ -195,15 +195,15 @@
             <span>通行信息</span>
           </div>
           <div class="cheliang_list">
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">所属路段：</div>
               <div class="cheliang_list_item_right">{{ form.sectionName}}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">通行标识：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.runTypeDictList, form.passType)}}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">异常通行门架次数：</div>
               <div class="cheliang_list_item_right">{{ form.escapedNum }}</div>
             </div>
@@ -211,40 +211,42 @@
           </div>
 
           <div class="cheliang_list">
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">入口站：</div>
               <div class="cheliang_list_item_right">{{ form.inStation }}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">入口时间：</div>
               <div class="cheliang_list_item_right">{{ form.inTime }}</div>
             </div>
 
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">出口站：</div>
               <div class="cheliang_list_item_right">{{ form.outStation }}</div>
             </div>
-            <div class="cheliang_list_item">
-              <div class="cheliang_list_item_left">出口时间：</div>
-              <div class="cheliang_list_item_right">{{ form.outTime }}</div>
-            </div>
+            
           </div>
 
           <div class="cheliang_list">
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">出口时间：</div>
+              <div class="cheliang_list_item_right">{{ form.outTime }}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">起始门架：</div>
               <div class="cheliang_list_item_right">{{ form.gantrytStation }}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">起始经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.gantryTime }}</div>
             </div>
-
-            <div class="cheliang_list_item">
+          </div>
+          <div class="cheliang_list">
+             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">终止门架：</div>
               <div class="cheliang_list_item_right">{{ form.outGantrytStation }}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">终止经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.outGantryTime }}</div>
             </div>
@@ -697,7 +699,7 @@ export default {
     flex-direction: row;
     align-items: center;
     .cheliang_list_item_left {
-      width: 140px;
+      width: 160px;
       text-align: right;
       font-family: Microsoft YaHei;
       font-weight: 400;

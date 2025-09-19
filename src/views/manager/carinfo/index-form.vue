@@ -46,7 +46,7 @@
             </el-form-item>
           </el-col>
 
-          <!-- <el-col :span="12">
+          <el-col :span="12">
             <el-form-item label="最后通行经度" prop="lastPassLongitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLongitude" placeholder="请输入最后通行经度" />
             </el-form-item>
@@ -55,7 +55,7 @@
             <el-form-item label="最后通行维度" prop="lastPassLatitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLatitude" placeholder="请输入最后通行维度" />
             </el-form-item>
-          </el-col> -->
+          </el-col>
 
           <el-col :span="12">
             <el-form-item label="逃费金额（元）" prop="escapedAmount">
@@ -170,13 +170,13 @@ export default {
       activeName: 'tab1',
       options: [
         {
-          label: '实时路线',
+          label: '实时轨迹',
           name: "tab1",
           color: '#F7A35C'
 
         },
         {
-          label: '历史路线',
+          label: '历史轨迹',
           name: "tab6",
           color: '#F7A35C'
 
