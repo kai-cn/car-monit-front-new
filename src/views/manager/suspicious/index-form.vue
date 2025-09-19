@@ -34,7 +34,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="轴数" prop="carNum">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" type="number" />
             </el-form-item>
           </el-col>
           <!--  <el-col :span="12">
@@ -116,7 +116,7 @@
 
           <el-col :span="12">
             <el-form-item label="异常通行门架次数" prop="escapedNum">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedNum" placeholder="请输入异常通行门架次数" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedNum" placeholder="请输入异常通行门架次数" type="number" />
             </el-form-item>
           </el-col>
 
