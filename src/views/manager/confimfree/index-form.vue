@@ -78,7 +78,8 @@
       </template>
 
       <template v-else>
-        <el-descriptions :column="2" border :label-style="{width:'200px'}">
+        <div class="form_hander" style="margin-top: 20px;">处理信息</div>
+        <!-- <el-descriptions :column="2" border :label-style="{width:'200px'}">
           <el-descriptions-item>
             <template slot="label">
               录入单位
@@ -114,8 +115,34 @@
             </template>
             <span>{{ form.linkPhone }}</span>
           </el-descriptions-item>
-        </el-descriptions>
-
+        </el-descriptions> -->
+        <div class="cheliang_list_free" >
+          <div class="cheliang_list_item">
+            <div class="cheliang_list_item_left">录入单位：</div>
+            <div class="cheliang_list_item_right">{{ form.orgName}}</div>
+          </div>
+          <div class="cheliang_list_item">
+            <div class="cheliang_list_item_left">拆分金额（元）：</div>
+            <div class="cheliang_list_item_right">{{ form.amount}}</div>
+          </div>
+        </div>
+        
+        <div class="cheliang_list_free">
+          <div class="cheliang_list_item">
+            <div class="cheliang_list_item_left">司机名称：</div>
+            <div class="cheliang_list_item_right">{{form.linkName}}</div>
+          </div>
+          <div class="cheliang_list_item">
+            <div class="cheliang_list_item_left">联系方式：</div>
+            <div class="cheliang_list_item_right">{{ form.linkPhone }}</div>
+          </div>
+        </div>
+        <div class="cheliang_list_free">
+          <div class="cheliang_list_item" style="width: 100%;">
+            <div class="cheliang_list_item_left">备注：</div>
+            <div class="cheliang_list_item_right">{{form.remark}}</div>
+          </div>
+        </div>
         <el-row :gutter="24">
           <el-col :span="24">
             <editTable v-bind="fetchListView" />
@@ -520,7 +547,7 @@ export default {
       flex-direction: row;
       align-items: center;
       .cheliang_list_item_left {
-        width: 120px;
+        width: 160px;
         text-align: right;
         font-family: Microsoft YaHei;
         font-weight: 400;
