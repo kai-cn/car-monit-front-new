@@ -41,6 +41,14 @@
         </ColLayout>
 
         <ColLayout :span="6">
+          <el-form-item label="车俩实时状态" prop="status">
+            <el-select class="searchWidthFixed" v-model="queryParams.status" placeholder="请选择车俩实时状态" clearable size="small">
+              <el-option v-for="(item, key) in carRunStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -113,6 +121,7 @@ export default {
       dataSourceDictList: [],
       cardirectionDictList: [],
       plateColorDictList: [],
+      carRunStatusDictList: [],
       // 选中数组
       selection: [],
       datFromDisabled: false,
@@ -200,8 +209,14 @@ export default {
             }
           },
           { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true, width: 120 },
+          {
+            label: '车俩实时状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
+              return this.getTableDic(this.carRunStatusDictList, row.status);
+            }
+          },
           { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
           { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
+
           {
             label: '图片', name: 'fileIds', show: true, overflowTool: true,
             formatter: (row, col) => {
@@ -217,6 +232,7 @@ export default {
               }
             },
           },
+
           { label: '备注', name: 'remark', show: true, width: 150, overflowTool: true },
         ],
         listQuery: {
@@ -312,7 +328,7 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,car_run_status").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -321,6 +337,7 @@ export default {
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection
       this.plateColorDictList = response.data.plate_color
+      this.carRunStatusDictList = response.data.car_run_status
     });
     this.getList();
   },

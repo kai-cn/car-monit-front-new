@@ -110,11 +110,21 @@
               <div class="cheliang_list_item_left">逃费类型：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
             </div>
-            <div class="cheliang_list_item" style="width: 50%;">
+
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">车俩实时状态：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carRunStatusDictList, form.status)}}</div>
+            </div>
+
+          </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">备注：</div>
               <div class="cheliang_list_item_right">{{ form.remark }}</div>
             </div>
           </div>
+
           <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 100%;">
               <div class="cheliang_list_item_left">图片：</div>
@@ -149,10 +159,10 @@ import tab5 from '@/views/manager/suspicious/index-car.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, tab1, tab3, tab4, tab5,tab6
+    CustomUpload, tab1, tab3, tab4, tab5, tab6
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,car_run_status").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -161,6 +171,7 @@ export default {
       this.dataSourceDictList = response.data.data_source
       this.cardirectionDictList = response.data.cardirection
       this.plateColorDictList = response.data.plate_color
+      this.carRunStatusDictList = response.data.car_run_status
     });
   },
   mounted() {
@@ -230,6 +241,7 @@ export default {
       lastPassCardirectionList: [],
       nextPassTypeList: [],
       plateColorDictList: [],
+      carRunStatusDictList: [],
       datFromDisabled: false,
       form: {
         id: null,
