@@ -115,7 +115,7 @@
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="异常通行门架次数" prop="escapedNum">
+            <el-form-item label="异常通行门架次数">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedNum" placeholder="请输入异常通行门架次数" type="number" />
             </el-form-item>
           </el-col>
@@ -154,25 +154,24 @@
               <div class="cheliang_list_item_left">车型：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
             </div>
-            
-          </div>
-           <div class="cheliang_list">
-              <div class="cheliang_list_item" style="width: 33%;">
-                <div class="cheliang_list_item_left">车种：</div>
-                <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
-              </div>
-              <div class="cheliang_list_item" style="width: 33%;">
-                <div class="cheliang_list_item_left">轴数：</div>
-                <div class="cheliang_list_item_right">{{ form.carNum }}</div>
-              </div>
 
-              <div class="cheliang_list_item" style="width: 33%;">
-                <div class="cheliang_list_item_left">逃费类型：</div>
-                <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
-              </div>
-           </div>
+          </div>
           <div class="cheliang_list">
-            
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">车种：</div>
+              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">轴数：</div>
+              <div class="cheliang_list_item_right">{{ form.carNum }}</div>
+            </div>
+
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">逃费类型：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
+            </div>
+          </div>
+          <div class="cheliang_list">
 
             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">是否可疑车俩：</div>
@@ -224,7 +223,7 @@
               <div class="cheliang_list_item_left">出口站：</div>
               <div class="cheliang_list_item_right">{{ form.outStation }}</div>
             </div>
-            
+
           </div>
 
           <div class="cheliang_list">
@@ -242,7 +241,7 @@
             </div>
           </div>
           <div class="cheliang_list">
-             <div class="cheliang_list_item" style="width: 33%;">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">终止门架：</div>
               <div class="cheliang_list_item_right">{{ form.outGantrytStation }}</div>
             </div>
