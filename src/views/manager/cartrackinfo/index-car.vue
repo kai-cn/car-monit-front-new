@@ -2,10 +2,10 @@
   <div class="changxian">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <el-form-item label="通行时间">
-        <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+        <el-date-picker clearable size="small" v-model="queryParams.applyTime1" @change="timeOptions" :picker-options="pickerOptionsStart" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
         -
-        <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+        <el-date-picker clearable size="small" @focus="timeOptionsEnd" :picker-options="pickerOptionsEnd" ref="lastDiscoveryEndTime" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
       </el-form-item>
 
@@ -67,6 +67,12 @@ export default {
   },
   data() {
     return {
+      pickerOptionsStart: {
+        disabledDate(time) {
+          return time.getTime() > Date.now() - 8.64e7 || time.getTime() < Date.now() - 60 * 24 * 60 * 60 * 1000
+        }
+      },
+      pickerOptionsEnd: {},
       isWhite:true,
       paras: {
         optFlag: null,
@@ -212,6 +218,31 @@ export default {
     });
   },
   methods: {
+    timeOptions() {
+      this.queryParams.applyTime2 = ''
+    },
+    timeOptionsEnd() {
+    // 若不填开始时间的值，先选择结束时间就提示用户填写开始时间
+      if (this.queryParams.applyTime1 == '' || this.queryParams.applyTime1 == null ) {
+    // 不让弹出结束时间框
+        this.$refs.lastDiscoveryEndTime.pickerVisible = false
+        return this.$message.warning('请填写开始时间')
+      } else {
+        // 若开始时间填写 结束时间的弹出选择时间框正常显示
+        this.$refs.lastDiscoveryEndTime.pickerVisible = true
+      }
+      let that = this
+        // 结束时间是在开始时间的基础上去建立可选范围
+      this.pickerOptionsEnd = {
+        disabledDate(time) {
+          let dataLast = new Date(that.queryParams.applyTime1).getTime()
+          return (
+            // 不超过一个月且不能选当天且可以选和开始时间一样的日期
+            time.getTime() > dataLast + 31 * 24 * 60 * 60 * 1000 || time.getTime() < dataLast - 8.64e7 || time.getTime() > Date.now() - 8.64e7
+          )
+        }
+      }
+    },
     // 地图显示隐藏
     getMapItem(row) {
       console.log(row, '获取图层传来信息')
@@ -233,56 +264,45 @@ export default {
       this.loading = true;
       this.queryParams.carNo = this.paras.carNo;
       let query = { ...this.queryParams }
+      this.lineData.lineList = []
+      this.olMapMarkers = []
       listByCarId(query).then(response => {
-        this.fetchList.list = response.data;
-        var list = response.data
-        list.map((item,i)=>{
-          if(item.trailList.length){
-            let list = []
-            item.trailList.map(kitm=>{
-              if(kitm.lat&&kitm.lon){
-                let obj = {
-                    latitude:kitm.lat,
-                    longitude:kitm.lon,
-                    id: kitm.pointUuid,
-                    stateType:kitm.stateType,
-                    captureTime:kitm.captureTime,
-                    devCode:kitm.devCode,
-                    devName:kitm.devName,
-                    imagesArry:kitm.imagesArry,
-                    iconStyle: {
-                      img: this.stateTypeObj[kitm.stateType],
-                      size: [0, 1],//图片大小 default: 1
-                      opacity: [0, 1]//图片透明度 default: 1
-                    }
-                }
-                list.push(obj)
-                this.olMapMarkers.push(obj)
-              }
-            })
-            this.lineData.lineList[i].points = list
-            this.lineData.lineList[i].color = this.colorObj[i]||'#01A2A8'
-            
-          }
-          
-            
-            
-        })
-        // list.map(item => {
-        //   let obj = {
-        //     latitude: item.latitudeDec,
-        //     longitude: item.longitudeDec,
-        //     id: item.carId,
-        //     iconStyle: {
-        //       img: require("@/assets/images/bigScreen/zdcl.png"),
-        //       size: [0, 1],//图片大小 default: 1
-        //       opacity: [0, 1]//图片透明度 default: 1
-        //     }
-        //   }
-        //   olMapMarkers.push(obj)
-        // })
-        // this.olMapMarkers = olMapMarkers
-        this.loading = false;
+          var list = response.data
+          let lineList = []
+          list.map((item,i)=>{
+              if(item.trailList.length){
+                  let arrObj = {
+                      points:[],
+                      color:'#01A2A8'
+                  }
+                  item.trailList.map(kitm=>{
+                  if(kitm.lat&&kitm.lon){
+                      let obj = {
+                          latitude:kitm.lat,
+                          longitude:kitm.lon,
+                          id: kitm.pointUuid,
+                          stateType:kitm.stateType,
+                          captureTime:kitm.captureTime,
+                          devCode:kitm.devCode,
+                          devName:kitm.devName,
+                          imagesArry:kitm.imagesArry,
+                          iconStyle: {
+                          img: this.stateTypeObj[kitm.stateType],
+                          size: [0, 1],//图片大小 default: 1
+                          opacity: [0, 1]//图片透明度 default: 1
+                          }
+                      }
+                      arrObj.points.push(obj)
+                      this.olMapMarkers.push(obj)
+                  }
+                  })
+                  if(arrObj.points.length){
+                      lineList.push(arrObj)
+                  }
+                  
+              }  
+          })
+          this.lineData.lineList = lineList
       });
     },
     /** 每页数 */
@@ -407,7 +427,7 @@ export default {
   align-items: center;
   .quey_pof_center {
     // height: 500px;
-    width: 860px;
+    width: 560px;
     background-color: #fff;
     padding: 20px;
     box-sizing: border-box;

@@ -4,15 +4,15 @@
         <div class="search-label">车牌号</div>
         <el-input size="mini"  v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px;margin-right: 20px;"  />
          <div class="search-label">通行时间</div>
-         <el-date-picker clearable size="small" v-model="applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+         <el-date-picker clearable size="small" v-model="applyTime1" @change="timeOptions" :picker-options="pickerOptionsStart" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
         -
-        <el-date-picker clearable size="small" v-model="applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" style="margin-right: 20px;" placeholder="结束日期" placement="bottom-start">
+        <el-date-picker clearable size="small" @focus="timeOptionsEnd" :picker-options="pickerOptionsEnd" ref="lastDiscoveryEndTime" v-model="applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" style="margin-right: 20px;" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
         <el-button size="mini" type="primary" icon="el-icon-search"  @click="getCarLocation">搜索</el-button>
     </div>
     <div class="city-map"  style="width: 100%; height: 100%;">
-        <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
+        <mapBox :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
         <dialogForm  ref="dialogForm"  />
@@ -53,7 +53,7 @@
 import mapBox from '../../bigScreen/components/mapBox.vue'
 import dialogForm from '../carinfo/index-form.vue'
 import { sectionList, carLocation,tollGantryFwqList } from '@/api/bigscreen'
-import { listByCarId } from "@/api/manager/cartrackinfo";
+import { listByCarByTime } from "@/api/manager/cartrackinfo";
 export default {
   name: "index",
   components: {
@@ -61,6 +61,12 @@ export default {
   },
   data() {
     return {
+      pickerOptionsStart: {
+        disabledDate(time) {
+          return time.getTime() > Date.now() - 8.64e7 || time.getTime() < Date.now() - 60 * 24 * 60 * 60 * 1000
+        }
+      },
+      pickerOptionsEnd: {},
       isWhite:true,
       applyTime1:'',
       applyTime2:'',
@@ -158,6 +164,31 @@ export default {
     
   },
   methods: {
+    timeOptions() {
+      this.applyTime2 = ''
+    },
+    timeOptionsEnd() {
+    // 若不填开始时间的值，先选择结束时间就提示用户填写开始时间
+      if (this.applyTime1 == '' || this.applyTime1 == null ) {
+    // 不让弹出结束时间框
+        this.$refs.lastDiscoveryEndTime.pickerVisible = false
+        return this.$message.warning('请填写开始时间')
+      } else {
+        // 若开始时间填写 结束时间的弹出选择时间框正常显示
+        this.$refs.lastDiscoveryEndTime.pickerVisible = true
+      }
+      let that = this
+        // 结束时间是在开始时间的基础上去建立可选范围
+      this.pickerOptionsEnd = {
+        disabledDate(time) {
+          let dataLast = new Date(that.applyTime1).getTime()
+          return (
+            // 不超过一个月且不能选当天且可以选和开始时间一样的日期
+            time.getTime() > dataLast + 31 * 24 * 60 * 60 * 1000 || time.getTime() < dataLast - 8.64e7 || time.getTime() > Date.now() - 8.64e7
+          )
+        }
+      }
+    },
     legendChange(row){
         this.getCarLocation()
     },
@@ -198,16 +229,21 @@ export default {
     //获取车辆地图
     getCarLocation(){
         let obj = {
-            carNoQuery:this.carNoQuery,
+            carNo:this.carNoQuery,
             applyTime1:this.applyTime1,
             applyTime2:this.applyTime2,
         }
-        listByCarId(obj).then(response => {
-            this.fetchList.list = response.data;
+        this.lineData.lineList = []
+        this.olMapMarkers = []
+        listByCarByTime(obj).then(response => {
             var list = response.data
+            let lineList = []
             list.map((item,i)=>{
                 if(item.trailList.length){
-                    let list = []
+                    let arrObj = {
+                        points:[],
+                        color:'#01A2A8'
+                    }
                     item.trailList.map(kitm=>{
                     if(kitm.lat&&kitm.lon){
                         let obj = {
@@ -225,38 +261,18 @@ export default {
                             opacity: [0, 1]//图片透明度 default: 1
                             }
                         }
-                        list.push(obj)
+                        arrObj.points.push(obj)
                         this.olMapMarkers.push(obj)
                     }
                     })
-                    this.lineData.lineList[i].points = list
-                    this.lineData.lineList[i].color = this.colorObj[i]||'#01A2A8'
+                    if(arrObj.points.length){
+                        lineList.push(arrObj)
+                    }
+                    
                 }  
             })
-           
+            this.lineData.lineList = lineList
         });
-        // carLocation(obj).then(res=>{
-        //     if(res.code==200){
-        //         this.carLocationList = res.data
-        //         var olMapMarkers=[]
-        //         // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
-        //         this.carLocationList.map(item=>{
-        //             let obj = {
-        //             latitude:item.lat,
-        //             longitude:item.lon,
-        //             id:item.id,
-        //             iconStyle:{
-        //                 img:require("@/assets/images/bigScreen/zdcl.png"),
-        //                 size:[0,1],//图片大小 default: 1
-        //                 opacity:[0,1]//图片透明度 default: 1
-        //             }
-        //             }
-        //             olMapMarkers.push(obj)
-        //         })
-                
-        //         this.olMapMarkers = olMapMarkers
-        //     }
-        // })
     },
   },
 };
@@ -359,7 +375,7 @@ export default {
   align-items: center;
   .quey_pof_center {
     // height: 500px;
-    width: 860px;
+    width: 560px;
     background-color: #fff;
     padding: 20px;
     box-sizing: border-box;
