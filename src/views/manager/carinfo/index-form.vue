@@ -138,7 +138,7 @@
       </template>
 
       <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag =='edit' || flag =='view'">
-        <el-tab-pane v-for="(item,index) in options" :label="item.label" :name="item.name" :key="index"></el-tab-pane>
+        <el-tab-pane v-for="(item,index) in options" :label="item.label" :name="item.name" :key="item.name"></el-tab-pane>
       </el-tabs>
       <component :is="activeName" :ref="activeName" :activeName="activeName" @refreshDataList="resetDataList" v-if="flag =='edit' || flag =='view'" />
 
@@ -151,15 +151,15 @@
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
-import tab1 from '@/views/manager/cartrackinfo/index-car.vue'
-import tab6 from '@/views/manager/cartrackinfo/index-car.vue'
+import tab1 from '@/views/manager/cartrackinfo/index-car6.vue'
+import tab2 from '@/views/manager/cartrackinfo/index-car.vue'
 import tab3 from '@/views/manager/exceptrecord/index-car.vue'
 import tab4 from '@/views/manager/confimfree/index-car.vue'
 import tab5 from '@/views/manager/suspicious/index-car.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, tab1, tab3, tab4, tab5, tab6
+    CustomUpload, tab1, tab3, tab4, tab5, tab2
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,car_run_status").then((response) => {
@@ -178,7 +178,7 @@ export default {
   },
   data() {
     return {
-      activeName: 'tab1',
+      activeName: 'tab2',
       options: [
         {
           label: '实时轨迹',
@@ -188,15 +188,10 @@ export default {
         },
         {
           label: '历史轨迹',
-          name: "tab6",
+          name: "tab2",
           color: '#F7A35C'
 
         },
-        /* {
-          label: '收费流水',
-          name: "tab2",
-          color: '#7CB5EC'
-        }, */
         {
           label: '异常流水',
           name: "tab3",
@@ -480,6 +475,7 @@ export default {
     getData(id) {
       getCarinfo(id).then(response => {
         this.form = response.data;
+        console.log(this.form,'getCarinfo')
         // 回显附件
         this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
@@ -491,6 +487,14 @@ export default {
       if (this.flag === 'add' || this.flag === 'edit') {
         paraFlag = 'opt'
       }
+      console.log(this.form.trailList,'trailList')
+      if(this.form.status==0){
+        this.options.map((item,i)=>{
+          if(item.label=='实时轨迹'){
+            this.options.splice(i,1)
+          }
+        })
+      }
       let paras = {
         "optFlag": paraFlag,
         "carId": this.form.id,
@@ -498,7 +502,9 @@ export default {
         "plateColor": this.form.plateColor,
         "carType": this.form.carType,
         "carVehicle": this.form.carVehicle,
-        "carNum": this.form.carNum
+        "carNum": this.form.carNum,
+        "status":this.form.status,
+        "trailList":this.form.trailList,
       };
       if (this.$refs[this.activeName]) {
         this.$refs[this.activeName].openTable(paras);
@@ -549,7 +555,7 @@ export default {
     flex-direction: row;
     align-items: center;
     .cheliang_list_item_left {
-      width: 80px;
+      width: 120px;
       text-align: right;
       font-family: Microsoft YaHei;
       font-weight: 400;

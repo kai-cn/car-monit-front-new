@@ -29,38 +29,25 @@
     <div class="quey_pof" v-if="isMaxTan">
       <div class="quey_pof_center">
         <div class="pof_hander">
-          <span class="pof_hander_size">南昌南收费门架001</span>
+          <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
           <img class="pof_hander_img" @click="isMaxTan=false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
         </div>
         <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
-          <div class="pof_list_right">Hik56984532684</div>
+          <div class="pof_list_right">{{ stateFrom.devCode }}</div>
         </div>
         <div class="pof_list">
           <div class="pof_list_left">管理中心:</div>
-          <div class="pof_list_right">南昌南管理中心</div>
+          <div class="pof_list_right">{{ stateFrom.devName }}</div>
         </div>
         <div class="pof_list">
-          <div class="pof_list_left">车道编号:</div>
-          <div class="pof_list_right">Mj698564</div>
-        </div>
-        <div class="pof_list">
-          <div class="pof_list_left">经过时间:</div>
-          <div class="pof_list_right">2024-05-10 10:30:24</div>
-        </div>
-        <div class="pof_list">
-          <div class="pof_list_left">接收时间:</div>
-          <div class="pof_list_right">2024-05-10 10:30:24</div>
+          <div class="pof_list_left">抓拍时间:</div>
+          <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
         </div>
         <div class="pof_list">
           <div class="pof_list_left">经过图片:</div>
           <div class="pof_list_right">
-            <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
-            <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
-            <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
-            <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
-            <img class="pof_list_right_img" src="../../../assets/images/bigScreen/zj.png" alt="" srcset="">
-
+            <img class="pof_list_right_img" v-for="item in stateFrom.imagesArry" :src="item" alt="" srcset="">
           </div>
         </div>
       </div>
@@ -96,12 +83,42 @@ export default {
       lineData:{
         lineList:[{
           points:[
-            {latitude:26.874154,longitude:114.777625},
-            {latitude:26.705154,longitude:114.977625},
-            {latitude:27.074154,longitude:115.777625}
+            // {latitude:26.874154,longitude:114.777625},
+            // {latitude:26.705154,longitude:114.977625},
+            // {latitude:27.074154,longitude:115.777625}
           ],
-          color:'#000000'
+          color:'#01A2A8'
         }],
+      }, 
+      stateTypeObj:{
+        'BorderWeighingCapture':require('@/assets/images/logo/sjcz1.png'),
+        'GantryCapture':require('@/assets/images/logo/mjsxt1.png'),
+        'ProvCapture':require('@/assets/images/logo/sjzp1.png'),
+        'ServiceAreaCapture':require('@/assets/images/logo/fwq1.png'),
+        'StationCapture':require('@/assets/images/logo/sfz1.png'),
+      }, 
+      stateNameObj:{
+        'BorderWeighingCapture':'省界称重',
+        'GantryCapture':'门架抓拍',
+        'ProvCapture':'省界抓拍',
+        'ServiceAreaCapture':'服务区抓拍',
+        'StationCapture':'收费站抓拍',
+      },
+      colorObj:{
+        0:'#01A2A8',
+        1:'yellow',
+        2:'pink',
+        3:'blue',
+        4:'#999',
+        5:'red',
+        6:'#000',
+      },
+      stateFrom:{
+        stateType:null,
+        captureTime:null,
+        devCode:null,
+        devName:null,
+        imagesArry:[],
       },
       dataSourceDictList: [],                /** 表单是否编辑 */
       datFromDisabled: false,
@@ -199,6 +216,13 @@ export default {
     getMapItem(row) {
       console.log(row, '获取图层传来信息')
       this.isMaxTan = true
+      this.stateFrom={
+        stateType:row.stateType,
+        captureTime:row.captureTime,
+        devCode:row.devCode,
+        devName:row.devName,
+        imagesArry:row.imagesArry.split(','),
+      }
     },
     openTable(paraData) {
       this.paras = paraData;
@@ -212,21 +236,52 @@ export default {
       listByCarId(query).then(response => {
         this.fetchList.list = response.data;
         var list = response.data
-        var olMapMarkers = []
-        list.map(item => {
-          let obj = {
-            latitude: item.latitudeDec,
-            longitude: item.longitudeDec,
-            id: item.carId,
-            iconStyle: {
-              img: require("@/assets/images/bigScreen/zdcl.png"),
-              size: [0, 1],//图片大小 default: 1
-              opacity: [0, 1]//图片透明度 default: 1
-            }
+        list.map((item,i)=>{
+          if(item.trailList.length){
+            let list = []
+            item.trailList.map(kitm=>{
+              if(kitm.lat&&kitm.lon){
+                let obj = {
+                    latitude:kitm.lat,
+                    longitude:kitm.lon,
+                    id: kitm.pointUuid,
+                    stateType:kitm.stateType,
+                    captureTime:kitm.captureTime,
+                    devCode:kitm.devCode,
+                    devName:kitm.devName,
+                    imagesArry:kitm.imagesArry,
+                    iconStyle: {
+                      img: this.stateTypeObj[kitm.stateType],
+                      size: [0, 1],//图片大小 default: 1
+                      opacity: [0, 1]//图片透明度 default: 1
+                    }
+                }
+                list.push(obj)
+                this.olMapMarkers.push(obj)
+              }
+            })
+            this.lineData.lineList[i].points = list
+            this.lineData.lineList[i].color = this.colorObj[i]||'#01A2A8'
+            
           }
-          olMapMarkers.push(obj)
+          
+            
+            
         })
-        this.olMapMarkers = olMapMarkers
+        // list.map(item => {
+        //   let obj = {
+        //     latitude: item.latitudeDec,
+        //     longitude: item.longitudeDec,
+        //     id: item.carId,
+        //     iconStyle: {
+        //       img: require("@/assets/images/bigScreen/zdcl.png"),
+        //       size: [0, 1],//图片大小 default: 1
+        //       opacity: [0, 1]//图片透明度 default: 1
+        //     }
+        //   }
+        //   olMapMarkers.push(obj)
+        // })
+        // this.olMapMarkers = olMapMarkers
         this.loading = false;
       });
     },
