@@ -138,7 +138,7 @@
       </template>
 
       <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag =='edit' || flag =='view'">
-        <el-tab-pane v-for="(item,index) in options" :label="item.label" :name="item.name" :key="item.name"></el-tab-pane>
+        <el-tab-pane v-for="(item) in options" :label="item.label" :name="item.name" :key="item.name"></el-tab-pane>
       </el-tabs>
       <component :is="activeName" :ref="activeName" :activeName="activeName" @refreshDataList="resetDataList" v-if="flag =='edit' || flag =='view'" />
 
@@ -475,7 +475,11 @@ export default {
     getData(id) {
       getCarinfo(id).then(response => {
         this.form = response.data;
-        console.log(this.form,'getCarinfo')
+        if (this.form.status === '1') {
+          this.activeName = 'tab1'
+        } else {
+          this.activeName = 'tab2'
+        }
         // 回显附件
         this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
@@ -487,11 +491,11 @@ export default {
       if (this.flag === 'add' || this.flag === 'edit') {
         paraFlag = 'opt'
       }
-      console.log(this.form.trailList,'trailList')
-      if(this.form.status==0){
-        this.options.map((item,i)=>{
-          if(item.label=='实时轨迹'){
-            this.options.splice(i,1)
+      console.log(this.form.trailList, 'trailList')
+      if (this.form.status == 0) {
+        this.options.map((item, i) => {
+          if (item.label == '实时轨迹') {
+            this.options.splice(i, 1)
           }
         })
       }
@@ -503,8 +507,8 @@ export default {
         "carType": this.form.carType,
         "carVehicle": this.form.carVehicle,
         "carNum": this.form.carNum,
-        "status":this.form.status,
-        "trailList":this.form.trailList,
+        "status": this.form.status,
+        "trailList": this.form.trailList,
       };
       if (this.$refs[this.activeName]) {
         this.$refs[this.activeName].openTable(paras);
