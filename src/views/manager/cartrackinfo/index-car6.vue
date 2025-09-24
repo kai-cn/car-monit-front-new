@@ -15,7 +15,7 @@
           <div class="pof_list_right">{{ stateFrom.devCode }}</div>
         </div>
         <div class="pof_list">
-          <div class="pof_list_left">管理中心:</div>
+          <div class="pof_list_left">设备名称:</div>
           <div class="pof_list_right">{{ stateFrom.devName }}</div>
         </div>
         <div class="pof_list">
