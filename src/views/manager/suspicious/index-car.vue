@@ -24,7 +24,7 @@
     </el-form>
     <div class="evidence_box" v-for="(form,index) in fetchList.list">
       <div class="evidence_hander">通行异常{{ index+1 }}</div>
-      <div class="evidence_list">
+      <!--  <div class="evidence_list">
         <div class="evidence_list_item">
           <div class="evidence_list_left">所属路段：</div>
           <div class="evidence_list_right">{{ form.sectionName}}</div>
@@ -37,7 +37,7 @@
           <div class="evidence_list_left">异常通行门架次数：</div>
           <div class="evidence_list_right">{{ form.escapedNum }}</div>
         </div>
-      </div>
+      </div> -->
       <div class="evidence_list">
         <div class="evidence_list_item">
           <div class="evidence_list_left">入口站：</div>
@@ -588,7 +588,7 @@ export default {
   margin-right: 20px;
   margin-bottom: 10px;
 }
-.evidence_hander_text{
+.evidence_hander_text {
   margin-top: 20px;
   padding-left: 20px;
   font-family: Microsoft YaHei;

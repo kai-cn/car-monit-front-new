@@ -123,13 +123,14 @@ export default {
       this.plateColorDictList = response.data.plate_color
     });
   },
-  mounted() {},
+  mounted() { },
   data() {
     return {
       flag: "",
       carTypeList: [],
       carTypeDictList: [],
       carVehicleDictList: [],
+      plateColorDictList: [],
       datFromDisabled: false,
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
