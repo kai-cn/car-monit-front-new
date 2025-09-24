@@ -519,7 +519,7 @@ export default {
       this.getList();
     },
     // 查看历史轨迹
-    chakan() {
+    chakan(item) {
       this.historicalShow = true
       if(item.trailList.length){
           this.trailList = item.trailList
@@ -812,6 +812,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 333;
   .historical_trajectory_map {
     width: 80%;
     height: 90%;
