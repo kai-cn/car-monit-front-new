@@ -68,6 +68,27 @@
 
           <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">入口站：</div>
+              <div class="cheliang_list_item_right">{{ form.inStation }}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">入口时间：</div>
+              <div class="cheliang_list_item_right">{{ form.inTime }}</div>
+            </div>
+
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">出口站：</div>
+              <div class="cheliang_list_item_right">{{ form.outStation }}</div>
+            </div>
+
+          </div>
+
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">出口时间：</div>
+              <div class="cheliang_list_item_right">{{ form.outTime }}</div>
+            </div>
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">起始门架：</div>
               <div class="cheliang_list_item_right">{{ form.gantrytStation }}</div>
             </div>
@@ -75,12 +96,12 @@
               <div class="cheliang_list_item_left">起始经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.gantryTime }}</div>
             </div>
+          </div>
+          <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">终止门架：</div>
               <div class="cheliang_list_item_right">{{ form.outGantrytStation }}</div>
             </div>
-          </div>
-          <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">终止经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.outGantryTime }}</div>
@@ -90,6 +111,7 @@
               <div class="cheliang_list_item_right" style="color: #01A2A8;cursor: pointer;" @click="chakan">查看</div>
             </div>
           </div>
+
         </div>
 
       </template>
