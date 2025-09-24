@@ -2,11 +2,11 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout :span="6">
+        <!-- <ColLayout :span="6">
           <el-form-item label="所属路段" prop="sectionName">
             <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNoQuery">
             <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -184,7 +184,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '所属路段', name: 'sectionName', show: true, width: 100, overflowTool: true },
+          /*   { label: '所属路段', name: 'sectionName', show: true, width: 100, overflowTool: true }, */
           {
             label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
               return this.getTableDic(this.plateColorDictList, row.plateColor);
@@ -202,11 +202,11 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          {
-            label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.runTypeDictList, row.passType);
-            }
-          },
+          /*  {
+             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.runTypeDictList, row.passType);
+             }
+           }, */
           {
             label: '起始门架及时间', name: 'gantrytStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
               let str = '';
@@ -232,7 +232,8 @@ export default {
             }
           },
 
-          { label: '异常通行门架次数', name: 'escapedNum', show: true, overflowTool: true, width: 135 },
+          /*   { label: '异常通行门架次数', name: 'escapedNum', show: true, overflowTool: true, width: 135 }, */
+
           {
             label: '逃费类型', name: 'escapedType', show: true, width: 130, overflowTool: true, formatter: (row, col) => {
               return this.getTableDicMore(this.escapedTypeDictList, row.escapedType ? row.escapedType.split(',') : []);
@@ -292,19 +293,19 @@ export default {
                 this.handleView(row)
               }
             },
-            {
-              label: '修改',
-              type: 'text',
-              icon: 'el-icon-edit',
-              size: 'mini',
-              filter: (row) => {
-                return row.status === '0'
-              },
-              hasPermi: ['manager:suspicious:edit'],
-              method: (index, row) => {
-                this.handleUpdate(row)
-              }
-            },
+            /*  {
+               label: '修改',
+               type: 'text',
+               icon: 'el-icon-edit',
+               size: 'mini',
+               filter: (row) => {
+                 return row.status === '0'
+               },
+               hasPermi: ['manager:suspicious:edit'],
+               method: (index, row) => {
+                 this.handleUpdate(row)
+               }
+             }, */
             {
               label: '删除',
               type: 'text',
@@ -324,7 +325,7 @@ export default {
         title: {
           show: true,
           list: [
-             {
+            /*  {
                show: true,
                label: "新增",
                type: "primary",
@@ -334,7 +335,7 @@ export default {
                method: () => {
                  this.handleAdd();
                }
-             },
+             }, */
             {
               show: true,
               label: "导出",

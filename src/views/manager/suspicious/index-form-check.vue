@@ -50,7 +50,7 @@
           <div class="cheliang_hander">
             <span>通行信息</span>
           </div>
-          <div class="cheliang_list">
+          <!--  <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">所属路段：</div>
               <div class="cheliang_list_item_right">{{ form.sectionName}}</div>
@@ -64,7 +64,8 @@
               <div class="cheliang_list_item_right">{{ form.escapedNum }}</div>
             </div>
             
-          </div>
+          </div> -->
+
           <div class="cheliang_list">
             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">起始门架：</div>
@@ -84,8 +85,8 @@
               <div class="cheliang_list_item_left">终止经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.outGantryTime }}</div>
             </div>
-             <div class="cheliang_list_item" style="width: 33%;">
-              <div class="cheliang_list_item_left">历史轨迹：</div>
+            <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">轨迹查询：</div>
               <div class="cheliang_list_item_right" style="color: #01A2A8;cursor: pointer;" @click="chakan">查看</div>
             </div>
           </div>
@@ -126,16 +127,16 @@
       </template>
 
     </el-form>
-     <!-- 历史轨迹 -->
-     <div class="historical_trajectory" v-show="historicalShow">
+    <!-- 历史轨迹 -->
+    <div class="historical_trajectory" v-show="historicalShow">
       <div class="historical_trajectory_map">
         <i class="el-icon-close icon_pos" style="font-size: 24px;" @click="historicalShow=false"></i>
         <div class="historical_map">
-          <mapText :markers="olMapMarkers"  :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+          <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
         </div>
       </div>
-     </div>
-     <div class="quey_pof" v-if="isMaxTan">
+    </div>
+    <div class="quey_pof" v-if="isMaxTan">
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
@@ -175,7 +176,7 @@ import mapText from '../../bigScreen/components/mapText.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, editTable, xTable,mapText
+    CustomUpload, editTable, xTable, mapText
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -201,47 +202,47 @@ export default {
   },
   data() {
     return {
-      historicalShow:false,
-      olMapMarkers:[],
+      historicalShow: false,
+      olMapMarkers: [],
       isWhite: true,
       isMaxTan: false,
-      lineData:{
-        lineList:[{
-          points:[
-            
+      lineData: {
+        lineList: [{
+          points: [
+
           ],
-          color:'#01A2A8'
+          color: '#01A2A8'
         }],
-      }, 
-      stateTypeObj:{
-        'BorderWeighingCapture':require('@/assets/images/logo/sjcz1.png'),
-        'GantryCapture':require('@/assets/images/logo/mjsxt1.png'),
-        'ProvCapture':require('@/assets/images/logo/sjzp1.png'),
-        'ServiceAreaCapture':require('@/assets/images/logo/fwq1.png'),
-        'StationCapture':require('@/assets/images/logo/sfz1.png'),
-      }, 
-      stateNameObj:{
-        'BorderWeighingCapture':'省界称重',
-        'GantryCapture':'门架抓拍',
-        'ProvCapture':'省界抓拍',
-        'ServiceAreaCapture':'服务区抓拍',
-        'StationCapture':'收费站抓拍',
       },
-      colorObj:{
-        0:'#01A2A8',
-        1:'yellow',
-        2:'pink',
-        3:'blue',
-        4:'#999',
-        5:'red',
-        6:'#000',
+      stateTypeObj: {
+        'BorderWeighingCapture': require('@/assets/images/logo/sjcz1.png'),
+        'GantryCapture': require('@/assets/images/logo/mjsxt1.png'),
+        'ProvCapture': require('@/assets/images/logo/sjzp1.png'),
+        'ServiceAreaCapture': require('@/assets/images/logo/fwq1.png'),
+        'StationCapture': require('@/assets/images/logo/sfz1.png'),
       },
-      stateFrom:{
-        stateType:null,
-        captureTime:null,
-        devCode:null,
-        devName:null,
-        imagesArry:[],
+      stateNameObj: {
+        'BorderWeighingCapture': '省界称重',
+        'GantryCapture': '门架抓拍',
+        'ProvCapture': '省界抓拍',
+        'ServiceAreaCapture': '服务区抓拍',
+        'StationCapture': '收费站抓拍',
+      },
+      colorObj: {
+        0: '#01A2A8',
+        1: 'yellow',
+        2: 'pink',
+        3: 'blue',
+        4: '#999',
+        5: 'red',
+        6: '#000',
+      },
+      stateFrom: {
+        stateType: null,
+        captureTime: null,
+        devCode: null,
+        devName: null,
+        imagesArry: [],
       },
       checkResultArr: [
         { label: "确认逃费", value: "1" },
@@ -384,12 +385,12 @@ export default {
     getMapItem(row) {
       console.log(row, '获取图层传来信息')
       this.isMaxTan = true
-      this.stateFrom={
-        stateType:row.stateType,
-        captureTime:row.captureTime,
-        devCode:row.devCode,
-        devName:row.devName,
-        imagesArry:row.imagesArry.split(','),
+      this.stateFrom = {
+        stateType: row.stateType,
+        captureTime: row.captureTime,
+        devCode: row.devCode,
+        devName: row.devName,
+        imagesArry: row.imagesArry.split(','),
       }
     },
     /** 提交按钮 */
@@ -462,7 +463,7 @@ export default {
       });
     },
     // 查看历史轨迹
-    chakan(){
+    chakan() {
       this.historicalShow = true
     },
     // 修改时回显数据
@@ -477,39 +478,39 @@ export default {
         this.lineData.lineList = []
         this.olMapMarkers = []
         let lineList = []
-        this.trailList.map((item,i)=>{
-          if(item.trailList.length){
-                let arrObj = {
-                    points:[],
-                    color:'#01A2A8'
+        this.trailList.map((item, i) => {
+          if (item.trailList.length) {
+            let arrObj = {
+              points: [],
+              color: '#01A2A8'
+            }
+            item.trailList.map(kitm => {
+              if (kitm.lat && kitm.lon) {
+                let obj = {
+                  latitude: kitm.lat,
+                  longitude: kitm.lon,
+                  id: kitm.pointUuid,
+                  stateType: kitm.stateType,
+                  captureTime: kitm.captureTime,
+                  devCode: kitm.devCode,
+                  devName: kitm.devName,
+                  imagesArry: kitm.imagesArry,
+                  iconStyle: {
+                    img: this.stateTypeObj[kitm.stateType],
+                    size: [0, 1],//图片大小 default: 1
+                    opacity: [0, 1]//图片透明度 default: 1
+                  }
                 }
-                item.trailList.map(kitm=>{
-                if(kitm.lat&&kitm.lon){
-                    let obj = {
-                        latitude:kitm.lat,
-                        longitude:kitm.lon,
-                        id: kitm.pointUuid,
-                        stateType:kitm.stateType,
-                        captureTime:kitm.captureTime,
-                        devCode:kitm.devCode,
-                        devName:kitm.devName,
-                        imagesArry:kitm.imagesArry,
-                        iconStyle: {
-                        img: this.stateTypeObj[kitm.stateType],
-                        size: [0, 1],//图片大小 default: 1
-                        opacity: [0, 1]//图片透明度 default: 1
-                        }
-                    }
-                    arrObj.points.push(obj)
-                    this.olMapMarkers.push(obj)
-                }
-              })
-              if(arrObj.points.length){
-                  lineList.push(arrObj)
+                arrObj.points.push(obj)
+                this.olMapMarkers.push(obj)
               }
-          }  
+            })
+            if (arrObj.points.length) {
+              lineList.push(arrObj)
+            }
+          }
         })
-        console.log(this.lineData,this.olMapMarkers,'lineList')
+        console.log(this.lineData, this.olMapMarkers, 'lineList')
         this.lineData.lineList = lineList
       })
     },
