@@ -23,13 +23,13 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
+        <!--  <ColLayout :span="6">
           <el-form-item label="通行标识" prop="passType">
             <el-select class="searchWidthFixed" v-model="queryParams.passType" placeholder="请选择通行标识" clearable size="small">
               <el-option v-for="(item, key) in runTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <ColLayout :span="6">
           <el-form-item label="逃费类型" prop="escapedType">

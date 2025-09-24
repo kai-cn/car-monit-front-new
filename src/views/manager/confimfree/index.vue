@@ -33,7 +33,7 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="18">
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -138,23 +138,23 @@ export default {
         },
         total: 0,
         operates: {
-          show: true,
+          show: false,
           fixed: "right",
           width: '220px',
           list: [
-            {
-              label: '查看',
-              type: 'text',
-              icon: 'el-icon-view',
-              size: 'mini',
-              filter: (row) => {
-                return true
-              },
-              hasPermi: ['manager:confimfree:query'],
-              method: (index, row) => {
-                this.handleView(row)
-              }
-            },
+            /*   {
+                label: '查看',
+                type: 'text',
+                icon: 'el-icon-view',
+                size: 'mini',
+                filter: (row) => {
+                  return true
+                },
+                hasPermi: ['manager:confimfree:query'],
+                method: (index, row) => {
+                  this.handleView(row)
+                }
+              }, */
             /* {
               label: '修改',
               type: 'text',

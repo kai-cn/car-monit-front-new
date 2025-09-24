@@ -113,8 +113,8 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '规则名称', name: 'ruleName', show: true, overflowTool: true },
-          // { label: '预警范围id(包含的路段范围)', name: 'noticeRangeId', show: true, overflowTool: true },
-          { label: '预警范围(包含的路段范围)', name: 'noticeRangeAnme', show: true, overflowTool: true },
+
+          { label: '预警范围', name: 'noticeRangeAnme', show: true, overflowTool: true },
           { label: '通知', name: 'notice', show: true, overflowTool: true },
           {
             label: '通知方式', name: 'noticeType', show: true, formatter: (row, col) => {

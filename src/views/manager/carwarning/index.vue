@@ -3,11 +3,11 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
 
-        <ColLayout :span="6">
+        <!--  <ColLayout :span="6">
           <el-form-item label="路段名称" prop="sectionName">
             <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入路段" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNo">
@@ -149,7 +149,7 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '路段名称', name: 'sectionName', show: true, overflowTool: true, width: 100 },
+          /*  { label: '路段名称', name: 'sectionName', show: true, overflowTool: true, width: 100 }, */
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true, width: 100 },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
@@ -168,7 +168,7 @@ export default {
             }
           },
           { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true, width: 120 },
-          { label: '入口站', name: 'inStation', show: true, overflowTool: true },
+          { label: '入口站', name: 'inStation', show: true, overflowTool: true, width: 120 },
           { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 135 },
           { label: '最新经过门架', name: 'gantrytStation', show: true, overflowTool: true, width: 120 },
           { label: '经过时间', name: 'gantryTime', show: true, overflowTool: true, width: 135 },
@@ -213,19 +213,19 @@ export default {
                 this.handleView(row)
               }
             },
-            {
-              label: '修改',
-              type: 'text',
-              icon: 'el-icon-edit',
-              size: 'mini',
-              filter: (row) => {
-                return true
-              },
-              hasPermi: ['manager:carwarning:edit'],
-              method: (index, row) => {
-                this.handleUpdate(row)
-              }
-            },
+            /*  {
+               label: '修改',
+               type: 'text',
+               icon: 'el-icon-edit',
+               size: 'mini',
+               filter: (row) => {
+                 return true
+               },
+               hasPermi: ['manager:carwarning:edit'],
+               method: (index, row) => {
+                 this.handleUpdate(row)
+               }
+             }, */
             {
               label: '删除',
               type: 'text',

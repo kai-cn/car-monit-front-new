@@ -141,14 +141,14 @@
             </template>
             <span>{{ form.gantryTime }}</span>
           </el-descriptions-item>
-          <el-descriptions-item :span="2">
+          <!-- <el-descriptions-item :span="2">
             <template slot="label">
               图片
             </template>
             <span>
               {{ form.fileIds }}
             </span>
-          </el-descriptions-item>
+          </el-descriptions-item> -->
           <el-descriptions-item>
             <template slot="label">
               预计下一个通行时间
