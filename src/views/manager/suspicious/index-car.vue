@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-loading="loading">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <!-- <el-form-item label="所属路段" prop="sectionName">
         <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -74,6 +74,12 @@
           <div class="evidence_list_right">{{ form.outGantryTime }}</div>
         </div>
       </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">轨迹查询：</div>
+          <div class="evidence_list_right" style="color: #01A2A8;cursor: pointer;" @click="chakan(form)">查看</div>
+        </div>
+      </div>
       <div class="evidence_hander">核实信息</div>
       <div class="evidence_list">
         <div class="evidence_list_item" style="width: 100%;">
@@ -115,7 +121,44 @@
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
-
+    <!-- 历史轨迹 -->
+    <div class="historical_trajectory" v-show="historicalShow">
+      <div class="historical_trajectory_map">
+        <div class="icon_pos" @click="historicalShow=false">
+          <i class="el-icon-close " style="font-size: 24px;" ></i>
+        </div>
+        
+        <div class="historical_map">
+          <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+        </div>
+      </div>
+    </div>
+    <div class="quey_pof" v-if="isMaxTan">
+      <div class="quey_pof_center">
+        <div class="pof_hander">
+          <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
+          <img class="pof_hander_img" @click="isMaxTan=false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">设备编号:</div>
+          <div class="pof_list_right">{{ stateFrom.devCode }}</div>
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">设备名称:</div>
+          <div class="pof_list_right">{{ stateFrom.devName }}</div>
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">抓拍时间:</div>
+          <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">经过图片:</div>
+          <div class="pof_list_right">
+            <img class="pof_list_right_img" v-for="(item,index) in stateFrom.imagesArry" :key="index" :src="item" alt="" srcset="">
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -133,11 +176,11 @@ import { doExport } from '@/utils/ruoyi.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
-
+import mapText from '../../bigScreen/components/mapText.vue'
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable,mapText
   },
   data() {
     return {
@@ -145,6 +188,60 @@ export default {
         { label: "确认逃费", value: "1" },
         { label: "无逃费", value: "0" },
       ],
+      historicalShow: false,
+      olMapMarkers: [],
+      isWhite: true,
+      isMaxTan: false,
+      lineData: {
+        lineList: [{
+          points: [
+
+          ],
+          color: '#01A2A8'
+        }],
+      },
+      stateTypeObj: {
+        'BorderWeighingCapture': require('@/assets/images/logo/sjcz1.png'),
+        'GantryCapture': require('@/assets/images/logo/mjsxt1.png'),
+        'ProvCapture': require('@/assets/images/logo/sjzp1.png'),
+        'ServiceAreaCapture': require('@/assets/images/logo/fwq1.png'),
+        'StationCapture': require('@/assets/images/logo/sfz1.png'),
+      },
+      stateNameObj: {
+        'BorderWeighingCapture': '省界称重',
+        'GantryCapture': '门架抓拍',
+        'ProvCapture': '省界抓拍',
+        'ServiceAreaCapture': '服务区抓拍',
+        'StationCapture': '收费站抓拍',
+      },
+      colorObj: {
+        0: '#01A2A8',
+        1: 'yellow',
+        2: 'pink',
+        3: 'blue',
+        4: '#999',
+        5: 'red',
+        6: '#000',
+      },
+      stateFrom: {
+        stateType: null,
+        captureTime: null,
+        devCode: null,
+        devName: null,
+        imagesArry: [],
+      },
+      szdntollType: null,
+      szdntollShow: false,
+      checkResultArr: [
+        { label: "确认逃费", value: "1" },
+        { label: "无逃费", value: "0" },
+      ],
+      suspiciouList: [
+        { id: 1, title: '历史轨迹' },
+        { id: 2, title: '通行信息' },
+        { id: 3, title: '核实信息' },
+      ],
+      trailList: [],
       paras: {
         optFlag: null,
         carId: null,
@@ -373,6 +470,18 @@ export default {
       }
       o[flag]()
     },
+    // 地图显示隐藏
+    getMapItem(row) {
+      console.log(row, '获取图层传来信息')
+      this.isMaxTan = true
+      this.stateFrom = {
+        stateType: row.stateType,
+        captureTime: row.captureTime,
+        devCode: row.devCode,
+        devName: row.devName,
+        imagesArry: row.imagesArry.split(','),
+      }
+    },
     // 修改时回显数据
     getData(id) {
       getCarinfo(id).then(response => {
@@ -408,6 +517,50 @@ export default {
     openTable(paraData) {
       this.paras = paraData;
       this.getList();
+    },
+    // 查看历史轨迹
+    chakan() {
+      this.historicalShow = true
+      if(item.trailList.length){
+          this.trailList = item.trailList
+          this.lineData.lineList = []
+          this.olMapMarkers = []
+          let lineList = []
+          this.trailList.map((item, i) => {
+            if (item.trailList.length) {
+              let arrObj = {
+                points: [],
+                color: '#01A2A8'
+              }
+              item.trailList.map(kitm => {
+                if (kitm.lat && kitm.lon) {
+                  let obj = {
+                    latitude: kitm.lat,
+                    longitude: kitm.lon,
+                    id: kitm.pointUuid,
+                    stateType: kitm.stateType,
+                    captureTime: kitm.captureTime,
+                    devCode: kitm.devCode,
+                    devName: kitm.devName,
+                    imagesArry: kitm.imagesArry,
+                    iconStyle: {
+                      img: this.stateTypeObj[kitm.stateType],
+                      size: [0, 1],//图片大小 default: 1
+                      opacity: [0, 1]//图片透明度 default: 1
+                    }
+                  }
+                  arrObj.points.push(obj)
+                  this.olMapMarkers.push(obj)
+                }
+              })
+              if (arrObj.points.length) {
+                lineList.push(arrObj)
+              }
+            }
+          })
+          console.log(this.lineData, this.olMapMarkers, 'lineList')
+          this.lineData.lineList = lineList
+        }
     },
     /** 查询可疑车辆列表 */
     getList() {
@@ -445,6 +598,8 @@ export default {
         this.fetchList.total = response.total;
         // this.fetchListInfo.list = response.rows.
         this.loading = false;
+        
+        
       });
     },
     /** 每页数 */
@@ -644,6 +799,111 @@ export default {
       font-weight: 400;
       font-size: 14px;
       color: #333333;
+    }
+  }
+}
+.historical_trajectory {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .historical_trajectory_map {
+    width: 80%;
+    height: 90%;
+    background-color: #fff;
+    border-radius: 20px;
+    position: relative;
+    .icon_pos {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      background-color: #ccc;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .historical_map {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+.quey_pof {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(33, 33, 33, 0.4);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .quey_pof_center {
+    // height: 500px;
+    width: 560px;
+    background-color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    .pof_hander {
+      padding-bottom: 10px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      .pof_hander_size {
+        font-family: Microsoft YaHei;
+        font-weight: bold;
+        font-size: 16px;
+        color: #333333;
+      }
+      .pof_hander_img {
+        height: 15px;
+        width: 15px;
+        cursor: pointer;
+      }
+    }
+    .pof_list {
+      display: flex;
+      flex-direction: row;
+      margin-bottom: 20px;
+    }
+    .pof_list_left {
+      width: 100px;
+      text-align: right;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #444;
+      margin-right: 10px;
+    }
+    .pof_list_right {
+      flex: 1;
+      text-align: left;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
+      display: flex;
+      flex-wrap: wrap;
+      .pof_list_right_img {
+        width: 120px;
+        height: 120px;
+        margin-right: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+      }
     }
   }
 }

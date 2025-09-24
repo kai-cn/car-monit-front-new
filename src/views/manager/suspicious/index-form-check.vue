@@ -130,7 +130,9 @@
     <!-- 历史轨迹 -->
     <div class="historical_trajectory" v-show="historicalShow">
       <div class="historical_trajectory_map">
-        <i class="el-icon-close icon_pos" style="font-size: 24px;" @click="historicalShow=false"></i>
+        <div class="icon_pos" @click="historicalShow=false">
+           <i class="el-icon-close " style="font-size: 24px;" ></i>
+        </div>
         <div class="historical_map">
           <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
         </div>
@@ -611,6 +613,111 @@ export default {
         font-weight: 400;
         font-size: 14px;
         color: #666666;
+      }
+    }
+  }
+}
+.historical_trajectory {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .historical_trajectory_map {
+    width: 80%;
+    height: 90%;
+    background-color: #fff;
+    border-radius: 20px;
+    position: relative;
+    .icon_pos {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      background-color: #ccc;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .historical_map {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+.quey_pof {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(33, 33, 33, 0.4);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .quey_pof_center {
+    // height: 500px;
+    width: 560px;
+    background-color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    .pof_hander {
+      padding-bottom: 10px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      .pof_hander_size {
+        font-family: Microsoft YaHei;
+        font-weight: bold;
+        font-size: 16px;
+        color: #333333;
+      }
+      .pof_hander_img {
+        height: 15px;
+        width: 15px;
+        cursor: pointer;
+      }
+    }
+    .pof_list {
+      display: flex;
+      flex-direction: row;
+      margin-bottom: 20px;
+    }
+    .pof_list_left {
+      width: 100px;
+      text-align: right;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #444;
+      margin-right: 10px;
+    }
+    .pof_list_right {
+      flex: 1;
+      text-align: left;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
+      display: flex;
+      flex-wrap: wrap;
+      .pof_list_right_img {
+        width: 120px;
+        height: 120px;
+        margin-right: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
       }
     }
   }

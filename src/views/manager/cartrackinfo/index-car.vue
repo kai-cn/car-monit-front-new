@@ -1,5 +1,5 @@
 <template>
-  <div class="changxian">
+  <div class="changxian" v-loading="loading">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <el-form-item label="通行时间">
         <el-date-picker clearable size="small" v-model="queryParams.applyTime1" @change="timeOptions" :picker-options="pickerOptionsStart" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
@@ -203,6 +203,7 @@ export default {
       listByCarId(query).then(response => {
           var list = response.data
           let lineList = []
+          this.loading = false
           list.map((item,i)=>{
               if(item.trailList.length){
                   let arrObj = {

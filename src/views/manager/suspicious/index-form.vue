@@ -295,7 +295,10 @@
     <!-- 历史轨迹 -->
     <div class="historical_trajectory" v-show="historicalShow">
       <div class="historical_trajectory_map">
-        <i class="el-icon-close icon_pos" style="font-size: 24px;" @click="historicalShow=false"></i>
+        <div class="icon_pos" @click="historicalShow=false">
+           <i class="el-icon-close " style="font-size: 24px;" ></i>
+        </div>
+       
         <div class="historical_map">
           <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
         </div>
@@ -873,6 +876,17 @@ export default {
       position: absolute;
       top: 10px;
       right: 20px;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      background-color: #ccc;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
       z-index: 999;
     }
     .historical_map {
