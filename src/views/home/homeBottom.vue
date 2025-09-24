@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" />
+    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" :carNo="carNo" />
   </div>
 </template>
 
@@ -52,6 +52,7 @@ export default {
       chart: null,
       isMaxTan:false,
       detailsId:'',
+      carNo:'',
       enterpriseList:[],
       escapedTypeObj:{
         1:'少轴',
@@ -103,6 +104,7 @@ export default {
     addImgDetails(item){
       this.isMaxTan = true
       this.detailsId = item.id
+      this.carNo = item.carNo
     },
     getisMaxTan(row){
       console.log(row,'getisMaxTan')

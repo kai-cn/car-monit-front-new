@@ -46,7 +46,7 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="最后通行经度" prop="lastPassLongitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLongitude" placeholder="请输入最后通行经度" />
             </el-form-item>
@@ -55,7 +55,7 @@
             <el-form-item label="最后通行维度" prop="lastPassLatitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLatitude" placeholder="请输入最后通行维度" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
           <el-col :span="12">
             <el-form-item label="逃费金额（元）" prop="escapedAmount">
@@ -483,6 +483,15 @@ export default {
         // 回显附件
         this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
+        if (this.form.status == 0) {
+          this.activeName = 'tab2'
+          this.options.map((item, i) => {
+            if (item.label == '实时轨迹') {
+              this.options.splice(i, 1)
+            }
+          })
+          this.$forceUpdate()
+        }
         this.handleTabsClick();
       })
     },
@@ -491,15 +500,7 @@ export default {
       if (this.flag === 'add' || this.flag === 'edit') {
         paraFlag = 'opt'
       }
-      console.log(this.form.trailList, 'trailList')
-      if (this.form.status == 0) {
-        this.activeName = 'tab2'
-        this.options.map((item, i) => {
-          if (item.label == '实时轨迹') {
-            this.options.splice(i, 1)
-          }
-        })
-      }
+      
       let paras = {
         "optFlag": paraFlag,
         "carId": this.form.id,

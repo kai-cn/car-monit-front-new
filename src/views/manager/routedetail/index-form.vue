@@ -55,7 +55,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassAddress" placeholder="请输入最后通行地址" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="最后通行经度" prop="lastPassLongitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLongitude" placeholder="请输入最后通行经度" />
             </el-form-item>
@@ -64,7 +64,7 @@
             <el-form-item label="最后通行维度" prop="lastPassLatitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassLatitude" placeholder="请输入最后通行维度" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="⾏驶⽅向(1上行2下行3未知)" prop="lastPassCardirection">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.lastPassCardirection" :clearable="true" filterable placeholder="请选择⾏驶⽅向(1上行2下行3未知)">

@@ -1,5 +1,5 @@
 <template>
-  <div class="home-parent-box">
+  <div class="home-parent-box" v-loading="loading">
     <div class="home_hander">
         <div class="search-label">车牌号</div>
         <el-input size="mini"  v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px;margin-right: 20px;"  />
@@ -10,6 +10,7 @@
         <el-date-picker clearable size="small" @focus="timeOptionsEnd" :picker-options="pickerOptionsEnd" ref="lastDiscoveryEndTime" v-model="applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" style="margin-right: 20px;" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
         <el-button size="mini" type="primary" icon="el-icon-search"  @click="getCarLocation">搜索</el-button>
+        <el-button size="mini" style="margin-left: 10px;"  @click="getChongzhi">重置</el-button>
     </div>
     <div class="city-map"  style="width: 100%; height: 100%;">
         <mapBox :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
@@ -68,6 +69,7 @@ export default {
       },
       pickerOptionsEnd: {},
       isWhite:true,
+      loading:false,
       applyTime1:'',
       applyTime2:'',
       olMapMarkers:[ ],
@@ -189,6 +191,12 @@ export default {
         }
       }
     },
+    getChongzhi(){
+      this.carNoQuery = ''
+      this.applyTime1 = ''
+      this.applyTime2 = ''
+      this.getCarLocation()
+    },
     legendChange(row){
         this.getCarLocation()
     },
@@ -233,10 +241,12 @@ export default {
             applyTime1:this.applyTime1,
             applyTime2:this.applyTime2,
         }
+        this.loading = true
         this.lineData.lineList = []
         this.olMapMarkers = []
         listByCarByTime(obj).then(response => {
             var list = response.data
+            this.loading = false
             let lineList = []
             list.map((item,i)=>{
                 if(item.trailList.length){

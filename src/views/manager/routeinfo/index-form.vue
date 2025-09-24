@@ -36,7 +36,7 @@
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.startAddress" placeholder="请输入起点通行地址" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="最后通行经度" prop="startLongitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.startLongitude" placeholder="请输入最后通行经度" />
             </el-form-item>
@@ -45,7 +45,7 @@
             <el-form-item label="起点通行维度" prop="startLatitude">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.startLatitude" placeholder="请输入起点通行维度" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="12">
             <el-form-item label="终点通行地址" prop="endAddress">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.endAddress" placeholder="请输入终点通行地址" />

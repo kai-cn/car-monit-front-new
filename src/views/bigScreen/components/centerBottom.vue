@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" />
+    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" :carNo="carNo" />
   </div>
 </template>
 
@@ -103,6 +103,7 @@ export default {
     // 详情
     addImgDetails(item){
       this.detailsId = item.id
+      this.carNo = item.carNo
       this.isMaxTan = true
       console.log(item,'item')
       

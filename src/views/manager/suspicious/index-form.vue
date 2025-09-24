@@ -715,8 +715,6 @@ export default {
     // 查看历史轨迹
     chakan(){
       this.historicalShow = true
-      // 历史轨迹
-      
     },
     // 修改时回显数据
     getData(id) {
@@ -729,34 +727,34 @@ export default {
         this.fetchList.list = this.form.checkList;
         this.trailList = response.data.trailList
         this.lineData.lineList = []
-      this.olMapMarkers = []
-      let lineList = []
-      this.trailList.map((item,i)=>{
-        if(item.trailList.length){
-            let arrObj = {
-                points:[],
-                color:'#01A2A8'
-            }
-            item.trailList.map(kitm=>{
-            if(kitm.lat&&kitm.lon){
-                let obj = {
-                    latitude:kitm.lat,
-                    longitude:kitm.lon,
-                    id: kitm.pointUuid,
-                    stateType:kitm.stateType,
-                    captureTime:kitm.captureTime,
-                    devCode:kitm.devCode,
-                    devName:kitm.devName,
-                    imagesArry:kitm.imagesArry,
-                    iconStyle: {
-                    img: this.stateTypeObj[kitm.stateType],
-                    size: [0, 1],//图片大小 default: 1
-                    opacity: [0, 1]//图片透明度 default: 1
-                    }
-                }
-                arrObj.points.push(obj)
-                this.olMapMarkers.push(obj)
-            }
+        this.olMapMarkers = []
+        let lineList = []
+        this.trailList.map((item,i)=>{
+          if(item.trailList.length){
+              let arrObj = {
+                  points:[],
+                  color:'#01A2A8'
+              }
+              item.trailList.map(kitm=>{
+              if(kitm.lat&&kitm.lon){
+                  let obj = {
+                      latitude:kitm.lat,
+                      longitude:kitm.lon,
+                      id: kitm.pointUuid,
+                      stateType:kitm.stateType,
+                      captureTime:kitm.captureTime,
+                      devCode:kitm.devCode,
+                      devName:kitm.devName,
+                      imagesArry:kitm.imagesArry,
+                      iconStyle: {
+                      img: this.stateTypeObj[kitm.stateType],
+                      size: [0, 1],//图片大小 default: 1
+                      opacity: [0, 1]//图片透明度 default: 1
+                      }
+                  }
+                  arrObj.points.push(obj)
+                  this.olMapMarkers.push(obj)
+              }
             })
             if(arrObj.points.length){
                 lineList.push(arrObj)
