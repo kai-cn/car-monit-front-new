@@ -9,7 +9,7 @@
           <div style="flex: 1;">车牌号</div>
           <div style="flex: 1;">车型</div>
           <div style="flex: 1;">逃费类型</div>
-          <div style="flex: 1;">路段</div>
+          <!-- <div style="flex: 1;">路段</div> -->
         </div>
         <div class="enterprise-list">
           <div class="enterprise_box">
@@ -17,7 +17,7 @@
               <div style="flex: 1;">{{ item.carNo }}</div>
               <div style="flex: 1;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
               <div style="flex: 1;">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
-              <div style="flex: 1;">{{ item.sectionName }}</div>
+              <!-- <div style="flex: 1;">{{ item.sectionName }}</div> -->
             </div>
           </div>
         </div>

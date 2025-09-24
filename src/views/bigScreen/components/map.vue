@@ -75,6 +75,7 @@ import mapBox from './mapBox.vue';
 import searchBox from './searchBox.vue';
 import detailPopup from './detailPopup.vue';
 import { sectionList, carLocation,tollGantryFwqList } from '@/api/bigscreen'
+import { listCarinfo, delCarinfo, exportCarinfo } from "@/api/manager/carinfo";
 export default {
     name: 'leftTop',
     components: { boxTitle, mapLegend, searchBox, detailPopup,mapBox,dialogForm },
