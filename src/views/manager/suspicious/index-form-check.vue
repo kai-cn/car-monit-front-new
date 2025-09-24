@@ -51,40 +51,44 @@
             <span>通行信息</span>
           </div>
           <div class="cheliang_list">
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">所属路段：</div>
               <div class="cheliang_list_item_right">{{ form.sectionName}}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">通行标识：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.runTypeDictList, form.passType)}}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">异常通行门架次数：</div>
               <div class="cheliang_list_item_right">{{ form.escapedNum }}</div>
             </div>
-
+            
           </div>
           <div class="cheliang_list">
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">起始门架：</div>
               <div class="cheliang_list_item_right">{{ form.gantrytStation }}</div>
             </div>
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">起始经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.gantryTime }}</div>
             </div>
-
-            <div class="cheliang_list_item">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">终止门架：</div>
               <div class="cheliang_list_item_right">{{ form.outGantrytStation }}</div>
             </div>
-            <div class="cheliang_list_item">
+          </div>
+          <div class="cheliang_list">
+            <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">终止经过时间：</div>
               <div class="cheliang_list_item_right">{{ form.outGantryTime }}</div>
             </div>
+             <div class="cheliang_list_item" style="width: 33%;">
+              <div class="cheliang_list_item_left">历史轨迹：</div>
+              <div class="cheliang_list_item_right" style="color: #01A2A8;cursor: pointer;" @click="chakan">查看</div>
+            </div>
           </div>
-
         </div>
 
       </template>
@@ -122,7 +126,41 @@
       </template>
 
     </el-form>
-
+     <!-- 历史轨迹 -->
+     <div class="historical_trajectory" v-show="historicalShow">
+      <div class="historical_trajectory_map">
+        <i class="el-icon-close icon_pos" style="font-size: 24px;" @click="historicalShow=false"></i>
+        <div class="historical_map">
+          <mapText :markers="olMapMarkers"  :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+        </div>
+      </div>
+     </div>
+     <div class="quey_pof" v-if="isMaxTan">
+      <div class="quey_pof_center">
+        <div class="pof_hander">
+          <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
+          <img class="pof_hander_img" @click="isMaxTan=false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">设备编号:</div>
+          <div class="pof_list_right">{{ stateFrom.devCode }}</div>
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">管理中心:</div>
+          <div class="pof_list_right">{{ stateFrom.devName }}</div>
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">抓拍时间:</div>
+          <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
+        </div>
+        <div class="pof_list">
+          <div class="pof_list_left">经过图片:</div>
+          <div class="pof_list_right">
+            <img class="pof_list_right_img" v-for="(item,index) in stateFrom.imagesArry" :key="index" :src="item" alt="" srcset="">
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -133,11 +171,11 @@ import CustomUpload from '@/components/upload/customUpload.vue'
 import editTable from '@/components/table/editTable';
 import xTable from "@/components/table/xTable";
 import { transformZero } from '@/utils'
-
+import mapText from '../../bigScreen/components/mapText.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, editTable, xTable
+    CustomUpload, editTable, xTable,mapText
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -163,6 +201,48 @@ export default {
   },
   data() {
     return {
+      historicalShow:false,
+      olMapMarkers:[],
+      isWhite: true,
+      isMaxTan: false,
+      lineData:{
+        lineList:[{
+          points:[
+            
+          ],
+          color:'#01A2A8'
+        }],
+      }, 
+      stateTypeObj:{
+        'BorderWeighingCapture':require('@/assets/images/logo/sjcz1.png'),
+        'GantryCapture':require('@/assets/images/logo/mjsxt1.png'),
+        'ProvCapture':require('@/assets/images/logo/sjzp1.png'),
+        'ServiceAreaCapture':require('@/assets/images/logo/fwq1.png'),
+        'StationCapture':require('@/assets/images/logo/sfz1.png'),
+      }, 
+      stateNameObj:{
+        'BorderWeighingCapture':'省界称重',
+        'GantryCapture':'门架抓拍',
+        'ProvCapture':'省界抓拍',
+        'ServiceAreaCapture':'服务区抓拍',
+        'StationCapture':'收费站抓拍',
+      },
+      colorObj:{
+        0:'#01A2A8',
+        1:'yellow',
+        2:'pink',
+        3:'blue',
+        4:'#999',
+        5:'red',
+        6:'#000',
+      },
+      stateFrom:{
+        stateType:null,
+        captureTime:null,
+        devCode:null,
+        devName:null,
+        imagesArry:[],
+      },
       checkResultArr: [
         { label: "确认逃费", value: "1" },
         { label: "无逃费", value: "0" },
@@ -300,6 +380,18 @@ export default {
       }
       o[flag]()
     },
+    // 地图显示隐藏
+    getMapItem(row) {
+      console.log(row, '获取图层传来信息')
+      this.isMaxTan = true
+      this.stateFrom={
+        stateType:row.stateType,
+        captureTime:row.captureTime,
+        devCode:row.devCode,
+        devName:row.devName,
+        imagesArry:row.imagesArry.split(','),
+      }
+    },
     /** 提交按钮 */
     submitFormValidate() {
       this['$refs'].form.validate((valid) => {
@@ -369,6 +461,10 @@ export default {
         this.closeDialogLoading()
       });
     },
+    // 查看历史轨迹
+    chakan(){
+      this.historicalShow = true
+    },
     // 修改时回显数据
     getData(id) {
       getSuspicious(id).then(response => {
@@ -377,6 +473,44 @@ export default {
         // 回显附件
         this.uploadData.ids = this.form.exceptFileIds || '';
         this.fetchList.list = this.form.checkList;
+        this.trailList = response.data.trailList
+        this.lineData.lineList = []
+        this.olMapMarkers = []
+        let lineList = []
+        this.trailList.map((item,i)=>{
+          if(item.trailList.length){
+                let arrObj = {
+                    points:[],
+                    color:'#01A2A8'
+                }
+                item.trailList.map(kitm=>{
+                if(kitm.lat&&kitm.lon){
+                    let obj = {
+                        latitude:kitm.lat,
+                        longitude:kitm.lon,
+                        id: kitm.pointUuid,
+                        stateType:kitm.stateType,
+                        captureTime:kitm.captureTime,
+                        devCode:kitm.devCode,
+                        devName:kitm.devName,
+                        imagesArry:kitm.imagesArry,
+                        iconStyle: {
+                        img: this.stateTypeObj[kitm.stateType],
+                        size: [0, 1],//图片大小 default: 1
+                        opacity: [0, 1]//图片透明度 default: 1
+                        }
+                    }
+                    arrObj.points.push(obj)
+                    this.olMapMarkers.push(obj)
+                }
+              })
+              if(arrObj.points.length){
+                  lineList.push(arrObj)
+              }
+          }  
+        })
+        console.log(this.lineData,this.olMapMarkers,'lineList')
+        this.lineData.lineList = lineList
       })
     },
 
@@ -460,7 +594,7 @@ export default {
       flex-direction: row;
       align-items: center;
       .cheliang_list_item_left {
-        width: 120px;
+        width: 140px;
         text-align: right;
         font-family: Microsoft YaHei;
         font-weight: 400;

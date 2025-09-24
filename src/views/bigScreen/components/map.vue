@@ -58,7 +58,7 @@
              <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
         </div>
         <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
-            <dialogForm  ref="dialogForm" @resSuccess="resSuccess" />
+            <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
             <div slot="footer" class="dialog-footer">
                 <el-button @click="open = false">取 消</el-button>
             </div>

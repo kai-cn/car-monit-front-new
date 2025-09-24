@@ -178,7 +178,7 @@ export default {
   },
   data() {
     return {
-      activeName: 'tab2',
+      activeName: 'tab1',
       options: [
         {
           label: '实时轨迹',
@@ -475,11 +475,11 @@ export default {
     getData(id) {
       getCarinfo(id).then(response => {
         this.form = response.data;
-        if (this.form.status === '1') {
-          this.activeName = 'tab1'
-        } else {
-          this.activeName = 'tab2'
-        }
+        // if (this.form.status === '1') {
+        //   this.activeName = 'tab1'
+        // } else {
+        //   this.activeName = 'tab2'
+        // }
         // 回显附件
         this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
@@ -493,6 +493,7 @@ export default {
       }
       console.log(this.form.trailList, 'trailList')
       if (this.form.status == 0) {
+        this.activeName = 'tab2'
         this.options.map((item, i) => {
           if (item.label == '实时轨迹') {
             this.options.splice(i, 1)
