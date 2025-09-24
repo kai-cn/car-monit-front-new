@@ -84,12 +84,12 @@
             </template>
             <span>{{ form.roadName}}</span>
           </el-descriptions-item> -->
-          <el-descriptions-item :span="2">
+          <!--   <el-descriptions-item :span="2">
             <template slot="label">
               路段名称
             </template>
             <span>{{ form.sectionName }}</span>
-          </el-descriptions-item>
+          </el-descriptions-item> -->
 
           <el-descriptions-item>
             <template slot="label">
