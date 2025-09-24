@@ -14,7 +14,7 @@
             </el-form-item>
           </el-col> -->
           <el-col :span="24">
-            <el-form-item label="预警范围(包含的路段范围)" prop="noticeRangeAnme">
+            <el-form-item label="预警范围" prop="noticeRangeAnme">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.noticeRangeAnme" type="textarea" :autosize="{minRows:2}" placeholder="请输入预警范围(包含的路段范围)" />
             </el-form-item>
           </el-col>
@@ -84,7 +84,7 @@
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
-              预警范围(包含的路段范围)
+              预警范围
             </template>
             <span>{{ form.noticeRangeAnme }}</span>
           </el-descriptions-item>
@@ -195,7 +195,7 @@ export default {
           { required: true, message: '预警范围id(包含的路段范围)不能为空', trigger: "blur" }
         ],
         noticeRangeAnme: [
-          { required: true, message: '预警范围(包含的路段范围)不能为空', trigger: "blur" }
+          { required: true, message: '预警范围不能为空', trigger: "blur" }
         ],
         notice: [
           { required: true, message: '通知不能为空', trigger: "blur" }
