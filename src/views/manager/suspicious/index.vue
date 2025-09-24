@@ -226,7 +226,7 @@ export default {
                 str += row.outGantrytStation + " "
               }
               if (row.outGantrytStation) {
-                str += row.outGantrytStation + " "
+                str += row.outGantryTime + " "
               }
               return str;
             }
