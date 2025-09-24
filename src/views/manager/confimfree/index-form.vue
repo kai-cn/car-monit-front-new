@@ -116,7 +116,7 @@
             <span>{{ form.linkPhone }}</span>
           </el-descriptions-item>
         </el-descriptions> -->
-        <div class="cheliang_list_free" >
+        <div class="cheliang_list_free">
           <div class="cheliang_list_item">
             <div class="cheliang_list_item_left">录入单位：</div>
             <div class="cheliang_list_item_right">{{ form.orgName}}</div>
@@ -126,7 +126,7 @@
             <div class="cheliang_list_item_right">{{ form.amount}}</div>
           </div>
         </div>
-        
+
         <div class="cheliang_list_free">
           <div class="cheliang_list_item">
             <div class="cheliang_list_item_left">司机名称：</div>
@@ -247,11 +247,11 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          {
-            label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.runTypeDictList, row.passType);
-            }
-          },
+          /*   {
+              label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
+                return this.getTableDic(this.runTypeDictList, row.passType);
+              }
+            }, */
           { label: '入口站', name: 'inStation', show: true, overflowTool: true, width: 100 },
           { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 100 },
           { label: '出口站', name: 'outStation', show: true, overflowTool: true, width: 100 },
