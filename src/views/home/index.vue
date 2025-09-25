@@ -26,7 +26,7 @@
       <img class="map_legend_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset="">
       <span>重点车辆</span>
     </div>
-    <div class="city-map" style="width: 100%; height: 100%;">
+    <div class="city-map" style="width: 100%; height: 100%;" v-loading="loading">
       <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
     <div class="home_bottom">
@@ -66,6 +66,7 @@ export default {
       centerList: [115.968750, 28.619791],
       isPoly: false,
       isFit: false,
+      loading:false,
       isLineFit: false,
       lineNoClick: false,
       showTitle: false,
@@ -150,6 +151,7 @@ export default {
     getLuduan() {
       this.mapValue = ''
       this.mapItemValue = ''
+      this.mapTypeItemList = []
       this.mapTypeList = [
         { id: 1, title: '收费站' },
         { id: 2, title: '门架' },
@@ -173,7 +175,7 @@ export default {
     //获取收费站门架服务区列表
     getTollGantryFwqList() {
       this.mapItemValue = ''
-      tollGantryFwqList({ type: this.mapValue }).then(res => {
+      tollGantryFwqList({ type: this.mapValue,sectionCode: this.luduanType }).then(res => {
         if (res.code == 200) {
           console.log(res.data, 'getTollGantryFwqList')
           this.mapTypeItemList = res.data
@@ -188,8 +190,10 @@ export default {
         code: this.mapItemValue,
         type: this.mapValue,
       }
+      this.loading = true
       carLocation(obj).then(res => {
         if (res.code == 200) {
+          this.loading = false
           this.carLocationList = res.data
           var olMapMarkers = []
           // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]

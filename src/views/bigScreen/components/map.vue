@@ -4,7 +4,7 @@
   @date 2025-07-30 15:24
 -->
 <template>
-  <div class="container" id="boxMap">
+  <div class="container" id="boxMap"  >
     <searchBox ref="searchBox">
       <template #time>
         <div class="search-label" style="width: 50px;">路段</div>
@@ -38,7 +38,7 @@
     </searchBox>
     <mapLegend ref="legend" :type="legendType" @change="legendChange">
     </mapLegend>
-    <div class="city-map" style="width: 100%; height: 100%;">
+    <div class="city-map" style="width: 100%; height: 100%;" v-loading="loading">
       <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
@@ -70,6 +70,7 @@ export default {
       isWhite: false,
       olMapMarkers: [],
       lineData: {},
+      loading:false,
       centerList: [115.968750, 28.619791],
       isPoly: false,
       isFit: false,
@@ -166,6 +167,7 @@ export default {
     getLuduan() {
       this.mapValue = ''
       this.mapItemValue = ''
+      this.mapTypeItemList = []
       this.mapTypeList = [
         { id: 1, title: '收费站' },
         { id: 2, title: '门架' },
@@ -204,10 +206,12 @@ export default {
         carNoQuery: this.carNoQuery,
         type: this.mapValue,
       }
+      this.loading = true
       carLocation(obj).then(res => {
         if (res.code == 200) {
           this.carLocationList = res.data
           var olMapMarkers = []
+          this.loading = false
           // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
           this.carLocationList.map(item => {
             let obj = {
