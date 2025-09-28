@@ -17,6 +17,72 @@
     <div class="city-map" style="width: 100%; height: 100%;">
       <mapBox :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
+    <div class="markers_pos">
+      <div class="markers_pos_hander">轨迹列表</div>
+      <!-- <el-table
+      :data="historyList"
+      @row-click="handleRowClick"
+      style="width: 100%;margin-bottom:20px;">
+      <el-table-column
+        label="序号"
+        type="index">
+      </el-table-column>
+      <el-table-column
+        label="车牌号"
+        width="100px"
+        prop="trailUuid">
+      </el-table-column>
+      <el-table-column
+        label="进入时间"
+        >
+         <template slot-scope="scope">
+          <div>{{ scope.row.tracks.enterTime}}</div>
+         </template>
+      </el-table-column>
+      <el-table-column
+        label="离开时间"
+        >
+        <template slot-scope="scope">
+          <div>{{ scope.row.tracks.exitTime}}</div>
+         </template>
+      </el-table-column>
+     
+    </el-table> -->
+    <div class="markers_list_box">
+      <div class="markers_hander">
+        <div class="markers_hander_box"></div>
+        <div class="markers_hander_pos">
+          <div class="markers_hander_left" style="width: 60px;">序号</div>
+          <div class="markers_hander_left">车牌号</div>
+          <div class="markers_hander_right">进入时间</div>
+          <div class="markers_hander_right">离开时间</div>
+        </div>
+      </div>
+      <div class="markers_box">
+        <div class="markers_list" v-for="(item,index) in historyList" @click="addHistory(item,index)" :key="index" :class="historyIndex==index?'markers_list_active':''">
+          <div class="markers_list_left" style="width: 60px;">{{ index+1 }}</div>
+          <div class="markers_list_left">{{ item.trailUuid }}</div>
+          <div class="markers_list_right">{{ item.tracks.enterTime }}</div>
+          <div class="markers_list_right">{{ item.tracks.exitTime }}</div>
+        </div>
+        <div class="markers_list_zw" v-if="historyList.length==0">暂无数据</div>
+      </div>
+    </div>
+      
+      <div class="markers_pos_bttom">
+        <el-pagination
+        background
+        layout="prev, pager, next"
+        :total="total">
+</el-pagination>
+      </div>
+    </div>
+    <div class="equipment_pos" style="height: 150px;">
+      <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
+        <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
+        <el-checkbox v-model="item.check">{{ item.title }}</el-checkbox>
+      </div>
+    </div>
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
       <dialogForm ref="dialogForm" />
       <div slot="footer" class="dialog-footer">
@@ -115,6 +181,17 @@ export default {
         devName: null,
         imagesArry: [],
       },
+      equipmentList:[
+        {id:1,title:'门架抓拍',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture'},
+        {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture'},
+        {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture'},
+        {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture'},
+        {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture'},
+        // {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'StationCapture'},
+        // {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'StationCapture'},
+        // {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'StationCapture'},
+      ],
+      total:0,
       visiblePopup: false,
       luduanType: '',
       escapedType: '',
@@ -138,6 +215,8 @@ export default {
       dataSourceDictList: [],
       cardirectionDictList: [],
       plateColorDictList: [],
+      historyList:[],
+      historyIndex:0,
     };
   },
   computed: {
@@ -168,6 +247,26 @@ export default {
 
   },
   methods: {
+    // 获取历史轨迹记录
+    addHistory(row,index){
+      console.log(row,'addHistory')
+      this.historyIndex = index
+      this.lineData.lineList = []
+      this.olMapMarkers = []
+      row.raodTrailList.map(item=>{
+          this.lineData.lineList.push({
+            color:'#01A2A8',
+            points:item.pathsList
+          })
+      })
+     
+      if(row.points.length){
+        row.points.map(item=>{
+          this.olMapMarkers.push(item)
+        })
+      }
+      // this.olMapMarkers = 
+    },
     timeOptions() {
       this.applyTime2 = ''
     },
@@ -247,16 +346,34 @@ export default {
       this.loading = true
       this.lineData.lineList = []
       this.olMapMarkers = []
+      this.historyList = []
       listByCarByTime(obj).then(response => {
-        var list = response.data
+        var list = response.rows
+        this.total = response.total
         this.loading = false
         let lineList = []
         list.map((item, i) => {
           if (item.trailList.length) {
             let arrObj = {
               points: [],
-              color: '#01A2A8'
+              raodTrailList:[],
+              color: '#01A2A8',
+              tracks:item.tracks,
+              trailUuid:item.trailUuid
+
             }
+            item.raodTrailList.map(jitm=>{
+              let paths =JSON.parse(jitm.paths)
+              jitm.pathsList = []
+              paths.map(sitm=>{
+                let objs = {
+                  latitude:sitm[1],
+                  longitude:sitm[0]
+                }
+                jitm.pathsList.push(objs)
+              })
+            })
+            arrObj.raodTrailList = item.raodTrailList
             item.trailList.map(kitm => {
               if (kitm.lat && kitm.lon) {
                 let obj = {
@@ -275,7 +392,7 @@ export default {
                   }
                 }
                 arrObj.points.push(obj)
-                this.olMapMarkers.push(obj)
+                // this.olMapMarkers.push(obj)
               }
             })
             if (arrObj.points.length) {
@@ -284,7 +401,22 @@ export default {
 
           }
         })
-        this.lineData.lineList = lineList
+        this.historyList = lineList
+        this.historyIndex = 0
+        if(lineList.length&&lineList[0].points.length){
+          lineList[0].raodTrailList.map(item=>{
+            this.lineData.lineList.push({
+              color:'#01A2A8',
+              points:item.pathsList
+            })
+          })
+          console.log(this.lineData.lineList,'lineData.lineList')
+          lineList[0].points.map(item=>{
+              this.olMapMarkers.push(item)
+          })
+        }
+        
+
       });
     },
   },
@@ -376,6 +508,141 @@ export default {
 #boxMap .el-date-editor.el-input {
   width: 160px;
 }
+.markers_pos{
+  position: absolute;
+  top: 50px;
+  left: 0px;
+  width: 400px;
+  height: calc(100vh - 182px);
+  padding:0 10px;
+  background-color: #fff;
+  overflow-y: auto;
+  .markers_list_box{
+    border: 1px solid #DDD;
+  }
+  .markers_pos_hander{
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333333;
+    margin-bottom: 18px;
+  }
+  .markers_hander{
+    width: 100%;
+    height: 50px;
+    position: relative;
+    border-bottom: 1px solid #ccc;
+    .markers_hander_box{
+      width: 100%;
+      height: 100%;
+      background: #F8F8F8;
+      opacity: 0.6;
+    }
+    .markers_hander_pos{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      font-weight: 900;
+      
+    }
+    .markers_hander_left{
+      width: 80px;
+      font-size: 14px;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      // border-right: 1px solid #ccc;
+    }
+    .markers_hander_right{
+      flex: 1;
+      display: flex;
+      color: #333;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  .markers_box{
+    width: 100%;
+    height: calc(100vh - 312px);
+    overflow-y: auto;
+  }
+  .markers_pos_bttom{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .markers_list_zw{
+    width: 100%;
+    height: 270px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    color: #999;
+  }
+  .markers_list{
+    display: flex;
+    flex-direction: row;
+    // height: 29px;
+    cursor: pointer;
+    color: #333;
+    border-bottom: 1px solid #DDD;
+    .markers_list_left{
+      width: 80px;
+      font-size: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .markers_list_right{
+      flex: 1;
+      // display: flex;
+      // justify-content: center;
+      // align-items: center;
+      padding: 10px 3px;
+      line-height: 18px;
+      text-align: center;
+    }
+  }
+  .markers_list_active{
+    color: #01A2A8;
+  }
+}
+.equipment_pos{
+  position: absolute;
+  top: 60px;
+  left: 410px;
+  width: 190px;
+  height: 240px;
+  background-color: #fff;
+  border-radius: 5px;
+  .equipment_pos_item{
+    display: flex;
+    width: 100%;
+    height: 30px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    .equipment_pos_item_dx{
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border-radius: 2px;
+      border: 1px solid #DDDDDD;
+    }
+    .equipment_pos_item_img{
+      width: 18px;
+      // height: 16px;
+      margin-right: 10px;
+    }
+  }
+}
 .quey_pof {
   position: fixed;
   top: 0;
@@ -388,7 +655,6 @@ export default {
   justify-content: center;
   align-items: center;
   .quey_pof_center {
-    // height: 500px;
     width: 560px;
     background-color: #fff;
     padding: 20px;

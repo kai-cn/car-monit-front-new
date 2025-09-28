@@ -2,7 +2,7 @@
     <div class="container">
       <div class="container_title">
         <boxTitle title="重点车辆通行分析(前10)" />
-        <div class="container_title_gengduo" @click="roterInfo">更多>></div>
+        <!-- <div class="container_title_gengduo" @click="roterInfo">更多>></div> -->
       </div>
       <div class="right-bottom">
         <div class="ship-list">
@@ -64,9 +64,7 @@ export default {
         this.shipData = data
       })
     },
-    roterInfo(){
-      this.$router.push('/report')
-    },
+   
     progressClass (index) {
       console.log(index,'index')
       if (index > 3) {

@@ -165,14 +165,11 @@ export default {
   line-height: 40px;
   background-color: #073654;
   div{
-    padding: 5px 0;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: center;
     font-size: 12px;
-    line-height: 18px;
   }
 
   // 偶数列换个颜色

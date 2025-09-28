@@ -14,10 +14,10 @@
         <div class="enterprise-list">
           <div class="enterprise_box">
             <div class="list-item" v-for="(item, index) in carVoTypeList" :key="item.id">
-              <div style="flex: 1;">{{ item.carNo }}</div>
-              <div style="flex: 1;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
-              <div style="flex: 1;">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
-              <div style="flex: 1;">￥{{ item.escapedAmount }}</div>
+              <div style="width: 25%;">{{ item.carNo }}</div>
+              <div style="width: 25%;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
+              <div style="width: 25%;" class="list-item-text"><div>{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div></div>
+              <div style="width: 25%;">￥{{ item.escapedAmount }}</div>
             </div>
           </div>
         </div>
@@ -89,6 +89,7 @@ export default {
   height: calc(100% - 36px);
   overflow: hidden;
 }
+
 .enterprise_box{
   width: 100%;
   height: 360px;
@@ -166,14 +167,11 @@ export default {
   line-height: 40px;
   background-color: #073654;
   div{
-    padding: 5px 0;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: center;
     font-size: 12px;
-    line-height: 18px;
   }
 
   // 偶数列换个颜色

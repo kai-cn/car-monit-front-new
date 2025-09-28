@@ -915,20 +915,20 @@ export default {
             url: url,
           }),
         }),
-        new Image({
-          name: "ArcGISImg",
-          source: new ImageArcGISRest({
-            tileGrid,
-            ratio: 1,
-            params: {
-              layers: "show:0",
-            },
-            type: "post",
-            projection: "EPSG:4326",
-            url: arcgisImgUrl,
-          }),
-          zIndex: 1
-        }),
+        // new Image({
+        //   name: "ArcGISImg",
+        //   source: new ImageArcGISRest({
+        //     tileGrid,
+        //     ratio: 1,
+        //     params: {
+        //       layers: "show:0",
+        //     },
+        //     type: "post",
+        //     projection: "EPSG:4326",
+        //     url: arcgisImgUrl,
+        //   }),
+        //   zIndex: 1
+        // }),
         this.tileLayer,
       ];
       if (this.has3d) {
