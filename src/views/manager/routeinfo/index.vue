@@ -19,35 +19,6 @@
     </div>
     <div class="markers_pos">
       <div class="markers_pos_hander">轨迹列表</div>
-      <!-- <el-table
-      :data="historyList"
-      @row-click="handleRowClick"
-      style="width: 100%;margin-bottom:20px;">
-      <el-table-column
-        label="序号"
-        type="index">
-      </el-table-column>
-      <el-table-column
-        label="车牌号"
-        width="100px"
-        prop="trailUuid">
-      </el-table-column>
-      <el-table-column
-        label="进入时间"
-        >
-         <template slot-scope="scope">
-          <div>{{ scope.row.tracks.enterTime}}</div>
-         </template>
-      </el-table-column>
-      <el-table-column
-        label="离开时间"
-        >
-        <template slot-scope="scope">
-          <div>{{ scope.row.tracks.exitTime}}</div>
-         </template>
-      </el-table-column>
-     
-    </el-table> -->
     <div class="markers_list_box">
       <div class="markers_hander">
         <div class="markers_hander_box"></div>
@@ -68,20 +39,23 @@
         <div class="markers_list_zw" v-if="historyList.length==0">暂无数据</div>
       </div>
     </div>
-      
       <div class="markers_pos_bttom">
         <el-pagination
         background
+        @current-change="getCurrent"
         layout="prev, pager, next"
         :total="total">
 </el-pagination>
       </div>
     </div>
-    <div class="equipment_pos" style="height: 150px;">
-      <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
-        <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
-        <el-checkbox v-model="item.check">{{ item.title }}</el-checkbox>
-      </div>
+    <div class="equipment_pos" style="height: 210px;">
+       <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
+        <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
+          <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
+          <el-checkbox  :label="item.stateType" :key="item.id">{{item.title}}</el-checkbox>
+        </div>
+       </el-checkbox-group>
+      
     </div>
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
       <dialogForm ref="dialogForm" />
@@ -136,6 +110,7 @@ export default {
         }
       },
       pickerOptionsEnd: {},
+      checkedCities:[],
       isWhite: true,
       loading: false,
       applyTime1: '',
@@ -157,6 +132,8 @@ export default {
         'ProvCapture': require('@/assets/images/logo/sjzp1.png'),
         'ServiceAreaCapture': require('@/assets/images/logo/fwq1.png'),
         'StationCapture': require('@/assets/images/logo/sfz1.png'),
+        'FeeStationEnter': require('@/assets/images/logo/gsrk1.png'),
+        'FeeRecord': require('@/assets/images/logo/kk1.png'),
       },
       stateNameObj: {
         'BorderWeighingCapture': '省界称重',
@@ -164,6 +141,8 @@ export default {
         'ProvCapture': '省界抓拍',
         'ServiceAreaCapture': '服务区抓拍',
         'StationCapture': '收费站抓拍',
+        'FeeStationEnter': '收费站入口流水',
+        'FeeRecord': '卡口流水',
       },
       colorObj: {
         0: '#01A2A8',
@@ -187,11 +166,13 @@ export default {
         {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture'},
         {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture'},
         {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture'},
-        // {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'StationCapture'},
+        {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter'},
         // {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'StationCapture'},
-        // {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'StationCapture'},
+        {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord'},
       ],
       total:0,
+      pageNum: 1,
+      pageSize: 10,
       visiblePopup: false,
       luduanType: '',
       escapedType: '',
@@ -247,6 +228,18 @@ export default {
 
   },
   methods: {
+    handleCheckedCitiesChange(value) {
+        if(value.length){
+          this.olMapMarkers = []
+          this.historyList[this.historyIndex].points.map(item=>{
+            value.map(kitm=>{
+              if(kitm==item.stateType){
+                this.olMapMarkers.push(item)
+              }
+            })
+          })
+        }
+    },
     // 获取历史轨迹记录
     addHistory(row,index){
       console.log(row,'addHistory')
@@ -259,7 +252,7 @@ export default {
             points:item.pathsList
           })
       })
-     
+      this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
       if(row.points.length){
         row.points.map(item=>{
           this.olMapMarkers.push(item)
@@ -336,12 +329,19 @@ export default {
         }
       })
     },
+    // 分页
+    getCurrent(row){
+      this.pageNum = row
+      this.getCarLocation()
+    },
     //获取车辆地图
     getCarLocation() {
       let obj = {
         carNo: this.carNoQuery,
         applyTime1: this.applyTime1,
         applyTime2: this.applyTime2,
+        pageNum: this.pageNum,
+        pageSize: 10,
       }
       this.loading = true
       this.lineData.lineList = []
@@ -402,6 +402,7 @@ export default {
           }
         })
         this.historyList = lineList
+        this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
         this.historyIndex = 0
         if(lineList.length&&lineList[0].points.length){
           lineList[0].raodTrailList.map(item=>{
