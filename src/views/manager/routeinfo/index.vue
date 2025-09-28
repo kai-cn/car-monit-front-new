@@ -353,7 +353,7 @@ export default {
         this.loading = false
         let lineList = []
         list.map((item, i) => {
-          if (item.trailList.length) {
+          // if (item.trailList.length) {
             let arrObj = {
               points: [],
               raodTrailList:[],
@@ -375,7 +375,7 @@ export default {
             })
             arrObj.raodTrailList = item.raodTrailList
             item.trailList.map(kitm => {
-              if (kitm.lat && kitm.lon) {
+              // if (kitm.lat && kitm.lon) {
                 let obj = {
                   latitude: kitm.lat,
                   longitude: kitm.lon,
@@ -393,13 +393,13 @@ export default {
                 }
                 arrObj.points.push(obj)
                 // this.olMapMarkers.push(obj)
-              }
+              // }
             })
             if (arrObj.points.length) {
               lineList.push(arrObj)
             }
 
-          }
+          // }
         })
         this.historyList = lineList
         this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
