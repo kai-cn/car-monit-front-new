@@ -87,9 +87,52 @@
                     <span>历史停留位置</span>
                 </div>
             </div>
-            <div class="max_warning_list" style="height: 200px;">
-               <div class="city-map"  style="width: 100%; height: 100%;">
+            <div class="max_warning_list" style="height: 310px;margin-top: 10px;">
+               <div class="city-map"  style="width: 100%; height: 100%;position: relative;">
                     <mapText :markers="olMapMarkers" :lineData="lineData"  @onClickGif="getMapItem" :isWhite="isWhite" />
+                    <div class="markers_pos" :class="isMarkers?'':'markers_pos_active'">
+                        <div class="markers_pos_hander" @click="addisMarkers">
+                        轨迹列表
+                        <i  :class="isMarkers?'el-icon-arrow-right':'el-icon-arrow-left'"></i>
+                        </div>
+                        <div class="markers_list_box" v-if="isMarkers">
+                        <div class="markers_hander">
+                            <div class="markers_hander_box"></div>
+                            <div class="markers_hander_pos">
+                            <div class="markers_hander_left" style="width: 60px;">序号</div>
+                            <div class="markers_hander_left">车牌号</div>
+                            <div class="markers_hander_right">进入时间</div>
+                            <div class="markers_hander_right">离开时间</div>
+                            </div>
+                        </div>
+                        <div class="markers_box">
+                            <div class="markers_list" v-for="(item,index) in historyList" @click="addHistory(item,index)" :key="index" :class="historyIndex==index?'markers_list_active':''">
+                            <div class="markers_list_left" style="width: 60px;">{{ index+1 }}</div>
+                            <div class="markers_list_left">{{ item.trailUuid }}</div>
+                            <div class="markers_list_right">{{ item.tracks.enterTime }}</div>
+                            <div class="markers_list_right">{{ item.tracks.exitTime }}</div>
+                            </div>
+                            <div class="markers_list_zw" v-if="historyList.length==0">暂无数据</div>
+                        </div>
+                        </div>
+                        <div class="markers_pos_bttom" v-if="isMarkers">
+                            <el-pagination
+                                    background
+                                    @current-change="getCurrent"
+                                    layout="prev, pager, next"
+                                    :total="total">
+                            </el-pagination>
+                        </div>
+                    </div>
+                    <div class="equipment_pos" style="height: 140px;" :class="isMarkers?'':'equipment_pos_active'">
+                        <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
+                        <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
+                            <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
+                            <el-checkbox  :label="item.stateType" :key="item.id">{{item.title}}</el-checkbox>
+                        </div>
+                        </el-checkbox-group>
+                        
+                    </div>
                 </div>
             </div>
         </div>
@@ -158,7 +201,7 @@ export default {
                
             },
             olMapMarkers:[],
-            isWhite: false,
+            isWhite: true,
             isMaxTan: false,
             lineData:{
                 lineList:[{
@@ -169,13 +212,19 @@ export default {
                 ],
                 color:'#01A2A8'
                 }],
-            }, 
+            },
+            checkedCities:[],
+            isMarkers:true,
+            historyList:[],
+            historyIndex:0, 
             stateTypeObj:{
                 'BorderWeighingCapture':require('@/assets/images/logo/sjcz1.png'),
                 'GantryCapture':require('@/assets/images/logo/mjsxt1.png'),
                 'ProvCapture':require('@/assets/images/logo/sjzp1.png'),
                 'ServiceAreaCapture':require('@/assets/images/logo/fwq1.png'),
                 'StationCapture':require('@/assets/images/logo/sfz1.png'),
+                'FeeStationEnter': require('@/assets/images/logo/gsrk1.png'),
+                'FeeRecord': require('@/assets/images/logo/kk1.png'),
             }, 
             stateNameObj:{
                 'BorderWeighingCapture':'省界称重',
@@ -183,6 +232,8 @@ export default {
                 'ProvCapture':'省界抓拍',
                 'ServiceAreaCapture':'服务区抓拍',
                 'StationCapture':'收费站抓拍',
+                'FeeStationEnter': '收费站入口流水',
+                'FeeRecord': '卡口流水',
             },
             colorObj:{
                 0:'#01A2A8',
@@ -200,6 +251,17 @@ export default {
                 devName:null,
                 imagesArry:[],
             },
+             equipmentList:[
+                {id:1,title:'门架抓拍',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture'},
+                {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture'},
+                {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture'},
+                {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture'},
+                {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture'},
+                {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter'},
+                // {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'StationCapture'},
+                {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord'},
+            ],
+            total:0,
             carTypeDictList:[],
             carVehicleDictList:[],
             runTypeDictList:[],
@@ -217,46 +279,112 @@ export default {
         this.getInit()
     },
     methods: {
+        addisMarkers(){
+            this.isMarkers = !this.isMarkers
+        },
+        handleCheckedCitiesChange(value) {
+            this.olMapMarkers = []
+            if(value.length){
+            this.historyList[this.historyIndex].points.map(item=>{
+                value.map(kitm=>{
+                if(kitm==item.stateType){
+                    this.olMapMarkers.push(item)
+                }
+                })
+            })
+            }
+        },
+        // 获取历史轨迹记录
+        addHistory(row,index){
+            this.historyIndex = index
+            this.lineData.lineList = []
+            this.olMapMarkers = []
+            row.raodTrailList.map(item=>{
+                this.lineData.lineList.push({
+                    color:'#01A2A8',
+                    points:item.pathsList
+                })
+            })
+            this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
+            if(row.points.length){
+                row.points.map(item=>{
+                this.olMapMarkers.push(item)
+                })
+            }
+        },
+        // 分页
+        getCurrent(row){
+            this.pageNum = row
+            this.getInit()
+        },
         getInit(){
             this.lineData.lineList = []
             this.olMapMarkers = []
+            this.isMarkers = true
             listByCarId({carNo:this.carNo}).then(response => {
-                var list = response.data
+                var list = response.rows
+                this.total = response.total
+                this.loading = false
                 let lineList = []
-                list.map((item,i)=>{
-                    if(item.trailList.length){
-                        let arrObj = {
-                            points:[],
-                            color:'#01A2A8'
+                list.map((item, i) => {
+                    // if (item.trailList.length) {
+                    let arrObj = {
+                        points: [],
+                        raodTrailList:[],
+                        color: '#01A2A8',
+                        tracks:item.tracks,
+                        trailUuid:item.trailUuid
+
+                    }
+                    item.raodTrailList.map(jitm=>{
+                        let paths =JSON.parse(jitm.paths)
+                        jitm.pathsList = []
+                        paths.map(sitm=>{
+                        let objs = {
+                            latitude:sitm[1],
+                            longitude:sitm[0]
                         }
-                        item.trailList.map(kitm=>{
-                        if(kitm.lat&&kitm.lon){
-                            let obj = {
-                                latitude:kitm.lat,
-                                longitude:kitm.lon,
-                                id: kitm.pointUuid,
-                                stateType:kitm.stateType,
-                                captureTime:kitm.captureTime,
-                                devCode:kitm.devCode,
-                                devName:kitm.devName,
-                                imagesArry:kitm.imagesArry,
-                                iconStyle: {
-                                img: this.stateTypeObj[kitm.stateType],
-                                size: [0, 1],//图片大小 default: 1
-                                opacity: [0, 1]//图片透明度 default: 1
-                                }
-                            }
-                            arrObj.points.push(obj)
-                            this.olMapMarkers.push(obj)
-                        }
+                        jitm.pathsList.push(objs)
                         })
-                        if(arrObj.points.length){
-                            lineList.push(arrObj)
-                        }
+                    })
+                    arrObj.raodTrailList = item.raodTrailList
+                    item.trailList.map(kitm => {
                         
-                    }  
+                        let obj = {
+                            latitude: kitm.lat,
+                            longitude: kitm.lon,
+                            id: kitm.pointUuid,
+                            stateType: kitm.stateType,
+                            captureTime: kitm.captureTime,
+                            devCode: kitm.devCode,
+                            devName: kitm.devName,
+                            imagesArry: kitm.imagesArry,
+                            iconStyle: {
+                            img: this.stateTypeObj[kitm.stateType],
+                            size: [0, 1],//图片大小 default: 1
+                            opacity: [0, 1]//图片透明度 default: 1
+                            }
+                        }
+                        arrObj.points.push(obj)
+                    })
+                    if (arrObj.points.length) {
+                        lineList.push(arrObj)
+                    }
                 })
-                this.lineData.lineList = lineList
+                this.historyList = lineList
+                this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
+                this.historyIndex = 0
+                if(lineList.length&&lineList[0].points.length){
+                    lineList[0].raodTrailList.map(item=>{
+                    this.lineData.lineList.push({
+                        color:'#01A2A8',
+                        points:item.pathsList
+                    })
+                    })
+                    lineList[0].points.map(item=>{
+                        this.olMapMarkers.push(item)
+                    })
+                }
             });
             getCarwarning(this.ids).then(res=>{
                 if(res.code==200){
@@ -298,9 +426,11 @@ export default {
     align-items: center;
     overflow-y: auto;
     .max_warning_center{
-        width: 774px;
+        width: 1200px;
+        // width: 774px;
         height: 677px;
-        background: url('~@/assets/images/bigScreen/tbj.png') center center/100% no-repeat;
+        background:#073654;
+        // background: url('~@/assets/images/bigScreen/tbj.png') center center/100% no-repeat;
         position: relative;
         .max_warning_center_img{
             position: absolute;
@@ -321,7 +451,7 @@ export default {
         }
         .max_warning_cheliang_xq{
             margin: 0 20px;
-            padding:10px 20px;
+            padding:0px 20px;
             box-sizing: border-box;
             .cheliang_hander{
                 display: flex;
@@ -344,7 +474,7 @@ export default {
             display: flex;
             flex-direction: row;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 8px;
             .cheliang_list_tab_item{
                 width: 33%;
                 display: flex;
@@ -423,6 +553,153 @@ export default {
     .max_warning_list::-webkit-scrollbar-thumb:hover {
         background: rgba(255, 255, 255, 0.2); /* 滑块鼠标悬停颜色 */
     }
+}
+.markers_pos{
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 400px;
+  // height: 400px;
+  padding:0 10px;
+  background-color: #fff;
+  overflow-y: auto;
+  .markers_list_box{
+    border: 1px solid #DDD;
+  }
+  .markers_pos_hander{
+    display: flex;
+    justify-content: space-between;
+    height: 40px;
+    align-items: center;
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333333;
+   
+  }
+  .markers_hander{
+    width: 100%;
+    height: 50px;
+    position: relative;
+    border-bottom: 1px solid #ccc;
+    .markers_hander_box{
+      width: 100%;
+      height: 100%;
+      background: #F8F8F8;
+      opacity: 0.6;
+    }
+    .markers_hander_pos{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      font-weight: 900;
+      
+    }
+    .markers_hander_left{
+      width: 80px;
+      font-size: 14px;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      // border-right: 1px solid #ccc;
+    }
+    .markers_hander_right{
+      flex: 1;
+      display: flex;
+      color: #333;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  .markers_box{
+    width: 100%;
+    height: 170px;
+    overflow-y: auto;
+  }
+  .markers_pos_bttom{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .markers_list_zw{
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    color: #999;
+  }
+  .markers_list{
+    display: flex;
+    flex-direction: row;
+    // height: 29px;
+    cursor: pointer;
+    color: #333;
+    border-bottom: 1px solid #DDD;
+    .markers_list_left{
+      width: 80px;
+      font-size: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .markers_list_right{
+      flex: 1;
+      // display: flex;
+      // justify-content: center;
+      // align-items: center;
+      padding: 10px 3px;
+      line-height: 18px;
+      text-align: center;
+    }
+  }
+  .markers_list_active{
+    color: #01A2A8;
+  }
+}
+.markers_pos_active{
+  width: 190px;
+}
+.equipment_pos{
+  position: absolute;
+  top: 10px;
+  left: 410px;
+  width: 190px;
+  height: 140px;
+  background-color: #fff;
+  border-radius: 5px;
+  .equipment_pos_item{
+    display: flex;
+    width: 100%;
+    height: 20px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    .equipment_pos_item_dx{
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border-radius: 2px;
+      border: 1px solid #DDDDDD;
+    }
+    .equipment_pos_item_img{
+      width: 18px;
+      // height: 16px;
+      margin-right: 10px;
+    }
+  }
+}
+.equipment_pos_active{
+  top: 45px;
+  left: 0px;
 }
 .quey_pof {
   position: fixed;

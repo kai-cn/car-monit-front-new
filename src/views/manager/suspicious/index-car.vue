@@ -130,6 +130,15 @@
         
         <div class="historical_map">
           <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+          <div class="equipment_pos equipment_pos_active" style="height: 210px;" >
+            <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
+              <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
+                <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
+                <el-checkbox  :label="item.stateType" :key="item.id">{{item.title}}</el-checkbox>
+              </div>
+            </el-checkbox-group>
+            
+          </div>
         </div>
       </div>
     </div>
@@ -200,12 +209,18 @@ export default {
           color: '#01A2A8'
         }],
       },
+      checkedCities:[],
+      isMarkers:true,
+      historyList:[],
+      historyIndex:0,
       stateTypeObj: {
         'BorderWeighingCapture': require('@/assets/images/logo/sjcz1.png'),
         'GantryCapture': require('@/assets/images/logo/mjsxt1.png'),
         'ProvCapture': require('@/assets/images/logo/sjzp1.png'),
         'ServiceAreaCapture': require('@/assets/images/logo/fwq1.png'),
         'StationCapture': require('@/assets/images/logo/sfz1.png'),
+        'FeeStationEnter': require('@/assets/images/logo/gsrk1.png'),
+        'FeeRecord': require('@/assets/images/logo/kk1.png'),
       },
       stateNameObj: {
         'BorderWeighingCapture': '省界称重',
@@ -213,6 +228,8 @@ export default {
         'ProvCapture': '省界抓拍',
         'ServiceAreaCapture': '服务区抓拍',
         'StationCapture': '收费站抓拍',
+        'FeeStationEnter': '收费站入口流水',
+        'FeeRecord': '卡口流水',
       },
       colorObj: {
         0: '#01A2A8',
@@ -230,6 +247,17 @@ export default {
         devName: null,
         imagesArry: [],
       },
+       equipmentList:[
+        {id:1,title:'门架抓拍',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture'},
+        {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture'},
+        {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture'},
+        {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture'},
+        {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture'},
+        {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter'},
+        // {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'StationCapture'},
+        {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord'},
+      ],
+      total:0,
       szdntollType: null,
       szdntollShow: false,
       checkResultArr: [
@@ -446,6 +474,18 @@ export default {
     });
   },
   methods: {
+    handleCheckedCitiesChange(value) {
+        this.olMapMarkers = []
+        if(value.length){
+          this.historyList[this.historyIndex].points.map(item=>{
+            value.map(kitm=>{
+              if(kitm==item.stateType){
+                this.olMapMarkers.push(item)
+              }
+            })
+          })
+        }
+    },
     init({ flag, id }) {
       this.flag = flag
       let o = {
@@ -527,39 +567,62 @@ export default {
           this.olMapMarkers = []
           let lineList = []
           this.trailList.map((item, i) => {
-            if (item.trailList.length) {
-              let arrObj = {
-                points: [],
-                color: '#01A2A8'
-              }
-              item.trailList.map(kitm => {
-                if (kitm.lat && kitm.lon) {
-                  let obj = {
-                    latitude: kitm.lat,
-                    longitude: kitm.lon,
-                    id: kitm.pointUuid,
-                    stateType: kitm.stateType,
-                    captureTime: kitm.captureTime,
-                    devCode: kitm.devCode,
-                    devName: kitm.devName,
-                    imagesArry: kitm.imagesArry,
-                    iconStyle: {
-                      img: this.stateTypeObj[kitm.stateType],
-                      size: [0, 1],//图片大小 default: 1
-                      opacity: [0, 1]//图片透明度 default: 1
-                    }
-                  }
-                  arrObj.points.push(obj)
-                  this.olMapMarkers.push(obj)
+            let arrObj = {
+              points: [],
+              raodTrailList:[],
+              color: '#01A2A8',
+              tracks:item.tracks,
+              trailUuid:item.trailUuid
+
+            }
+            item.raodTrailList.map(jitm=>{
+              let paths =JSON.parse(jitm.paths)
+              jitm.pathsList = []
+              paths.map(sitm=>{
+                let objs = {
+                  latitude:sitm[1],
+                  longitude:sitm[0]
                 }
+                jitm.pathsList.push(objs)
               })
-              if (arrObj.points.length) {
-                lineList.push(arrObj)
-              }
+            })
+            arrObj.raodTrailList = item.raodTrailList
+            item.trailList.map(kitm => {
+                let obj = {
+                  latitude: kitm.lat,
+                  longitude: kitm.lon,
+                  id: kitm.pointUuid,
+                  stateType: kitm.stateType,
+                  captureTime: kitm.captureTime,
+                  devCode: kitm.devCode,
+                  devName: kitm.devName,
+                  imagesArry: kitm.imagesArry,
+                  iconStyle: {
+                    img: this.stateTypeObj[kitm.stateType],
+                    size: [0, 1],//图片大小 default: 1
+                    opacity: [0, 1]//图片透明度 default: 1
+                  }
+                }
+                arrObj.points.push(obj)
+            })
+            if (arrObj.points.length) {
+              lineList.push(arrObj)
             }
           })
-          console.log(this.lineData, this.olMapMarkers, 'lineList')
-          this.lineData.lineList = lineList
+          this.historyList = lineList
+          this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
+          this.historyIndex = 0
+          if(lineList.length&&lineList[0].points.length){
+            lineList[0].raodTrailList.map(item=>{
+              this.lineData.lineList.push({
+                color:'#01A2A8',
+                points:item.pathsList
+              })
+            })
+            lineList[0].points.map(item=>{
+                this.olMapMarkers.push(item)
+            })
+          }
         }
     },
     /** 查询可疑车辆列表 */
@@ -835,6 +898,36 @@ export default {
     .historical_map {
       width: 100%;
       height: 100%;
+      position: relative;
+    }
+  }
+}
+.equipment_pos{
+  position: absolute;
+  top: 50px;
+  left: 0px;
+  width: 190px;
+  height: 240px;
+  background-color: #fff;
+  border-radius: 5px;
+  .equipment_pos_item{
+    display: flex;
+    width: 100%;
+    height: 30px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    .equipment_pos_item_dx{
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border-radius: 2px;
+      border: 1px solid #DDDDDD;
+    }
+    .equipment_pos_item_img{
+      width: 18px;
+      // height: 16px;
+      margin-right: 10px;
     }
   }
 }

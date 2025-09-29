@@ -17,38 +17,41 @@
     <div class="city-map" style="width: 100%; height: 100%;">
       <mapBox :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
-    <div class="markers_pos">
-      <div class="markers_pos_hander">轨迹列表</div>
-    <div class="markers_list_box">
-      <div class="markers_hander">
-        <div class="markers_hander_box"></div>
-        <div class="markers_hander_pos">
-          <div class="markers_hander_left" style="width: 60px;">序号</div>
-          <div class="markers_hander_left">车牌号</div>
-          <div class="markers_hander_right">进入时间</div>
-          <div class="markers_hander_right">离开时间</div>
+    <div class="markers_pos" :class="isMarkers?'':'markers_pos_active'">
+      <div class="markers_pos_hander" @click="addisMarkers">
+        轨迹列表
+        <i @click="addisMarkers" :class="isMarkers?'el-icon-arrow-right':'el-icon-arrow-left'"></i>
+      </div>
+      <div class="markers_list_box" v-if="isMarkers">
+        <div class="markers_hander">
+          <div class="markers_hander_box"></div>
+          <div class="markers_hander_pos">
+            <div class="markers_hander_left" style="width: 60px;">序号</div>
+            <div class="markers_hander_left">车牌号</div>
+            <div class="markers_hander_right">进入时间</div>
+            <div class="markers_hander_right">离开时间</div>
+          </div>
+        </div>
+        <div class="markers_box">
+          <div class="markers_list" v-for="(item,index) in historyList" @click="addHistory(item,index)" :key="index" :class="historyIndex==index?'markers_list_active':''">
+            <div class="markers_list_left" style="width: 60px;">{{ index+1 }}</div>
+            <div class="markers_list_left">{{ item.trailUuid }}</div>
+            <div class="markers_list_right">{{ item.tracks.enterTime }}</div>
+            <div class="markers_list_right">{{ item.tracks.exitTime }}</div>
+          </div>
+          <div class="markers_list_zw" v-if="historyList.length==0">暂无数据</div>
         </div>
       </div>
-      <div class="markers_box">
-        <div class="markers_list" v-for="(item,index) in historyList" @click="addHistory(item,index)" :key="index" :class="historyIndex==index?'markers_list_active':''">
-          <div class="markers_list_left" style="width: 60px;">{{ index+1 }}</div>
-          <div class="markers_list_left">{{ item.trailUuid }}</div>
-          <div class="markers_list_right">{{ item.tracks.enterTime }}</div>
-          <div class="markers_list_right">{{ item.tracks.exitTime }}</div>
-        </div>
-        <div class="markers_list_zw" v-if="historyList.length==0">暂无数据</div>
-      </div>
-    </div>
-      <div class="markers_pos_bttom">
+      <div class="markers_pos_bttom" v-if="isMarkers">
         <el-pagination
-        background
-        @current-change="getCurrent"
-        layout="prev, pager, next"
-        :total="total">
-</el-pagination>
+              background
+              @current-change="getCurrent"
+              layout="prev, pager, next"
+              :total="total">
+      </el-pagination>
       </div>
     </div>
-    <div class="equipment_pos" style="height: 210px;">
+    <div class="equipment_pos" style="height: 210px;" :class="isMarkers?'':'equipment_pos_active'">
        <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
         <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
           <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
@@ -171,6 +174,7 @@ export default {
         {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord'},
       ],
       total:0,
+      isMarkers:true,
       pageNum: 1,
       pageSize: 10,
       visiblePopup: false,
@@ -228,9 +232,12 @@ export default {
 
   },
   methods: {
+    addisMarkers(){
+      this.isMarkers = !this.isMarkers
+    },
     handleCheckedCitiesChange(value) {
+        this.olMapMarkers = []
         if(value.length){
-          this.olMapMarkers = []
           this.historyList[this.historyIndex].points.map(item=>{
             value.map(kitm=>{
               if(kitm==item.stateType){
@@ -343,6 +350,7 @@ export default {
         pageNum: this.pageNum,
         pageSize: 10,
       }
+      this.isMarkers = true
       this.loading = true
       this.lineData.lineList = []
       this.olMapMarkers = []
@@ -375,7 +383,7 @@ export default {
             })
             arrObj.raodTrailList = item.raodTrailList
             item.trailList.map(kitm => {
-              // if (kitm.lat && kitm.lon) {
+              
                 let obj = {
                   latitude: kitm.lat,
                   longitude: kitm.lon,
@@ -392,14 +400,10 @@ export default {
                   }
                 }
                 arrObj.points.push(obj)
-                // this.olMapMarkers.push(obj)
-              // }
             })
             if (arrObj.points.length) {
               lineList.push(arrObj)
             }
-
-          // }
         })
         this.historyList = lineList
         this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
@@ -411,7 +415,6 @@ export default {
               points:item.pathsList
             })
           })
-          console.log(this.lineData.lineList,'lineData.lineList')
           lineList[0].points.map(item=>{
               this.olMapMarkers.push(item)
           })
@@ -514,7 +517,7 @@ export default {
   top: 50px;
   left: 0px;
   width: 400px;
-  height: calc(100vh - 182px);
+  // height: calc(100vh - 182px);
   padding:0 10px;
   background-color: #fff;
   overflow-y: auto;
@@ -522,6 +525,8 @@ export default {
     border: 1px solid #DDD;
   }
   .markers_pos_hander{
+    display: flex;
+    justify-content: space-between;
     font-family: Microsoft YaHei;
     font-weight: bold;
     font-size: 16px;
@@ -615,6 +620,9 @@ export default {
     color: #01A2A8;
   }
 }
+.markers_pos_active{
+  width: 200px;
+}
 .equipment_pos{
   position: absolute;
   top: 60px;
@@ -643,6 +651,10 @@ export default {
       margin-right: 10px;
     }
   }
+}
+.equipment_pos_active{
+  top: 105px;
+  left: 10px;
 }
 .quey_pof {
   position: fixed;
