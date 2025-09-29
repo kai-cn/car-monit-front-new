@@ -28,7 +28,7 @@
       </el-row>
 
       <el-row :gutter="24">
-        <div class="form_hander" style="margin-top: 20px;">异常流水</div>
+        <div class="form_hander" style="margin-top: 20px;">异常流水追缴</div>
         <el-col :span="24">
           <editTable v-bind="exceptRecordList" />
         </el-col>

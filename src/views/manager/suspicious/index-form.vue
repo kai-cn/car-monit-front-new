@@ -281,7 +281,7 @@
               </div>
             </div>
           </div>
-
+          <div class="daofei">逃费清单</div>
           <el-row :gutter="24" v-if="form.isExcept === '1'">
             <el-col :span="24">
               <editTable v-bind="fetchList" />
@@ -898,6 +898,14 @@ export default {
       margin-right: 8px;
     }
   }
+}
+.daofei{
+  width: 100%;
+  line-height: 40px;
+  text-align: center;
+  font-size: 16px;
+  color: #000;
+  font-weight: 900;
 }
 .suspiciou_hander {
   display: flex;
