@@ -24,7 +24,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="经纬度" prop="paths">
+            <el-form-item label="经纬度">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.paths" type="textarea" :autosize="{minRows:2}" placeholder="请输入经纬度" />
             </el-form-item>
           </el-col>
