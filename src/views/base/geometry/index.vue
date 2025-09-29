@@ -84,7 +84,7 @@ export default {
         operates: {
           show: true,
           fixed: "right",
-          width: '120px',
+          width: '170px',
           list: [
             {
               label: '查看',
@@ -99,7 +99,19 @@ export default {
                 this.handleView(row)
               }
             },
-
+            {
+              label: '修改',
+              type: 'text',
+              icon: 'el-icon-edit',
+              size: 'mini',
+              filter: (row) => {
+                return row.lxbh === 'test'
+              },
+              hasPermi: ['manager:geometry:editNew'],
+              method: (index, row) => {
+                this.handleUpdate(row)
+              }
+            },
           ]
         },
         title: {
@@ -111,22 +123,22 @@ export default {
               type: "primary",
               icon: "el-icon-plus",
               size: "mini",
-              hasPermi: ['base:geometry:add'],
+              hasPermi: ['base:geometry:add111'],
               method: () => {
                 this.handleAdd();
               }
             },
-            {
-              show: true,
-              label: "导出",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              hasPermi: ['base:geometry:export'],
-              method: () => {
-                this.handleExport();
-              }
-            },
+            /*  {
+               show: true,
+               label: "导出",
+               type: "warning",
+               icon: "el-icon-download",
+               size: "mini",
+               hasPermi: ['base:geometry:export'],
+               method: () => {
+                 this.handleExport();
+               }
+             }, */
           ]
         }
       },
