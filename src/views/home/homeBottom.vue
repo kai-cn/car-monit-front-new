@@ -110,7 +110,7 @@ export default {
     addImgDetails(item){
       this.isMaxTan = true
       this.detailsId = item.id
-      console.log(item,'addImgDetails')
+      console.log(item.carId,'addImgDetails')
       this.carNo = item.carNo
     },
     getisMaxTan(row){
