@@ -8,6 +8,7 @@
         <div class="max_warning_center">
             <img class="max_warning_center_img"  @click="getisMaxTan" src="@/assets/images/bigScreen/gb.png" alt="" srcset="">
             <div class="max_warning_hander">预警详情</div>
+            <el-button type="danger" class="max_warning_center_btn"  size="mini" @click="doZj()">追缴</el-button>
             <div class="max_warning_cheliang_xq">
                 <div class="cheliang_hander">
                     <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset="">
@@ -282,6 +283,9 @@ export default {
         addisMarkers(){
             this.isMarkers = !this.isMarkers
         },
+        doZj(){
+            this.$emit('zhuijiao')
+        },
         handleCheckedCitiesChange(value) {
             this.olMapMarkers = []
             if(value.length){
@@ -420,7 +424,7 @@ export default {
     height: 100%;
     width: 100%;
     background-color: rgba(33, 33, 33, 0.7);
-    z-index: 99999;
+    z-index: 9999;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -553,6 +557,11 @@ export default {
     .max_warning_list::-webkit-scrollbar-thumb:hover {
         background: rgba(255, 255, 255, 0.2); /* 滑块鼠标悬停颜色 */
     }
+}
+.max_warning_center_btn{
+    position: absolute;
+    right: 20px;
+    top: 20px;
 }
 .markers_pos{
   position: absolute;

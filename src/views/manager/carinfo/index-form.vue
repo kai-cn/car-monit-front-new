@@ -86,7 +86,7 @@
           <div class="cheliang_list">
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车牌颜色：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
+              <div class="cheliang_list_item_right">{{ getTableDic(plateColorDictList, form.plateColor)}}</div>
             </div>
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车牌号：</div>
@@ -94,11 +94,11 @@
             </div>
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车型：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
+              <div class="cheliang_list_item_right">{{ getTableDic(carTypeDictList, form.carType)}}</div>
             </div>
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车种：</div>
-              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
+              <div class="cheliang_list_item_right">{{getTableDic(carVehicleDictList,form.carVehicle)}}</div>
             </div>
           </div>
           <div class="cheliang_list">
@@ -109,12 +109,12 @@
 
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">逃费类型：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
+              <div class="cheliang_list_item_right">{{ getTableDicMore(escapedTypeDictList, form.escapedType)}}</div>
             </div>
 
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车辆实时状态：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carRunStatusDictList, form.status)}}</div>
+              <div class="cheliang_list_item_right">{{ getTableDic(carRunStatusDictList, form.status)}}</div>
             </div>
 
             
@@ -425,11 +425,13 @@ export default {
         'zj': () => {
           this.datFromDisabled = false
           // 附件
+          
           this.uploadData.isView = false
           this.getData(id)
         },
         'view': () => {
           this.datFromDisabled = true
+          this.activeName = 'tab3'
           // 附件
           this.uploadData.isView = true
           this.getData(id)
@@ -483,11 +485,6 @@ export default {
     getData(id) {
       getCarinfo(id).then(response => {
         this.form = response.data;
-        // if (this.form.status === '1') {
-        //   this.activeName = 'tab1'
-        // } else {
-        //   this.activeName = 'tab2'
-        // }
         // 回显附件
         this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
@@ -499,9 +496,9 @@ export default {
             }
           })
         }
-        if (this.flag === 'zj') {
-          this.activeName = 'tab3'
-        }
+        // if (this.flag === 'zj') {
+        //   this.activeName = 'tab3'
+        // }
         this.$forceUpdate()
         this.handleTabsClick();
       })

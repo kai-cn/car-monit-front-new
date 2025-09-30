@@ -30,11 +30,12 @@
       <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
     <div class="home_bottom">
-      <homeBottom></homeBottom>
+      <homeBottom @zhuijiabox="getzhuijiabox" ></homeBottom>
     </div>
-    <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" :visible.sync="open" width="90%"  append-to-body :close-on-click-modal="false">
       <dialogForm ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
@@ -84,6 +85,7 @@ export default {
       carNoQuery: '',
       luduanTypeList: [],
       open: false,
+      iszhuijiao:true,
       title: '',
       datFromDisabled: false,
       isMaxTan: false,
@@ -146,6 +148,20 @@ export default {
     },
     getisMaxTan(row) {
       this.isMaxTan = row
+    },
+    /** 表单提交 */
+    submitForm() {
+      this.$refs.dialogForm.submitFormValidate()
+    },
+    getzhuijiabox(id){
+      this.open = true;
+      this.datFromDisabled = false
+      this.iszhuijiao = false
+      this.title = "追缴重点车辆库"
+      console.log(id, 'ididididid')
+      this.$nextTick(() => {
+        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+      })
     },
     // 获取路段数据
     getLuduan() {

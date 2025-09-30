@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" :carNo="carNo" />
+    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" @zhuijiao="getZhuijiao" :carNo="carNo" />
   </div>
 </template>
 
@@ -46,7 +46,9 @@ import maxWarning from '../bigScreen/components/maxWarning.vue';
 export default {
   name: 'rightTop',
   components: {maxWarning},
-  props: {},
+  props: {
+    
+  },
   data () {
     return {
       chart: null,
@@ -92,6 +94,10 @@ export default {
    clearInterval(this.interbottom);
   },
   methods: {
+    getZhuijiao(){
+      this.$emit('zhuijiabox',this.detailsId)
+      this.isMaxTan = false
+    },
     getcarWarning(){
       carWarning().then(res=>{
         if(res.code==200){
@@ -104,6 +110,7 @@ export default {
     addImgDetails(item){
       this.isMaxTan = true
       this.detailsId = item.id
+      console.log(item,'addImgDetails')
       this.carNo = item.carNo
     },
     getisMaxTan(row){
