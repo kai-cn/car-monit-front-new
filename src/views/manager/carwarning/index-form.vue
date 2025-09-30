@@ -141,14 +141,7 @@
             </template>
             <span>{{ form.gantryTime }}</span>
           </el-descriptions-item>
-          <!-- <el-descriptions-item :span="2">
-            <template slot="label">
-              图片
-            </template>
-            <span>
-              {{ form.fileIds }}
-            </span>
-          </el-descriptions-item> -->
+          
           <el-descriptions-item>
             <template slot="label">
               预计下一个通行时间
@@ -162,7 +155,18 @@
             </template>
             <span>{{ form.nextPassAddress }}</span>
           </el-descriptions-item>
-
+          <el-descriptions-item :span="2">
+            <template slot="label">
+              图片
+            </template>
+            <div style="display: flex;flex-wrap: wrap;">
+              <img style="width: 120px;height: 120px;margin-right: 10px;margin-bottom: 10px;" v-for="item in form.fileIdList" :src="item" alt="" srcset="">
+            </div>
+            
+            <!-- <span>
+              {{ form.fileIds }}
+            </span> -->
+          </el-descriptions-item>
         </el-descriptions>
       </template>
     </el-form>
@@ -227,6 +231,7 @@ export default {
         backCol1: null,
         backCol2: null,
         status: null,
+        fileIdList:[]
       },
       // 表单校验
       rules: {
@@ -348,6 +353,7 @@ export default {
     getData(id) {
       getCarwarning(id).then(response => {
         this.form = response.data;
+        this.form.fileIdList = this.form.fileIds.split(',')
       })
     }
   },
