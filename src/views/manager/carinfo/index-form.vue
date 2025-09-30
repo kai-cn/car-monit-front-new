@@ -116,6 +116,12 @@
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carRunStatusDictList, form.status)}}</div>
             </div>
 
+            <div class="cheliang_list_item">
+              <div class="cheliang_list_item_left">
+                <el-button type="primary" icon="el-icon-search" size="mini" @click="doZj()">追缴</el-button>
+              </div>
+            </div>
+
           </div>
 
           <div class="cheliang_list">
@@ -419,8 +425,13 @@ export default {
           this.uploadData.isView = false
           this.getData(id)
         },
+        'zj': () => {
+          this.datFromDisabled = false
+          // 附件
+          this.uploadData.isView = false
+          this.getData(id)
+        },
         'view': () => {
-          console.log('走了')
           this.datFromDisabled = true
           // 附件
           this.uploadData.isView = true
@@ -490,8 +501,11 @@ export default {
               this.options.splice(i, 1)
             }
           })
-          this.$forceUpdate()
         }
+        if (this.flag === 'zj') {
+          this.activeName = 'tab3'
+        }
+        this.$forceUpdate()
         this.handleTabsClick();
       })
     },
@@ -522,6 +536,27 @@ export default {
     },
     resetDataList() {
 
+    },
+    doZj() {
+      this.activeName = 'tab3'
+      let paras = {
+        "optFlag": 'opt',
+        "carId": this.form.id,
+        "carNo": this.form.carNo,
+        "plateColor": this.form.plateColor,
+        "carType": this.form.carType,
+        "carVehicle": this.form.carVehicle,
+        "carNum": this.form.carNum,
+        "status": this.form.status,
+        "trailList": this.form.trailList,
+      };
+      if (this.$refs[this.activeName]) {
+        this.$refs[this.activeName].openTable(paras);
+      } else {
+        this.$nextTick(() => {
+          this.$refs[this.activeName].openTable(paras);
+        })
+      }
     }
   },
 }
