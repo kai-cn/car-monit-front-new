@@ -36,7 +36,13 @@
         </div>
       </div>
     </div>
-    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" :carNo="carNo" />
+    <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" @zhuijiao="getZhuijiao" :carNo="carNo" />
+    <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
+      <dialogForm v-if="open" ref="dialogForm"  />
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="open = false">取 消</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -44,15 +50,19 @@
 import boxTitle from './boxTitle.vue';
 import { carWarning } from '@/api/bigscreen/index.js'
 import maxWarning from './maxWarning.vue';
+import dialogForm from '../../manager/carinfo/index-form.vue'
 export default {
   name: 'rightTop',
-  components: { boxTitle,maxWarning },
+  components: { boxTitle,maxWarning,dialogForm },
   props: {},
   data () {
     return {
       chart: null,
+      open:false,
+      title:'',
       isMaxTan:false,
       enterpriseList:[],
+      carId:'',
       escapedTypeObj:{
         1:'少轴',
         2:'屏蔽',
@@ -92,6 +102,15 @@ export default {
     clearInterval(this.interbottom);
   },
   methods: {
+    getZhuijiao(){
+      // this.$emit('zhuijiabox',this.carId)
+      this.isMaxTan = false
+      this.open = true;
+      this.title = "车辆追缴"
+      this.$nextTick(() => {
+         this.$refs.dialogForm.init({ "flag": 'view', "id": this.carId, "others": 'zj' })
+      })
+    },
     getcarWarning(){
       carWarning().then(res=>{
         if(res.code==200){
@@ -104,6 +123,7 @@ export default {
     addImgDetails(item){
       this.detailsId = item.id
       this.carNo = item.carNo
+      this.carId = item.carId
       this.isMaxTan = true
       console.log(item,'item')
       

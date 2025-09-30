@@ -35,7 +35,6 @@
     <el-dialog :title="title" :visible.sync="open" width="90%"  append-to-body :close-on-click-modal="false">
       <dialogForm ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
@@ -156,11 +155,9 @@ export default {
     getzhuijiabox(id){
       this.open = true;
       this.datFromDisabled = false
-      this.iszhuijiao = false
-      this.title = "追缴重点车辆库"
-      console.log(id, 'ididididid')
+      this.title = "车辆追缴"
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+         this.$refs.dialogForm.init({ "flag": 'view', "id": id, "others": 'zj' })
       })
     },
     // 获取路段数据

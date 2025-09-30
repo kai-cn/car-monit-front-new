@@ -215,7 +215,7 @@ export default {
                 }],
             },
             checkedCities:[],
-            isMarkers:true,
+            isMarkers:false,
             historyList:[],
             historyIndex:0, 
             stateTypeObj:{
@@ -324,7 +324,7 @@ export default {
         getInit(){
             this.lineData.lineList = []
             this.olMapMarkers = []
-            this.isMarkers = true
+            this.isMarkers = false
             listByCarId({carNo:this.carNo}).then(response => {
                 var list = response.rows
                 this.total = response.total

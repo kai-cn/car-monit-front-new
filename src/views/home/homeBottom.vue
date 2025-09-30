@@ -55,6 +55,7 @@ export default {
       isMaxTan:false,
       detailsId:'',
       carNo:'',
+      carId:'',
       enterpriseList:[],
       escapedTypeObj:{
         1:'少轴',
@@ -95,7 +96,7 @@ export default {
   },
   methods: {
     getZhuijiao(){
-      this.$emit('zhuijiabox',this.detailsId)
+      this.$emit('zhuijiabox',this.carId)
       this.isMaxTan = false
     },
     getcarWarning(){
@@ -110,6 +111,7 @@ export default {
     addImgDetails(item){
       this.isMaxTan = true
       this.detailsId = item.id
+      this.carId = item.carId
       console.log(item.carId,'addImgDetails')
       this.carNo = item.carNo
     },
