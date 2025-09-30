@@ -259,7 +259,7 @@ export default {
               }
             },
             {
-              label: '修改',
+              label: '工单处理',
               type: 'text',
               icon: 'el-icon-edit',
               size: 'mini',

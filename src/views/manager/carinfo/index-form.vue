@@ -193,7 +193,7 @@ export default {
 
         },
         {
-          label: '异常流水追缴',
+          label: '车俩追缴',
           name: "tab3",
           color: '#7ACC95'
         },
