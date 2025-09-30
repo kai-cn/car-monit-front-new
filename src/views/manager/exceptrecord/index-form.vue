@@ -38,45 +38,45 @@
           </el-col> -->
 
           <el-col :span="12">
-            <el-form-item label="入口站" prop="inStation">
+            <el-form-item label="入口站">
               <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation" placeholder="请输入入口站">
                 <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('rkz')"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="入口时间" prop="inTime">
+            <el-form-item label="入口时间">
               <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="出口站" prop="outStation">
+            <el-form-item label="出口站">
               <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation" placeholder="请输入出口站">
                 <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('ckz')"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="出口时间" prop="outTime">
+            <el-form-item label="出口时间">
               <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="应缴金额" prop="totalAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.totalAmount" type="numner" placeholder="请输入应缴金额" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.totalAmount" type="numner" placeholder="请输入应缴金额" @blur="costJs" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="收费金额" prop="chargeAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.chargeAmount" type="numner" placeholder="请输入收费金额" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.chargeAmount" type="numner" placeholder="请输入收费金额" @blur="costJs" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="差额" prop="difAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.difAmount" type="numner" placeholder="请输入差额" />
+            <el-form-item label="差额">
+              {{form.difAmount}}
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -205,6 +205,7 @@ import { getExceptrecord, addExceptrecord, updateExceptrecord } from "@/api/mana
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import suspiciousDialog from "@/components/dialog/car-radio";
 import szdntollDialog from "@/components/dialog/szdntoll-radio";
+import { transformZero } from '@/utils'
 
 export default {
   mixins: [dialogLoading],
@@ -397,6 +398,9 @@ export default {
         this.form.outStation = row.tollName
       }
       this.szdntollShow = false
+    },
+    costJs() {
+      this.form.difAmount = (transformZero(this.form.totalAmount) - transformZero(this.form.chargeAmount)).toFixed(2)
     }
   },
 }

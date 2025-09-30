@@ -469,7 +469,7 @@ export default {
             let arr = this.fetchList.list;
             if (arr.length == 0) {
               this.$notify.closeAll();
-              this.$notify.warning('逃费列表不能为空！');
+              this.$notify.warning('追缴清单不能为空！');
               this.closeDialogLoading();
               return false
             }

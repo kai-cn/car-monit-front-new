@@ -393,6 +393,7 @@ export default {
     delFn(id) {
       delExceptrecord(id).then(() => {
         this.doQuery();
+        this.getListCount();
         this.msgSuccess("删除成功");
       });
     },
@@ -424,7 +425,8 @@ export default {
     resSuccess() {
       this.open = false
       this.fetchList.listQuery.page = 1
-      this.getList()
+      this.getList();
+      this.getListCount();
     },
     /** 查询 */
     doQuery() {
@@ -460,6 +462,7 @@ export default {
     zjResSuccess() {
       this.zjOpen = false;
       this.getList();
+      this.getListCount();
     }
   }
 };

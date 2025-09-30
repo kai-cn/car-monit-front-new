@@ -287,6 +287,7 @@ export default {
     delFn(id) {
       delConfimfree(id).then(() => {
         this.doQuery();
+        this.getListCount();
         this.msgSuccess("删除成功");
       });
     },
@@ -318,7 +319,8 @@ export default {
     resSuccess() {
       this.open = false
       this.fetchList.listQuery.page = 1
-      this.getList()
+      this.getList();
+      this.getListCount();
     },
     /** 查询 */
     doQuery() {
