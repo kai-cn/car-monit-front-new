@@ -274,8 +274,7 @@ export default {
             {
               show: true,
               label: "确认追缴",
-              type: "warning",
-              icon: "el-icon-download",
+              type: "danger",
               size: "mini",
               hasPermi: ['manager:exceptrecord:confimzj'],
               method: () => {

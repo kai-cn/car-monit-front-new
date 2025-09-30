@@ -81,6 +81,7 @@
           <div class="cheliang_hander">
             <!-- <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset=""> -->
             <span>车辆信息</span>
+            <el-button type="danger"  size="mini" @click="doZj()">追缴</el-button>
           </div>
           <div class="cheliang_list">
             <div class="cheliang_list_item">
@@ -116,11 +117,7 @@
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carRunStatusDictList, form.status)}}</div>
             </div>
 
-            <div class="cheliang_list_item">
-              <div class="cheliang_list_item_left">
-                <el-button type="primary" icon="el-icon-search" size="mini" @click="doZj()">追缴</el-button>
-              </div>
-            </div>
+            
 
           </div>
 
@@ -571,7 +568,7 @@ export default {
   border-radius: 2px;
   .cheliang_hander {
     display: flex;
-    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
     font-family: Microsoft YaHei;
     font-weight: bold;
