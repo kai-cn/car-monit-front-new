@@ -281,7 +281,7 @@ export default {
     handleAdd() {
       this.open = true;
       this.datFromDisabled = false;
-      this.title = "添加车俩白名单";
+      this.title = "添加车辆白名单";
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ flag: "add", id: "" });
       });
@@ -290,7 +290,7 @@ export default {
     handleUpdate(row) {
       this.open = true;
       this.datFromDisabled = false;
-      this.title = "修改车俩白名单";
+      this.title = "修改车辆白名单";
       const id = row.id;
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ flag: "edit", id: id });

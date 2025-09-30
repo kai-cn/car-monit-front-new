@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="选择可疑车俩" :visible.sync="show" width="800px" append-to-body :before-close="beforeClose">
+  <el-dialog title="选择可疑车辆" :visible.sync="show" width="800px" append-to-body :before-close="beforeClose">
     <el-form :model="queryParams" label-width="auto" @keyup.enter.native="getList" ref="queryForm">
       <el-row :gutter="20">
         <el-col :span="8">

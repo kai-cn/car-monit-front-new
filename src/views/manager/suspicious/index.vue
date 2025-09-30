@@ -240,7 +240,7 @@ export default {
             }
           },
           {
-            label: '是否可疑车俩', name: 'isExcept', show: true, width: 120, formatter: (row, col) => {
+            label: '是否可疑车辆', name: 'isExcept', show: true, width: 120, formatter: (row, col) => {
               return this.getTableDic(this.isSfDictList, row.isExcept);
             }
           },

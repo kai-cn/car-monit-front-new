@@ -112,7 +112,7 @@
             </div>
 
             <div class="cheliang_list_item">
-              <div class="cheliang_list_item_left">车俩实时状态：</div>
+              <div class="cheliang_list_item_left">车辆实时状态：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carRunStatusDictList, form.status)}}</div>
             </div>
 
@@ -500,7 +500,7 @@ export default {
       if (this.flag === 'add' || this.flag === 'edit') {
         paraFlag = 'opt'
       }
-      
+
       let paras = {
         "optFlag": paraFlag,
         "carId": this.form.id,
