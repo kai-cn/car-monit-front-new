@@ -76,7 +76,7 @@
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">图片：</div>
                         <div class="cheliang_list_tab_item_right">
-                            <img style="width: 120px;height: 120px;" src="../../../assets/images/bigScreen/cz.jpeg" alt="" srcset="">
+                            <img style="width: 120px;height: 120px;" v-for="item in warningInfo.fileIds" :src="item" alt="" srcset="">
                         </div>
                     </div>
                     
@@ -394,6 +394,7 @@ export default {
                 if(res.code==200){
                     console.log(res.data)
                     this.warningInfo = res.data
+                    this.warningInfo.fileIds = this.warningInfo.fileIds.split(',')
 
                 }
             })
