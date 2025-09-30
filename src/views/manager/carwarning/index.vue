@@ -74,6 +74,14 @@
       </span>
     </el-dialog>
 
+    <!-- 确认补缴 -->
+    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="90%" append-to-body :close-on-click-modal="false">
+      <dialogformZj v-if="zjOpen" ref="dialogformZjRef" />
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="zjOpen = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -87,14 +95,23 @@ import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
+import dialogformZj from '@/views/manager/carinfo/index-form.vue';
+
+
 
 export default {
   name: "CarwarningIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj
   },
   data() {
     return {
+      // 弹出层标题
+      zjTitle: "",
+      // 是否显示弹出层
+      zjOpen: false,
+      zjDatFromDisabled: false,
+
       fileFormTitle: '',
       fileFormVisible: false,
       carTypeDictList: [],
@@ -201,6 +218,19 @@ export default {
           width: '220px',
           list: [
             {
+              label: '追缴',
+              type: 'text',
+              icon: 'el-icon-edit',
+              size: 'mini',
+              filter: (row) => {
+                return true
+              },
+              hasPermi: ['manager:carwarning:edit'],
+              method: (index, row) => {
+                this.confirmZj(row)
+              }
+            },
+            {
               label: '查看',
               type: 'text',
               icon: 'el-icon-view',
@@ -213,6 +243,7 @@ export default {
                 this.handleView(row)
               }
             },
+
             /*  {
                label: '修改',
                type: 'text',
@@ -403,6 +434,17 @@ export default {
         window.open(row.fileIds);
       }
     },
+    // 确认追缴
+    confirmZj(row) {
+      this.zjOpen = true;
+      this.zjDatFromDisabled = false;
+      this.zjTitle = "车辆追缴";
+      const id = row.carId
+      this.$nextTick(() => {
+        this.$refs.dialogformZjRef.init({ "flag": 'view', "id": id, "others": 'zj' })
+      })
+    },
+
   }
 };
 </script>

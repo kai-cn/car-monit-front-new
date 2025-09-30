@@ -81,7 +81,7 @@
           <div class="cheliang_hander">
             <!-- <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset=""> -->
             <span>车辆信息</span>
-            <el-button type="danger"  size="mini" @click="doZj()">追缴</el-button>
+            <el-button type="danger" size="mini" @click="doZj()">追缴</el-button>
           </div>
           <div class="cheliang_list">
             <div class="cheliang_list_item">
@@ -116,8 +116,6 @@
               <div class="cheliang_list_item_left">车辆实时状态：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carRunStatusDictList, form.status)}}</div>
             </div>
-
-            
 
           </div>
 
@@ -220,6 +218,7 @@ export default {
         limit: 5,
       },
       flag: '',
+      others: '',
       carTypeDictList: [],
       carVehicleDictList: [],
       escapedTypeDictList: [],
@@ -407,8 +406,12 @@ export default {
     }
   },
   methods: {
-    init({ flag, id }) {
+    init({ flag, id, others }) {
       this.flag = flag
+      this.others = ''
+      if (others) {
+        this.others = others
+      }
       let o = {
         'add': () => {
           this.datFromDisabled = false
@@ -417,12 +420,6 @@ export default {
           this.uploadData.ids = ''
         },
         'edit': () => {
-          this.datFromDisabled = false
-          // 附件
-          this.uploadData.isView = false
-          this.getData(id)
-        },
-        'zj': () => {
           this.datFromDisabled = false
           // 附件
           this.uploadData.isView = false
@@ -499,11 +496,12 @@ export default {
             }
           })
         }
-        if (this.flag === 'zj') {
-          this.activeName = 'tab3'
+        this.$forceUpdate();
+        if (this.others === 'zj') {
+          this.doZj();
+        } else {
+          this.handleTabsClick();
         }
-        this.$forceUpdate()
-        this.handleTabsClick();
       })
     },
     handleTabsClick() {

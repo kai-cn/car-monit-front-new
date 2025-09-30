@@ -53,20 +53,23 @@
         <el-date-picker clearable size="small" v-model="queryParams.applyTime4" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
       </el-form-item>
+
+      <el-form-item>
+        <el-button type="primary" icon="el-icon-search" style="margin-right: 10px;" size="mini" @click="doQuery">搜索</el-button>
+        <el-button icon="el-icon-refresh" size="mini" style="margin-right: 10px;" @click="resetQuery">重置</el-button>
+        <el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport()">导出</el-button>
+      </el-form-item>
+
       <!-- <el-form-item style="width: 100%;"> -->
-        <div class="annie_box">
-          <div>
-            <el-button type="primary" icon="el-icon-search" style="margin-right: 10px;" size="mini" @click="doQuery">搜索</el-button>
-            <el-button icon="el-icon-refresh" size="mini" style="margin-right: 10px;" @click="resetQuery">重置</el-button>
-          </div>
-          <div>
-            <el-button size="mini" type="warning" style="margin-right: 10px;"  @click="handleAdd" v-if="this.paras.optFlag === 'opt'">新增流水</el-button>
-            <el-button size="mini" type="danger" style="margin-right: 10px;"  @click="confirmZj()" v-if="this.paras.optFlag === 'opt'">确认追缴</el-button>
-            <el-button size="mini" type="primary"  style="margin-right: 10px;" icon="el-icon-download" @click="handleExport()">导出数据</el-button>
-          </div>
+      <div class="annie_box">
+        <div></div>
+        <div>
+          <el-button size="mini" type="warning" style="margin-right: 10px;" @click="handleAdd" v-if="this.paras.optFlag === 'opt'">新增流水</el-button>
+          <el-button size="mini" type="danger" style="margin-right: 10px;" @click="confirmZj()" v-if="this.paras.optFlag === 'opt'">确认追缴</el-button>
+
         </div>
-        
-        
+      </div>
+
       <!-- </el-form-item> -->
     </el-form>
     <div class="abnormal_hander">
@@ -470,7 +473,7 @@ export default {
   margin-right: 20px;
   margin-bottom: 10px;
 }
-.annie_box{
+.annie_box {
   width: 100%;
   display: flex;
   justify-content: space-between;
