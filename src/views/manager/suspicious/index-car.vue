@@ -105,6 +105,7 @@
           </div>
         </div>
       </div>
+       <div class="daofei">追缴清单</div>
       <el-row :gutter="24" v-if="form.isExcept === '1'">
         <el-col :span="24">
           <editTable v-bind="form.fetchListInfo" />
@@ -801,6 +802,14 @@ export default {
 .app-form {
   padding: 10px;
   box-sizing: border-box;
+}
+.daofei {
+  width: 100%;
+  line-height: 40px;
+  text-align: center;
+  font-size: 16px;
+  color: #000;
+  font-weight: 900;
 }
 .app-form .el-form-item {
   margin-right: 20px;
