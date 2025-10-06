@@ -7,42 +7,60 @@
           <div class="cheliang_hander">
             <span>车辆信息</span>
           </div>
-          <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">车牌颜色：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
-            </div>
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">车牌号：</div>
-              <div class="cheliang_list_item_right">{{ form.carNo }}</div>
-            </div>
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">车型：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
-            </div>
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">车种：</div>
-              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
-            </div>
-          </div>
-          <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">轴数：</div>
-              <div class="cheliang_list_item_right">{{ form.carNum }}</div>
-            </div>
+          <el-row :gutter="24">
+            <el-col :span="8">
+              <el-form-item label="车牌颜色" prop="plateColor">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
+                  <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="车牌号" prop="carNo">
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNo" placeholder="请输入车牌号" />
+              </el-form-item>
+            </el-col>
 
-            <div class="cheliang_list_item" style="width: 25%;">
-              <div class="cheliang_list_item_left">逃费类型：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
-            </div>
-          </div>
+            <el-col :span="8">
+              <el-form-item label="车型" prop="carType">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
+                  <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="车种" prop="carVehicle">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
+                  <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
 
-          <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 100%;">
-              <div class="cheliang_list_item_left">备注：</div>
-              <div class="cheliang_list_item_right">{{ form.remark }}</div>
-            </div>
-          </div>
+            <el-col :span="8">
+              <el-form-item label="轴数">
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" type="number" />
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="8">
+              <el-form-item label="逃费类型">
+                <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
+                  <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="24">
+              <el-form-item label="备注">
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+              </el-form-item>
+            </el-col>
+
+          </el-row>
 
         </div>
 
@@ -402,6 +420,21 @@ export default {
       },
       // 表单校验
       rules: {
+        plateColor: [
+          { required: true, message: '车牌颜色不能为空', trigger: "blur" }
+        ],
+        carNo: [
+          { required: true, message: '车牌号不能为空', trigger: "blur" }
+        ],
+        carType: [
+          { required: true, message: '车型不能为空', trigger: "change" }
+        ],
+        carVehicle: [
+          { required: true, message: '车种不能为空', trigger: "blur" }
+        ],
+        carNum: [
+          { required: true, message: '轴数不能为空', trigger: "blur" }
+        ],
         isExcept: [
           { required: true, message: '核实结果不能为空', trigger: "blur" }
         ],
@@ -517,9 +550,13 @@ export default {
     },
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
-      this.form.checkList = this.fetchList.list
-      this.form.escapedType = '';
-      checkSuspicious(this.form).then(response => {
+      let paras = { ...this.form };
+      if (paras.escapedType && paras.escapedType.length > 0) {
+        paras.escapedType = paras.escapedType.join(",");
+      } else {
+        paras.escapedType = '';
+      }
+      checkSuspicious(paras).then(response => {
         this.msgSuccess("核实成功");
         this.$emit('zjResSuccess')
       }).finally(err => {
