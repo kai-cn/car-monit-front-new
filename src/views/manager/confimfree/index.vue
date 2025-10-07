@@ -315,8 +315,8 @@ export default {
     },
     exportFn() {
       const queryParams = this.queryParams;
-      let surl = "/manager/confimfree/export";
-      let fileName = "确认补缴.xlsx";
+      let surl = "/manager/confimfree/exportConcernedList";
+      let fileName = "待关注车辆.xlsx";
       doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
