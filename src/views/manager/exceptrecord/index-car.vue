@@ -80,6 +80,14 @@
           <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">{{ exceptNum }}</span>
         </div>
         <div>
+          <span>应缴金额：</span>
+          <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">￥{{ totalAmount }}</span>
+        </div>
+        <div>
+          <span>收费金额：</span>
+          <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">￥{{ chargeAmount }}</span>
+        </div>
+        <div>
           <span>待补缴金额：</span>
           <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">￥{{ exceptAmount }}</span>
         </div>
@@ -129,6 +137,8 @@ export default {
     return {
       exceptNum: 0,
       exceptAmount: 0.0,
+      totalAmount: 0.0,
+      chargeAmount: 0.0,
       paras: {
         optFlag: null,
         carId: null,
@@ -326,6 +336,8 @@ export default {
         if (countData) {
           this.exceptNum = countData.exceptNum;
           this.exceptAmount = countData.exceptAmount
+          this.totalAmount = countData.totalAmount
+          this.chargeAmount = countData.chargeAmount
         }
       });
     },
