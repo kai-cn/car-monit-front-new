@@ -210,7 +210,7 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '加载时间', name: 'loadTime', show: true, overflowTool: true },
-          { label: '车牌号+类型', name: 'vehicleplate', show: true, overflowTool: true },
+          { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true },
           /* {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.carTypeDictList, row.carType);
