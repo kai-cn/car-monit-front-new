@@ -18,7 +18,7 @@
         </div>
       </div>
     </div>
-    <el-form :model="queryParams" ref="queryForm" label-width="80px"  class="app-form" @submit.native.prevent label-position="left">
+    <el-form :model="queryParams" ref="queryForm" label-width="80px" class="app-form" @submit.native.prevent label-position="left">
       <div class="queryForm_list">
         <el-form-item label="录入单位:" prop="orgId">
           <Treeselect v-model="queryParams.orgId" style="width: 190px;height: 30px !important;line-height: 30px;" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
@@ -42,127 +42,81 @@
       </div>
     </el-form>
     <div class="statistics_daochu"><el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport">导出数据</el-button></div>
-    <el-table
-      :data="statisticsList"
-      style="width: 100%;margin-bottom:20px;">
+    <el-table :data="statisticsList" style="width: 100%;margin-bottom:20px;">
       <el-table-column type="expand">
         <template slot-scope="props">
-          <el-table
-            :data="props.row.detailVOList"
-            border
-            style="width: 100%">
-            <el-table-column
-              prop="plateColor"
-              label="车牌颜色"
-              >
+          <el-table :data="props.row.detailVOList" border style="width: 100%">
+            <el-table-column prop="plateColor" label="车牌颜色">
               <template slot-scope="scope">
                 <div>{{ getTableDic(plateColorDictList, scope.row.plateColor) }}</div>
               </template>
             </el-table-column>
-            <el-table-column
-              prop="carNo"
-              label="车牌号"
-              >
+            <el-table-column prop="carNo" label="车牌号">
             </el-table-column>
-           <el-table-column
-              prop="carType"
-              label="车型"
-              >
+            <el-table-column prop="carType" label="车型">
               <template slot-scope="scope">
                 <div>{{ getTableDic(carTypeDictList, scope.row.carType) }}</div>
               </template>
             </el-table-column>
-            <el-table-column
-              prop="escapedType"
-              label="逃费类型"
-              >
+            <el-table-column prop="escapedType" label="逃费类型">
               <template slot-scope="scope">
                 <div>{{ getTableDicMore(escapedTypeDictList, scope.row.escapedType ? scope.row.escapedType.split(',') : []) }}</div>
               </template>
             </el-table-column>
-            <el-table-column
-              prop="escapedAmount"
-              label="逃费金额"
-              >
+            <el-table-column prop="escapedAmount" label="逃费金额">
               <template slot-scope="scope">
                 <div>￥{{ scope.row.escapedAmount }}</div>
               </template>
             </el-table-column>
-            <el-table-column
-              prop="orgName"
-              label="录入单位"
-              >
+            <el-table-column prop="orgName" label="录入单位">
             </el-table-column>
-            <el-table-column
-              prop="createTime"
-              label="录入时间"
-              >
+            <el-table-column prop="createTime" label="录入时间">
             </el-table-column>
           </el-table>
         </template>
       </el-table-column>
-      <el-table-column
-        label="序号"
-        type="index">
+      <el-table-column label="序号" type="index">
       </el-table-column>
-      <el-table-column
-        label="单位名称"
-        prop="orgName">
+      <el-table-column label="单位名称" prop="orgName">
       </el-table-column>
-      <el-table-column
-        label="少轴（车辆数/金额)"
-        >
-         <template slot-scope="scope">
+      <el-table-column label="少轴（车辆数/金额)">
+        <template slot-scope="scope">
           <div>{{ scope.row.escapedType10Num+'/'+scope.row.escapedType10Amount }}</div>
-         </template>
+        </template>
       </el-table-column>
-      <el-table-column
-        label="屏蔽（车辆数/金额)"
-        >
-         <template slot-scope="scope">
+      <el-table-column label="屏蔽（车辆数/金额)">
+        <template slot-scope="scope">
           <div>{{ scope.row.escapedType20Num+'/'+scope.row.escapedType20Amount }}</div>
-         </template>
+        </template>
       </el-table-column>
-      <el-table-column
-        label="货车客标（车辆数/金额)"
-        >
-         <template slot-scope="scope">
+      <el-table-column label="货车客标（车辆数/金额)">
+        <template slot-scope="scope">
           <div>{{ scope.row.escapedType30Num+'/'+scope.row.escapedType30Amount }}</div>
-         </template>
+        </template>
       </el-table-column>
-      <el-table-column
-        label="有入无出（车辆数/金额)"
-        >
-         <template slot-scope="scope">
+      <el-table-column label="有入无出（车辆数/金额)">
+        <template slot-scope="scope">
           <div>{{ scope.row.escapedType40Num+'/'+scope.row.escapedType40Amount }}</div>
-         </template>
+        </template>
       </el-table-column>
-      <el-table-column
-        label="绿通换挂（车辆数/金额)"
-        >
-         <template slot-scope="scope">
+      <el-table-column label="绿通换挂（车辆数/金额)">
+        <template slot-scope="scope">
           <div>{{ scope.row.escapedType50Num+'/'+scope.row.escapedType50Amount }}</div>
-         </template>
-         
+        </template>
+
       </el-table-column>
-      <el-table-column
-        label="合计"
-        >
-         <template slot-scope="scope">
+      <el-table-column label="合计">
+        <template slot-scope="scope">
           <div>{{ scope.row.totalNum+'/'+scope.row.totalAmount }}</div>
-         </template>
-         
+        </template>
+
       </el-table-column>
     </el-table>
     <div class="statistics_fenye">
-       <el-pagination
-        @current-change="getCurrent"
-        background
-        layout="prev, pager, next"
-        :total="total">
+      <el-pagination @current-change="getCurrent" background layout="prev, pager, next" :total="total">
       </el-pagination>
     </div>
-   
+
   </div>
 </template>
 
@@ -181,25 +135,25 @@ export default {
   },
   data() {
     return {
-      queryParams:{
+      queryParams: {
         pageNum: 1,
         pageSize: 10,
-        orgId:null,
-        escapedType:'',
-        applyTime1:'',
-        applyTime2:'',
+        orgId: null,
+        escapedType: '',
+        applyTime1: '',
+        applyTime2: '',
       },
-      total:0,
-      statisticsList:[],
-      keyObj:{
-          1:require('@/assets/images/bigScreenBox/szt.png'),
-          2:require('@/assets/images/bigScreenBox/pb.png'),
-          3:require('@/assets/images/bigScreenBox/hckb.png'),
-          4:require('@/assets/images/bigScreenBox/yrwc.png'),
-          5:require('@/assets/images/bigScreenBox/lt.png'),
+      total: 0,
+      statisticsList: [],
+      keyObj: {
+        1: require('@/assets/images/bigScreenBox/szt.png'),
+        2: require('@/assets/images/bigScreenBox/pb.png'),
+        3: require('@/assets/images/bigScreenBox/hckb.png'),
+        4: require('@/assets/images/bigScreenBox/yrwc.png'),
+        5: require('@/assets/images/bigScreenBox/lt.png'),
       },
-      carStatisticsList:[],
-      deptOptions:[],
+      carStatisticsList: [],
+      deptOptions: [],
       carTypeDictList: [],
       carVehicleDictList: [],
       escapedTypeDictList: [],
@@ -209,8 +163,8 @@ export default {
       cardirectionDictList: [],
       plateColorDictList: [],
       runTypeDictList: [],
-     
-     
+
+
     }
   },
   created() {
@@ -230,17 +184,17 @@ export default {
       this.deptOptions = response.data;
     });
     // 获取头部数据
-    carStatistics().then(res=>{
-      if(res.code==200){
+    carStatistics().then(res => {
+      if (res.code == 200) {
         this.carStatisticsList = res.data
       }
     })
     this.getList()
 
-  },  
+  },
   methods: {
     // 点击导出
-    handleExport(){
+    handleExport() {
       // this.exportFn();
       this.$confirm('是否确认导出重点关注车辆统计?', "警告", {
         confirmButtonText: "确定",
@@ -254,31 +208,31 @@ export default {
     },
     exportFn() {
       let surl = "/manager/confimfree/exportCarStatics";
-      let fileName = "重点关注车辆统计.xlsx";
+      let fileName = "重点车辆逃费统计.xlsx";
       doExport(surl, this.queryParams, fileName)
     },
     // 分页
-    getCurrent(row){
-      console.log(row,'getCurrent')
+    getCurrent(row) {
+      console.log(row, 'getCurrent')
       this.queryParams.pageNum = row
       this.getList()
     },
     // 搜索
-    doQuery(){
+    doQuery() {
       this.queryParams.pageNum = 1
       this.getList()
     },
     // 获取列表数据
-    getList(){
-      carStatics(this.queryParams).then(res=>{
-        if(res.code==200){
+    getList() {
+      carStatics(this.queryParams).then(res => {
+        if (res.code == 200) {
           this.statisticsList = res.rows
           this.total = res.total
         }
       })
     },
     // 重置
-    resetQuery(){
+    resetQuery() {
       this.queryParams = resetForm(this.queryParams);
       this.doQuery();
     }
@@ -286,86 +240,85 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-  .statistics_hander{
-    display: flex;
-    flex-direction: row;
-    margin-bottom: 20px;
-    .statistics_hander_item{
-      flex: 1;
-      margin-right: 20px;
-      padding: 20px;
-      box-sizing: border-box;
-      background: #FFFFFF;
-      box-shadow: 0px 2px 10px 0px rgba(153,153,153,0.2);
-      border-radius: 2px;
-      .hander_item_top{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 20px;
-        box-sizing: border-box;
-        border-bottom: 1px solid #DDDDDD;
-        font-family: Microsoft YaHei;
-        font-weight: bold;
-        font-size: 14px;
-        color: #333333;
-        .hander_item_top_img{
-          width: 20px;
-          height: 24px;
-        }
-      }
-      .hander_item_center{
-        padding-top: 20px;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: row;
-        .hander_item_center_item{
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          .item_num{
-            font-family: Microsoft YaHei;
-            font-weight: bold;
-            font-size: 20px;
-            color: #01A2A8;
-            margin-bottom: 10px;
-          }
-          .item_text{
-            font-family: Microsoft YaHei;
-            font-weight: 400;
-            font-size: 14px;
-            color: #333333;
-          }
-        }
-      }
-    }
-  }
-  .queryForm_list{
-    display: flex;
-    flex-wrap: wrap;
-    .el-form-item{
-      margin-right: 20px;
-      margin-bottom: 10px;
-      
-    }
-  }
-  .statistics_fenye{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .statistics_daochu{
-    display: flex;
-    justify-content: flex-end;
-    padding-right: 20px;
+.statistics_hander {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 20px;
+  .statistics_hander_item {
+    flex: 1;
+    margin-right: 20px;
+    padding: 20px;
     box-sizing: border-box;
+    background: #ffffff;
+    box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
+    border-radius: 2px;
+    .hander_item_top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      box-sizing: border-box;
+      border-bottom: 1px solid #dddddd;
+      font-family: Microsoft YaHei;
+      font-weight: bold;
+      font-size: 14px;
+      color: #333333;
+      .hander_item_top_img {
+        width: 20px;
+        height: 24px;
+      }
+    }
+    .hander_item_center {
+      padding-top: 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: row;
+      .hander_item_center_item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        .item_num {
+          font-family: Microsoft YaHei;
+          font-weight: bold;
+          font-size: 20px;
+          color: #01a2a8;
+          margin-bottom: 10px;
+        }
+        .item_text {
+          font-family: Microsoft YaHei;
+          font-weight: 400;
+          font-size: 14px;
+          color: #333333;
+        }
+      }
+    }
   }
-  .vue-treeselect__control{
-    height: 30px;
-    font-size: 12px;
-    color: #333;
+}
+.queryForm_list {
+  display: flex;
+  flex-wrap: wrap;
+  .el-form-item {
+    margin-right: 20px;
+    margin-bottom: 10px;
   }
+}
+.statistics_fenye {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.statistics_daochu {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+.vue-treeselect__control {
+  height: 30px;
+  font-size: 12px;
+  color: #333;
+}
 </style>
 
