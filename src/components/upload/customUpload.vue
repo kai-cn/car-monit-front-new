@@ -23,10 +23,11 @@
           </div> -->
         </div>
         <div class="operation-right flex-items-center">
-          <div class="btn flex-items-center" v-if="item.id" @click="views1(item)" style="color: #1162e6">
+          <!--  <div class="btn flex-items-center" v-if="item.id && (item.type === 'jpg' ||item.type === 'jpeg' ||item.type === 'png'
+           ||item.type === 'gif' ||item.type === 'pdf') " @click="views1(item)" style="color: #1162e6">
             <i class="el-icon-view"></i>
             <span>预览</span>
-          </div>
+          </div> -->
           <div class="btn flex-items-center" @click="download(item)" v-if="item.id" style="color: #409EFF">
             <i class="el-icon-download"></i>
             <span>下载</span>
@@ -144,6 +145,7 @@ export default {
             for (var i = 0; i < res.data.length; i++) {
               this.fileList.push({
                 id: res.data[i].id,
+                type: res.data[i].type,
                 name: res.data[i].original,
                 bucketName: res.data[i].bucketName,
                 fileName: res.data[i].fileName,
@@ -175,13 +177,14 @@ export default {
       });
     },
     views1(item) {
-      let url = `${process.env.VUE_APP_BASE_KKFIlE_URL}/onlinePreview?url=${process.env.VUE_APP_BASE_FIlE_URL2}/system/file/view/${item.bucketName}/${item.fileName}`;
-      if (item.fileName) {
-        let iconType = item.fileName.toLowerCase();
-        if (iconType.indexOf("jpg") > 0 || iconType.indexOf("png") > 0 || iconType.indexOf("gif") > 0) {
-          url = `${process.env.VUE_APP_BASE_KKFIlE_URL}/onlinePreview?url=${process.env.VUE_APP_BASE_FIlE_URL1}/system/file/view/${item.bucketName}/${item.fileName}`;
-        }
-      }
+      /*  let url = `${process.env.VUE_APP_BASE_KKFIlE_URL}/onlinePreview?url=${process.env.VUE_APP_BASE_FIlE_URL2}/system/file/view/${item.bucketName}/${item.fileName}`;
+       if (item.fileName) {
+         let iconType = item.fileName.toLowerCase();
+         if (iconType.indexOf("jpg") > 0 || iconType.indexOf("png") > 0 || iconType.indexOf("gif") > 0) {
+           url = `${process.env.VUE_APP_BASE_KKFIlE_URL}/onlinePreview?url=${process.env.VUE_APP_BASE_FIlE_URL1}/system/file/view/${item.bucketName}/${item.fileName}`;
+         }
+       } */
+      let url = `${process.env.VUE_APP_BASE_FIlE_URL1}/system/file/view/${item.bucketName}/${item.fileName}`;
       window.open(url);
     },
     customClass(item) {
@@ -190,7 +193,7 @@ export default {
       return "custom-upload-icon-" + str;
     },
     uploadFile(file) {
-      console.log(file,'tempFiles')
+      console.log(file, 'tempFiles')
       this.fileData.append("files", file.file);
     },
 
