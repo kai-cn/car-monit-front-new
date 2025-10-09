@@ -243,7 +243,7 @@ export default {
         operates: {
           show: true,
           fixed: "right",
-          width: '220px',
+          width: '285px',
           list: [
             {
               label: '查看',
@@ -256,6 +256,19 @@ export default {
               hasPermi: ['manager:carinfo:query'],
               method: (index, row) => {
                 this.handleView(row)
+              }
+            },
+            {
+              label: '追缴',
+              type: 'text',
+              icon: 'el-icon-edit',
+              size: 'mini',
+              filter: (row) => {
+                return true
+              },
+              hasPermi: ['manager:carinfo:query'],
+              method: (index, row) => {
+                this.confirmZj(row)
               }
             },
             {
@@ -390,6 +403,16 @@ export default {
       const id = row.id
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'edit', "id": id })
+      })
+    },
+    /** 修改按钮操作 */
+    confirmZj(row) {
+      this.open = true;
+      this.datFromDisabled = false
+      this.title = "车辆追缴"
+      const id = row.id
+      this.$nextTick(() => {
+        this.$refs.dialogForm.init({ "flag": 'edit', "id": id, "others": 'zj' })
       })
     },
     /** 查看按钮操作 */
