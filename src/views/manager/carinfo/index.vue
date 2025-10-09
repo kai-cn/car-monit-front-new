@@ -210,7 +210,7 @@ export default {
           },
           { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true, width: 120 },
           {
-            label: '车俩实时状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
+            label: '车辆实时状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
               return this.getTableDic(this.carRunStatusDictList, row.status);
             }
           },
