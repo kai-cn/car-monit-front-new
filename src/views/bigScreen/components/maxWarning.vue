@@ -108,7 +108,7 @@
                         </div>
                         <div class="markers_box">
                             <div class="markers_list" v-for="(item,index) in historyList" @click="addHistory(item,index)" :key="index" :class="historyIndex==index?'markers_list_active':''">
-                            <div class="markers_list_left" style="width: 60px;">{{ index+1 }}</div>
+                            <div class="markers_list_left" style="width: 60px;">{{ pageNum==1?index+1:(pageNum-1)*10+index+1 }}</div>
                             <div class="markers_list_left">{{ item.trailUuid }}</div>
                             <div class="markers_list_right">{{ item.tracks.enterTime }}</div>
                             <div class="markers_list_right">{{ item.tracks.exitTime }}</div>
@@ -201,6 +201,7 @@ export default {
                 nextPassAddress:null,
                
             },
+            pageNum:1,
             olMapMarkers:[],
             isWhite: true,
             isMaxTan: false,
