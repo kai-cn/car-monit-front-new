@@ -3,7 +3,7 @@
     
     <div class="changxian_map">
       <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
-      <div class="equipment_pos equipment_pos_active" style="height: 210px;" >
+      <div class="equipment_pos equipment_pos_active" style="height: 240px;" >
         <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
           <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
             <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
@@ -88,6 +88,7 @@ export default {
         'ServiceAreaCapture':require('@/assets/images/logo/fwq1.png'),
         'StationCapture':require('@/assets/images/logo/sfz1.png'),
         'FeeStationEnter': require('@/assets/images/logo/gsrk1.png'),
+        'FeeStationExit':require('@/assets/images/logo/gsck1.png'),
         'FeeRecord': require('@/assets/images/logo/kk1.png'),
       }, 
       stateNameObj:{
@@ -97,6 +98,7 @@ export default {
         'ServiceAreaCapture':'服务区抓拍',
         'StationCapture':'收费站抓拍',
         'FeeStationEnter': '收费站入口流水',
+        'FeeStationExit': '收费站出口流水',
         'FeeRecord': '卡口流水',
       },
       colorObj:{
@@ -122,7 +124,7 @@ export default {
         {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture'},
         {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture'},
         {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter'},
-        // {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'StationCapture'},
+        {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'FeeStationExit'},
         {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord'},
       ],
       total:0,
@@ -239,7 +241,7 @@ export default {
         })
         this.historyList = lineList
         console.log(lineList,'实时轨迹')
-        this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationEnter','FeeRecord']
+        this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationExit','FeeStationEnter','FeeRecord']
         this.historyIndex = 0
         if(lineList.length&&lineList[0].points.length){
           lineList[0].raodTrailList.map(item=>{
