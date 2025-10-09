@@ -272,7 +272,7 @@ export default {
               }
             },
             {
-              label: '数据修改',
+              label: '业务处理',
               type: 'text',
               icon: 'el-icon-edit',
               size: 'mini',
