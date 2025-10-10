@@ -8,7 +8,7 @@
           </el-form-item>
         </ColLayout>
         <ColLayout :span="12">
-          <el-form-item label="加载时间">
+          <el-form-item label="抓拍时间">
             <el-date-picker clearable size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
             -
@@ -54,6 +54,7 @@ export default {
   },
   data() {
     return {
+      plateColorDictList: [],
       carTypeDictList: [],
       carVehicleDictList: [],
       /** 表单是否编辑 */
@@ -209,23 +210,32 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '加载时间', name: 'loadTime', show: true, overflowTool: true },
-          { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true },
+
           /* {
-            label: '车型', name: 'carType', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carTypeDictList, row.carType);
-            }
-          },
-          {
-            label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+            label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.plateColorDictList, row.plateColor);
             }
           }, */
+          { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true },
+          {
+            label: '车辆类型', name: 'vehicletype', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.carTypeDictList, row.vehicletype);
+            }
+          },
+          /*  {
+             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+             }
+           }, */
+          { label: '车轴数', name: 'axlecount', show: true, overflowTool: true },
           { label: '车高', name: 'vehiclehight', show: true, overflowTool: true },
           { label: '车长', name: 'vehiclelength', show: true, overflowTool: true },
-          { label: '门架编码', name: 'gantryid', show: true, overflowTool: true },
-          { label: '通过上一个门架的时间', name: 'lastgantrytime', show: true, overflowTool: true },
-          { label: '车轴数', name: 'axlecount', show: true, overflowTool: true },
+          /*   { label: '门架', name: 'gantryid', show: true, overflowTool: true }, */
+          { label: '门架', name: 'gantryName', show: true, overflowTool: true },
+          { label: '抓拍时间', name: 'receivetime', show: true, overflowTool: true, width: 160 },
+
+          { label: '通过上一个门架的时间', name: 'lastgantrytime', show: true, overflowTool: true, width: 200 },
+
 
           /*  { label: '通行介质类型', name: 'mediatype', show: true, overflowTool: true }, */
         ],
@@ -253,9 +263,10 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle").then((response) => {
+    this.getDictMore("car_type,car_vehicle,plate_color").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
+      this.plateColorDictList = response.data.plate_color
     });
     this.getList();
   },
