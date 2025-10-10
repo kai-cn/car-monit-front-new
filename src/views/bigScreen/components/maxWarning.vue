@@ -89,7 +89,8 @@
                 </div>
             </div>
             <div class="max_warning_list" style="height: 310px;margin-top: 10px;">
-               <div class="city-map"  style="width: 100%; height: 100%;position: relative;">
+                <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" />
+               <!-- <div class="city-map"  style="width: 100%; height: 100%;position: relative;">
                     <mapText :markers="olMapMarkers" :lineData="lineData"  @onClickGif="getMapItem" :isWhite="isWhite" />
                     <div class="markers_pos" :class="isMarkers?'':'markers_pos_active'">
                         <div class="markers_pos_hander" @click="addisMarkers">
@@ -134,10 +135,10 @@
                         </el-checkbox-group>
                         
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
-        <div class="quey_pof" v-if="isMaxTan">
+        <!-- <div class="quey_pof" v-if="isMaxTan">
             <div class="quey_pof_center">
                 <div class="pof_hander">
                 <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
@@ -162,17 +163,18 @@
                 </div>
                 </div>
             </div>
-        </div>
+        </div> -->
     </div>
 </template>
 
 <script>
-import mapText from './mapText.vue';
+// import mapText from './mapText.vue';
 import { getCarwarning} from "@/api/manager/carwarning";
 import { listByCarId } from "@/api/manager/cartrackinfo";
+import markers from '@/views/manager/routeinfo/markers.vue'
 export default {
     name: 'search',
-    components: {mapText},
+    components: {markers},
     props: {
         ids:{
             types:String,

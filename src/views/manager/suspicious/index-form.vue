@@ -300,7 +300,8 @@
         </div>
 
         <div class="historical_map">
-          <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+          <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" />
+          <!-- <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
           <div class="equipment_pos equipment_pos_active" style="height: 210px;">
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
@@ -309,7 +310,7 @@
               </div>
             </el-checkbox-group>
 
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -361,7 +362,8 @@ import szdntollDialog from "@/components/dialog/szdntoll-radio";
 import editTable from '@/components/table/editTable';
 import xTable from "@/components/table/xTable";
 // import historicalTrajectory from './historicalTrajectory.vue'
-import mapText from '../../bigScreen/components/mapText.vue'
+// import mapText from '../../bigScreen/components/mapText.vue'
+import markers from '@/views/manager/routeinfo/markers.vue'
 export default {
   mixins: [dialogLoading],
   components: {
@@ -371,7 +373,7 @@ export default {
     editTable,
     xTable,
     szdntollDialog,
-    mapText
+    markers
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -406,6 +408,7 @@ export default {
       isMarkers: true,
       historyList: [],
       historyIndex: 0,
+      pageNum:1,
       stateTypeObj: {
         'BorderWeighingCapture': require('@/assets/images/logo/sjcz1.png'),
         'GantryCapture': require('@/assets/images/logo/mjsxt1.png'),
@@ -860,6 +863,9 @@ export default {
     selectSzdntoll(stype) {
       this.szdntollType = stype;
       this.szdntollShow = true
+    },
+    getCurrent(row){
+
     },
     getSzdntollData(row) {
       if (this.szdntollType === 'rkz') {

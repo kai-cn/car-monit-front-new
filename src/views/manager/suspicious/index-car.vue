@@ -130,7 +130,8 @@
         </div>
 
         <div class="historical_map">
-          <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+          <markers :historyList="historyList" :total="total" :pageNum="queryParams.pageNum" @getCurrentInfo="getCurrent" />
+          <!-- <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
           <div class="equipment_pos equipment_pos_active" style="height: 240px;">
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
@@ -139,11 +140,11 @@
               </div>
             </el-checkbox-group>
 
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
-    <div class="quey_pof" v-if="isMaxTan">
+    <!-- <div class="quey_pof" v-if="isMaxTan">
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
@@ -168,7 +169,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -186,11 +187,12 @@ import { doExport } from '@/utils/ruoyi.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
-import mapText from '../../bigScreen/components/mapText.vue'
+// import mapText from '../../bigScreen/components/mapText.vue'
+import markers from '@/views/manager/routeinfo/markers.vue'
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable, mapText
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable, markers
   },
   data() {
     return {
@@ -488,6 +490,9 @@ export default {
           })
         })
       }
+    },
+    getCurrent(row){
+
     },
     init({ flag, id }) {
       this.flag = flag

@@ -2,15 +2,30 @@
   <div class="changxian">
     
     <div class="changxian_map">
+      <!-- <markers :historyList="historyList" :total="total" :pageNum="1" @getCurrentInfo="getCurrent" /> -->
       <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
       <div class="equipment_pos equipment_pos_active" style="height: 240px;" >
         <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
           <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
             <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
-            <el-checkbox  :label="item.stateType" :key="item.id">{{item.title}}</el-checkbox>
+            <el-checkbox  :label="item.stateType" :key="item.id">{{item.title+'  ('+item.num+'个)'}}</el-checkbox>
+            
           </div>
         </el-checkbox-group>
         
+      </div>
+      <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg" alt="" srcset=""></div>
+      <div class="markers_right" v-if="isImg">
+          <el-timeline style="padding: 0;">
+          <el-timeline-item
+          v-for="(activity, index) in olMapMarkers"
+          :key="index"
+          :color="'#01A2A8'"
+          :size="'normal'"
+          :timestamp="activity.devName">
+          {{activity.captureTime}}
+          </el-timeline-item>
+      </el-timeline>
       </div>
     </div>
     <div class="quey_pof" v-if="isMaxTan">
@@ -47,6 +62,7 @@
 import { listCartrackinfo, delCartrackinfo, exportCartrackinfo, listByCarId } from "@/api/manager/cartrackinfo";
 import mapText from '../../bigScreen/components/mapText.vue'
 import { resetForm } from "@/utils/srx.js";
+// import markers from '@/views/manager/routeinfo/markers.vue'
 export default {
   name: "CartrackinfoIndex",
   components: {
@@ -55,6 +71,9 @@ export default {
   data() {
     return {
       isWhite:true,
+      isImg:true,
+      zsImg:require('@/assets/images/logo/zs.png'),
+      sqImg:require('@/assets/images/logo/sq.png'),
       paras: {
         optFlag: null,
         carId: null,
@@ -118,14 +137,14 @@ export default {
         imagesArry:[],
       },
        equipmentList:[
-        {id:1,title:'门架抓拍',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture'},
-        {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture'},
-        {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture'},
-        {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture'},
-        {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture'},
-        {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter'},
-        {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'FeeStationExit'},
-        {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord'},
+          {id:1,title:'门架抓拍',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture',num:0},
+          {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture',num:0},
+          {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture',num:0},
+          {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture',num:0},
+          {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture',num:0},
+          {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter',num:0},
+          {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'FeeStationExit',num:0},
+          {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord',num:0},
       ],
       total:0,
       datFromDisabled: false,
@@ -167,17 +186,35 @@ export default {
     
   },
   methods: {
+    addImgs(){
+        this.isImg = !this.isImg
+    },
     handleCheckedCitiesChange(value) {
         this.olMapMarkers = []
+        this.equipmentList.map(item=>{
+            item.num = 0
+        })
         if(value.length){
           this.historyList[this.historyIndex].points.map(item=>{
             value.map(kitm=>{
               if(kitm==item.stateType){
-                this.olMapMarkers.push(item)
+                if(item.longitude&&item.latitude){
+                  this.olMapMarkers.push(item)
+                }
               }
             })
           })
+          this.equipmentList.map(item=>{
+              this.olMapMarkers.map(kitm=>{
+                  if(kitm.stateType==item.stateType){
+                      item.num++
+                  }
+              })
+          })
         }
+    },
+    getCurrent(row){
+
     },
     // 地图显示隐藏
     getMapItem(row) {
@@ -251,7 +288,17 @@ export default {
             })
           })
           lineList[0].points.map(item=>{
-              this.olMapMarkers.push(item)
+              if(item.longitude&&item.latitude){
+                this.olMapMarkers.push(item)
+              }
+              
+          })
+          this.equipmentList.map(item=>{
+              this.olMapMarkers.map(kitm=>{
+                  if(kitm.stateType==item.stateType){
+                      item.num++
+                  }
+              })
           })
         }
       }
@@ -272,6 +319,33 @@ export default {
   width: 100%;
   height: 400px;
   position: relative;
+}
+.markers_right{
+    position: absolute;
+    top: 5%;
+    right: 20px;
+    width: 240px;
+    height: 80%;
+    padding:20px;
+    background-color: #fff;
+    overflow: auto;
+}
+.markers_right_logo{
+    position: absolute;
+    top: 5%;
+    right: 270px;
+    width: 100px;
+    height: 30px;
+    display: flex;
+    cursor: pointer;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 5px;
+}
+.isImg_active{
+  right: 30px;
 }
 .equipment_pos{
   position: absolute;

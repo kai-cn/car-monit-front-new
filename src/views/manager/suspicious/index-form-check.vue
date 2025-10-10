@@ -175,7 +175,8 @@
           <i class="el-icon-close " style="font-size: 24px;"></i>
         </div>
         <div class="historical_map">
-          <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+          <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" />
+          <!-- <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
           <div class="equipment_pos equipment_pos_active" style="height: 240px;">
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
@@ -184,11 +185,11 @@
               </div>
             </el-checkbox-group>
 
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
-    <div class="quey_pof" v-if="isMaxTan">
+    <!-- <div class="quey_pof" v-if="isMaxTan">
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
@@ -213,7 +214,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -224,11 +225,12 @@ import CustomUpload from '@/components/upload/customUpload.vue'
 import editTable from '@/components/table/editTable';
 import xTable from "@/components/table/xTable";
 import { transformZero } from '@/utils'
-import mapText from '../../bigScreen/components/mapText.vue'
+// import mapText from '../../bigScreen/components/mapText.vue'
+import markers from '@/views/manager/routeinfo/markers.vue'
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, editTable, xTable, mapText
+    CustomUpload, editTable, xTable, markers
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -257,6 +259,7 @@ export default {
       historicalShow: false,
       olMapMarkers: [],
       isWhite: true,
+      pageNum:1,
       isMaxTan: false,
       lineData: {
         lineList: [{
@@ -461,6 +464,9 @@ export default {
     },
     inputChange(obj) {
       this.fetchList.list[obj.$index]["difAmount"] = (transformZero(obj.row.totalAmount) - transformZero(obj.row.chargeAmount)).toFixed(2);
+    },
+    getCurrent(row){
+
     },
     init({ flag, id }) {
       this.flag = flag

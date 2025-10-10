@@ -15,7 +15,8 @@
       </el-form-item>
     </el-form>
     <div class="changxian_map">
-      <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
+      <markers :historyList="historyList" :total="total" :pageNum="queryParams.pageNum" @getCurrentInfo="getCurrent" />
+      <!-- <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
       <div class="markers_pos" :class="isMarkers?'':'markers_pos_active'">
         <div class="markers_pos_hander" @click="addisMarkers">
           轨迹列表
@@ -58,9 +59,9 @@
           </div>
         </el-checkbox-group>
         
-      </div>
+      </div> -->
     </div>
-    <div class="quey_pof" v-if="isMaxTan">
+    <!-- <div class="quey_pof" v-if="isMaxTan">
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
@@ -85,19 +86,20 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
 <script>
 
 import {listByCarId } from "@/api/manager/cartrackinfo";
-import mapText from '../../bigScreen/components/mapText.vue'
+// import mapText from '../../bigScreen/components/mapText.vue'
 import { resetForm } from "@/utils/srx.js";
+import markers from '@/views/manager/routeinfo/markers.vue'
 export default {
   name: "CartrackinfoIndex",
   components: {
-    mapText
+    markers
   },
   props:{
     carNo:{

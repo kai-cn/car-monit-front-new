@@ -1127,8 +1127,8 @@ export default {
         let el = document.createElement("img");
         el.id = "overlay_image" + index;
         if (item.iconStyle) {
-          el.style.width = item.iconStyle.width || "30px";
-          el.style.height = item.iconStyle.height || "30px";
+          el.style.width = item.iconStyle.width || "27px";
+          el.style.height = item.iconStyle.height || "38px";
           el.src = item.iconStyle.img;
           if (this.isScale && item.iconStyle.width) {
             // 图标随地图缩放
@@ -1155,7 +1155,6 @@ export default {
 
         el.onclick = (event) => {
           this.overLayer.setPosition([+item.longitude, +item.latitude]);
-          console.log(item,'岑凯点击事件')
           this.$emit("onClickGif", item);
           if (event.stopPropagation) {
             //W3C
