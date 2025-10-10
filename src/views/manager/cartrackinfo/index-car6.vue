@@ -197,7 +197,7 @@ export default {
         if(value.length){
           this.historyList[this.historyIndex].points.map(item=>{
             value.map(kitm=>{
-              if(kitm==item.stateType){
+              if(kitm!=item.stateType){
                 if(item.longitude&&item.latitude){
                   this.olMapMarkers.push(item)
                 }
@@ -278,7 +278,7 @@ export default {
         })
         this.historyList = lineList
         console.log(lineList,'实时轨迹')
-        this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationExit','FeeStationEnter','FeeRecord']
+        this.checkedCities = []
         this.historyIndex = 0
         if(lineList.length&&lineList[0].points.length){
           lineList[0].raodTrailList.map(item=>{

@@ -429,7 +429,7 @@ export default {
     left: 0;
     height: 100%;
     width: 100%;
-    background-color: rgba(33, 33, 33, 0.7);
+    background-color: rgba(33, 33, 33, 0.3);
     z-index: 9999;
     display: flex;
     justify-content: center;
@@ -439,7 +439,7 @@ export default {
         width: 1200px;
         // width: 774px;
         height: 677px;
-        background:#073654;
+        background:#fff;
         // background: url('~@/assets/images/bigScreen/tbj.png') center center/100% no-repeat;
         position: relative;
         .max_warning_center_img{
@@ -456,7 +456,7 @@ export default {
             font-family: YouSheBiaoTiHei;
             font-weight: 400;
             font-size: 20px;
-            color: #FFFFFF;
+            color: #333;
             margin-bottom: 10px;
         }
         .max_warning_cheliang_xq{
@@ -470,7 +470,7 @@ export default {
                 font-family: Microsoft YaHei;
                 font-weight: bold;
                 font-size: 14px;
-                color: #FFFFFF;
+                color: #333;
                 // margin-bottom: 20px;
                 .cheliang_hander_img{
                     width: 21px;
@@ -496,7 +496,7 @@ export default {
                     font-family: Microsoft YaHei;
                     font-weight: 400;
                     font-size: 12px;
-                    color: rgba(255, 255, 255, 0.6);
+                    color: #666;
                 }
                 .cheliang_list_tab_item_right{
                     flex: 1;
@@ -506,7 +506,7 @@ export default {
                     font-family: Microsoft YaHei;
                     font-weight: 400;
                     font-size: 12px;
-                    color: #FFFFFF;
+                    color: #333;
                 }
             }
         }
@@ -523,7 +523,7 @@ export default {
             font-family: Microsoft YaHei;
             font-weight: 400;
             font-size: 12px;
-            color: rgba(255,255,255,0.6);
+            color: #666;
             margin-right: 40px;
             cursor: pointer;
         }

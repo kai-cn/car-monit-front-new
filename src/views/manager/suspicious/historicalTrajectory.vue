@@ -179,14 +179,14 @@ export default {
         imagesArry:[],
       },
        equipmentList:[
-        {id:1,title:'门架抓拍',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture'},
-        {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture'},
-        {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture'},
-        {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture'},
-        {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture'},
-        {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter'},
-        {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'FeeStationExit'},
-        {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord'},
+          {id:1,title:'门架抓拍',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture',num:0},
+          {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture',num:0},
+          {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture',num:0},
+          {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture',num:0},
+          {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture',num:0},
+          {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter',num:0},
+          {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'FeeStationExit',num:0},
+          {id:8,title:'卡口流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord',num:0},
       ],
       total:0,
       loading: true,
@@ -217,6 +217,9 @@ export default {
         applyTime1: '',
         applyTime2: '',
       },
+      isImg:false,
+      zsImg:require('@/assets/images/logo/zs.png'),
+      sqImg:require('@/assets/images/logo/sq.png'),
       
     };
   },
@@ -224,11 +227,17 @@ export default {
     this.getList();
   },
   methods: {
+    addImgs(){
+        this.isImg = !this.isImg
+    },
     addisMarkers(){
       this.isMarkers = !this.isMarkers
     },
     handleCheckedCitiesChange(value) {
         this.olMapMarkers = []
+        this.equipmentList.map(item=>{
+          item.num=0
+        })
         if(value.length){
           this.historyList[this.historyIndex].points.map(item=>{
             value.map(kitm=>{
@@ -236,6 +245,13 @@ export default {
                 this.olMapMarkers.push(item)
               }
             })
+          })
+          this.equipmentList.map(item=>{
+              this.olMapMarkers.map(kitm=>{
+                  if(kitm.stateType==item.stateType){
+                      item.num++
+                  }
+              })
           })
         }
     },
@@ -375,6 +391,13 @@ export default {
             lineList[0].points.map(item=>{
                 this.olMapMarkers.push(item)
             })
+            this.equipmentList.map(item=>{
+              this.olMapMarkers.map(kitm=>{
+                  if(kitm.stateType==item.stateType){
+                      item.num++
+                  }
+              })
+          })
           }
       });
     },
@@ -508,6 +531,33 @@ export default {
 }
 .markers_pos_active{
   width: 200px;
+}
+.markers_right{
+    position: absolute;
+    top: 5%;
+    right: 20px;
+    width: 240px;
+    height: 80%;
+    padding:20px;
+    background-color: #fff;
+    overflow: auto;
+}
+.markers_right_logo{
+    position: absolute;
+    top: 5%;
+    right: 270px;
+    width: 100px;
+    height: 30px;
+    display: flex;
+    cursor: pointer;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 5px;
+}
+.isImg_active{
+  right: 30px;
 }
 .equipment_pos{
   position: absolute;
