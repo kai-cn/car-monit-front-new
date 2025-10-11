@@ -302,7 +302,7 @@
         <div class="historical_map">
           <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
           <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
-          <div class="equipment_pos equipment_pos_active" style="height: 210px;">
+          <div class="equipment_pos equipment_pos_active" style="height: 240px;">
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
                 <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
