@@ -1,14 +1,7 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
+    <!-- <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-
-        <!--  <ColLayout :span="6">
-          <el-form-item label="路段名称" prop="sectionName">
-            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入路段" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
-
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNo">
             <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
@@ -45,7 +38,6 @@
           </el-form-item>
 
         </ColLayout>
-
         <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -53,8 +45,30 @@
           </el-form-item>
         </ColLayout>
       </RowLayout>
-    </el-form>
-
+    </el-form> -->
+    <div class="home_hander">
+      <div class="search-label">路段</div>
+      <el-select size="mini" v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" style="width: 120px;margin-right: 10px;" placeholder="请选择" class="date-select">
+        <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
+        </el-option>
+      </el-select>
+      <el-select size="mini" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList" style="width: 90px;margin: 0 10px;" placeholder="请选择" class="date-select">
+        <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
+        </el-option>
+      </el-select>
+      <el-select size="mini" v-model="queryParams.code" clearable filterable style="width: 240px;margin: 0 10px;margin-right: 20px;" placeholder="请选择" class="date-select">
+        <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
+        </el-option>
+      </el-select>
+      <div class="search-label">逃费类型</div>
+      <el-select size="mini" v-model="queryParams.escapedType" clearable filterable style="width: 120px;margin-right: 20px;" placeholder="请选择" class="date-select">
+        <el-option v-for="item in escapedTypeDictList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
+        </el-option>
+      </el-select>
+      <el-input size="mini" v-model="queryParams.carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px;margin-right: 20px;" />
+      <el-button size="mini" type="primary" icon="el-icon-search" @click="doQuery">搜索</el-button>
+       <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+    </div>
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改预警车辆对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="80%" append-to-body :close-on-click-modal="false">
@@ -96,7 +110,7 @@ import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import dialogformZj from '@/views/manager/carinfo/index-form.vue';
-
+import { sectionList,tollGantryFwqList } from '@/api/bigscreen'
 
 
 export default {
@@ -117,6 +131,7 @@ export default {
       carTypeDictList: [],
       carVehicleDictList: [],
       escapedTypeDictList: [],
+      luduanTypeList:[],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -129,6 +144,11 @@ export default {
       queryParams: {
         pageNum: 1,
         pageSize: 10,
+        escapedType: null,
+        carNoQuery: null,
+        sectionCode:null,
+        code:null,
+        type:null,
         carId: null,
         carNo: null,
         carType: null,
@@ -159,6 +179,8 @@ export default {
         applyTime1: null,
         applyTime2: null,
       },
+      mapTypeList:[],
+      mapTypeItemList:[],
       /** 表单参数 */
       fetchList: {
         rightTool: false,
@@ -308,9 +330,38 @@ export default {
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
     });
+    sectionList({}).then(res => {
+      console.log(res, 'sectionList')
+      if (res.code == 200) {
+        this.luduanTypeList = res.data
+      }
+    })
+    this.getTollGantryFwqList()
     this.getList();
+    
   },
   methods: {
+    //获取收费站门架服务区列表
+    getTollGantryFwqList() {
+      this.queryParams.code = ''
+      tollGantryFwqList({ type: this.queryParams.type,sectionCode: this.queryParams.sectionCode }).then(res => {
+        if (res.code == 200) {
+          console.log(res.data, 'getTollGantryFwqList')
+          this.mapTypeItemList = res.data
+        }
+      })
+    },
+    // 获取路段数据
+    getLuduan() {
+      this.queryParams.type = ''
+      this.queryParams.code = ''
+      this.mapTypeItemList = []
+      this.mapTypeList = [
+        { id: 1, title: '收费站' },
+        { id: 2, title: '门架' },
+        { id: 3, title: '服务区' },
+      ]
+    },
     /** 查询预警车辆列表 */
     getList() {
       this.loading = true;
@@ -448,3 +499,22 @@ export default {
   }
 };
 </script>
+<style lang="scss" scoped>
+  .home_hander {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-label {
+    padding: 0 10px;
+    width: 80px;
+    font-family: Microsoft YaHei;
+    font-weight: 400;
+    text-align: center;
+    font-size: 14px;
+    color: #000;
+    line-height: 28px;
+    margin-right: 10px;
+  }
+</style>

@@ -54,7 +54,9 @@ import dialogForm from '../../manager/carinfo/index-form.vue'
 export default {
   name: 'rightTop',
   components: { boxTitle,maxWarning,dialogForm },
-  props: {},
+  props: {
+    
+  },
   data () {
     return {
       chart: null,
@@ -62,6 +64,13 @@ export default {
       title:'',
       isMaxTan:false,
       enterpriseList:[],
+      queryParams:{
+        luduanType: '',
+        mapValue:'',
+        mapItemValue:'',
+        escapedType: '',
+        carNoQuery: '',
+      },
       carId:'',
       escapedTypeObj:{
         1:'少轴',
@@ -81,6 +90,12 @@ export default {
       plateColorDictList: [],
       interbottom:null,
     }
+  },
+  watch: {
+    queryParams(n){
+      console.log('queryParams',n)
+      // this.getcarWarning()
+    },
   },
   computed: {},
   mounted () {
@@ -112,7 +127,14 @@ export default {
       })
     },
     getcarWarning(){
-      carWarning().then(res=>{
+      let obj = {
+        escapedType: this.queryParams.escapedType,
+        sectionCode: this.queryParams.luduanType,
+        carNoQuery: this.queryParams.carNoQuery,
+        code: this.queryParams.mapItemValue,
+        type: this.queryParams.mapValue,
+      }
+      carWarning(obj).then(res=>{
         if(res.code==200){
           console.log(res.data,'carWarning')
           this.enterpriseList = res.data

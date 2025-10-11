@@ -8,31 +8,31 @@
     <searchBox ref="searchBox">
       <template #time>
         <div class="search-label" style="width: 50px;">路段</div>
-        <el-select size="mini" v-model="luduanType" clearable filterable @change="getLuduan" style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+        <el-select size="mini" v-model="queryParams.luduanType" clearable filterable @change="getLuduan" style="width: 120px;" placeholder="请选择" class="date-select" popper-class="select-popper">
           <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
           </el-option>
         </el-select>
       </template>
       <template #fu>
 
-        <el-select size="mini" v-model="mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 100px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+        <el-select size="mini" v-model="queryParams.mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 100px;" placeholder="请选择" class="date-select" popper-class="select-popper">
           <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
           </el-option>
         </el-select>
-        <el-select size="mini" v-model="mapItemValue" clearable filterable style="width: 140px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+        <el-select size="mini" v-model="queryParams.mapItemValue" clearable filterable style="width: 140px;" placeholder="请选择" class="date-select" popper-class="select-popper">
           <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
           </el-option>
         </el-select>
       </template>
       <template #select>
         <div class="search-label">逃费类型</div>
-        <el-select size="mini" v-model="escapedType" clearable filterable style="width: 110px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+        <el-select size="mini" v-model="queryParams.escapedType" clearable filterable style="width: 110px;" placeholder="请选择" class="date-select" popper-class="select-popper">
           <el-option v-for="item in escapedTypeDictList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
           </el-option>
         </el-select>
       </template>
       <template #sou>
-        <el-input size="mini" v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" popper-class="select-popper" style="width: 100px;margin-right: 20px;" />
+        <el-input size="mini" v-model="queryParams.carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" popper-class="select-popper" style="width: 100px;margin-right: 20px;" />
         <el-button size="mini" style="width: 56px;" type="primary" icon="el-icon-search" @click="getCarLocation">搜索</el-button>
       </template>
     </searchBox>
@@ -69,6 +69,13 @@ export default {
       markers: [],
       isWhite: false,
       olMapMarkers: [],
+      queryParams:{
+        luduanType: '',
+        mapValue:'',
+        mapItemValue:'',
+        escapedType: '',
+        carNoQuery: '',
+      },
       lineData: {},
       loading:false,
       centerList: [115.968750, 28.619791],
@@ -116,9 +123,6 @@ export default {
       interval: null,
     }
   },
-  watch: {
-
-  },
   computed: {
 
   },
@@ -165,8 +169,8 @@ export default {
     },
     // 获取路段数据
     getLuduan() {
-      this.mapValue = ''
-      this.mapItemValue = ''
+      this.queryParams.mapValue = ''
+      this.queryParams.mapItemValue = ''
       this.mapTypeItemList = []
       this.mapTypeList = [
         { id: 1, title: '收费站' },
@@ -190,8 +194,8 @@ export default {
     },
     //获取收费站门架服务区列表
     getTollGantryFwqList() {
-      this.mapItemValue = ''
-      tollGantryFwqList({ type: this.mapValue, sectionCode: this.luduanType }).then(res => {
+      this.queryParams.mapItemValue = ''
+      tollGantryFwqList({ type: this.queryParams.mapValue, sectionCode: this.queryParams.luduanType }).then(res => {
         if (res.code == 200) {
           console.log(res.data, 'getTollGantryFwqList')
           this.mapTypeItemList = res.data
@@ -200,11 +204,11 @@ export default {
     },
     getinit() {
       let obj = {
-        escapedType: this.escapedType,
-        sectionCode: this.luduanType,
-        code: this.mapItemValue,
-        carNoQuery: this.carNoQuery,
-        type: this.mapValue,
+        escapedType: this.queryParams.escapedType,
+        sectionCode: this.queryParams.luduanType,
+        code: this.queryParams.mapItemValue,
+        carNoQuery: this.queryParams.carNoQuery,
+        type: this.queryParams.mapValue,
       }
       this.loading = true
       carLocation(obj).then(res => {
@@ -212,6 +216,7 @@ export default {
           this.carLocationList = res.data
           var olMapMarkers = []
           this.loading = false
+          this.$emit('getQueryParams',this.queryParams)
           // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
           this.carLocationList.map(item => {
             let obj = {

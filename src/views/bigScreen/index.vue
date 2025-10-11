@@ -16,10 +16,10 @@
           </div>
           <div class="b pl-10 pr-10 pb-16">
             <div class="relative map-bg">
-              <Map @change="change"></Map>
+              <Map @change="change" @getQueryParams="getQueryParams"></Map>
             </div>
             <div class="center_bottom">
-                <centerBottom ref="centerBottom"></centerBottom>
+                <centerBottom ref="centerBottom" :queryParams="queryParams"></centerBottom>
             </div>
           </div>
           <div class="c pl-10 pr-20 pb-16">
@@ -58,6 +58,13 @@ export default {
     return {
       isZbCard: true,
       fullScreen: false,// 当前是否是全屏
+      queryParams:{
+        luduanType: '',
+        mapValue:'',
+        mapItemValue:'',
+        escapedType: '',
+        carNoQuery: '',
+      },
     }
   },
   created () {
@@ -65,6 +72,16 @@ export default {
     this.requestFullScreen()
   },
   methods: {
+    getQueryParams(row){
+      this.queryParams = row
+      this.$refs.centerBottom.queryParams.luduanType = row.luduanType
+      this.$refs.centerBottom.queryParams.mapValue = row.mapValue
+      this.$refs.centerBottom.queryParams.mapItemValue = row.mapItemValue
+      this.$refs.centerBottom.queryParams.escapedType = row.escapedType
+      this.$refs.centerBottom.queryParams.carNoQuery = row.carNoQuery
+      this.$refs.centerBottom.getcarWarning()
+      console.log(row,'getQueryParams')
+    },
     // 如果当前是全屏就退出全屏，否则进入全屏
     fullFn () {
       if (this.fullScreen) {
