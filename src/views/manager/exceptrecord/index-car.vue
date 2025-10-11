@@ -426,7 +426,7 @@ export default {
       this.queryParams.carNo = this.paras.carNo;
       const queryParams = this.queryParams;
       let surl = "/manager/exceptrecord/export";
-      let fileName = "异常流水追缴.xlsx";
+      let fileName = "追缴清单.xlsx";
       doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
