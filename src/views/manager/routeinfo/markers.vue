@@ -56,7 +56,7 @@
                 <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
                     
                         <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
-                        <el-checkbox  :label="item.stateType" :key="item.id">{{item.title+'  ('+item.num+'个)'}}</el-checkbox>
+                        <el-checkbox  :label="item.stateType" :key="item.id">{{item.title+'  '+item.num}}</el-checkbox>
                     
                 </div>
             </el-checkbox-group>

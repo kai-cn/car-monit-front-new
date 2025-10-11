@@ -302,11 +302,11 @@
         <div class="historical_map">
           <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
           <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
-          <div class="equipment_pos equipment_pos_active" style="height: 210px;">
+          <div class="equipment_pos equipment_pos_active" style="height: 240px;">
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
                 <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
-                <el-checkbox  :label="item.stateType" :key="item.id">{{item.title+'  ('+item.num+'个)'}}</el-checkbox>
+                <el-checkbox  :label="item.stateType" :key="item.id">{{item.title+'  '+item.num}}</el-checkbox>
               </div>
             </el-checkbox-group>
 
@@ -980,6 +980,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 999;
   .historical_trajectory_map {
     width: 80%;
     height: 90%;
