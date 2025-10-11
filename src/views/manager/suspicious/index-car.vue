@@ -499,6 +499,9 @@ export default {
     },
     handleCheckedCitiesChange(value) {
       this.olMapMarkers = []
+      this.equipmentList.map(item=>{
+        item.num=0
+      })
       if (value.length) {
         this.historyList[this.historyIndex].points.map(item => {
           value.map(kitm => {

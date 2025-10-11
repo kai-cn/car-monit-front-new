@@ -194,16 +194,18 @@ export default {
         this.equipmentList.map(item=>{
             item.num = 0
         })
+         
         if(value.length){
           this.historyList[this.historyIndex].points.map(item=>{
             value.map(kitm=>{
-              if(kitm!=item.stateType){
+              if(kitm==item.stateType){
                 if(item.longitude&&item.latitude){
                   this.olMapMarkers.push(item)
                 }
               }
             })
           })
+          console.log(this.olMapMarkers,'清olMapMarkers')
           this.equipmentList.map(item=>{
               this.olMapMarkers.map(kitm=>{
                   if(kitm.stateType==item.stateType){
@@ -212,6 +214,7 @@ export default {
               })
           })
         }
+        this.$forceUpdate()
     },
     getCurrent(row){
 
@@ -277,8 +280,7 @@ export default {
             }
         })
         this.historyList = lineList
-        console.log(lineList,'实时轨迹')
-        this.checkedCities = []
+        this.checkedCities = ['BorderWeighingCapture','GantryCapture','ProvCapture','ServiceAreaCapture','StationCapture','FeeStationExit','FeeStationEnter','FeeRecord']
         this.historyIndex = 0
         if(lineList.length&&lineList[0].points.length){
           lineList[0].raodTrailList.map(item=>{
