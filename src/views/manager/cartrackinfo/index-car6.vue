@@ -9,10 +9,8 @@
           <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
             <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
             <el-checkbox  :label="item.stateType" :key="item.id">{{item.title+'  '+item.num}}</el-checkbox>
-            
           </div>
         </el-checkbox-group>
-        
       </div>
       <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg" alt="" srcset=""></div>
       <div class="markers_right" v-if="isImg">

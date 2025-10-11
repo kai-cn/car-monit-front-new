@@ -47,7 +47,7 @@ export default {
   name: 'rightTop',
   components: {maxWarning},
   props: {
-    
+   
   },
   data () {
     return {
@@ -56,6 +56,13 @@ export default {
       detailsId:'',
       carNo:'',
       carId:'',
+      queryParams:{
+        luduanType: '',
+        mapValue:'',
+        mapItemValue:'',
+        escapedType: '',
+        carNoQuery: '',
+      },
       enterpriseList:[],
       escapedTypeObj:{
         1:'少轴',
@@ -100,7 +107,14 @@ export default {
       this.isMaxTan = false
     },
     getcarWarning(){
-      carWarning().then(res=>{
+      let obj = {
+        escapedType: this.queryParams.escapedType,
+        sectionCode: this.queryParams.luduanType,
+        carNoQuery: this.queryParams.carNoQuery,
+        code: this.queryParams.mapItemValue,
+        type: this.queryParams.mapValue,
+      }
+      carWarning(obj).then(res=>{
         if(res.code==200){
           console.log(res.data,'carWarning')
           this.enterpriseList = res.data
