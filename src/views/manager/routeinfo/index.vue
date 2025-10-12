@@ -15,14 +15,14 @@
       <el-button size="mini" style="margin-left: 10px;" @click="getChongzhi">重置</el-button>
     </div>
     <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrentInfo" />
-
+    
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
       <dialogForm ref="dialogForm" />
       <div slot="footer" class="dialog-footer">
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
-
+    
   </div>
 </template>
 
@@ -52,16 +52,16 @@ export default {
       carNoQuery: '',
       open: false,
       title: '',
-      pageNum: 1,
+      pageNum:1,
       stateTypeObj: {
-        'BorderWeighingCapture': require('@/assets/images/logo/sjcz1.png'),
-        'GantryCapture': require('@/assets/images/logo/mjsxt1.png'),
-        'ProvCapture': require('@/assets/images/logo/sjzp1.png'),
-        'ServiceAreaCapture': require('@/assets/images/logo/fwq1.png'),
-        'StationCapture': require('@/assets/images/logo/sfz1.png'),
-        'FeeStationEnter': require('@/assets/images/logo/gsrk1.png'),
-        'FeeStationExit': require('@/assets/images/logo/gsck1.png'),
-        'FeeRecord': require('@/assets/images/logo/kk1.png'),
+          'BorderWeighingCapture': require('@/assets/images/logo/sjcz1.png'),
+          'GantryCapture': require('@/assets/images/logo/mjsxt1.png'),
+          'ProvCapture': require('@/assets/images/logo/sjzp1.png'),
+          'ServiceAreaCapture': require('@/assets/images/logo/fwq1.png'),
+          'StationCapture': require('@/assets/images/logo/sfz1.png'),
+          'FeeStationEnter': require('@/assets/images/logo/gsrk1.png'),
+          'FeeStationExit':require('@/assets/images/logo/gsck1.png'),
+          'FeeRecord': require('@/assets/images/logo/kk1.png'),
       },
       carLocationList: [],
       carTypeDictList: [],
@@ -72,8 +72,8 @@ export default {
       dataSourceDictList: [],
       cardirectionDictList: [],
       plateColorDictList: [],
-      historyList: [],
-      total: 0,
+      historyList:[],
+      total:0,
     };
   },
   computed: {
@@ -93,7 +93,7 @@ export default {
     });
     this.getCarLocation()
   },
-
+  
   methods: {
     timeOptions() {
       this.applyTime2 = ''
@@ -126,78 +126,78 @@ export default {
       this.applyTime2 = ''
       this.getCarLocation()
     },
-    getCurrentInfo(row) {
-      this.pageNum = row
-      this.getCarLocation()
+    getCurrentInfo(row){
+        this.pageNum = row
+        this.getCarLocation()
     },
     //获取车辆地图
     getCarLocation() {
-      let obj = {
-        carNo: this.carNoQuery,
-        applyTime1: this.applyTime1,
-        applyTime2: this.applyTime2,
-        pageNum: this.pageNum,
-        pageSize: 10,
-      }
+        let obj = {
+            carNo: this.carNoQuery,
+            applyTime1: this.applyTime1,
+            applyTime2: this.applyTime2,
+            pageNum: this.pageNum,
+            pageSize: 10,
+        }
+        
+        this.loading = true
+        
+        this.historyList = []
+        listByCarByTime(obj).then(response => {
+            var list = response.rows
+            this.total = response.total
+            this.loading = false
+            let lineList = []
+            list.map((item, i) => {
+            // if (item.trailList.length) {
+                let arrObj = {
+                points: [],
+                raodTrailList:[],
+                color: '#01A2A8',
+                tracks:item.tracks,
+                trailUuid:item.trailUuid
 
-      this.loading = true
-
-      this.historyList = []
-      listByCarByTime(obj).then(response => {
-        var list = response.rows
-        this.total = response.total
-        this.loading = false
-        let lineList = []
-        list.map((item, i) => {
-          // if (item.trailList.length) {
-          let arrObj = {
-            points: [],
-            raodTrailList: [],
-            color: '#01A2A8',
-            tracks: item.tracks,
-            trailUuid: item.trailUuid
-
-          }
-          item.raodTrailList.map(jitm => {
-            let paths = JSON.parse(jitm.paths)
-            jitm.pathsList = []
-            paths.map(sitm => {
-              let objs = {
-                latitude: sitm[1],
-                longitude: sitm[0]
-              }
-              jitm.pathsList.push(objs)
+                }
+                item.raodTrailList.map(jitm=>{
+                let paths =JSON.parse(jitm.paths)
+                jitm.pathsList = []
+                paths.map(sitm=>{
+                    let objs = {
+                    latitude:sitm[1],
+                    longitude:sitm[0]
+                    }
+                    jitm.pathsList.push(objs)
+                })
+                })
+                arrObj.raodTrailList = item.raodTrailList
+                item.trailList.map(kitm => {
+                
+                    let obj = {
+                    latitude: kitm.lat,
+                    longitude: kitm.lon,
+                    id: kitm.pointUuid,
+                    stateType: kitm.stateType,
+                    captureTime: kitm.captureTime,
+                    devCode: kitm.devCode,
+                    devName: kitm.devName,
+                    imagesArry: kitm.imagesArry,
+                    iconStyle: {
+                        img: this.stateTypeObj[kitm.stateType],
+                        size: [0, 1],//图片大小 default: 1
+                        opacity: [0, 1]//图片透明度 default: 1
+                    }
+                    }
+                    arrObj.points.push(obj)
+                })
+                if (arrObj.points.length) {
+                lineList.push(arrObj)
+                }
             })
-          })
-          arrObj.raodTrailList = item.raodTrailList
-          item.trailList.map(kitm => {
-            // console.log(kitm.stateType)
-            let obj = {
-              latitude: kitm.lat,
-              longitude: kitm.lon,
-              id: kitm.pointUuid,
-              stateType: kitm.stateType,
-              captureTime: kitm.captureTime,
-              devCode: kitm.devCode,
-              devName: kitm.devName,
-              imagesArry: kitm.imagesArry,
-              iconStyle: {
-                img: this.stateTypeObj[kitm.stateType],
-                size: { StationCapture: .8, FeeRecord: 1.3, GantryCapture: .8 }[kitm.stateType] || 1, // isPoly==true 时，图标大小用size控制， 图片大小不一样，需格式化
-                opacity: 1
-              }
-            }
-            arrObj.points.push(obj)
-          })
-          if (arrObj.points.length) {
-            lineList.push(arrObj)
-          }
-        })
-        this.historyList = lineList
-      });
+            this.historyList = lineList
+        });
     },
-
-
+    
+    
   },
 };
 </script>
@@ -283,26 +283,23 @@ export default {
 }
 </style>
 
-<style lang="scss" scoped>
+<style  lang="scss" scoped>
 #boxMap .el-date-editor.el-input {
   width: 160px;
 }
-
-.markers_pos {
+.markers_pos{
   position: absolute;
   top: 0px;
   left: 0px;
   width: 400px;
   // height: calc(100vh - 182px);
-  padding: 0 10px;
+  padding:0 10px;
   background-color: #fff;
   overflow-y: auto;
-
-  .markers_list_box {
-    border: 1px solid #ddd;
+  .markers_list_box{
+    border: 1px solid #DDD;
   }
-
-  .markers_pos_hander {
+  .markers_pos_hander{
     display: flex;
     justify-content: space-between;
     font-family: Microsoft YaHei;
@@ -311,21 +308,18 @@ export default {
     color: #333333;
     margin-bottom: 18px;
   }
-
-  .markers_hander {
+  .markers_hander{
     width: 100%;
     height: 50px;
     position: relative;
     border-bottom: 1px solid #ccc;
-
-    .markers_hander_box {
+    .markers_hander_box{
       width: 100%;
       height: 100%;
-      background: #f8f8f8;
+      background: #F8F8F8;
       opacity: 0.6;
     }
-
-    .markers_hander_pos {
+    .markers_hander_pos{
       position: absolute;
       top: 0;
       left: 0;
@@ -334,9 +328,9 @@ export default {
       display: flex;
       flex-direction: row;
       font-weight: 900;
+      
     }
-
-    .markers_hander_left {
+    .markers_hander_left{
       width: 80px;
       font-size: 14px;
       color: #333;
@@ -345,8 +339,7 @@ export default {
       align-items: center;
       // border-right: 1px solid #ccc;
     }
-
-    .markers_hander_right {
+    .markers_hander_right{
       flex: 1;
       display: flex;
       color: #333;
@@ -354,21 +347,18 @@ export default {
       align-items: center;
     }
   }
-
-  .markers_box {
+  .markers_box{
     width: 100%;
     height: calc(100vh - 312px);
     overflow-y: auto;
   }
-
-  .markers_pos_bttom {
+  .markers_pos_bttom{
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 10px;
   }
-
-  .markers_list_zw {
+  .markers_list_zw{
     width: 100%;
     height: 270px;
     display: flex;
@@ -377,24 +367,21 @@ export default {
     font-size: 16px;
     color: #999;
   }
-
-  .markers_list {
+  .markers_list{
     display: flex;
     flex-direction: row;
     // height: 29px;
     cursor: pointer;
     color: #333;
-    border-bottom: 1px solid #ddd;
-
-    .markers_list_left {
+    border-bottom: 1px solid #DDD;
+    .markers_list_left{
       width: 80px;
       font-size: 14px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
-
-    .markers_list_right {
+    .markers_list_right{
       flex: 1;
       // display: flex;
       // justify-content: center;
@@ -404,17 +391,14 @@ export default {
       text-align: center;
     }
   }
-
-  .markers_list_active {
-    color: #01a2a8;
+  .markers_list_active{
+    color: #01A2A8;
   }
 }
-
-.markers_pos_active {
+.markers_pos_active{
   width: 200px;
 }
-
-.equipment_pos {
+.equipment_pos{
   position: absolute;
   top: 10px;
   left: 410px;
@@ -422,32 +406,28 @@ export default {
   height: 240px;
   background-color: #fff;
   border-radius: 5px;
-
-  .equipment_pos_item {
+  .equipment_pos_item{
     display: flex;
     width: 100%;
     height: 30px;
     flex-direction: row;
     align-items: center;
     padding-left: 10px;
-
-    .equipment_pos_item_dx {
+    .equipment_pos_item_dx{
       width: 18px;
       height: 18px;
-      background: #ffffff;
+      background: #FFFFFF;
       border-radius: 2px;
-      border: 1px solid #dddddd;
+      border: 1px solid #DDDDDD;
     }
-
-    .equipment_pos_item_img {
+    .equipment_pos_item_img{
       width: 18px;
       // height: 16px;
       margin-right: 10px;
     }
   }
 }
-
-.equipment_pos_active {
+.equipment_pos_active{
   top: 105px;
   left: 10px;
 }
@@ -467,14 +447,12 @@ export default {
   border-radius: 10px;
   font-size: 14px;
   color: #000;
-
   .map_legend_img {
     width: 20px;
     height: 26px;
     margin-right: 10px;
   }
 }
-
 .home_hander {
   position: absolute;
   top: 0px;
@@ -488,7 +466,6 @@ export default {
   background-color: #ffffff;
   z-index: 333;
 }
-
 .home_bottom {
   position: absolute;
   left: 0;
@@ -496,7 +473,6 @@ export default {
   width: 100%;
   height: 230px;
 }
-
 .home-parent-box {
   width: 100%;
   height: 90%;
@@ -665,3 +641,4 @@ export default {
   }
 }
 </style>
+
