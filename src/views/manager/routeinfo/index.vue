@@ -171,7 +171,7 @@ export default {
           })
           arrObj.raodTrailList = item.raodTrailList
           item.trailList.map(kitm => {
-            // console.log(kitm.stateType)
+
             let obj = {
               latitude: kitm.lat,
               longitude: kitm.lon,
@@ -183,8 +183,8 @@ export default {
               imagesArry: kitm.imagesArry,
               iconStyle: {
                 img: this.stateTypeObj[kitm.stateType],
-                size: { StationCapture: .8, FeeRecord: 1.3, GantryCapture: .8 }[kitm.stateType] || 1, // isPoly==true 时，图标大小用size控制， 图片大小不一样，需格式化
-                opacity: 1
+                size: [0, 1],//图片大小 default: 1
+                opacity: [0, 1]//图片透明度 default: 1
               }
             }
             arrObj.points.push(obj)
@@ -283,11 +283,10 @@ export default {
 }
 </style>
 
-<style lang="scss" scoped>
+<style  lang="scss" scoped>
 #boxMap .el-date-editor.el-input {
   width: 160px;
 }
-
 .markers_pos {
   position: absolute;
   top: 0px;
@@ -297,11 +296,9 @@ export default {
   padding: 0 10px;
   background-color: #fff;
   overflow-y: auto;
-
   .markers_list_box {
     border: 1px solid #ddd;
   }
-
   .markers_pos_hander {
     display: flex;
     justify-content: space-between;
@@ -311,20 +308,17 @@ export default {
     color: #333333;
     margin-bottom: 18px;
   }
-
   .markers_hander {
     width: 100%;
     height: 50px;
     position: relative;
     border-bottom: 1px solid #ccc;
-
     .markers_hander_box {
       width: 100%;
       height: 100%;
       background: #f8f8f8;
       opacity: 0.6;
     }
-
     .markers_hander_pos {
       position: absolute;
       top: 0;
@@ -335,7 +329,6 @@ export default {
       flex-direction: row;
       font-weight: 900;
     }
-
     .markers_hander_left {
       width: 80px;
       font-size: 14px;
@@ -345,7 +338,6 @@ export default {
       align-items: center;
       // border-right: 1px solid #ccc;
     }
-
     .markers_hander_right {
       flex: 1;
       display: flex;
@@ -354,20 +346,17 @@ export default {
       align-items: center;
     }
   }
-
   .markers_box {
     width: 100%;
     height: calc(100vh - 312px);
     overflow-y: auto;
   }
-
   .markers_pos_bttom {
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 10px;
   }
-
   .markers_list_zw {
     width: 100%;
     height: 270px;
@@ -377,7 +366,6 @@ export default {
     font-size: 16px;
     color: #999;
   }
-
   .markers_list {
     display: flex;
     flex-direction: row;
@@ -385,7 +373,6 @@ export default {
     cursor: pointer;
     color: #333;
     border-bottom: 1px solid #ddd;
-
     .markers_list_left {
       width: 80px;
       font-size: 14px;
@@ -393,7 +380,6 @@ export default {
       justify-content: center;
       align-items: center;
     }
-
     .markers_list_right {
       flex: 1;
       // display: flex;
@@ -404,16 +390,13 @@ export default {
       text-align: center;
     }
   }
-
   .markers_list_active {
     color: #01a2a8;
   }
 }
-
 .markers_pos_active {
   width: 200px;
 }
-
 .equipment_pos {
   position: absolute;
   top: 10px;
@@ -422,7 +405,6 @@ export default {
   height: 240px;
   background-color: #fff;
   border-radius: 5px;
-
   .equipment_pos_item {
     display: flex;
     width: 100%;
@@ -430,7 +412,6 @@ export default {
     flex-direction: row;
     align-items: center;
     padding-left: 10px;
-
     .equipment_pos_item_dx {
       width: 18px;
       height: 18px;
@@ -438,7 +419,6 @@ export default {
       border-radius: 2px;
       border: 1px solid #dddddd;
     }
-
     .equipment_pos_item_img {
       width: 18px;
       // height: 16px;
@@ -446,7 +426,6 @@ export default {
     }
   }
 }
-
 .equipment_pos_active {
   top: 105px;
   left: 10px;
@@ -467,14 +446,12 @@ export default {
   border-radius: 10px;
   font-size: 14px;
   color: #000;
-
   .map_legend_img {
     width: 20px;
     height: 26px;
     margin-right: 10px;
   }
 }
-
 .home_hander {
   position: absolute;
   top: 0px;
@@ -488,7 +465,6 @@ export default {
   background-color: #ffffff;
   z-index: 333;
 }
-
 .home_bottom {
   position: absolute;
   left: 0;
@@ -496,7 +472,6 @@ export default {
   width: 100%;
   height: 230px;
 }
-
 .home-parent-box {
   width: 100%;
   height: 90%;
@@ -665,3 +640,4 @@ export default {
   }
 }
 </style>
+
