@@ -98,11 +98,13 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '门架编号（分离）', name: 'gantryCode', show: true, width: 180, overflowTool: true },
+
+          /*    { label: '城市编码', name: 'cityCode', show: true, overflowTool: true },
+             { label: '行政区名称', name: 'districtName', show: true, width: 150, overflowTool: true }, */
+          { label: '所属路线编号', name: 'roadCode', show: true, width: 120, overflowTool: true },
+          { label: '所属路段编码', name: 'sectionCode', show: true, width: 120, overflowTool: true },
+          { label: '门架编号', name: 'gantryCode', show: true, width: 180, overflowTool: true },
           { label: '门架名称', name: 'gantryName', show: true, width: 200, overflowTool: true },
-          { label: '城市编码', name: 'cityCode', show: true, overflowTool: true },
-          { label: '行政区名称', name: 'districtName', show: true, width: 150, overflowTool: true },
-          { label: '路线编码', name: 'roadCode', show: true, width: 120, overflowTool: true },
           {
             label: '方向', name: 'direction', show: true, overflowTool: true,
             formatter: (row, col) => {

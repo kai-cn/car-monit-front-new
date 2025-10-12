@@ -80,11 +80,14 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '收费站名称', name: 'sfzmc', show: true, overflowTool: true },
+
           { label: '所属路线编号', name: 'sslxbh', show: true, overflowTool: true },
           { label: '所属路线名称', name: 'sslxmc', show: true, overflowTool: true },
           { label: '所属路段名称', name: 'ssldmc', show: true, overflowTool: true },
+          { label: '收费站代码', name: 'sfzdm', show: true, overflowTool: true },
+          { label: '收费站名称', name: 'sfzmc', show: true, overflowTool: true },
           { label: '所处桩号', name: 'sczhK', show: true, overflowTool: true },
+
           { label: '经度', name: 'jd', show: true, overflowTool: true },
           { label: '纬度', name: 'wd', show: true, overflowTool: true },
         ],

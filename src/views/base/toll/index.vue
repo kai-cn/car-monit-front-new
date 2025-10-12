@@ -88,18 +88,21 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '收费站名称', name: 'tollNameMerge', show: true, overflowTool: true },
+          { label: '路线编号', name: 'roadCode', show: true, overflowTool: true },
+          { label: '所属路段编码', name: 'sectionCode', show: true, overflowTool: true },
+          { label: '收费站编号', name: 'tollCode', show: true, overflowTool: true },
+          { label: '收费站名称', name: 'tollName', show: true, overflowTool: true },
           { label: '所属机构名称', name: 'orgName', show: true, overflowTool: true },
           { label: '桩号', name: 'pileNo', show: true, overflowTool: true },
           { label: '经度', name: 'longitude', show: true, overflowTool: true },
           { label: '纬度', name: 'latitude', show: true, overflowTool: true },
           { label: '开通日期', name: 'openDate', show: true, overflowTool: true },
-          {
-            label: '流水是否接入', name: 'isAccess', show: true, overflowTool: true,
-            formatter: (row, col) => {
-              return this.getTableDic(this.isAccessList, row.isAccess);
-            }
-          },
+          /*  {
+             label: '流水是否接入', name: 'isAccess', show: true, overflowTool: true,
+             formatter: (row, col) => {
+               return this.getTableDic(this.isAccessList, row.isAccess);
+             }
+           }, */
         ],
         listQuery: {
           page: 1,
