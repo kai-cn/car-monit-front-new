@@ -13,6 +13,11 @@
           </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
+          <el-form-item label="路段编码" prop="sectionCode">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionCode" placeholder="请输入路段编码" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+        <ColLayout isDefaultSearchLayout>
           <el-form-item label="路段名称" prop="sectionName">
             <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
