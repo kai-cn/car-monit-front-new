@@ -1,5 +1,5 @@
 <template>
-  <div class="map"  :id="mapid_text">
+  <div class="map" :id="mapid_text">
     <div :id="mapid_text + 'popup'" class="ol-popup">
       <slot></slot>
     </div>
@@ -70,14 +70,14 @@ var tileGrid = new TileGrid({
   // 指定地图范围
   resolutions: mapConsts.resolutions.slice(3, 17),
 });
-var olMapMarkers=[
+var olMapMarkers = [
   {
-    latitude:'',
-    longitude:'',
-    iconStyle:{
-      img:require("@/assets/images/bigScreen/zdcl.png"),
-      size:[0,1],//图片大小 default: 1
-      opacity:[0,1]//图片透明度 default: 1
+    latitude: '',
+    longitude: '',
+    iconStyle: {
+      img: require("@/assets/images/bigScreen/zdcl.png"),
+      size: [0, 1],//图片大小 default: 1
+      opacity: [0, 1]//图片透明度 default: 1
     }
   }
 ]
@@ -97,7 +97,7 @@ export default {
       type: String,
       default: "mapText",
     },
-    isWhite:{
+    isWhite: {
       type: Boolean,
       default: false,
     },
@@ -187,12 +187,12 @@ export default {
   data() {
     return {
       map: null,
-      tileLayer:new TileLayer({
+      tileLayer: new TileLayer({
         name: "ArcGIS",
         source: new XYZ({
           tileGrid,
           projection: "EPSG:4326",
-          url:this.isWhite?iSurl:url
+          url: this.isWhite ? iSurl : url
         }),
       }),
       markersLayer: null, //markers图层
@@ -287,7 +287,7 @@ export default {
     this.$nextTick(() => {
       this.mapMarkerClickHandle(this.map);
     });
-    
+
   },
   methods: {
     setPopupPosition({ longitude, latitude }) {
@@ -943,10 +943,10 @@ export default {
         //   zIndex: 1
         // }),
         this.tileLayer,
-        
-        
+
+
       ];
-    //  this.createMarkersGif(olMapMarkers)
+      //  this.createMarkersGif(olMapMarkers)
       if (this.has3d) {
         layers.push(
           new TileLayer({
@@ -1040,12 +1040,12 @@ export default {
         }
       });
     },
-    addLogosToMap(vectorSource){
-     var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
+    addLogosToMap(vectorSource) {
+      var list = [{ lon: 115.269722, lat: 26.733379 }, { lon: 115.135507, lat: 27.229632 }]
       list.forEach(logo => {
-        logo.url =require("@/assets/images/bigScreen/zdcl.png")
-        logo.lon=parseFloat(logo.lon)
-        logo.lat=parseFloat(logo.lat)
+        logo.url = require("@/assets/images/bigScreen/zdcl.png")
+        logo.lon = parseFloat(logo.lon)
+        logo.lat = parseFloat(logo.lat)
         let iconStyle = new Style({
           image: new Icon({
             anchor: [0.5, 1], // 图标锚点，根据需要调整以正确显示图标位置，通常是图标的一半高度和宽度的一半或接近一半的位置。具体值取决于图标大小。
@@ -1053,7 +1053,7 @@ export default {
             anchorYUnits: 'pixels',
             src: logo.url, // logo图片路径
           }),
-          
+
         });
         let iconFeature = new Feature({
           geometry: new Point([logo.lon, logo.lat]), // 经纬度坐标创建点对象
@@ -1061,7 +1061,7 @@ export default {
         iconFeature.setStyle(iconStyle); // 应用样式到特征对象上
         vectorSource.addFeature(iconFeature); // 将特征添加到图层源中，以便在地图上显示。
       });
-    //   this.addInteraction()
+      //   this.addInteraction()
 
     },
     addInteraction() {
@@ -1525,6 +1525,9 @@ export default {
                   opacity: v.values_.data.iconStyle.opacity || 1,
                   scale: scale * 0.8 || 1,
                   src: v.values_.data.iconStyle.img,
+                  anchor: [0.5, .8], // 锚点设置为底部中间
+                  anchorXUnits: 'fraction',
+                  anchorYUnits: 'fraction',
                 }),
                 zIndex: v.values_.data.iconStyle.zIndex,
               }),
@@ -1548,6 +1551,9 @@ export default {
                     opacity: v.values_.data.iconStyle.opacity || 1,
                     scale: scale * 0.8 || 1,
                     src: v.values_.data.iconStyle.img,
+                    anchor: [0.5, .8], // 锚点设置为底部中间
+                    anchorXUnits: 'fraction',
+                    anchorYUnits: 'fraction',
                   }),
                   zIndex: v.values_.data.iconStyle.zIndex,
                 }),
@@ -1689,7 +1695,7 @@ export default {
 .map {
   width: 100%;
   height: 100%;
-  background: #133f58;
+  background: white;
 
   .ol-zoom {
     display: none !important;
