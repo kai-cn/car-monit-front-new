@@ -2,17 +2,14 @@
   <div class="home-parent-box" v-loading="loading">
     <div class="home_hander">
       <div class="search-label">车牌号</div>
-      <el-input size="mini" v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select"
-        style="width: 140px;margin-right: 20px;" />
+      <el-input size="mini" v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px;margin-right: 20px;" />
       <div class="search-label">通行时间</div>
-      <el-date-picker clearable size="small" v-model="applyTime1" @change="timeOptions"
-        :picker-options="pickerOptionsStart" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期"
+      <el-date-picker clearable size="small" v-model="applyTime1" @change="timeOptions" :picker-options="pickerOptionsStart" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期"
         placement="bottom-start">
       </el-date-picker>
       -
-      <el-date-picker clearable size="small" @focus="timeOptionsEnd" :picker-options="pickerOptionsEnd"
-        ref="lastDiscoveryEndTime" v-model="applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
-        style="margin-right: 20px;" placeholder="结束日期" placement="bottom-start">
+      <el-date-picker clearable size="small" @focus="timeOptionsEnd" :picker-options="pickerOptionsEnd" ref="lastDiscoveryEndTime" v-model="applyTime2" type="datetime"
+        value-format="yyyy-MM-dd HH:mm:ss" style="margin-right: 20px;" placeholder="结束日期" placement="bottom-start">
       </el-date-picker>
       <el-button size="mini" type="primary" icon="el-icon-search" @click="getCarLocation">搜索</el-button>
       <el-button size="mini" style="margin-left: 10px;" @click="getChongzhi">重置</el-button>
@@ -270,7 +267,8 @@ export default {
   .el-select-dropdown__item {
     color: #fff;
 
-    &.selected {}
+    &.selected {
+    }
 
     &.hover {
       background-color: #235f85;
@@ -301,7 +299,7 @@ export default {
   overflow-y: auto;
 
   .markers_list_box {
-    border: 1px solid #DDD;
+    border: 1px solid #ddd;
   }
 
   .markers_pos_hander {
@@ -323,7 +321,7 @@ export default {
     .markers_hander_box {
       width: 100%;
       height: 100%;
-      background: #F8F8F8;
+      background: #f8f8f8;
       opacity: 0.6;
     }
 
@@ -336,7 +334,6 @@ export default {
       display: flex;
       flex-direction: row;
       font-weight: 900;
-
     }
 
     .markers_hander_left {
@@ -387,7 +384,7 @@ export default {
     // height: 29px;
     cursor: pointer;
     color: #333;
-    border-bottom: 1px solid #DDD;
+    border-bottom: 1px solid #ddd;
 
     .markers_list_left {
       width: 80px;
@@ -409,7 +406,7 @@ export default {
   }
 
   .markers_list_active {
-    color: #01A2A8;
+    color: #01a2a8;
   }
 }
 
@@ -437,9 +434,9 @@ export default {
     .equipment_pos_item_dx {
       width: 18px;
       height: 18px;
-      background: #FFFFFF;
+      background: #ffffff;
       border-radius: 2px;
-      border: 1px solid #DDDDDD;
+      border: 1px solid #dddddd;
     }
 
     .equipment_pos_item_img {
@@ -600,7 +597,8 @@ export default {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background: url('~@/assets/images/bigScreen/legend_bg.png') center center / 100% 100% no-repeat;
+  background: url('~@/assets/images/bigScreen/legend_bg.png') center center /
+    100% 100% no-repeat;
 
   img {
     width: 16px;
@@ -612,7 +610,8 @@ export default {
   position: fixed;
   width: 452px;
   height: 322px;
-  background: url('~@/assets/images/bigScreen/popup1.png') center/ 100% 100% no-repeat;
+  background: url('~@/assets/images/bigScreen/popup1.png') center/ 100% 100%
+    no-repeat;
   transform: translate(-50%, -50%);
   left: 50%;
   top: 50%;
@@ -661,7 +660,8 @@ export default {
     position: absolute;
     right: 30px;
     top: 25px;
-    background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100% no-repeat;
+    background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100%
+      no-repeat;
   }
 }
 </style>
