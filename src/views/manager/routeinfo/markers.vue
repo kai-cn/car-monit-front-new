@@ -1,11 +1,19 @@
 <template>
   <div class="city-map" style="width: 100%; height: 100%;position: relative;">
-    <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
-    <div class="markers_pos" :class="isMarkers?'':'markers_pos_active'">
+    <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
+      @onClickLine="polyMarkerList = []">
+      <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
+        <div class="close el-icon-close" @click="polyMarkerList = []"></div>
+        <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
+          {{ v.devName }}
+        </div>
+      </div>
+    </mapText>
+    <div class="markers_pos" :class="isMarkers ? '' : 'markers_pos_active'">
       <div class="markers_pos_hander">
         轨迹列表
         <div @click="addisMarkers" style="cursor: pointer;">
-          <span>{{ isMarkers?'列表展开':'列表收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isMarkers?zsImg:sqImg" alt="" srcset="">
+          <span>{{ isMarkers ? '列表展开' : '列表收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isMarkers ? zsImg : sqImg" alt="" srcset="">
         </div>
         <!-- <i @click="addisMarkers" :class="isMarkers?'el-icon-arrow-right':'el-icon-arrow-left'"></i> -->
       </div>
@@ -20,13 +28,15 @@
           </div>
         </div>
         <div class="markers_box">
-          <div class="markers_list" v-for="(item,index) in historyList" @click="addHistory(item,index)" :key="index" :class="historyIndex==index?'markers_list_active':''">
-            <div class="markers_list_left" style="width: 60px;">{{ pageNum==1?index+1:(pageNum-1)*10+index+1 }}</div>
+          <div class="markers_list" v-for="(item, index) in historyList" @click="addHistory(item, index)" :key="index" :class="historyIndex == index ? 'markers_list_active' : ''">
+            <div class="markers_list_left" style="width: 60px;">{{ pageNum == 1 ? index + 1 : (pageNum - 1)
+                            * 10 + index + 1
+                            }}</div>
             <div class="markers_list_left">{{ item.trailUuid }}</div>
             <div class="markers_list_right">{{ item.tracks.enterTime }}</div>
             <div class="markers_list_right">{{ item.tracks.exitTime }}</div>
           </div>
-          <div class="markers_list_zw" v-if="historyList.length==0">暂无数据</div>
+          <div class="markers_list_zw" v-if="historyList.length == 0">暂无数据</div>
         </div>
       </div>
       <div class="markers_pos_bttom" v-if="isMarkers">
@@ -34,21 +44,23 @@
         </el-pagination>
       </div>
     </div>
-    <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg" alt=""
-        srcset=""></div>
+    <div class="markers_right_logo" :class="isImg ? '' : 'isImg_active'" @click="addImgs"><span>{{ isImg ? '轨迹展开' :
+            '轨迹收起'
+                }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg ? zsImg : sqImg" alt="" srcset="">
+    </div>
     <div class="markers_right" v-if="isImg">
       <el-timeline style="padding: 0;">
-        <el-timeline-item v-for="(activity, index) in olMapMarkers" :key="index" :color="'#01A2A8'" :size="'normal'" :timestamp="activity.devName">
-          {{activity.captureTime}}
+        <el-timeline-item v-for="(activity, index) in olMapMarkers" v-if="!activity.type" :key="index" :color="'#01A2A8'" :size="'normal'" :timestamp="activity.devName">
+          {{ activity.captureTime }}
         </el-timeline-item>
       </el-timeline>
     </div>
-    <div class="equipment_pos" style="height: 240px;" :class="isMarkers?'':'equipment_pos_active'">
+    <div class="equipment_pos" style="height: 240px;" :class="isMarkers ? '' : 'equipment_pos_active'">
       <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
         <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
 
           <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
-          <el-checkbox :label="item.stateType" :key="item.id">{{item.title+'  '+item.num}}</el-checkbox>
+          <el-checkbox :label="item.stateType" :key="item.id">{{ item.title + ' ' + item.num }}</el-checkbox>
 
         </div>
       </el-checkbox-group>
@@ -57,7 +69,7 @@
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
-          <img class="pof_hander_img" @click="isMaxTan=false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
+          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
         </div>
         <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
@@ -105,6 +117,8 @@ export default {
   },
   data() {
     return {
+      mapIsPoly: true,//地图是否聚合
+      polyMarkerList: [],
       checkedCities: [],
       isWhite: true,
       isImg: true,
@@ -161,9 +175,41 @@ export default {
       historyIndex: 0,
     }
   },
+  computed: {
+    markers() {
+      let markerList = this.olMapMarkers
+      if (this.lineData.lineList.length) {
+        let start_point = this.lineData.lineList[0].points[0];
+        let lastLine = this.lineData.lineList[this.lineData.lineList.length - 1];
+        let end_point = lastLine.points[lastLine.points.length - 1];
+        markerList.push({
+          type: 'start_point',
+          ...start_point,
+          devName: '起点',
+          iconStyle: {
+            img: require('@/assets/images/logo/start_point.png'),
+            size: .9
+          }
+        }, {
+          type: 'end_point',
+          ...end_point,
+          devName: '终点',
+          iconStyle: {
+            img: require('@/assets/images/logo/end_point.png'),
+            size: .9
+          }
+        })
+      }
+      return markerList
+    }
+  },
   methods: {
     addImgs() {
       this.isImg = !this.isImg
+    },
+    onPolyMarkerClick(e) {
+      console.log('聚合列表：', e)
+      this.polyMarkerList = e
     },
     getHistoryList() {
       this.checkedCities = ['BorderWeighingCapture', 'GantryCapture', 'ProvCapture', 'ServiceAreaCapture', 'StationCapture', 'FeeStationExit', 'FeeStationEnter', 'FeeRecord']
@@ -209,6 +255,8 @@ export default {
 
     // 获取图层传来信息
     getMapItem(row) {
+      this.polyMarkerList = []
+      if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
       this.stateFrom = {
         stateType: row.stateType,
@@ -217,6 +265,8 @@ export default {
         devName: row.devName,
         imagesArry: row.imagesArry.split(','),
       }
+      console.log(this.stateFrom)
+
     },
     handleCheckedCitiesChange(value) {
       this.olMapMarkers = []
@@ -287,12 +337,14 @@ export default {
   height: 100%;
   padding: 0 10px;
   background-color: #fff;
+
   //   overflow-y: auto;
   .markers_list_box {
     border: 1px solid #ddd;
     height: calc(100% - 80px);
     border-bottom: none;
   }
+
   .markers_pos_hander {
     display: flex;
     justify-content: space-between;
@@ -303,17 +355,20 @@ export default {
     line-height: 40px;
     color: #333333;
   }
+
   .markers_hander {
     width: 100%;
     height: 50px;
     position: relative;
     border-bottom: 1px solid #ccc;
+
     .markers_hander_box {
       width: 100%;
       height: 100%;
       background: #f8f8f8;
       opacity: 0.6;
     }
+
     .markers_hander_pos {
       position: absolute;
       top: 0;
@@ -324,6 +379,7 @@ export default {
       flex-direction: row;
       font-weight: 900;
     }
+
     .markers_hander_left {
       width: 80px;
       //   font-size: 14px;
@@ -333,6 +389,7 @@ export default {
       align-items: center;
       // border-right: 1px solid #ccc;
     }
+
     .markers_hander_right {
       flex: 1;
       display: flex;
@@ -341,11 +398,13 @@ export default {
       align-items: center;
     }
   }
+
   .markers_box {
     width: 100%;
     height: calc(100% - 38px);
     overflow-y: auto;
   }
+
   .markers_pos_bttom {
     display: flex;
     justify-content: center;
@@ -360,6 +419,7 @@ export default {
     cursor: pointer;
     color: #333;
     border-bottom: 1px solid #ddd;
+
     .markers_list_left {
       width: 80px;
       font-size: 14px;
@@ -367,6 +427,7 @@ export default {
       justify-content: center;
       align-items: center;
     }
+
     .markers_list_right {
       flex: 1;
       // display: flex;
@@ -377,13 +438,16 @@ export default {
       text-align: center;
     }
   }
+
   .markers_list_active {
     color: #01a2a8;
   }
 }
+
 .markers_pos_active {
   width: 240px;
 }
+
 .markers_list_zw {
   width: 100%;
   height: 270px;
@@ -393,6 +457,7 @@ export default {
   font-size: 16px;
   color: #999;
 }
+
 .markers_right {
   position: absolute;
   top: 5%;
@@ -403,6 +468,7 @@ export default {
   background-color: #fff;
   overflow: auto;
 }
+
 .markers_right_logo {
   position: absolute;
   top: 5%;
@@ -417,9 +483,11 @@ export default {
   background-color: #fff;
   border-radius: 5px;
 }
+
 .isImg_active {
   right: 30px;
 }
+
 .equipment_pos {
   position: absolute;
   top: 10px;
@@ -428,6 +496,7 @@ export default {
   height: 240px;
   background-color: #fff;
   border-radius: 5px;
+
   .equipment_pos_item {
     display: flex;
     width: 100%;
@@ -435,6 +504,7 @@ export default {
     flex-direction: row;
     align-items: center;
     padding-left: 10px;
+
     .equipment_pos_item_dx {
       width: 18px;
       height: 18px;
@@ -442,6 +512,7 @@ export default {
       border-radius: 2px;
       border: 1px solid #dddddd;
     }
+
     .equipment_pos_item_img {
       width: 18px;
       // height: 16px;
@@ -449,10 +520,12 @@ export default {
     }
   }
 }
+
 .equipment_pos_active {
   top: 55px;
   left: 10px;
 }
+
 .quey_pof {
   position: fixed;
   top: 0;
@@ -464,12 +537,14 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+
   .quey_pof_center {
     width: 560px;
     background-color: #fff;
     padding: 20px;
     box-sizing: border-box;
     border-radius: 10px;
+
     .pof_hander {
       padding-bottom: 10px;
       box-sizing: border-box;
@@ -477,23 +552,27 @@ export default {
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
+
       .pof_hander_size {
         font-family: Microsoft YaHei;
         font-weight: bold;
         font-size: 16px;
         color: #333333;
       }
+
       .pof_hander_img {
         height: 15px;
         width: 15px;
         cursor: pointer;
       }
     }
+
     .pof_list {
       display: flex;
       flex-direction: row;
       margin-bottom: 20px;
     }
+
     .pof_list_left {
       width: 100px;
       text-align: right;
@@ -503,6 +582,7 @@ export default {
       color: #444;
       margin-right: 10px;
     }
+
     .pof_list_right {
       flex: 1;
       text-align: left;
@@ -512,6 +592,7 @@ export default {
       color: #333333;
       display: flex;
       flex-wrap: wrap;
+
       .pof_list_right_img {
         width: 120px;
         height: 120px;
@@ -520,6 +601,27 @@ export default {
         border-radius: 10px;
       }
     }
+  }
+}
+
+.polyMarkerListBox {
+  height: 220px;
+  width: 180px;
+  position: relative;
+  background-color: #fff;
+
+  .close {
+    position: absolute;
+    right: -30px;
+    top: -20px;
+    cursor: pointer;
+    font-size: 26px;
+  }
+
+  .item {
+    height: 30px;
+    line-height: 30px;
+    cursor: pointer;
   }
 }
 </style>
