@@ -45,7 +45,16 @@
               </el-form-item>
             </el-col>
 
-            <el-col :span="8">
+            <el-col :span="24">
+              <el-form-item label="通行标识">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
+                  <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="24">
               <el-form-item label="逃费类型">
                 <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
                   <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
@@ -151,7 +160,7 @@
               <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
-          
+
           <el-col :span="24" v-if="form.isExcept === '1'">
             <el-form-item label="证明材料">
               <el-button type="primary" size="mini" @click="imgList">选择抓拍图片</el-button>
@@ -218,8 +227,8 @@
         </div>
         <div class="historical_map">
           <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
-          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
-            @onClickLine="polyMarkerList = []">
+          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly"
+            @onPolyMarkerClick="onPolyMarkerClick" @onClickLine="polyMarkerList = []">
             <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
               <div class="close el-icon-close" @click="polyMarkerList = []"></div>
               <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
@@ -231,23 +240,19 @@
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
                 <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
-                <el-checkbox  :label="item.stateType" :key="item.id">{{item.title+'  '+item.num}}</el-checkbox>
+                <el-checkbox :label="item.stateType" :key="item.id">{{item.title+'  '+item.num}}</el-checkbox>
               </div>
             </el-checkbox-group>
 
           </div>
-          <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg" alt="" srcset=""></div>
+          <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg"
+              alt="" srcset=""></div>
           <div class="markers_right" v-if="isImg">
-              <el-timeline style="padding: 0;">
-              <el-timeline-item
-              v-for="(activity, index) in olMapMarkers"
-              :key="index"
-              :color="'#01A2A8'"
-              :size="'normal'"
-              :timestamp="activity.devName">
-              {{activity.captureTime}}
+            <el-timeline style="padding: 0;">
+              <el-timeline-item v-for="(activity, index) in olMapMarkers" :key="index" :color="'#01A2A8'" :size="'normal'" :timestamp="activity.devName">
+                {{activity.captureTime}}
               </el-timeline-item>
-          </el-timeline>
+            </el-timeline>
           </div>
         </div>
       </div>
@@ -282,7 +287,7 @@
 </template>
 
 <script>
-import { getSuspicious, checkSuspicious,uploadByUrl } from "@/api/manager/suspicious";
+import { getSuspicious, checkSuspicious, uploadByUrl } from "@/api/manager/suspicious";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import editTable from '@/components/table/editTable';
@@ -320,15 +325,15 @@ export default {
   data() {
     return {
       historicalShow: false,
-      dialogVisible:false,
-      imgInfoList:[],
+      dialogVisible: false,
+      imgInfoList: [],
       multipleSelection: [],
       olMapMarkers: [],
       isWhite: true,
-      pageNum:1,
+      pageNum: 1,
       isMaxTan: false,
       mapIsPoly: true,//地图是否聚合
-      polyMarkerList:[],
+      polyMarkerList: [],
       lineData: {
         lineList: [{
           points: [
@@ -348,7 +353,7 @@ export default {
         'ServiceAreaCapture': require('@/assets/images/logo/fwq1.png'),
         'StationCapture': require('@/assets/images/logo/sfz1.png'),
         'FeeStationEnter': require('@/assets/images/logo/gsrk1.png'),
-        'FeeStationExit':require('@/assets/images/logo/gsck1.png'),
+        'FeeStationExit': require('@/assets/images/logo/gsck1.png'),
         'FeeRecord': require('@/assets/images/logo/kk1.png'),
       },
       stateNameObj: {
@@ -377,15 +382,15 @@ export default {
         devName: null,
         imagesArry: [],
       },
-      equipmentList:[
-          {id:1,title:'门架牌识',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture',num:0},
-          {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture',num:0},
-          {id:3,title:'省界称重',img:require('@/assets/images/logo/sjcz.png'),check:true,stateType:'BorderWeighingCapture',num:0},
-          {id:4,title:'服务区抓拍',img:require('@/assets/images/logo/fwq.png'),check:true,stateType:'ServiceAreaCapture',num:0},
-          {id:5,title:'收费站抓拍',img:require('@/assets/images/logo/sfz.png'),check:true,stateType:'StationCapture',num:0},
-          {id:6,title:'收费站入口流水',img:require('@/assets/images/logo/gsrk.png'),check:true,stateType:'FeeStationEnter',num:0},
-          {id:7,title:'收费站出口流水',img:require('@/assets/images/logo/gsck.png'),check:true,stateType:'FeeStationExit',num:0},
-          {id:8,title:'门架流水',img:require('@/assets/images/logo/kk.png'),check:true,stateType:'FeeRecord',num:0},
+      equipmentList: [
+        { id: 1, title: '门架牌识', img: require('@/assets/images/logo/mjsxt.png'), check: true, stateType: 'GantryCapture', num: 0 },
+        { id: 2, title: '省界抓拍', img: require('@/assets/images/logo/sjzp.png'), check: true, stateType: 'ProvCapture', num: 0 },
+        { id: 3, title: '省界称重', img: require('@/assets/images/logo/sjcz.png'), check: true, stateType: 'BorderWeighingCapture', num: 0 },
+        { id: 4, title: '服务区抓拍', img: require('@/assets/images/logo/fwq.png'), check: true, stateType: 'ServiceAreaCapture', num: 0 },
+        { id: 5, title: '收费站抓拍', img: require('@/assets/images/logo/sfz.png'), check: true, stateType: 'StationCapture', num: 0 },
+        { id: 6, title: '收费站入口流水', img: require('@/assets/images/logo/gsrk.png'), check: true, stateType: 'FeeStationEnter', num: 0 },
+        { id: 7, title: '收费站出口流水', img: require('@/assets/images/logo/gsck.png'), check: true, stateType: 'FeeStationExit', num: 0 },
+        { id: 8, title: '门架流水', img: require('@/assets/images/logo/kk.png'), check: true, stateType: 'FeeRecord', num: 0 },
       ],
       checkResultArr: [
         { label: "确认逃费", value: "1" },
@@ -394,9 +399,9 @@ export default {
       selectGantryType: '',
       gantryShow: false,
       sectionShow: false,
-       isImg:true,
-      zsImg:require('@/assets/images/logo/zs.png'),
-      sqImg:require('@/assets/images/logo/sq.png'),
+      isImg: true,
+      zsImg: require('@/assets/images/logo/zs.png'),
+      sqImg: require('@/assets/images/logo/sq.png'),
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
         uploadBtnShow: false,
@@ -527,7 +532,7 @@ export default {
         let start_point = this.historyList[0].points[0];
         let lastLine = this.historyList[this.historyList.length - 1];
         let end_point = lastLine.points[lastLine.points.length - 1];
-        console.log(start_point,lastLine,end_point,'start_point,lastLine,end_point')
+        console.log(start_point, lastLine, end_point, 'start_point,lastLine,end_point')
         markerList.push({
           type: 'start_point',
           ...start_point,
@@ -550,27 +555,27 @@ export default {
     }
   },
   methods: {
-    imgList(){
+    imgList() {
       this.dialogVisible = true
     },
     handleSelectionChange(val) {
       this.multipleSelection = val;
-      console.log(val,'multipleSelection')
+      console.log(val, 'multipleSelection')
     },
-    addImgs(){
-        this.isImg = !this.isImg
+    addImgs() {
+      this.isImg = !this.isImg
     },
-    addUploadByUrl(){
-      let list  = []
-      this.multipleSelection.map(item=>{
+    addUploadByUrl() {
+      let list = []
+      this.multipleSelection.map(item => {
         let obj = {
-          fileName:item.devName,
-          url:item.imagesArry.length?item.imagesArry.join(','):''
+          fileName: item.devName,
+          url: item.imagesArry.join(',')
         }
         list.push(obj)
       })
-      uploadByUrl({list:list}).then(res=>{
-        if(res.code==200){
+      uploadByUrl({ list: list }).then(res => {
+        if (res.code == 200) {
           console.log(res.data)
           this.msgSuccess("上传抓拍图片成功");
           this.dialogVisible = false
@@ -583,9 +588,9 @@ export default {
     },
     handleCheckedCitiesChange(value) {
       this.olMapMarkers = []
-      this.equipmentList.map(item=>{
-          item.num=0
-        })
+      this.equipmentList.map(item => {
+        item.num = 0
+      })
       if (value.length) {
         this.historyList[this.historyIndex].points.map(item => {
           value.map(kitm => {
@@ -594,19 +599,19 @@ export default {
             }
           })
         })
-        this.equipmentList.map(item=>{
-            this.olMapMarkers.map(kitm=>{
-                if(kitm.stateType==item.stateType){
-                    item.num++
-                }
-            })
+        this.equipmentList.map(item => {
+          this.olMapMarkers.map(kitm => {
+            if (kitm.stateType == item.stateType) {
+              item.num++
+            }
+          })
         })
       }
     },
     inputChange(obj) {
       this.fetchList.list[obj.$index]["difAmount"] = (transformZero(obj.row.totalAmount) - transformZero(obj.row.chargeAmount)).toFixed(2);
     },
-    getCurrent(row){
+    getCurrent(row) {
 
     },
     init({ flag, id }) {
@@ -637,7 +642,7 @@ export default {
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
-        imagesArry: row.imagesArry?row.imagesArry.split(','):[],
+        imagesArry: row.imagesArry ? row.imagesArry.split(',') : [],
       }
     },
     /** 提交按钮 */
@@ -731,7 +736,7 @@ export default {
           this.imgInfoList.map(item=>{
             item.imagesArry =item.imagesArry?item.imagesArry.split(','):[]
           })
-        }
+        } 
         this.lineData.lineList = []
         this.olMapMarkers = []
         let lineList = []
@@ -779,7 +784,7 @@ export default {
           }
         })
         this.historyList = lineList
-        this.checkedCities = ['BorderWeighingCapture', 'GantryCapture', 'ProvCapture', 'ServiceAreaCapture', 'StationCapture','FeeStationExit', 'FeeStationEnter', 'FeeRecord']
+        this.checkedCities = ['BorderWeighingCapture', 'GantryCapture', 'ProvCapture', 'ServiceAreaCapture', 'StationCapture', 'FeeStationExit', 'FeeStationEnter', 'FeeRecord']
         this.historyIndex = 0
         if (lineList.length && lineList[0].points.length) {
           lineList[0].raodTrailList.map(item => {
@@ -791,12 +796,12 @@ export default {
           lineList[0].points.map(item => {
             this.olMapMarkers.push(item)
           })
-          this.equipmentList.map(item=>{
-              this.olMapMarkers.map(kitm=>{
-                  if(kitm.stateType==item.stateType){
-                      item.num++
-                  }
-              })
+          this.equipmentList.map(item => {
+            this.olMapMarkers.map(kitm => {
+              if (kitm.stateType == item.stateType) {
+                item.num++
+              }
+            })
           })
         }
       })
@@ -825,14 +830,14 @@ export default {
   padding: 10px;
   box-sizing: border-box;
   flex-wrap: wrap;
-  .imgs_list_item{
+  .imgs_list_item {
     width: 100px;
     height: 100px;
     margin-right: 10px;
     margin-bottom: 10px;
   }
- }
- .polyMarkerListBox {
+}
+.polyMarkerListBox {
   // height: 220px;
   width: 180px;
   padding: 10px 0;
@@ -984,31 +989,31 @@ export default {
     }
   }
 }
-.markers_right{
-    position: absolute;
-    top: 5%;
-    right: 20px;
-    width: 240px;
-    height: 80%;
-    padding:20px;
-    background-color: #fff;
-    overflow: auto;
+.markers_right {
+  position: absolute;
+  top: 5%;
+  right: 20px;
+  width: 240px;
+  height: 80%;
+  padding: 20px;
+  background-color: #fff;
+  overflow: auto;
 }
-.markers_right_logo{
-    position: absolute;
-    top: 5%;
-    right: 270px;
-    width: 100px;
-    height: 30px;
-    display: flex;
-    cursor: pointer;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    background-color: #fff;
-    border-radius: 5px;
+.markers_right_logo {
+  position: absolute;
+  top: 5%;
+  right: 270px;
+  width: 100px;
+  height: 30px;
+  display: flex;
+  cursor: pointer;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 5px;
 }
-.isImg_active{
+.isImg_active {
   right: 30px;
 }
 .equipment_pos {
