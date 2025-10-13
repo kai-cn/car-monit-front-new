@@ -191,7 +191,7 @@
         <el-table-column label="图片" show-overflow-tooltip>
           <template slot-scope="scope">
             <div class="imgs_list">
-              <img class="imgs_list_item" v-for="item in scope.row.imagesArry" :src="item" alt="" srcset="">
+              <img class="imgs_list_item" v-for="item in scope.row.imagesArryNew" :src="item" alt="" srcset="">
             </div>
           </template>
         </el-table-column>
@@ -552,7 +552,7 @@ export default {
       this.multipleSelection.map(item => {
         let obj = {
           fileName: item.devName,
-          url: item.imagesArry.length ? item.imagesArry.join(',') : ''
+          url: item.imagesArryNew.length ? item.imagesArryNew.join(',') : ''
         }
         if (obj.url) {
           list.push(obj)
@@ -690,7 +690,6 @@ export default {
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
       let paras = { ...this.form };
-      paras.trailList = [];
       if (paras.escapedType && paras.escapedType.length > 0) {
         paras.escapedType = paras.escapedType.join(",");
       } else {
@@ -716,10 +715,18 @@ export default {
         this.uploadData.ids = this.form.exceptFileIds || '';
         this.fetchList.list = this.form.checkList;
         this.trailList = response.data.trailList
-        this.imgInfoList = [...response.data.trailList[0].trailList]
+
+        let parasTemp = this.trailList;
+
+        for (let i = 0; i < parasTemp.length; i++) {
+          let trailListChild = parasTemp[i].trailList;
+          for (let z = 0; z < trailListChild.length; z++) {
+            this.imgInfoList.push(trailListChild[z])
+          }
+        }
         if (this.imgInfoList.length) {
           this.imgInfoList.map(item => {
-            item.imagesArry = item.imagesArry ? item.imagesArry.split(',') : []
+            item.imagesArryNew = item.imagesArry ? item.imagesArry.split(',') : []
           })
         }
         this.lineData.lineList = []
