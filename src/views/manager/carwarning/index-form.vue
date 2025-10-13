@@ -90,7 +90,12 @@
             </template>
             <span>{{ form.sectionName }}</span>
           </el-descriptions-item> -->
-
+          <el-descriptions-item>
+            <template slot="label">
+              车牌颜色
+            </template>
+            <span>{{this.getTableDic(this.plateColorDictList,form.plateColor)}}</span>
+          </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车牌号
@@ -103,17 +108,25 @@
             </template>
             <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              车种
-            </template>
-            <span>{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</span>
-          </el-descriptions-item>
+
           <el-descriptions-item>
             <template slot="label">
               轴数
             </template>
             <span>{{ form.carNum }}</span>
+          </el-descriptions-item>
+
+          <el-descriptions-item>
+            <template slot="label">
+              最新经过门架
+            </template>
+            <span>{{ form.gantrytStation }}</span>
+          </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
+              经过时间
+            </template>
+            <span>{{ form.gantryTime }}</span>
           </el-descriptions-item>
 
           <el-descriptions-item>
@@ -129,19 +142,6 @@
             <span>{{ form.inTime }}</span>
           </el-descriptions-item>
 
-          <el-descriptions-item>
-            <template slot="label">
-              最新经过门架
-            </template>
-            <span>{{ form.gantrytStation }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              经过时间
-            </template>
-            <span>{{ form.gantryTime }}</span>
-          </el-descriptions-item>
-          
           <el-descriptions-item>
             <template slot="label">
               预计下一个通行时间
@@ -162,7 +162,7 @@
             <div style="display: flex;flex-wrap: wrap;">
               <img style="width: 120px;height: 120px;margin-right: 10px;margin-bottom: 10px;" v-for="item in form.fileIdList" :src="item" alt="" srcset="">
             </div>
-            
+
             <!-- <span>
               {{ form.fileIds }}
             </span> -->
@@ -185,10 +185,11 @@ export default {
 
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,pass_type").then((response) => {
+    this.getDictMore("car_type,car_vehicle,pass_type,plate_color").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.nextPassTypeList = response.data.pass_type
+      this.plateColorDictList = response.data.plate_color
     });
   },
   mounted() {
@@ -208,6 +209,7 @@ export default {
       carTypeList: [],
       carVehicleList: [],
       nextPassTypeList: [],
+      plateColorDictList: [],
       datFromDisabled: false,
       form: {
         id: null,
@@ -231,7 +233,7 @@ export default {
         backCol1: null,
         backCol2: null,
         status: null,
-        fileIdList:[]
+        fileIdList: []
       },
       // 表单校验
       rules: {
