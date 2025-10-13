@@ -57,7 +57,7 @@
 <script>
 
 import { listConfimfree, delConfimfree, exportConfimfree, concernedListConfimfree } from "@/api/manager/confimfree";
-import dialogForm from './index-form.vue'
+import dialogForm from '@/views/manager/exceptrecord/index-detail.vue'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
@@ -152,7 +152,7 @@ export default {
               },
               hasPermi: ['manager:confimfree:query'],
               method: (index, row) => {
-                // this.handleView(row)
+                this.handleView(row)
               }
             },
 
@@ -250,10 +250,10 @@ export default {
     handleView(row) {
       this.open = true;
       this.datFromDisabled = true
-      this.title = "查看确认补缴"
+      this.title = "查看追缴清单"
       const id = row.id
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+        this.$refs.dialogForm.init(row.exceptIds)
       })
     },
     /** 删除按钮操作 */

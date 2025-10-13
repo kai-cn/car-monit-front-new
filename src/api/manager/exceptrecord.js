@@ -18,6 +18,15 @@ export function listExceptrecordCarNo(query) {
   })
 }
 
+// 查询异常车辆流水id查询
+export function listExceptrecordExceptId(query) {
+  return request({
+    url: '/manager/exceptrecord/listExceptId',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询异常车辆流水详细
 export function getExceptrecord(id) {
   return request({
