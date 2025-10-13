@@ -138,53 +138,28 @@ export default {
         },
         total: 0,
         operates: {
-          show: false,
+          show: true,
           fixed: "right",
-          width: '220px',
+          width: '120px',
           list: [
-            /*   {
-                label: '查看',
-                type: 'text',
-                icon: 'el-icon-view',
-                size: 'mini',
-                filter: (row) => {
-                  return true
-                },
-                hasPermi: ['manager:confimfree:query'],
-                method: (index, row) => {
-                  this.handleView(row)
-                }
-              }, */
-            /* {
-              label: '修改',
+            {
+              label: '追缴清单',
               type: 'text',
-              icon: 'el-icon-edit',
+              icon: 'el-icon-view',
               size: 'mini',
               filter: (row) => {
                 return true
               },
-              hasPermi: ['manager:confimfree:edit'],
+              hasPermi: ['manager:confimfree:query'],
               method: (index, row) => {
-                this.handleUpdate(row)
+                // this.handleView(row)
               }
             },
-            {
-              label: '删除',
-              type: 'text',
-              icon: 'el-icon-delete',
-              size: 'mini',
-              filter: (row) => {
-                return true
-              },
-              hasPermi: ['manager:confimfree:remove'],
-              method: (index, row) => {
-                this.handleDelete(row)
-              }
-            } */
+
           ]
         },
         title: {
-          show: true,
+          show: false,
           list: [
             /* {
               show: true,

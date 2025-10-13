@@ -79,7 +79,11 @@
       </RowLayout>
     </el-form>
 
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
+      <template #rightTool>
+        <el-button type="warning" icon="el-icon-download" size="mini" v-hasPermi="['manager:exceptrecord:export']" @click="handleExport()">导出</el-button>
+      </template>
+    </xTable>
     <!-- 添加或修改异常车辆流水对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
@@ -175,7 +179,7 @@ export default {
       },
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: true,
         typeIndex: true,
@@ -292,17 +296,17 @@ export default {
                  this.handleAdd();
                }
              }, */
-            {
-              show: true,
-              label: "导出",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              hasPermi: ['manager:exceptrecord:export'],
-              method: () => {
-                this.handleExport();
-              }
-            },
+            /*  {
+               show: true,
+               label: "导出",
+               type: "warning",
+               icon: "el-icon-download",
+               size: "mini",
+               hasPermi: ['manager:exceptrecord:export'],
+               method: () => {
+                 this.handleExport();
+               }
+             }, */
 
           ]
         }
