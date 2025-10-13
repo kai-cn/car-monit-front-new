@@ -192,11 +192,11 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          /*   {
-              label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
-                return this.getTableDic(this.runTypeDictList, row.passType);
-              }
-            }, */
+          {
+            label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.runTypeDictList, row.passType);
+            }
+          },
           { label: '入口站', name: 'inStation', show: true, overflowTool: true, width: 100 },
           { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 160 },
           { label: '出口站', name: 'outStation', show: true, overflowTool: true, width: 100 },
