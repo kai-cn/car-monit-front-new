@@ -202,11 +202,11 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          /*  {
-             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
-               return this.getTableDic(this.runTypeDictList, row.passType);
-             }
-           }, */
+          {
+            label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.runTypeDictList, row.passType);
+            }
+          },
           {
             label: '起始门架及时间', name: 'gantrytStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
               let str = '';
