@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div id="heshi">
     <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="formBox" @submit.native.prevent>
 
       <template>
@@ -151,8 +151,10 @@
               <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
+          
           <el-col :span="24" v-if="form.isExcept === '1'">
             <el-form-item label="证明材料">
+              <el-button type="primary" size="mini" @click="imgList">选择抓拍图片</el-button>
               <CustomUpload ref="uploadRef" v-bind="uploadData" />
             </el-form-item>
           </el-col>
@@ -168,6 +170,46 @@
       </template>
 
     </el-form>
+    <el-dialog
+      title="请选择图片"
+      :visible.sync="dialogVisible"
+      width="70%"
+      
+      z-index="9"
+      >
+        <el-table
+          :data="imgInfoList"
+          style="width: 100%;height: 500px;"
+          @selection-change="handleSelectionChange">
+          <el-table-column
+            type="selection"
+            width="55">
+          </el-table-column>
+          <el-table-column
+            label="日期"
+            width="200">
+            <template slot-scope="scope">{{ scope.row.captureTime }}</template>
+          </el-table-column>
+          <el-table-column
+            prop="devName"
+            label="抓拍地址"
+            width="240">
+          </el-table-column>
+          <el-table-column
+            label="图片"
+            show-overflow-tooltip>
+            <template slot-scope="scope">
+              <div class="imgs_list">
+                <img class="imgs_list_item" v-for="item in scope.row.imagesArry" :src="item" alt="" srcset="">
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button type="primary" @click="dialogVisible = false">确 定</el-button>
+      </span>
+    </el-dialog>
     <!-- 历史轨迹 -->
     <div class="historical_trajectory" v-show="historicalShow">
       <div class="historical_trajectory_map">
@@ -278,6 +320,9 @@ export default {
   data() {
     return {
       historicalShow: false,
+      dialogVisible:false,
+      imgInfoList:[],
+      multipleSelection: [],
       olMapMarkers: [],
       isWhite: true,
       pageNum:1,
@@ -505,6 +550,12 @@ export default {
     }
   },
   methods: {
+    imgList(){
+      this.dialogVisible = true
+    },
+    handleSelectionChange(val) {
+      this.multipleSelection = val;
+    },
     addImgs(){
         this.isImg = !this.isImg
     },
@@ -657,6 +708,12 @@ export default {
         this.uploadData.ids = this.form.exceptFileIds || '';
         this.fetchList.list = this.form.checkList;
         this.trailList = response.data.trailList
+        this.imgInfoList = response.data.trailList[0].trailList
+        if(this.imgInfoList.length){
+          this.imgInfoList.map(item=>{
+            item.imagesArry = item.imagesArry.split(',')
+          })
+        }
         this.lineData.lineList = []
         this.olMapMarkers = []
         let lineList = []
@@ -743,8 +800,24 @@ export default {
   },
 }
 </script>
-
  <style lang='scss'>
+ #heshi .el-table__body-wrapper{
+  height: 440px;
+  overflow-y: auto;
+ }
+ .imgs_list{
+  display: flex;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  .imgs_list_item{
+    width: 100px;
+    height: 100px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+  }
+ }
  .polyMarkerListBox {
   // height: 220px;
   width: 180px;
