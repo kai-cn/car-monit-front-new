@@ -301,7 +301,15 @@
 
         <div class="historical_map">
           <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
-          <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" />
+          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
+            @onClickLine="polyMarkerList = []">
+            <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
+              <div class="close el-icon-close" @click="polyMarkerList = []"></div>
+              <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
+                {{ v.devName }}
+              </div>
+            </div>
+          </mapText>
           <div class="equipment_pos equipment_pos_active" style="height: 240px;">
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
@@ -408,6 +416,8 @@ export default {
       historicalShow: false,
       olMapMarkers: [],
       isWhite: true,
+       mapIsPoly: true,//地图是否聚合
+      polyMarkerList:[],
       isMaxTan: false,
       lineData: {
         lineList: [{
@@ -688,9 +698,42 @@ export default {
       },
     }
   },
+  computed: {
+    markers() {
+      let markerList = this.olMapMarkers
+      if (this.historyList.length) {
+        let start_point = this.historyList[0].points[0];
+        let lastLine = this.historyList[this.historyList.length - 1];
+        let end_point = lastLine.points[lastLine.points.length - 1];
+        console.log(start_point,lastLine,end_point,'start_point,lastLine,end_point')
+        markerList.push({
+          type: 'start_point',
+          ...start_point,
+          devName: '起点',
+          iconStyle: {
+            img: require('@/assets/images/logo/start_point.png'),
+            size: .9
+          }
+        }, {
+          type: 'end_point',
+          ...end_point,
+          devName: '终点',
+          iconStyle: {
+            img: require('@/assets/images/logo/end_point.png'),
+            size: .9
+          }
+        })
+      }
+      return markerList
+    }
+  },
   methods: {
     addImgs(){
         this.isImg = !this.isImg
+    },
+    onPolyMarkerClick(e) {
+      console.log('聚合列表：', e)
+      this.polyMarkerList = e
     },
     handleCheckedCitiesChange(value) {
       this.olMapMarkers = []
@@ -743,7 +786,8 @@ export default {
     },
     // 地图显示隐藏
     getMapItem(row) {
-      console.log(row, '获取图层传来信息')
+      this.polyMarkerList = []
+      if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
       this.stateFrom = {
         stateType: row.stateType,
@@ -921,6 +965,31 @@ export default {
 </script>
 
 <style lang='scss'>
+.polyMarkerListBox {
+  // height: 220px;
+  width: 180px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  position: relative;
+  background-color: #fff;
+
+  .close {
+    position: absolute;
+    right: -30px;
+    top: -20px;
+    cursor: pointer;
+    font-size: 26px;
+  }
+
+  .item {
+    height: 30px;
+    text-align: center;
+    line-height: 30px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+  }
+}
 .max_tan_cheliang {
   padding: 10px 20px;
   box-sizing: border-box;

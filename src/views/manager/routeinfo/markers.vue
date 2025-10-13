@@ -182,6 +182,7 @@ export default {
         let start_point = this.lineData.lineList[0].points[0];
         let lastLine = this.lineData.lineList[this.lineData.lineList.length - 1];
         let end_point = lastLine.points[lastLine.points.length - 1];
+         console.log(start_point,lastLine,end_point,'markers')
         markerList.push({
           type: 'start_point',
           ...start_point,
@@ -605,7 +606,7 @@ export default {
 }
 
 .polyMarkerListBox {
-  height: 220px;
+  // height: 220px;
   width: 180px;
   position: relative;
   background-color: #fff;
@@ -620,7 +621,10 @@ export default {
 
   .item {
     height: 30px;
+    text-align: center;
     line-height: 30px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
     cursor: pointer;
   }
 }

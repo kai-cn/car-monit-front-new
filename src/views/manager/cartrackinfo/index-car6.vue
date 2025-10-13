@@ -3,7 +3,15 @@
     
     <div class="changxian_map">
       <!-- <markers :historyList="historyList" :total="total" :pageNum="1" @getCurrentInfo="getCurrent" /> -->
-      <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
+      <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
+      @onClickLine="polyMarkerList = []">
+      <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
+        <div class="close el-icon-close" @click="polyMarkerList = []"></div>
+        <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
+          {{ v.devName }}
+        </div>
+      </div>
+    </mapText>
       <div class="equipment_pos equipment_pos_active" style="height: 240px;" >
         <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
           <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
@@ -70,8 +78,10 @@ export default {
     return {
       isWhite:true,
       isImg:true,
+      mapIsPoly: true,//地图是否聚合
       zsImg:require('@/assets/images/logo/zs.png'),
       sqImg:require('@/assets/images/logo/sq.png'),
+      polyMarkerList:[],
       paras: {
         optFlag: null,
         carId: null,
@@ -183,9 +193,45 @@ export default {
   created() {
     
   },
+  computed: {
+    markers() {
+      let markerList = this.olMapMarkers
+      if (this.historyList.length) {
+        let start_point = this.historyList[0].points[0];
+        let lastLine = this.historyList[this.historyList.length - 1];
+        let end_point = lastLine.points[lastLine.points.length - 1];
+        console.log(start_point,lastLine,end_point,'start_point,lastLine,end_point')
+        markerList.push({
+          type: 'start_point',
+          ...start_point,
+          devName: '起点',
+          iconStyle: {
+            img: require('@/assets/images/logo/start_point.png'),
+            size: .9
+          }
+        }, {
+          type: 'end_point',
+          ...end_point,
+          devName: '终点',
+          iconStyle: {
+            img: require('@/assets/images/logo/end_point.png'),
+            size: .9
+          }
+        })
+      }
+      return markerList
+    }
+  },
   methods: {
     addImgs(){
         this.isImg = !this.isImg
+    },
+    getMarkers(){
+
+    },
+    onPolyMarkerClick(e) {
+      console.log('聚合列表：', e)
+      this.polyMarkerList = e
     },
     handleCheckedCitiesChange(value) {
         this.olMapMarkers = []
@@ -219,15 +265,18 @@ export default {
     },
     // 地图显示隐藏
     getMapItem(row) {
-      console.log(row, '获取图层传来信息')
+      this.polyMarkerList = []
+      if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
-      this.stateFrom={
-        stateType:row.stateType,
-        captureTime:row.captureTime,
-        devCode:row.devCode,
-        devName:row.devName,
-        imagesArry:row.imagesArry.split(','),
+      this.stateFrom = {
+        stateType: row.stateType,
+        captureTime: row.captureTime,
+        devCode: row.devCode,
+        devName: row.devName,
+        imagesArry: row.imagesArry.split(','),
       }
+      console.log(this.stateFrom)
+
     },
     openTable(paraData) {
       this.paras = paraData;
@@ -448,6 +497,31 @@ export default {
         border-radius: 10px;
       }
     }
+  }
+}
+.polyMarkerListBox {
+  // height: 220px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  width: 180px;
+  position: relative;
+  background-color: #fff;
+
+  .close {
+    position: absolute;
+    right: -30px;
+    top: -20px;
+    cursor: pointer;
+    font-size: 26px;
+  }
+
+  .item {
+    height: 30px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    line-height: 30px;
+    margin-bottom: 10px;
+    cursor: pointer;
   }
 }
 </style>

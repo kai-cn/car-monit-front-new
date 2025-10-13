@@ -19,7 +19,7 @@
         <div style="width: 56px;">操作</div>
       </div>
       <div class="enterprise-list">
-        <div class="enterprise_box">
+        <!-- <div class="enterprise_box"> -->
           <div class="list-item" v-for="(item, index) in enterpriseList" :key="item.id">
             <div style="flex: 0.7;">{{ item.carNo }}</div>
             <div style="flex: 0.7;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
@@ -33,8 +33,10 @@
             <div style="flex: 1;">{{ item.nextPassTime }}</div>
             <div style="width: 56px;"><img class="list_item_img" @click="addImgDetails(item)" src="@/assets/images/bigScreen/luxian.png" alt="" srcset=""></div>
           </div>
-        </div>
+        <!-- </div> -->
+          <div v-if="enterpriseList.length==0" class="enterprise_zw">暂无数据</div>
       </div>
+     
     </div>
     <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" @zhuijiao="getZhuijiao" :carNo="carNo" />
   </div>
@@ -144,13 +146,20 @@ export default {
 <style scoped lang="scss">
 .container {
   width: 100%;
-  // height: 310px;
   height: 100%;
+}
+.enterprise_zw{
+  width: 100%;
+  height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
 }
 .enterprise-list{
   width: 100%;
   height: 250px;
-  overflow: hidden;
+  overflow: auto;
   
   // background-color: red;
 }
