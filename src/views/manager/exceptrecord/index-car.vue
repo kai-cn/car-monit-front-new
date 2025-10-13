@@ -79,14 +79,14 @@
           <span>通行异常次数：</span>
           <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">{{ exceptNum }}</span>
         </div>
-        <div>
+        <!--  <div>
           <span>应缴金额：</span>
           <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">￥{{ totalAmount }}</span>
         </div>
         <div>
           <span>收费金额：</span>
           <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">￥{{ chargeAmount }}</span>
-        </div>
+        </div> -->
         <div>
           <span>待补缴金额：</span>
           <span style="color: #FF3C1B; font-size: 20px;margin-left: 10px;">￥{{ exceptAmount }}</span>
@@ -219,11 +219,11 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          /* {
+          {
             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.runTypeDictList, row.passType);
             }
-          }, */
+          },
           { label: '入口站', name: 'inStation', show: true, overflowTool: true, width: 100 },
           { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 160 },
           { label: '出口站', name: 'outStation', show: true, overflowTool: true, width: 100 },

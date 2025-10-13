@@ -7,7 +7,7 @@
             <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
+        <!-- <ColLayout :span="6">
           <el-form-item label="车型" prop="carType">
             <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
               <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
@@ -20,13 +20,27 @@
               <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <ColLayout :span="6">
           <el-form-item label="逃费类型" prop="escapedType">
             <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
               <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="车俩实时状态" prop="status">
+            <el-select class="searchWidthFixed" v-model="queryParams.status" placeholder="请选择车俩实时状态" clearable size="small">
+              <el-option v-for="(item, key) in carRunStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="录入单位" prop="createInfo">
+            <el-input class="searchWidthFixed" v-model="queryParams.createInfo" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
 
@@ -40,15 +54,7 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
-          <el-form-item label="车俩实时状态" prop="status">
-            <el-select class="searchWidthFixed" v-model="queryParams.status" placeholder="请选择车俩实时状态" clearable size="small">
-              <el-option v-for="(item, key) in carRunStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="6">
+        <ColLayout :span="12">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -197,12 +203,12 @@ export default {
               return this.getTableDic(this.carTypeDictList, row.carType);
             }
           },
-          {
+          /* {
             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
             }
           },
-          { label: '轴数', name: 'carNum', show: true, overflowTool: true },
+          { label: '轴数', name: 'carNum', show: true, overflowTool: true }, */
           {
             label: '逃费类型', name: 'escapedType', show: true, width: 130, overflowTool: true, formatter: (row, col) => {
               return this.getTableDicMore(this.escapedTypeDictList, row.escapedType ? row.escapedType.split(',') : []);

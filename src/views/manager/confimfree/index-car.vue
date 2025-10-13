@@ -25,7 +25,7 @@
           <span style="color: #01A2A8; font-size: 20px;margin-left: 10px;">{{ confimFreeNum }}</span>
         </div>
         <div>
-          <span>补缴金额：</span>
+          <span>累计收费金额：</span>
           <span style="color: #01A2A8; font-size: 20px;margin-left: 10px;">￥{{ confimFreeAmount }}</span>
         </div>
       </div>

@@ -28,14 +28,14 @@
             </el-form-item>
           </el-col>
 
-          <!-- <el-col :span="12">
+          <el-col :span="12">
             <el-form-item label="通行标识" prop="passType">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
                 <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
-          </el-col> -->
+          </el-col>
 
           <el-col :span="12">
             <el-form-item label="入口站">
