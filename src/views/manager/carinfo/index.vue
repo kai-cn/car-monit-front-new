@@ -63,7 +63,13 @@
       </RowLayout>
     </el-form>
 
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
+      <template #rightTool>
+        <el-button type="danger" icon="el-icon-delete" size="mini" v-hasPermi="['manager:carinfo:remove']" @click="handleDeleteMore()">批量删除</el-button>
+        <el-button type="warning" icon="el-icon-download" size="mini" v-hasPermi="['manager:carinfo:export']" @click="handleExport()">导出</el-button>
+
+      </template>
+    </xTable>
 
     <templatUpload v-bind="templateUploadData" v-if="templateUploadData.show" @closeDialog="templateUploadData.show = false" @uploadSuccess="uploadSuccess" />
 
@@ -187,7 +193,7 @@ export default {
       },
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: true,
         typeIndex: true,
@@ -319,7 +325,7 @@ export default {
                 this.handleAdd();
               }
             },
-            {
+            /* {
               show: true,
               label: "导出",
               type: "warning",
@@ -329,7 +335,7 @@ export default {
               method: () => {
                 this.handleExport();
               }
-            },
+            }, */
             {
               show: true,
               label: "导入",
@@ -431,6 +437,8 @@ export default {
         this.$refs.dialogForm.init({ "flag": 'view', "id": id })
       })
     },
+
+
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
@@ -440,6 +448,29 @@ export default {
         type: "warning"
       }).then(() => {
         this.delFn(row.id);
+      }).catch(() => {
+        this.msgInfo("已取消删除");
+      });
+    },
+    /** 删除按钮操作 */
+    handleDeleteMore() {
+      let ids = '';
+      if (this.selection.length > 0) {
+        for (let i = 0; i < this.selection.length; i++) {
+          ids += this.selection[i].id + ",";
+        }
+        ids = ids.substring(0, ids.length - 1);
+      } else {
+        this.msgWarning('请至少选择一条');
+        return
+      }
+
+      this.$confirm('是否确认删除该数据吗?', "警告", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning"
+      }).then(() => {
+        this.delFn(ids);
       }).catch(() => {
         this.msgInfo("已取消删除");
       });
