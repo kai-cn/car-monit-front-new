@@ -565,7 +565,7 @@ export default {
       this.multipleSelection.map(item=>{
         let obj = {
           fileName:item.devName,
-          url:item.imagesArry.join(',')
+          url:item.imagesArry.length?item.imagesArry.join(','):''
         }
         list.push(obj)
       })
@@ -729,7 +729,7 @@ export default {
         this.imgInfoList = response.data.trailList[0].trailList
         if(this.imgInfoList.length){
           this.imgInfoList.map(item=>{
-            item.imagesArry = item.imagesArry.split(',')
+            item.imagesArry =item.imagesArry?item.imagesArry.split(','):[]
           })
         }
         this.lineData.lineList = []
