@@ -146,6 +146,7 @@ export default {
       cardirectionDictList: [],
       plateColorDictList: [],
       runTypeDictList: [],
+      checkStatusDictList: [],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -272,8 +273,8 @@ export default {
             }
           },
           {
-            label: '是否核实', name: 'checkStatus', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.isSfDictList, row.checkStatus);
+            label: '稽查状态', name: 'checkStatus', show: true, width: 120, formatter: (row, col) => {
+              return this.getTableDic(this.checkStatusDictList, row.checkStatus);
             }
           },
           /*   {
@@ -380,7 +381,7 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type,check_status").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -390,6 +391,7 @@ export default {
       this.cardirectionDictList = response.data.cardirection
       this.plateColorDictList = response.data.plate_color
       this.runTypeDictList = response.data.run_type
+      this.checkStatusDictList = response.data.check_status
     });
 
     sectionList({}).then(res => {

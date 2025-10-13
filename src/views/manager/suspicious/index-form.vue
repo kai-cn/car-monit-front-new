@@ -184,8 +184,8 @@
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.isExcept)}}</div>
             </div>
             <div class="cheliang_list_item" style="width: 33%;">
-              <div class="cheliang_list_item_left">是否核实：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.isSfDictList, form.checkStatus)}}</div>
+              <div class="cheliang_list_item_left">稽查状态：</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.checkStatusDictList, form.checkStatus)}}</div>
             </div>
 
           </div>
@@ -404,7 +404,7 @@ export default {
     mapText
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type,check_status").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -414,6 +414,7 @@ export default {
       this.cardirectionDictList = response.data.cardirection
       this.plateColorDictList = response.data.plate_color
       this.runTypeDictList = response.data.run_type
+      this.checkStatusDictList = response.data.check_status
     });
   },
   mounted() {
@@ -519,6 +520,7 @@ export default {
       cardirectionDictList: [],
       plateColorDictList: [],
       runTypeDictList: [],
+      checkStatusDictList: [],
       datFromDisabled: false,
       form: {
         id: null,
