@@ -213,12 +213,12 @@ export default {
               return this.getTableDic(this.carTypeDictList, row.carType);
             }
           },
-          {
-            label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carVehicleDictList, row.carVehicle);
-            }
-          },
-          { label: '轴数', name: 'carNum', show: true, overflowTool: true },
+          /*  {
+             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+             }
+           }, 
+          { label: '轴数', name: 'carNum', show: true, overflowTool: true },*/
           {
             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.runTypeDictList, row.passType);

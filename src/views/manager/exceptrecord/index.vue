@@ -15,13 +15,13 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
+        <!-- <ColLayout :span="6">
           <el-form-item label="车种" prop="carVehicle">
             <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
               <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <!--  <ColLayout :span="6">
           <el-form-item label="通行标识" prop="passType">
@@ -39,7 +39,7 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
+        <!--  <ColLayout :span="6">
           <el-form-item label="入口站" prop="inStation">
             <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -68,7 +68,7 @@
             </el-date-picker>
           </el-form-item>
 
-        </ColLayout>
+        </ColLayout> -->
 
         <ColLayout :span="6">
           <el-form-item>
@@ -186,12 +186,12 @@ export default {
               return this.getTableDic(this.carTypeDictList, row.carType);
             }
           },
-          {
-            label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carVehicleDictList, row.carVehicle);
-            }
-          },
-          { label: '轴数', name: 'carNum', show: true, overflowTool: true },
+          /*  {
+             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+             }
+           },
+           { label: '轴数', name: 'carNum', show: true, overflowTool: true }, */
           {
             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.runTypeDictList, row.passType);
