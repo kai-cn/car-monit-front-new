@@ -274,6 +274,9 @@ export default {
         devName: null,
         imagesArry: [],
       },
+      isImg:true,
+      zsImg:require('@/assets/images/logo/zs.png'),
+      sqImg:require('@/assets/images/logo/sq.png'),
       equipmentList:[
           {id:1,title:'门架牌识',img:require('@/assets/images/logo/mjsxt.png'),check:true,stateType:'GantryCapture',num:0},
           {id:2,title:'省界抓拍',img:require('@/assets/images/logo/sjzp.png'),check:true,stateType:'ProvCapture',num:0},
@@ -472,9 +475,7 @@ export default {
         },
 
         total: 0,
-        isImg:true,
-        zsImg:require('@/assets/images/logo/zs.png'),
-        sqImg:require('@/assets/images/logo/sq.png'),
+        
         operates: {
           show: false,
           fixed: "right",
@@ -497,7 +498,6 @@ export default {
         let start_point = this.historyList[0].points[0];
         let lastLine = this.historyList[this.historyList.length - 1];
         let end_point = lastLine.points[lastLine.points.length - 1];
-        console.log(start_point,lastLine,end_point,'start_point,lastLine,end_point')
         markerList.push({
           type: 'start_point',
           ...start_point,
@@ -591,12 +591,13 @@ export default {
       this.polyMarkerList = []
       if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
+      console.log(row,'getMapItem')
       this.stateFrom = {
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
-        imagesArry: row.imagesArry.split(','),
+        imagesArry: row.imagesArry?row.imagesArry.split(','):[],
       }
     },
     // 修改时回显数据
