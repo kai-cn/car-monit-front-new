@@ -45,7 +45,7 @@
               </el-form-item>
             </el-col>
 
-            <el-col :span="24">
+            <el-col :span="8">
               <el-form-item label="通行标识">
                 <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
                   <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
@@ -179,41 +179,23 @@
       </template>
 
     </el-form>
-    <el-dialog
-      title="请选择图片"
-      :visible.sync="dialogVisible"
-      width="70%"
-      
-      z-index="9"
-      >
-        <el-table
-          :data="imgInfoList"
-          style="width: 100%;height: 500px;overflow-y: auto;"
-          @selection-change="handleSelectionChange">
-          <el-table-column
-            type="selection"
-            width="55">
-          </el-table-column>
-          <el-table-column
-            label="日期"
-            width="200">
-            <template slot-scope="scope">{{ scope.row.captureTime }}</template>
-          </el-table-column>
-          <el-table-column
-            prop="devName"
-            label="抓拍名称"
-            width="240">
-          </el-table-column>
-          <el-table-column
-            label="图片"
-            show-overflow-tooltip>
-            <template slot-scope="scope">
-              <div class="imgs_list">
-                <img class="imgs_list_item" v-for="item in scope.row.imagesArry" :src="item" alt="" srcset="">
-              </div>
-            </template>
-          </el-table-column>
-        </el-table>
+    <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" z-index="9">
+      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55">
+        </el-table-column>
+        <el-table-column label="日期" width="200">
+          <template slot-scope="scope">{{ scope.row.captureTime }}</template>
+        </el-table-column>
+        <el-table-column prop="devName" label="抓拍名称" width="240">
+        </el-table-column>
+        <el-table-column label="图片" show-overflow-tooltip>
+          <template slot-scope="scope">
+            <div class="imgs_list">
+              <img class="imgs_list_item" v-for="item in scope.row.imagesArry" :src="item" alt="" srcset="">
+            </div>
+          </template>
+        </el-table-column>
+      </el-table>
       <span slot="footer" class="dialog-footer">
         <el-button @click="dialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="addUploadByUrl">确 定</el-button>
@@ -570,9 +552,11 @@ export default {
       this.multipleSelection.map(item => {
         let obj = {
           fileName: item.devName,
-          url: item.imagesArry.join(',')
+          url: item.imagesArry.length ? item.imagesArry.join(',') : ''
         }
-        list.push(obj)
+        if (obj.url) {
+          list.push(obj)
+        }
       })
       uploadByUrl({ list: list }).then(res => {
         if (res.code == 200) {
@@ -706,6 +690,7 @@ export default {
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
       let paras = { ...this.form };
+      paras.trailList = [];
       if (paras.escapedType && paras.escapedType.length > 0) {
         paras.escapedType = paras.escapedType.join(",");
       } else {
@@ -732,11 +717,11 @@ export default {
         this.fetchList.list = this.form.checkList;
         this.trailList = response.data.trailList
         this.imgInfoList = [...response.data.trailList[0].trailList]
-        if(this.imgInfoList.length){
-          this.imgInfoList.map(item=>{
-            item.imagesArry =item.imagesArry?item.imagesArry.split(','):[]
+        if (this.imgInfoList.length) {
+          this.imgInfoList.map(item => {
+            item.imagesArry = item.imagesArry ? item.imagesArry.split(',') : []
           })
-        } 
+        }
         this.lineData.lineList = []
         this.olMapMarkers = []
         let lineList = []
@@ -824,7 +809,7 @@ export default {
 }
 </script>
  <style lang='scss'>
- .imgs_list{
+.imgs_list {
   display: flex;
   width: 100%;
   padding: 10px;
