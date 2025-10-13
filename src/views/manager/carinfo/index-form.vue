@@ -25,7 +25,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="车种" prop="carVehicle">
+            <el-form-item label="车种">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
                 <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
@@ -33,7 +33,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="轴数" prop="carNum">
+            <el-form-item label="轴数">
               <el-input style="width:100%;" :disabled="datFromDisabled" type="number" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
