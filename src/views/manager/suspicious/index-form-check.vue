@@ -192,7 +192,7 @@
           </el-table-column>
           <el-table-column
             prop="devName"
-            label="抓拍地址"
+            label="抓拍名称"
             width="240">
           </el-table-column>
           <el-table-column
@@ -207,7 +207,7 @@
         </el-table>
       <span slot="footer" class="dialog-footer">
         <el-button @click="dialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="dialogVisible = false">确 定</el-button>
+        <el-button type="primary" @click="addUploadByUrl">确 定</el-button>
       </span>
     </el-dialog>
     <!-- 历史轨迹 -->
@@ -282,7 +282,7 @@
 </template>
 
 <script>
-import { getSuspicious, checkSuspicious } from "@/api/manager/suspicious";
+import { getSuspicious, checkSuspicious,uploadByUrl } from "@/api/manager/suspicious";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import CustomUpload from '@/components/upload/customUpload.vue'
 import editTable from '@/components/table/editTable';
@@ -555,9 +555,27 @@ export default {
     },
     handleSelectionChange(val) {
       this.multipleSelection = val;
+      console.log(val,'multipleSelection')
     },
     addImgs(){
         this.isImg = !this.isImg
+    },
+    addUploadByUrl(){
+      let list  = []
+      this.multipleSelection.map(item=>{
+        let obj = {
+          fileName:item.devName,
+          url:item.imagesArry.join(',')
+        }
+        list.push(obj)
+      })
+      uploadByUrl({list:list}).then(res=>{
+        if(res.code==200){
+          console.log(res.data)
+          this.msgSuccess("上传抓拍图片成功");
+          this.dialogVisible = false
+        }
+      })
     },
     onPolyMarkerClick(e) {
       console.log('聚合列表：', e)
@@ -619,7 +637,7 @@ export default {
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
-        imagesArry: row.imagesArry.split(','),
+        imagesArry: row.imagesArry?row.imagesArry.split(','):[],
       }
     },
     /** 提交按钮 */

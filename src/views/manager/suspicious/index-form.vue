@@ -794,7 +794,7 @@ export default {
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
-        imagesArry: row.imagesArry.split(','),
+        imagesArry: row.imagesArry?row.imagesArry.split(','):[],
       }
     },
     /** 提交按钮 */

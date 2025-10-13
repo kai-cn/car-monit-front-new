@@ -45,6 +45,15 @@ export function addSuspicious(data) {
   })
 }
 
+// 选择抓拍图片
+export function uploadByUrl(data) {
+  return request({
+    url: '/system/file/uploadByUrl',
+    method: 'post',
+    data: data
+  })
+}
+
 // 修改可疑车辆
 export function updateSuspicious(data) {
   return request({
