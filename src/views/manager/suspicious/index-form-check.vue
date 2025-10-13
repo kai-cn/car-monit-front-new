@@ -179,7 +179,7 @@
       >
         <el-table
           :data="imgInfoList"
-          style="width: 100%;height: 500px;"
+          style="width: 100%;height: 500px;overflow-y: auto;"
           @selection-change="handleSelectionChange">
           <el-table-column
             type="selection"
@@ -726,7 +726,7 @@ export default {
         this.uploadData.ids = this.form.exceptFileIds || '';
         this.fetchList.list = this.form.checkList;
         this.trailList = response.data.trailList
-        this.imgInfoList = response.data.trailList[0].trailList
+        this.imgInfoList = [...response.data.trailList[0].trailList]
         if(this.imgInfoList.length){
           this.imgInfoList.map(item=>{
             item.imagesArry =item.imagesArry?item.imagesArry.split(','):[]
@@ -819,10 +819,6 @@ export default {
 }
 </script>
  <style lang='scss'>
- #heshi .el-table__body-wrapper{
-  height: 440px;
-  overflow-y: auto;
- }
  .imgs_list{
   display: flex;
   width: 100%;
