@@ -180,7 +180,7 @@ export default {
       mapTypeItemList: [],
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: true,
         typeIndex: true,

@@ -50,7 +50,7 @@
           </div>
         </template>
         <div class="fun-box" v-if="rightTool">
-          <template v-if="rightTool === 'slot'">
+          <template v-if="$slots.rightTool">
             <slot name="rightTool"></slot>
           </template>
           <div v-else>
