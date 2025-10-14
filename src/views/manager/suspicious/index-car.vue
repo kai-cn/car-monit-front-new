@@ -82,6 +82,24 @@
       </div>
       <div class="evidence_list">
         <div class="evidence_list_item">
+          <div class="evidence_list_left">逃费类型：</div>
+          <div class="evidence_list_right">{{ form.escapedTypeName }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">收费金额（元）：</div>
+          <div class="evidence_list_right">{{ form.chargeAmount }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">应缴金额（元）：</div>
+          <div class="evidence_list_right">{{ form.totalAmount }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">差额（元）：</div>
+          <div class="evidence_list_right">{{ form.difAmount }}</div>
+        </div>
+      </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
           <div class="evidence_list_left">轨迹查询：</div>
           <div class="evidence_list_right" style="color: #01A2A8;cursor: pointer;" @click="chakan(form)">查看</div>
         </div>
@@ -111,12 +129,12 @@
           </div>
         </div>
       </div>
-       <div class="daofei">追缴清单</div>
+<!--       <div class="daofei">追缴清单</div>
       <el-row :gutter="24" v-if="form.isExcept === '1'">
         <el-col :span="24">
           <editTable v-bind="form.fetchListInfo" />
         </el-col>
-      </el-row>
+      </el-row>-->
     </div>
     <div class="evidence_box_wu" v-show="fetchList.list.length==0">暂无数据</div>
     <!-- <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" /> -->
