@@ -26,7 +26,7 @@
       <div style="display: flex; flex-direction: row;">
         <div class="evidence_hander">通行异常{{ index+1 }}</div>
         <el-button size="mini" type="warning" plain icon="el-icon-download"
-                   @click="handleExportAbnormalPassage(form.id, form.carNo + '_通行异常' + (index+1) + '.docx')">导出
+                   @click="handleExportAbnormalPassage(form.id, form.carNo + '_通行异常' + (index+1) + '.docx')">下载
         </el-button>
       </div>
 
