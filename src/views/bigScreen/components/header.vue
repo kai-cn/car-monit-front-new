@@ -3,6 +3,29 @@
     <div class="center-title">
       吉安东管理中心重点车辆监测平台
     </div>
+    <div class="bigScreenGrid_time">
+      <el-date-picker
+         
+         size="small"
+          type="date"
+          v-model="applyTime1"
+          value-format="yyyy-MM-dd"
+          placeholder="开始年月日"
+          popper-class="select-popper"
+          >
+      </el-date-picker>
+      <span style="color: #fff;margin-right: 10px;">-</span>
+      <el-date-picker
+           size="small"
+          type="date"
+          v-model="applyTime2"
+          value-format="yyyy-MM-dd"
+          placeholder="结束年月日"
+          popper-class="select-popper"
+          >
+      </el-date-picker>
+      <el-button type="primary" size="mini" @click="searchTime">查询</el-button>
+    </div>
     <div class="right-box items-center" style="margin-bottom: 30px;">
       <div class="bigScreenHeader_fanhui" @click="goBack()">
         <img class="bigScreenHeader_fanhui_img" src="@/assets/images/bigScreen/fhlogo.png" alt="" srcset="">
@@ -33,6 +56,8 @@ export default {
   },
   data () {
     return {
+      applyTime1:'',
+      applyTime2:'',
     }
   },
   computed: {
@@ -42,6 +67,13 @@ export default {
     fullFn() {
       this.$emit('fullFn')
     },
+    searchTime(){
+      let obj = {
+        applyTime1:this.applyTime1,
+        applyTime2:this.applyTime2
+      }
+      this.$emit('getTime',obj)
+    },
     goBack() {
       this.$router.push('/')
     },
@@ -49,6 +81,7 @@ export default {
 }
 </script>
 <style lang="scss">
+
 .select-popper {
     .el-month-table td.disabled .cell {
         background-color: #083856;
@@ -127,8 +160,55 @@ export default {
         }
     }
 }
+
+</style>
+<style>
+    .bigScreenGrid_time .el-input__inner{
+        width: 100px;
+        height: 24px;
+        line-height: 24px;
+        padding: 0 5px;
+        background-color: rgba(33,185,214,0.2);
+        color: #fff;
+        font-size: 12px;
+
+    }
+    .bigScreenGrid_time .el-button--mini{
+      padding: 6px 15px;
+    }
+    .bigScreenGrid_time .el-input__inner{
+        padding-left: 32px;
+    }
+    .bigScreenGrid_time .el-scrollbar .el-select-dropdown__list{
+        background-color:  rgba(33,185,214,0.2);
+    }
+    .bigScreenGrid_time .el-select .el-input .el-select__caret{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .bigScreenGrid_time .el-date-editor.el-input{
+        width: 120px;
+        color: #fff;
+    }
+    .bigScreenGrid_time .el-input__icon{
+        line-height: 24px;
+    }
+    
 </style>
 <style scoped lang="scss">
+.bigScreenGrid_time{
+  position: absolute;
+  left: 36px;
+  bottom: 30px;
+  height: 30px;
+  width: 286px;
+  z-index: 999;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
 .bigScreenHeader_fanhui{
   width: 110px;
   height: 30px;

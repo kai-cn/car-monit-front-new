@@ -39,6 +39,8 @@ export default {
       totalWeight: '',
       transWeight: '',
       boxCounts: '',
+      applyTime1:'',
+      applyTime2:'',
       keyObj: {
         1: require('@/assets/images/bigScreenBox/szt.png'),
         2: require('@/assets/images/bigScreenBox/pb.png'),
@@ -71,14 +73,21 @@ export default {
     }
   },
   mounted() {
-    carStatistics().then(res => {
-      if (res.code == 200) {
-        console.log(res.data, 'carStatistics')
-        this.keyPointList = res.data
-      }
-    })
+    this.getcarStatistics()
   },
   methods: {
+    getcarStatistics(){
+      let obj = {
+        applyTime1:this.applyTime1,
+        applyTime2:this.applyTime2
+      }
+      carStatistics(obj).then(res => {
+        if (res.code == 200) {
+          console.log(res.data, 'carStatistics')
+          this.keyPointList = res.data
+        }
+      })
+    },
     initData(params) {
       // getTransAmountData(params).then(response => {
       //     let data = response.data;

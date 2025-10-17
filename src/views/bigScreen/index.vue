@@ -1,9 +1,10 @@
   <template>
     <div class="bigScreen">
       <div class="screen-lb">
-        <Header :fullScreen="fullScreen" @fullFn="fullFn" />
+        <Header :fullScreen="fullScreen" @fullFn="fullFn" @getTime="getTime" />
         <div class="bigScreenGrid">
-          <div class="a pl-20 pr-10">
+          <div class="a pl-20 pr-10" style="position: relative;">
+            
             <div class="left-top">
               <leftTop ref="leftTop"></leftTop>
             </div>
@@ -81,6 +82,19 @@ export default {
       this.$refs.centerBottom.queryParams.carNoQuery = row.carNoQuery
       this.$refs.centerBottom.getcarWarning()
       console.log(row,'getQueryParams')
+    },
+    // 获取查询时间
+    getTime(row){
+      this.$refs.leftTop.applyTime1 = row.applyTime1
+      this.$refs.leftTop.applyTime2 = row.applyTime2
+      this.$refs.leftTop.getcarStatistics()
+      this.$refs.leftCenter.applyTime1 = row.applyTime1
+      this.$refs.leftCenter.applyTime2 = row.applyTime2
+      this.$refs.leftCenter.getcarAudit()
+      this.$refs.leftBottom.applyTime1 = row.applyTime1
+      this.$refs.leftBottom.applyTime2 = row.applyTime2
+      this.$refs.leftBottom.getincomeStatistic()
+
     },
     // 如果当前是全屏就退出全屏，否则进入全屏
     fullFn () {

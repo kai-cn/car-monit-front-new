@@ -19,15 +19,7 @@
                 </el-option>
             </el-select> -->
             <div id="monthbox">
-                <el-date-picker
-                    style="margin-left: 10px;"
-                    @change="getincomeStatistic"
-                    v-model="BoothTime"
-                    type="month"
-                    placeholder="选择月份"
-                    popper-class="select-popper"
-                    >
-                </el-date-picker>
+                <div class="bigScreen_list" v-for="item in BoothList" @click="bootBtn(item)" :class="queryDateType==item.id?'bigScreen_list_active':''">{{ item.title }}</div>
             </div>
             
         </div>
@@ -52,14 +44,14 @@ export default {
       enterpriseList: [],
       // 收费所表
       Boothval:'',
+      applyTime1:'',
+      applyTime2:'',
+      queryDateType:'suo',
       BoothTime:'',//选择年月
       BoothList:[
-          {id:1,title:'收费所',amount:50,vehicle:80},
-          {id:2,title:'泰和北',amount:50,vehicle:100},
-          {id:3,title:'泰和东',amount:50,vehicle:80},
-          {id:4,title:'韶口',amount:50,vehicle:80},
-          {id:5,title:'综合',amount:50,vehicle:100},
-          {id:6,title:'泰和南',amount:50,vehicle:80},
+          {id:'suo',title:'所',check:true},
+          {id:'zhan',title:'站',check:false},
+
       ],
     }
   },
@@ -71,7 +63,10 @@ export default {
      this.getincomeStatistic()
   },
   methods: {
-    
+    bootBtn(row){
+      this.queryDateType = row.id
+      this.getincomeStatistic()
+    },
     indexClass (index) {
       if (index === 0) {
         return 'first rank'
@@ -84,7 +79,12 @@ export default {
       }
     },
     getincomeStatistic(){
-      incomeStatistic({startDate:this.BoothTime}).then(res=>{
+      let obj = {
+          applyTime1:this.applyTime1,
+          applyTime2:this.applyTime2,
+          queryDateType:this.queryDateType
+      }
+      incomeStatistic(obj).then(res=>{
         if(res.code==200){
           console.log(res.data,'incomeStatistic')
           this.getBlockBar(res.data)
@@ -295,7 +295,33 @@ export default {
 }
 </style>
 <style scoped lang="scss">
-
+#monthbox{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: 50px;
+}
+.bigScreen_list{
+  width: 28px;
+  height: 28px;
+  background: rgba(153,153,153,0.2);
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #999999;
+  font-family: Microsoft YaHei;
+  font-weight: 400;
+  font-size: 14px;
+  cursor: pointer;
+  color: #FFFFFF;
+  margin-right: 10px;
+}
+.bigScreen_list_active{
+  background: rgba(55,208,241,0.3);
+  border-radius: 2px;
+  border: 1px solid #37D0F1;
+}
 .container {
   width: 100%;
   height: 100%;

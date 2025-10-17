@@ -79,6 +79,8 @@ export default {
             speed: 0.4,
             pauseTime: 1000,
             mode: 'continuous',
+            applyTime1:'',
+            applyTime2:'',
             animationId: null,
             listHeight: 0,
             itemHeights: [],
@@ -96,21 +98,28 @@ export default {
         }
     },
     mounted () {
-        // this.initData();
-        carAudit().then(res=>{
-            if(res.code==200){
-                console.log(res.data,'carAudit')
-                this.finishedAmount = res.data.finishedAmount
-                this.finishedCount = res.data.finishedCount
-                this.totalAmount = res.data.totalAmount
-                this.totalCount = res.data.totalCount
-            }
-        })
+        this.getcarAudit();
+        
     },
     beforeDestroy () {
         cancelAnimationFrame(this.animationId);
     },
     methods: {
+        getcarAudit(){
+            let obj = {
+                applyTime1:this.applyTime1,
+                applyTime2:this.applyTime2
+            }
+            carAudit(obj).then(res=>{
+                if(res.code==200){
+                    console.log(res.data,'carAudit')
+                    this.finishedAmount = res.data.finishedAmount
+                    this.finishedCount = res.data.finishedCount
+                    this.totalAmount = res.data.totalAmount
+                    this.totalCount = res.data.totalCount
+                }
+            })
+        },
         roterInfo(){
             this.$router.push('/report/incomeStatistics')
         },

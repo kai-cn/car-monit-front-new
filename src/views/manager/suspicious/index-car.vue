@@ -591,13 +591,15 @@ export default {
       this.polyMarkerList = []
       if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
-      console.log(row,'getMapItem')
+      // let imagesArry = Object.assign(row.imagesArry)
+      debugger
       this.stateFrom = {
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
-        imagesArry: row.imagesArry?row.imagesArry.split(','):[],
+        // imagesArry: row.imagesArry?row.imagesArry.split(','):'',
+        imagesArry: row.imagesArry?row.imagesArry.split(','):'',
       }
     },
     // 修改时回显数据
@@ -638,6 +640,7 @@ export default {
     },
     // 查看历史轨迹
     chakan(item) {
+     
       this.historicalShow = true
       if (item.trailList.length) {
         this.trailList = item.trailList
