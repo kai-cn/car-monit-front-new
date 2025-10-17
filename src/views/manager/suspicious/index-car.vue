@@ -19,11 +19,17 @@
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" style="margin-right: 10px;" size="mini" @click="doQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" style="margin-right: 10px;" @click="resetQuery">重置</el-button>
-        <el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport()">导出</el-button>
+<!--        <el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport()">导出</el-button>-->
       </el-form-item>
     </el-form>
     <div class="evidence_box" v-for="(form,index) in fetchList.list">
-      <div class="evidence_hander">通行异常{{ index+1 }}</div>
+      <div style="display: flex; flex-direction: row;">
+        <div class="evidence_hander">通行异常{{ index+1 }}</div>
+        <el-button size="mini" type="warning" plain icon="el-icon-download"
+                   @click="handleExportAbnormalPassage(form.id, form.carNo + '_通行异常' + (index+1) + '.docx')">下载
+        </el-button>
+      </div>
+
       <!--  <div class="evidence_list">
         <div class="evidence_list_item">
           <div class="evidence_list_left">所属路段：</div>
@@ -76,6 +82,24 @@
       </div>
       <div class="evidence_list">
         <div class="evidence_list_item">
+          <div class="evidence_list_left">逃费类型：</div>
+          <div class="evidence_list_right">{{ form.escapedTypeName }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">收费金额（元）：</div>
+          <div class="evidence_list_right">{{ form.chargeAmount }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">应缴金额（元）：</div>
+          <div class="evidence_list_right">{{ form.totalAmount }}</div>
+        </div>
+        <div class="evidence_list_item">
+          <div class="evidence_list_left">差额（元）：</div>
+          <div class="evidence_list_right">{{ form.difAmount }}</div>
+        </div>
+      </div>
+      <div class="evidence_list">
+        <div class="evidence_list_item">
           <div class="evidence_list_left">轨迹查询：</div>
           <div class="evidence_list_right" style="color: #01A2A8;cursor: pointer;" @click="chakan(form)">查看</div>
         </div>
@@ -105,12 +129,12 @@
           </div>
         </div>
       </div>
-       <div class="daofei">追缴清单</div>
+<!--       <div class="daofei">追缴清单</div>
       <el-row :gutter="24" v-if="form.isExcept === '1'">
         <el-col :span="24">
           <editTable v-bind="form.fetchListInfo" />
         </el-col>
-      </el-row>
+      </el-row>-->
     </div>
     <div class="evidence_box_wu" v-show="fetchList.list.length==0">暂无数据</div>
     <!-- <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" /> -->
@@ -475,7 +499,7 @@ export default {
         },
 
         total: 0,
-        
+
         operates: {
           show: false,
           fixed: "right",
@@ -821,6 +845,13 @@ export default {
       });
     },
     /** 导出按钮操作 */
+    handleExportAbnormalPassage(id, fileName) {
+      console.log(fileName)
+      let surl = "/manager/suspicious/exportAbnormalPassage";
+      let queryParams = {carSuspiciousId: id};
+      doExport(surl, queryParams, fileName)
+    },
+    /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
       this.$confirm('是否确认导出所有可疑车辆数据项?', "警告", {
@@ -956,6 +987,7 @@ export default {
     font-weight: bold;
     font-size: 16px;
     color: #333333;
+    margin-right: 10px;
   }
   .evidence_list {
     display: flex;

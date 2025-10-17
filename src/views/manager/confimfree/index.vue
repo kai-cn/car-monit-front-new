@@ -57,7 +57,7 @@
 <script>
 
 import { listConfimfree, delConfimfree, exportConfimfree, concernedListConfimfree } from "@/api/manager/confimfree";
-import dialogForm from './index-form.vue'
+import dialogForm from '@/views/manager/exceptrecord/index-detail.vue'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
@@ -138,53 +138,28 @@ export default {
         },
         total: 0,
         operates: {
-          show: false,
+          show: true,
           fixed: "right",
-          width: '220px',
+          width: '120px',
           list: [
-            /*   {
-                label: '查看',
-                type: 'text',
-                icon: 'el-icon-view',
-                size: 'mini',
-                filter: (row) => {
-                  return true
-                },
-                hasPermi: ['manager:confimfree:query'],
-                method: (index, row) => {
-                  this.handleView(row)
-                }
-              }, */
-            /* {
-              label: '修改',
+            {
+              label: '追缴清单',
               type: 'text',
-              icon: 'el-icon-edit',
+              icon: 'el-icon-view',
               size: 'mini',
               filter: (row) => {
                 return true
               },
-              hasPermi: ['manager:confimfree:edit'],
+              hasPermi: ['manager:confimfree:query'],
               method: (index, row) => {
-                this.handleUpdate(row)
+                this.handleView(row)
               }
             },
-            {
-              label: '删除',
-              type: 'text',
-              icon: 'el-icon-delete',
-              size: 'mini',
-              filter: (row) => {
-                return true
-              },
-              hasPermi: ['manager:confimfree:remove'],
-              method: (index, row) => {
-                this.handleDelete(row)
-              }
-            } */
+
           ]
         },
         title: {
-          show: true,
+          show: false,
           list: [
             /* {
               show: true,
@@ -275,10 +250,10 @@ export default {
     handleView(row) {
       this.open = true;
       this.datFromDisabled = true
-      this.title = "查看确认补缴"
+      this.title = "查看追缴清单"
       const id = row.id
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+        this.$refs.dialogForm.init(row.exceptIds)
       })
     },
     /** 删除按钮操作 */

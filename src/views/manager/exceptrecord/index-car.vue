@@ -28,14 +28,7 @@
             </el-select>
           </el-form-item>
         </ColLayout> -->
-      <el-form-item label="逃费类型" prop="escapedType">
-        <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
-          <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="入口站" prop="inStation">
-        <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
-      </el-form-item>
+
       <el-form-item label="入口时间" prop="inTime">
         <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
@@ -43,15 +36,27 @@
         <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
       </el-form-item>
-      <el-form-item label="出口站" prop="outStation">
-        <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口站" clearable size="small" @keyup.enter.native="getList" />
-      </el-form-item>
+
       <el-form-item label="出口时间" prop="outTime">
         <el-date-picker clearable size="small" v-model="queryParams.applyTime3" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
         至
         <el-date-picker clearable size="small" v-model="queryParams.applyTime4" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
+      </el-form-item>
+
+      <el-form-item label="入口站" prop="inStation">
+        <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
+      </el-form-item>
+
+      <el-form-item label="出口站" prop="outStation">
+        <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口站" clearable size="small" @keyup.enter.native="getList" />
+      </el-form-item>
+
+      <el-form-item label="逃费类型" prop="escapedType">
+        <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
+          <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+        </el-select>
       </el-form-item>
 
       <el-form-item>
@@ -213,12 +218,12 @@ export default {
               return this.getTableDic(this.carTypeDictList, row.carType);
             }
           },
-          {
-            label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carVehicleDictList, row.carVehicle);
-            }
-          },
-          { label: '轴数', name: 'carNum', show: true, overflowTool: true },
+          /*  {
+             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+             }
+           }, 
+          { label: '轴数', name: 'carNum', show: true, overflowTool: true },*/
           {
             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.runTypeDictList, row.passType);

@@ -3,25 +3,13 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
 
-        <ColLayout :span="6">
-          <el-form-item label="车牌号" prop="carNoQuery">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="6">
-          <el-form-item label="车型" prop="carType">
-            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
-              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="6">
+        <!-- <ColLayout :span="6">
           <el-form-item label="车种" prop="carVehicle">
             <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
               <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <!--  <ColLayout :span="6">
           <el-form-item label="通行标识" prop="passType">
@@ -31,19 +19,6 @@
           </el-form-item>
         </ColLayout> -->
 
-        <ColLayout :span="6">
-          <el-form-item label="逃费类型" prop="escapedType">
-            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
-              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="6">
-          <el-form-item label="入口站" prop="inStation">
-            <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
         <ColLayout :span="12">
           <el-form-item label="入口时间" prop="inTime">
             <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
@@ -54,11 +29,6 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
-          <el-form-item label="出口站" prop="outStation">
-            <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口站" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
         <ColLayout :span="12">
           <el-form-item label="出口时间" prop="outTime">
             <el-date-picker clearable size="small" v-model="queryParams.applyTime3" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
@@ -71,6 +41,39 @@
         </ColLayout>
 
         <ColLayout :span="6">
+          <el-form-item label="入口站" prop="inStation">
+            <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="出口站" prop="outStation">
+            <el-input class="searchWidthFixed" v-model="queryParams.outStation" placeholder="请输入出口站" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="车牌号" prop="carNoQuery">
+            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+        <ColLayout :span="6">
+          <el-form-item label="车型" prop="carType">
+            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
+              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="逃费类型" prop="escapedType">
+            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
+              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -79,7 +82,11 @@
       </RowLayout>
     </el-form>
 
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
+      <template #rightTool>
+        <el-button type="warning" icon="el-icon-download" size="mini" v-hasPermi="['manager:exceptrecord:export']" @click="handleExport()">导出</el-button>
+      </template>
+    </xTable>
     <!-- 添加或修改异常车辆流水对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
@@ -175,7 +182,7 @@ export default {
       },
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: true,
         typeIndex: true,
@@ -186,12 +193,12 @@ export default {
               return this.getTableDic(this.carTypeDictList, row.carType);
             }
           },
-          {
-            label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carVehicleDictList, row.carVehicle);
-            }
-          },
-          { label: '轴数', name: 'carNum', show: true, overflowTool: true },
+          /*  {
+             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
+             }
+           },
+           { label: '轴数', name: 'carNum', show: true, overflowTool: true }, */
           {
             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.runTypeDictList, row.passType);
@@ -292,17 +299,17 @@ export default {
                  this.handleAdd();
                }
              }, */
-            {
-              show: true,
-              label: "导出",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              hasPermi: ['manager:exceptrecord:export'],
-              method: () => {
-                this.handleExport();
-              }
-            },
+            /*  {
+               show: true,
+               label: "导出",
+               type: "warning",
+               icon: "el-icon-download",
+               size: "mini",
+               hasPermi: ['manager:exceptrecord:export'],
+               method: () => {
+                 this.handleExport();
+               }
+             }, */
 
           ]
         }

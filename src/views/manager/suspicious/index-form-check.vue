@@ -45,7 +45,7 @@
               </el-form-item>
             </el-col>
 
-            <el-col :span="24">
+            <el-col :span="8">
               <el-form-item label="通行标识">
                 <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
                   <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
@@ -179,41 +179,23 @@
       </template>
 
     </el-form>
-    <el-dialog
-      title="请选择图片"
-      :visible.sync="dialogVisible"
-      width="70%"
-      
-      z-index="9"
-      >
-        <el-table
-          :data="imgInfoList"
-          style="width: 100%;height: 500px;overflow-y: auto;"
-          @selection-change="handleSelectionChange">
-          <el-table-column
-            type="selection"
-            width="55">
-          </el-table-column>
-          <el-table-column
-            label="日期"
-            width="200">
-            <template slot-scope="scope">{{ scope.row.captureTime }}</template>
-          </el-table-column>
-          <el-table-column
-            prop="devName"
-            label="抓拍名称"
-            width="240">
-          </el-table-column>
-          <el-table-column
-            label="图片"
-            show-overflow-tooltip>
-            <template slot-scope="scope">
-              <div class="imgs_list">
-                <img class="imgs_list_item" v-for="item in scope.row.imagesArry" :src="item" alt="" srcset="">
-              </div>
-            </template>
-          </el-table-column>
-        </el-table>
+    <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" z-index="9">
+      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55">
+        </el-table-column>
+        <el-table-column label="日期" width="200">
+          <template slot-scope="scope">{{ scope.row.captureTime }}</template>
+        </el-table-column>
+        <el-table-column prop="devName" label="抓拍名称" width="240">
+        </el-table-column>
+        <el-table-column label="图片" show-overflow-tooltip>
+          <template slot-scope="scope">
+            <div class="imgs_list">
+              <img class="imgs_list_item" v-for="item in scope.row.imagesArryNew" :src="item" alt="" srcset="">
+            </div>
+          </template>
+        </el-table-column>
+      </el-table>
       <span slot="footer" class="dialog-footer">
         <el-button @click="dialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="addUploadByUrl">确 定</el-button>
@@ -570,9 +552,11 @@ export default {
       this.multipleSelection.map(item => {
         let obj = {
           fileName: item.devName,
-          url: item.imagesArry.join(',')
+          url: item.imagesArryNew.length ? item.imagesArryNew.join(',') : ''
         }
-        list.push(obj)
+        if (obj.url) {
+          list.push(obj)
+        }
       })
       uploadByUrl({ list: list }).then(res => {
         if (res.code == 200) {
@@ -637,13 +621,12 @@ export default {
       this.polyMarkerList = []
       if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
-      console.log(row.imagesArry,'imagesArry')
       this.stateFrom = {
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
-        imagesArry: row.imagesArry,
+        imagesArry: row.imagesArry ? row.imagesArry.split(',') : [],
       }
     },
     /** 提交按钮 */
@@ -721,7 +704,6 @@ export default {
     },
     // 查看历史轨迹
     chakan() {
-      console.log('chakankkkkk')
       this.historicalShow = true
     },
     // 修改时回显数据
@@ -733,12 +715,20 @@ export default {
         this.uploadData.ids = this.form.exceptFileIds || '';
         this.fetchList.list = this.form.checkList;
         this.trailList = response.data.trailList
-        this.imgInfoList = [...response.data.trailList[0].trailList]
-        if(this.imgInfoList.length){
-          this.imgInfoList.map(item=>{
-            item.imagesArry =item.imagesArry?item.imagesArry.split(','):[]
+
+        let parasTemp = this.trailList;
+
+        for (let i = 0; i < parasTemp.length; i++) {
+          let trailListChild = parasTemp[i].trailList;
+          for (let z = 0; z < trailListChild.length; z++) {
+            this.imgInfoList.push(trailListChild[z])
+          }
+        }
+        if (this.imgInfoList.length) {
+          this.imgInfoList.map(item => {
+            item.imagesArryNew = item.imagesArry ? item.imagesArry.split(',') : []
           })
-        } 
+        }
         this.lineData.lineList = []
         this.olMapMarkers = []
         let lineList = []
@@ -826,7 +816,7 @@ export default {
 }
 </script>
  <style lang='scss'>
- .imgs_list{
+.imgs_list {
   display: flex;
   width: 100%;
   padding: 10px;
