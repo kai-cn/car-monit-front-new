@@ -798,7 +798,6 @@ export default {
       this.polyMarkerList = []
       if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
-      console.log(row,'kkkkkk')
       this.stateFrom = {
         stateType: row.stateType,
         captureTime: row.captureTime,
@@ -844,7 +843,6 @@ export default {
     },
     // 查看历史轨迹
     chakan() {
-       console.log('chakan1')
       this.historicalShow = true
     },
     // 修改时回显数据
