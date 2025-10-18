@@ -74,6 +74,7 @@ export default {
       carTypeDictList: [],
       carVehicleDictList: [],
       runTypeDictList: [],                /** 表单是否编辑 */
+      escapedTypeDictList: [],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -124,8 +125,13 @@ export default {
               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
             }
           },
-          { label: '司机名称', name: 'linkName', show: true, overflowTool: true },
-          { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true },
+          {
+            label: '逃费类型', name: 'escapedType', show: true, width: 130, overflowTool: true, formatter: (row, col) => {
+              return this.getTableDicMore(this.escapedTypeDictList, row.escapedType ? row.escapedType.split(',') : []);
+            }
+          },
+          // { label: '司机名称', name: 'linkName', show: true, overflowTool: true },
+          // { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true },
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
           { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true, width: 120 },
           { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true, width: 120 },
@@ -189,9 +195,10 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle ").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
+      this.escapedTypeDictList = response.data.escaped_type
     });
     this.getList();
   },

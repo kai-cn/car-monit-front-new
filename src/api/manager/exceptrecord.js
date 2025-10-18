@@ -78,3 +78,10 @@ export function exceptRecordCount(query) {
     params: query
   })
 }
+
+export function getConfirmId(id) {
+  return request({
+    url: '/manager/exceptrecord/getConfirmId/' + id,
+    method: 'get',
+  })
+}

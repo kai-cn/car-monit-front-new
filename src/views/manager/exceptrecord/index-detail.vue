@@ -52,8 +52,8 @@
 
 <script>
 
-import { listExceptrecordExceptId, delExceptrecord, exportExceptrecord } from "@/api/manager/exceptrecord";
-import dialogForm from './index-form'
+import {listExceptrecordExceptId, delExceptrecord, exportExceptrecord, getConfirmId} from "@/api/manager/exceptrecord";
+import dialogForm from '@/views/manager/confimfree/index-form.vue'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
@@ -265,10 +265,14 @@ export default {
     handleView(row) {
       this.open = true;
       this.datFromDisabled = true
-      this.title = "查看异常车辆流水"
-      const id = row.id
-      this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+      this.title = "查看确认补缴"
+      getConfirmId(row.id).then(response => {
+        const id = response.data;
+        if(id) {
+          this.$nextTick(() => {
+            this.$refs.dialogForm.init({ "flag": 'view', "id": id })
+          })
+        }
       })
     },
     /** 删除按钮操作 */
