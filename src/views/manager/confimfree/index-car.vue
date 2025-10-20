@@ -199,7 +199,6 @@ export default {
     openTable(paraData) {
       this.paras = paraData;
       this.getList();
-      this.getListCount();
     },
     /** 查询确认补缴列表 */
     getList() {
@@ -212,6 +211,7 @@ export default {
         this.fetchList.list = response.rows;
         this.fetchList.total = response.total;
         this.loading = false;
+        this.getListCount();
       });
     },
     getListCount() {
@@ -287,7 +287,6 @@ export default {
     delFn(id) {
       delConfimfree(id).then(() => {
         this.doQuery();
-        this.getListCount();
         this.msgSuccess("删除成功");
       });
     },
@@ -320,7 +319,6 @@ export default {
       this.open = false
       this.fetchList.listQuery.page = 1
       this.getList();
-      this.getListCount();
     },
     /** 查询 */
     doQuery() {

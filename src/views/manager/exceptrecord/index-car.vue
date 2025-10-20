@@ -33,7 +33,7 @@
       </el-form-item>
 
       <el-form-item label="状态" prop="status">
-        <el-select class="searchWidthFixed" v-model="queryParams.status" placeholder="请选择逃费类型" clearable size="small">
+        <el-select class="searchWidthFixed" v-model="queryParams.status" placeholder="请选择状态" clearable size="small">
           <el-option v-for="(item, key) in supplementaryStatusList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
         </el-select>
       </el-form-item>
@@ -320,9 +320,14 @@ export default {
         let countData = response.data;
         if (countData) {
           this.exceptNum = countData.exceptNum;
-          this.exceptAmount = countData.exceptAmount
-          this.totalAmount = countData.totalAmount
-          this.chargeAmount = countData.chargeAmount
+          this.exceptAmount = countData.exceptAmount;
+          this.totalAmount = countData.totalAmount;
+          this.chargeAmount = countData.chargeAmount;
+        } else {
+          this.exceptNum = 0;
+          this.exceptAmount = 0;
+          this.totalAmount = 0;
+          this.chargeAmount = 0;
         }
       });
     },
@@ -339,6 +344,7 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
+      this.queryParams.status = '0';
       this.doQuery();
     },
     /** 多选框选中数据 */
@@ -390,7 +396,6 @@ export default {
     delFn(id) {
       delExceptrecord(id).then(() => {
         this.doQuery();
-        this.getListCount();
         this.msgSuccess("删除成功");
       });
     },
@@ -423,7 +428,6 @@ export default {
       this.open = false
       this.fetchList.listQuery.page = 1
       this.getList();
-      this.getListCount();
     },
     /** 查询 */
     doQuery() {
@@ -459,7 +463,6 @@ export default {
     zjResSuccess() {
       this.zjOpen = false;
       this.getList();
-      this.getListCount();
     }
   }
 };
