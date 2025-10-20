@@ -30,19 +30,14 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
+        <!--   <ColLayout :span="6">
           <el-form-item label="车俩实时状态" prop="status">
             <el-select class="searchWidthFixed" v-model="queryParams.status" placeholder="请选择车俩实时状态" clearable size="small">
               <el-option v-for="(item, key) in carRunStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
-
-        <ColLayout :span="6">
-          <el-form-item label="录入单位" prop="createInfo">
-            <el-input class="searchWidthFixed" v-model="queryParams.createInfo" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
+ -->
 
         <ColLayout :span="12">
           <el-form-item label="录入时间">
@@ -51,6 +46,12 @@
             -
             <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="录入单位" prop="createInfo">
+            <el-input class="searchWidthFixed" v-model="queryParams.createInfo" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
 
@@ -221,11 +222,11 @@ export default {
             }
           },
           { label: '逃费金额（元）', name: 'escapedAmount', show: true, overflowTool: true, width: 120 },
-          {
-            label: '车辆实时状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
-              return this.getTableDic(this.carRunStatusDictList, row.status);
-            }
-          },
+          /*  {
+             label: '车辆实时状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
+               return this.getTableDic(this.carRunStatusDictList, row.status);
+             }
+           }, */
           { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
           { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
 
@@ -255,7 +256,7 @@ export default {
         operates: {
           show: true,
           fixed: "right",
-          width: '285px',
+          width: '245px',
           list: [
             {
               label: '查看',
@@ -283,7 +284,7 @@ export default {
                 this.confirmZj(row)
               }
             },
-            {
+            /* {
               label: '业务处理',
               type: 'text',
               icon: 'el-icon-edit',
@@ -295,7 +296,7 @@ export default {
               method: (index, row) => {
                 this.handleUpdate(row)
               }
-            },
+            }, */
             {
               label: '删除',
               type: 'text',

@@ -112,10 +112,10 @@
               <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
             </div>
 
-            <div class="cheliang_list_item">
+            <!-- <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车辆实时状态：</div>
               <div class="cheliang_list_item_right">{{ this.getTableDic(this.carRunStatusDictList, form.status)}}</div>
-            </div>
+            </div> -->
 
           </div>
 
@@ -194,12 +194,12 @@ export default {
 
         },
         {
-          label: '车俩追缴',
+          label: '车辆追缴单',
           name: "tab3",
           color: '#7ACC95'
         },
         {
-          label: '补缴明细',
+          label: '补缴明细单',
           name: "tab4",
           color: '#848DCA'
         },

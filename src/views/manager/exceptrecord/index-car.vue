@@ -1,35 +1,8 @@
 <template>
   <div>
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
-      <!--  <ColLayout :span="6">
-          <el-form-item label="车牌号" prop="carNoQuery">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="6">
-          <el-form-item label="车型" prop="carType">
-            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
-              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="6">
-          <el-form-item label="车种" prop="carVehicle">
-            <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
-              <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout>
 
-        <ColLayout :span="6">
-          <el-form-item label="通行标识" prop="passType">
-            <el-select class="searchWidthFixed" v-model="queryParams.passType" placeholder="请选择通行标识" clearable size="small">
-              <el-option v-for="(item, key) in runTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout> -->
-
-      <el-form-item label="入口时间" prop="inTime">
+      <el-form-item label="通行时间" prop="inTime">
         <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
         至
@@ -37,13 +10,13 @@
         </el-date-picker>
       </el-form-item>
 
-      <el-form-item label="出口时间" prop="outTime">
+      <!--  <el-form-item label="出口时间" prop="outTime">
         <el-date-picker clearable size="small" v-model="queryParams.applyTime3" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
         至
         <el-date-picker clearable size="small" v-model="queryParams.applyTime4" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
-      </el-form-item>
+      </el-form-item> -->
 
       <el-form-item label="入口站" prop="inStation">
         <el-input class="searchWidthFixed" v-model="queryParams.inStation" placeholder="请输入入口站" clearable size="small" @keyup.enter.native="getList" />
@@ -56,6 +29,12 @@
       <el-form-item label="逃费类型" prop="escapedType">
         <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
           <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+        </el-select>
+      </el-form-item>
+
+      <el-form-item label="状态" prop="status">
+        <el-select class="searchWidthFixed" v-model="queryParams.status" placeholder="请选择逃费类型" clearable size="small">
+          <el-option v-for="(item, key) in supplementaryStatusList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
         </el-select>
       </el-form-item>
 
@@ -314,13 +293,13 @@ export default {
       this.escapedTypeDictList = response.data.escaped_type
       this.supplementaryStatusList = response.data.supplementary_status
     });
+    this.queryParams.status = '0'
 
   },
   methods: {
     openTable(paraData) {
       this.paras = paraData;
       this.getList();
-      this.getListCount();
     },
     /** 查询异常车辆流水列表 */
     getList() {
@@ -333,10 +312,11 @@ export default {
         this.fetchList.list = response.rows;
         this.fetchList.total = response.total;
         this.loading = false;
+        this.getListCount();
       });
     },
     getListCount() {
-      exceptRecordCount({ 'carNo': this.paras.carNo }).then(response => {
+      exceptRecordCount({ 'carNo': this.paras.carNo, 'status': this.queryParams.status }).then(response => {
         let countData = response.data;
         if (countData) {
           this.exceptNum = countData.exceptNum;
