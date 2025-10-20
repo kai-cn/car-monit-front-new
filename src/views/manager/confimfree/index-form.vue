@@ -78,44 +78,7 @@
       </template>
 
       <template v-else>
-        <div class="form_hander" style="margin-top: 20px;">处理信息</div>
-        <!-- <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              录入单位
-            </template>
-            <span>{{ form.orgName }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              拆分金额（元）
-            </template>
-            <span>{{ form.amount }}</span>
-          </el-descriptions-item>
-
-          <el-descriptions-item :span="2">
-            <template slot="label">
-              备注
-            </template>
-            <span>{{ form.remark }}</span>
-          </el-descriptions-item>
-
-        </el-descriptions>
-
-        <el-descriptions :column="2" border :label-style="{width:'200px'}">
-          <el-descriptions-item>
-            <template slot="label">
-              司机名称
-            </template>
-            <span>{{ form.linkName }}</span>
-          </el-descriptions-item>
-          <el-descriptions-item>
-            <template slot="label">
-              联系方式
-            </template>
-            <span>{{ form.linkPhone }}</span>
-          </el-descriptions-item>
-        </el-descriptions> -->
+        <div class="form_hander" style="margin-top: 20px;">录入信息</div>
         <div class="cheliang_list_free">
           <div class="cheliang_list_item">
             <div class="cheliang_list_item_left">录入单位：</div>
@@ -126,6 +89,14 @@
             <div class="cheliang_list_item_right">{{ form.amount}}</div>
           </div>
         </div>
+        <div class="cheliang_list_free">
+          <div class="cheliang_list_item" style="width: 100%;">
+            <div class="cheliang_list_item_left">备注：</div>
+            <div class="cheliang_list_item_right">{{form.remark}}</div>
+          </div>
+        </div>
+
+        <div class="form_hander" style="margin-top: 20px;">处理信息</div>
 
         <div class="cheliang_list_free">
           <div class="cheliang_list_item">
@@ -137,12 +108,7 @@
             <div class="cheliang_list_item_right">{{ form.linkPhone }}</div>
           </div>
         </div>
-        <div class="cheliang_list_free">
-          <div class="cheliang_list_item" style="width: 100%;">
-            <div class="cheliang_list_item_left">备注：</div>
-            <div class="cheliang_list_item_right">{{form.remark}}</div>
-          </div>
-        </div>
+
         <el-row :gutter="24">
           <el-col :span="24">
             <editTable v-bind="fetchListView" />

@@ -49,6 +49,7 @@
         <div></div>
         <div>
           <el-button size="mini" type="warning" style="margin-right: 10px;" @click="handleAdd" v-if="this.paras.optFlag === 'opt'">新增流水</el-button>
+          <el-button size="mini" type="danger" style="margin-right: 10px;" @click="confirmZjWeibu()" v-if="this.paras.optFlag === 'opt'">外部已追缴</el-button>
           <el-button size="mini" type="danger" style="margin-right: 10px;" @click="confirmZj()" v-if="this.paras.optFlag === 'opt'">确认追缴</el-button>
 
         </div>
@@ -96,6 +97,15 @@
       </div>
     </el-dialog>
 
+    <!-- 确认补缴外部 -->
+    <el-dialog :title="zjTitleWaibu" :visible.sync="zjOpenWaibu" width="88%" append-to-body :close-on-click-modal="false">
+      <dialogformZjWaibu v-if="zjOpenWaibu" ref="dialogformZjRefWaibu" @zjResSuccessWaibu="zjResSuccessWaibu" />
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="zjSubmitFormWaibu" v-if="!zjDatFromDisabledWaibu">确 定</el-button>
+        <el-button @click="zjOpenWaibu = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -109,13 +119,14 @@ import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
 import dialogformZj from '@/views/manager/confimfree/index-form.vue';
+import dialogformZjWaibu from '@/views/manager/confimfree/index-form-waibu.vue';
 import { getConfimfreeEceptId } from "@/api/manager/confimfree";
 
 
 export default {
   name: "ExceptrecordIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, dialogformZj
+    xTable, dialogForm, RowLayout, ColLayout, dialogformZj, dialogformZjWaibu
   },
   data() {
     return {
@@ -137,6 +148,13 @@ export default {
       // 是否显示弹出层
       zjOpen: false,
       zjDatFromDisabled: false,
+
+      // 弹出层标题
+      zjTitleWaibu: "",
+      // 是否显示弹出层
+      zjOpenWaibu: false,
+      zjDatFromDisabledWaibu: false,
+
       // 选中数组
       selection: [],
       carTypeDictList: [],
@@ -446,7 +464,7 @@ export default {
             // 弹出界面填写
             this.zjOpen = true;
             this.zjDatFromDisabled = false;
-            this.zjTitle = "确认补缴";
+            this.zjTitle = "确认追缴";
             this.$nextTick(() => {
               this.$refs.dialogformZjRef.init({ "flag": 'confimBj', "id": response.data })
             })
@@ -463,7 +481,37 @@ export default {
     zjResSuccess() {
       this.zjOpen = false;
       this.getList();
-    }
+    },
+    // 外部追缴
+    confirmZjWeibu() {
+      if (this.selection.length > 0) {
+        let exceptIds = '';
+        for (let i = 0; i < this.selection.length; i++) {
+          exceptIds += this.selection[i].id + ",";
+        }
+        getConfimfreeEceptId(exceptIds).then(response => {
+          if (response.code === 200) {
+            // 弹出界面填写
+            this.zjOpenWaibu = true;
+            this.zjDatFromDisabledWaibu = false;
+            this.zjTitleWaibu = "确认外部追缴";
+            this.$nextTick(() => {
+              this.$refs.dialogformZjRefWaibu.init({ "flag": 'confimBj', "id": response.data })
+            })
+          }
+        })
+      } else {
+        this.msgWarning('请至少选择一条异常流水！');
+      }
+    },
+    // 表单提交
+    zjSubmitFormWaibu() {
+      this.$refs.dialogformZjRefWaibu.submitFormValidate()
+    },
+    zjResSuccessWaibu() {
+      this.zjOpenWaibu = false;
+      this.getList();
+    },
   }
 };
 </script>
