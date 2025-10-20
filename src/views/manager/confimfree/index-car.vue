@@ -21,7 +21,7 @@
       <div class="abnormal_hander_bj"></div>
       <div class="abnormal_hander_pos">
         <div>
-          <span>补缴次数：</span>
+          <span>追缴次数：</span>
           <span style="color: #01A2A8; font-size: 20px;margin-left: 10px;">{{ confimFreeNum }}</span>
         </div>
         <div>
@@ -31,7 +31,7 @@
       </div>
     </div>
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
-    <!-- 添加或修改确认补缴对话框 -->
+    <!-- 添加或修改确认追缴对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="88%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @zjResSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
@@ -39,13 +39,24 @@
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
+
+    <!-- 确认追缴外部 -->
+    <el-dialog :title="zjTitleWaibu" :visible.sync="zjOpenWaibu" width="88%" append-to-body :close-on-click-modal="false">
+      <dialogformZjWaibu v-if="zjOpenWaibu" ref="dialogformZjRefWaibu" @zjResSuccessWaibu="zjResSuccessWaibu" />
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="zjSubmitFormWaibu" v-if="!zjDatFromDisabledWaibu">确 定</el-button>
+        <el-button @click="zjOpenWaibu = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
 <script>
 
 import { listConfimfreeCarNo, delConfimfree, exportConfimfree, listCount } from "@/api/manager/confimfree";
-import dialogForm from './index-form.vue'
+import dialogForm from '@/views/manager/confimfree/index-form.vue'
+import dialogformZjWaibu from '@/views/manager/confimfree/index-form-waibu.vue';
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
@@ -55,7 +66,7 @@ import { doExport } from '@/utils/ruoyi.js'
 export default {
   name: "ConfimfreeIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout
+    xTable, dialogForm, RowLayout, ColLayout, dialogformZjWaibu
   },
   data() {
     return {
@@ -74,6 +85,13 @@ export default {
       carVehicleDictList: [],
       runTypeDictList: [],
       comfirmFreeStatusDictList: [],
+
+      // 弹出层标题
+      zjTitleWaibu: "",
+      // 是否显示弹出层
+      zjOpenWaibu: false,
+      zjDatFromDisabledWaibu: false,
+
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -158,7 +176,11 @@ export default {
                 return true
               },
               method: (index, row) => {
-                this.handleView(row)
+                if (row.status === '1') {
+                  this.confirmZjWeibuView(row)
+                } else {
+                  this.handleView(row)
+                }
               }
             },
             {
@@ -170,7 +192,11 @@ export default {
                 return this.paras.optFlag === 'opt'
               },
               method: (index, row) => {
-                this.handleUpdate(row)
+                if (row.status === '1') {
+                  this.confirmZjWeibu(row)
+                } else {
+                  this.handleUpdate(row)
+                }
               }
             },
             {
@@ -207,7 +233,7 @@ export default {
       this.paras = paraData;
       this.getList();
     },
-    /** 查询确认补缴列表 */
+    /** 查询确认追缴列表 */
     getList() {
       this.loading = true;
       this.queryParams.carNo = this.paras.carNo;
@@ -253,7 +279,7 @@ export default {
     handleAdd() {
       this.open = true;
       this.datFromDisabled = false
-      this.title = "添加确认补缴";
+      this.title = "添加确认追缴";
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'add', "id": '' })
       })
@@ -262,7 +288,7 @@ export default {
     handleUpdate(row) {
       this.open = true;
       this.datFromDisabled = false
-      this.title = "修改确认补缴"
+      this.title = "修改确认追缴"
       const id = row.id
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'edit', "id": id })
@@ -272,7 +298,7 @@ export default {
     handleView(row) {
       this.open = true;
       this.datFromDisabled = true
-      this.title = "查看确认补缴"
+      this.title = "查看确认追缴"
       const id = row.id
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'view', "id": id })
@@ -300,7 +326,7 @@ export default {
     /** 导出按钮操作 */
     handleExport() {
       const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有确认补缴数据项?', "警告", {
+      this.$confirm('是否确认导出所有确认追缴数据项?', "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning"
@@ -314,7 +340,7 @@ export default {
       this.queryParams.carNo = this.paras.carNo;
       const queryParams = this.queryParams;
       let surl = "/manager/confimfree/export";
-      let fileName = "确认补缴.xlsx";
+      let fileName = "确认追缴.xlsx";
       doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
@@ -330,6 +356,36 @@ export default {
     /** 查询 */
     doQuery() {
       this.fetchList.listQuery.page = 1;
+      this.getList();
+    },
+    // 外部追缴
+    confirmZjWeibuView(row) {
+      // 弹出界面填写
+      this.zjOpenWaibu = true;
+      this.zjDatFromDisabledWaibu = true
+      this.zjTitleWaibu = "修改确认追缴"
+      const id = row.id
+      this.$nextTick(() => {
+        this.$refs.dialogformZjRefWaibu.init({ "flag": 'view', "id": id })
+      })
+    },
+    // 外部追缴
+    confirmZjWeibu(row) {
+      // 弹出界面填写
+      this.zjOpenWaibu = true;
+      this.zjDatFromDisabledWaibu = false
+      this.zjTitleWaibu = "修改确认追缴"
+      const id = row.id
+      this.$nextTick(() => {
+        this.$refs.dialogformZjRefWaibu.init({ "flag": 'edit', "id": id })
+      })
+    },
+    // 表单提交
+    zjSubmitFormWaibu() {
+      this.$refs.dialogformZjRefWaibu.submitFormValidate()
+    },
+    zjResSuccessWaibu() {
+      this.zjOpenWaibu = false;
       this.getList();
     },
   }
