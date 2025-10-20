@@ -554,7 +554,7 @@ export default {
           fileName: item.devName,
           url: item.imagesArryNew.length ? item.imagesArryNew.join(',') : ''
         }
-        if (obj.url) {
+        if (obj.url && item.devName) {
           list.push(obj)
         }
       })

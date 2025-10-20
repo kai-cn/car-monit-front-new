@@ -58,15 +58,23 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
+        <ColLayout :span="4">
+          <el-form-item label="稽查状态" prop="checkStatus">
+            <el-select class="searchWidthFixed" v-model="queryParams.checkStatus" placeholder="请选择逃费类型" clearable size="small" style="width:110px">
+              <el-option v-for="(item, key) in checkStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+            </el-select>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="4">
           <el-form-item label="逃费类型" prop="escapedType">
-            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
+            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small" style="width:110px">
               <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
+        <ColLayout :span="4">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -398,8 +406,8 @@ export default {
       this.checkStatusDictList = response.data.check_status
     });
 
+    this.queryParams.checkStatus = '0'
     sectionList({}).then(res => {
-      console.log(res, 'sectionList')
       if (res.code == 200) {
         this.luduanTypeList = res.data
       }
@@ -434,6 +442,7 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
+      this.queryParams.checkStatus = '0'
       this.doQuery();
     },
     /** 多选框选中数据 */
