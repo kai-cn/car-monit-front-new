@@ -52,7 +52,7 @@
 
 <script>
 
-import {listExceptrecordExceptId, delExceptrecord, exportExceptrecord, getConfirmId} from "@/api/manager/exceptrecord";
+import { listExceptrecordExceptId, delExceptrecord, exportExceptrecord, getConfirmId } from "@/api/manager/exceptrecord";
 import dialogForm from '@/views/manager/confimfree/index-form.vue'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
@@ -180,7 +180,7 @@ export default {
           width: '220px',
           list: [
             {
-              label: '查看',
+              label: '查看处理',
               type: 'text',
               icon: 'el-icon-view',
               size: 'mini',
@@ -268,7 +268,7 @@ export default {
       this.title = "查看确认补缴"
       getConfirmId(row.id).then(response => {
         const id = response.data;
-        if(id) {
+        if (id) {
           this.$nextTick(() => {
             this.$refs.dialogForm.init({ "flag": 'view', "id": id })
           })
