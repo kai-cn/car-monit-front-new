@@ -239,7 +239,7 @@ export default {
             }
           },
           {
-            label: '状态', name: 'status', show: true, formatter: (row, col) => {
+            label: '状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
               return this.getTableDic(this.supplementaryStatusList, row.status);
             }
           },
@@ -274,7 +274,7 @@ export default {
               icon: 'el-icon-edit',
               size: 'mini',
               filter: (row) => {
-                return this.paras.optFlag === 'opt'
+                return this.paras.optFlag === 'opt' && row.status === '0'
               },
               method: (index, row) => {
                 this.handleUpdate(row)
@@ -286,7 +286,7 @@ export default {
               icon: 'el-icon-delete',
               size: 'mini',
               filter: (row) => {
-                return this.paras.optFlag === 'opt'
+                return this.paras.optFlag === 'opt' && row.status === '0'
               },
               method: (index, row) => {
                 this.handleDelete(row)

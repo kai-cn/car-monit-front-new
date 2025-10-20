@@ -72,7 +72,8 @@ export default {
       },
       carTypeDictList: [],
       carVehicleDictList: [],
-      runTypeDictList: [],                /** 表单是否编辑 */
+      runTypeDictList: [],
+      comfirmFreeStatusDictList: [],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -131,6 +132,11 @@ export default {
           { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true },
           { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true },
           { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
+          {
+            label: '状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
+              return this.getTableDic(this.comfirmFreeStatusDictList, row.status);
+            }
+          },
           { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
         ],
         listQuery: {
@@ -190,9 +196,10 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle ").then((response) => {
+    this.getDictMore("car_type,car_vehicle,comfirm_free_status").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
+      this.comfirmFreeStatusDictList = response.data.comfirm_free_status
     });
   },
   methods: {
