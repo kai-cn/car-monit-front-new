@@ -16,6 +16,12 @@
         </ColLayout>
 
         <ColLayout isDefaultSearchLayout>
+          <el-form-item label="通知对象" prop="noticeUserName">
+            <el-input class="searchWidthFixed" v-model="queryParams.noticeUserName" placeholder="请输入通知对象" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>

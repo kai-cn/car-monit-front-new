@@ -25,7 +25,16 @@
 
           <el-col :span="24">
             <el-form-item label="通知人员" prop="noticeUserName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.noticeUserName" type="textarea" :autosize="{minRows:2}" placeholder="请输入通知人员" />
+
+              <el-input :value="fzrTags.length ? ' ' : ''" placeholder="请选择人员" readonly>
+                <el-button slot="append" icon="el-icon-search" @click="getUserCheckboxSelection()"></el-button>
+              </el-input>
+              <div class="tag-box">
+                <el-scrollbar wrap-class="scrollbar-wrapper" style="height:100%;">
+                  <el-tag style="margin-right: 5px;" size="small" v-for="item of fzrTags" :key="item.id" closable @close="handleTagClose(item.id)">{{ item.label }}</el-tag>
+                </el-scrollbar>
+              </div>
+
             </el-form-item>
           </el-col>
 
@@ -73,6 +82,8 @@
     <!--选选择收费站-->
     <fwqDialog :show="fwqShow" @beforClose="fwqShow=false" @getFwqData="getFwqData" />
 
+    <userListCheckbox v-bind="userCheckboxListShow" @beforClose="UserCheckbeforClose" @getSelectionData="getUserCheckboxSelectionData" />
+
   </div>
 </template>
 
@@ -80,11 +91,32 @@
 import { getWarningrule, addWarningrule, updateWarningrule } from "@/api/manager/warningrule";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import fwqDialog from "@/components/dialog/fwq-radio";
+import userListCheckbox from '@/components/dialog/user-list-checkbox'
 
 export default {
   mixins: [dialogLoading],
   components: {
-    fwqDialog
+    fwqDialog, userListCheckbox
+  },
+  computed: {
+    fzrTags() {
+      if (this.form.noticeUserId) {
+        let fzrArr = this.form.noticeUserId.split(',');
+        let fzrNameArr = this.form.noticeUserName.split(',');
+        let i = -1
+        let arr = fzrArr.map(item => {
+          i++;
+          return {
+            label: fzrNameArr[i],
+            id: item
+          }
+        })
+        return arr
+      } else {
+        return [];
+      }
+
+    }
   },
   created() {
     this.getDictMore("notice_type").then((response) => {
@@ -95,6 +127,9 @@ export default {
   },
   data() {
     return {
+      userCheckboxListShow: {
+        show: false
+      },
       fwqShow: false,
       flag: '',
       noticeTypeDictList: [],
@@ -225,9 +260,63 @@ export default {
       this.form.noticeRangeAnme = row.fwqmc
       this.fwqShow = false
     },
+    // 关闭人员选择(多选)
+    UserCheckbeforClose() {
+      this.userCheckboxListShow.show = false
+    },
+    // 获取选中的人员数据（多选）
+    getUserCheckboxSelection() {
+      this.userCheckboxListShow.show = true
+    },
+    getUserCheckboxSelectionData(array) {
+      // console.log(array)
+      this.userCheckboxListShow.show = false
+      var userIdFzr = '';
+      var userIdFzrName = '';
+      // 去重过滤相同负责人
+      const that = this
+      let newArray = array.filter(item => !that.fzrTags.find(fzr => +fzr.id === item.userId))
+      if (this.form.userIdFzr) {
+        userIdFzr = this.form.userIdFzr + ',';
+        userIdFzrName = this.form.userIdFzrName + ',';
+      }
+      for (let i = 0; i < newArray.length; i++) {
+        userIdFzr += newArray[i].userId + ','
+        userIdFzrName += newArray[i].nickName + ','
+      }
+
+      if (userIdFzr.length > 0) {
+        userIdFzr = userIdFzr.substring(0, userIdFzr.length - 1)
+        userIdFzrName = userIdFzrName.substring(0, userIdFzrName.length - 1)
+      }
+
+      this.form.noticeUserId = userIdFzr
+      this.form.noticeUserName = userIdFzrName
+    },
+    /**
+      * 删除负责人
+      * @param id 负责人id
+      */
+    handleTagClose(id) {
+      let fzrTags = this.fzrTags.filter(item => item.id !== id)
+      this.form.noticeUserId = fzrTags.map(item => item.id).join(',')
+      this.form.noticeUserName = fzrTags.map(item => item.label).join(',')
+    },
   },
+
 }
 </script>
 
 <style lang='scss'>
+.tag-box {
+  width: calc(100% - 57px);
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  padding-left: 15px;
+  padding-right: 15px;
+  white-space: nowrap;
+}
 </style>
