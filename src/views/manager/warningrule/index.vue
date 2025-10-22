@@ -3,8 +3,8 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
         <ColLayout isDefaultSearchLayout>
-          <el-form-item label="规则名称" prop="ruleName">
-            <el-input class="searchWidthFixed" v-model="queryParams.ruleName" placeholder="请输入规则名称" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="预警对象" prop="noticeRangeAnme">
+            <el-input class="searchWidthFixed" v-model="queryParams.noticeRangeAnme" placeholder="请输入规则名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
@@ -112,24 +112,19 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '规则名称', name: 'ruleName', show: true, overflowTool: true },
 
-          { label: '预警范围', name: 'noticeRangeAnme', show: true, overflowTool: true },
-          { label: '通知', name: 'notice', show: true, overflowTool: true },
+          { label: '预警对象', name: 'noticeRangeAnme', show: true, overflowTool: true },
+
           {
             label: '通知方式', name: 'noticeType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.noticeTypeDictList, row.noticeType);
             }
           },
-          // { label: '通知人员id', name: 'noticeUserId', show: true, overflowTool: true },
+
           { label: '通知人员', name: 'noticeUserName', show: true, overflowTool: true },
-          { label: '所属站/所', name: 'orgId', show: true, overflowTool: true },
-          { label: '所属站/所', name: 'orgName', show: true, overflowTool: true },
-          // { label: '备用字段1', name: 'backCol1', show: true, overflowTool: true },
-          // { label: '备用字段2', name: 'backCol2', show: true, overflowTool: true },
-          // { label: '备注', name: 'remark', show: true, overflowTool: true },
-          // { label: '状态（0正常1停用）', name: 'status', show: true, overflowTool: true },
-          // { label: '租户单位ID', name: 'tenantId', show: true, overflowTool: true },
+
+          { label: '备注', name: 'remark', show: true, overflowTool: true },
+
         ],
         listQuery: {
           page: 1,
