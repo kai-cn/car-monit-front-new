@@ -14,31 +14,7 @@
             </el-select>
           </el-form-item>
         </ColLayout>
-        <!-- <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段1" prop="backCol1">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请输入备用字段1" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="备用字段2" prop="backCol2">
-            <el-input class="searchWidthFixed" v-model="queryParams.backCol2" placeholder="请输入备用字段2" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="排序" prop="sort">
-            <el-input class="searchWidthFixed" v-model="queryParams.sort" placeholder="请输入排序" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="创建人所在单位或科室" prop="epsId">
-            <el-input class="searchWidthFixed" v-model="queryParams.epsId" placeholder="请输入创建人所在单位或科室" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="租户单位ID" prop="tenantId">
-            <el-input class="searchWidthFixed" v-model="queryParams.tenantId" placeholder="请输入租户单位ID" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>

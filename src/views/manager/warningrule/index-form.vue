@@ -50,7 +50,7 @@
             <template slot="label">
               通知方式
             </template>
-            <span>{{ form.noticeType }}</span>
+            <span>{{ this.getTableDic(this.noticeTypeDictList, form.noticeType)}}</span>
           </el-descriptions-item>
 
           <el-descriptions-item>
