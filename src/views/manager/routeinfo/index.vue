@@ -4,12 +4,10 @@
       <div class="search-label">车牌号</div>
       <el-input size="mini" v-model="carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px;margin-right: 20px;" />
       <div class="search-label">通行时间</div>
-      <el-date-picker clearable size="small" v-model="applyTime1" @change="timeOptions" :picker-options="pickerOptionsStart" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期"
-        placement="bottom-start">
+      <el-date-picker clearable size="small" v-model="applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
       </el-date-picker>
       -
-      <el-date-picker clearable size="small" @focus="timeOptionsEnd" :picker-options="pickerOptionsEnd" ref="lastDiscoveryEndTime" v-model="applyTime2" type="datetime"
-        value-format="yyyy-MM-dd HH:mm:ss" style="margin-right: 20px;" placeholder="结束日期" placement="bottom-start">
+      <el-date-picker clearable size="small" v-model="applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
       </el-date-picker>
       <el-button size="mini" type="primary" icon="el-icon-search" @click="getCarLocation">搜索</el-button>
       <el-button size="mini" style="margin-left: 10px;" @click="getChongzhi">重置</el-button>

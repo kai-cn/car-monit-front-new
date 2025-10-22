@@ -23,8 +23,8 @@
           <div class="markers_hander_pos">
             <div class="markers_hander_left" style="width: 60px;">序号</div>
             <div class="markers_hander_left">车牌号</div>
-            <div class="markers_hander_right">进入时间</div>
-            <div class="markers_hander_right">离开时间</div>
+            <div class="markers_hander_right">起点</div>
+            <div class="markers_hander_right">终点</div>
           </div>
         </div>
         <div class="markers_box">
@@ -33,8 +33,8 @@
                             * 10 + index + 1
                             }}</div>
             <div class="markers_list_left">{{ item.trailUuid }}</div>
-            <div class="markers_list_right">{{ item.tracks.enterTime }}</div>
-            <div class="markers_list_right">{{ item.tracks.exitTime }}</div>
+            <div class="markers_list_right">{{ item.tracks.entollstationname }}</div>
+            <div class="markers_list_right">{{ item.tracks.extollstationname }}</div>
           </div>
           <div class="markers_list_zw" v-if="historyList.length == 0">暂无数据</div>
         </div>
@@ -182,7 +182,7 @@ export default {
         let start_point = this.lineData.lineList[0].points[0];
         let lastLine = this.lineData.lineList[this.lineData.lineList.length - 1];
         let end_point = lastLine.points[lastLine.points.length - 1];
-         console.log(start_point,lastLine,end_point,'markers')
+        console.log(start_point, lastLine, end_point, 'markers')
         markerList.push({
           type: 'start_point',
           ...start_point,
@@ -264,7 +264,7 @@ export default {
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
-        imagesArry: row.imagesArry?row.imagesArry.split(','):[],
+        imagesArry: row.imagesArry ? row.imagesArry.split(',') : [],
       }
       console.log(this.stateFrom)
 
