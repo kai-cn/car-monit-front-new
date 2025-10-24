@@ -263,8 +263,8 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,plate_color").then((response) => {
-      this.carTypeDictList = response.data.car_type
+    this.getDictMore("car_type_old,car_vehicle,plate_color").then((response) => {
+      this.carTypeDictList = response.data.car_type_old
       this.carVehicleDictList = response.data.car_vehicle
       this.plateColorDictList = response.data.plate_color
     });
