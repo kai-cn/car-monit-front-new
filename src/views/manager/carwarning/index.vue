@@ -657,12 +657,9 @@ export default {
       this.queryParams.code = [];
       tollGantryFwqList({
         type: this.queryParams.type,
-        sectionCode: this.queryParams.sectionCode
-          .map((i) => i.sectionCode)
-          .join(","),
+        sectionCode: this.queryParams.sectionCode.join(",")
       }).then((res) => {
         if (res.code == 200) {
-          console.log(res.data, "getTollGantryFwqList");
           this.mapTypeItemList = res.data;
         }
       });
