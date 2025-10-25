@@ -262,10 +262,10 @@
           <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt=""
             srcset="">
         </div>
-        <div class="pof_list">
+        <!-- <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
           <div class="pof_list_right">{{ stateFrom.devCode }}</div>
-        </div>
+        </div> -->
         <div class="pof_list">
           <div class="pof_list_left">设备名称:</div>
           <div class="pof_list_right">{{ stateFrom.devName }}</div>
