@@ -5,8 +5,10 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="车牌颜色" prop="plateColor">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true"
+                filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel"
+                  :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -18,29 +20,36 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="车型" prop="carType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true"
+                filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel"
+                  :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="车种">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
-                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true"
+                filterable placeholder="请选择车种">
+                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel"
+                  :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="轴数">
-              <el-input style="width:100%;" :disabled="datFromDisabled" type="number" v-model="form.carNum" placeholder="请输入轴数" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" type="number" v-model="form.carNum"
+                placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="逃费类型" prop="escapedType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
-                <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType"
+                :clearable="true" filterable placeholder="请选择逃费类型">
+                <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel"
+                  :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -59,7 +68,8 @@
 
           <el-col :span="12">
             <el-form-item label="逃费金额（元）" prop="escapedAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedAmount" placeholder="请输入逃费金额（元）" type="number" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedAmount"
+                placeholder="请输入逃费金额（元）" type="number" />
             </el-form-item>
           </el-col>
 
@@ -71,7 +81,8 @@
 
           <el-col :span="24">
             <el-form-item label="备注">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea"
+                :autosize="{ minRows: 2 }" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -86,7 +97,8 @@
           <div class="cheliang_list">
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车牌颜色：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor)}}</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.plateColorDictList, form.plateColor) }}
+              </div>
             </div>
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车牌号：</div>
@@ -94,11 +106,12 @@
             </div>
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车型：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType)}}</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carTypeDictList, form.carType) }}</div>
             </div>
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">车种：</div>
-              <div class="cheliang_list_item_right">{{this.getTableDic(this.carVehicleDictList,form.carVehicle)}}</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDic(this.carVehicleDictList, form.carVehicle) }}
+              </div>
             </div>
           </div>
           <div class="cheliang_list">
@@ -109,7 +122,8 @@
 
             <div class="cheliang_list_item">
               <div class="cheliang_list_item_left">逃费类型：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList, form.escapedType)}}</div>
+              <div class="cheliang_list_item_right">{{ this.getTableDicMore(this.escapedTypeDictList,
+                form.escapedType) }}</div>
             </div>
 
             <!-- <div class="cheliang_list_item">
@@ -138,10 +152,11 @@
 
       </template>
 
-      <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag =='edit' || flag =='view'">
+      <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag == 'edit' || flag == 'view'">
         <el-tab-pane v-for="(item) in options" :label="item.label" :name="item.name" :key="item.name"></el-tab-pane>
       </el-tabs>
-      <component :is="activeName" :ref="activeName" :activeName="activeName" @refreshDataList="resetDataList" v-if="flag =='edit' || flag =='view'" />
+      <component :is="activeName" :ref="activeName" :activeName="activeName" :key="nowMs"
+        @refreshDataList="resetDataList" v-if="flag == 'edit' || flag == 'view'" />
 
     </el-form>
 
@@ -218,6 +233,7 @@ export default {
         limit: 5,
       },
       flag: '',
+      nowMs: '',
       others: '',
       carTypeDictList: [],
       carVehicleDictList: [],
@@ -407,6 +423,7 @@ export default {
   },
   methods: {
     init({ flag, id, others }) {
+      this.nowMs = Date.now()
       this.flag = flag
       this.others = ''
       if (others) {
@@ -564,6 +581,7 @@ export default {
   background: #ffffff;
   //box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.2);
   border-radius: 2px;
+
   .cheliang_hander {
     display: flex;
     justify-content: space-between;
@@ -573,6 +591,7 @@ export default {
     font-size: 14px;
     color: #000;
     margin-bottom: 20px;
+
     .cheliang_hander_img {
       width: 21px;
       height: 16px;
@@ -580,16 +599,19 @@ export default {
     }
   }
 }
+
 .cheliang_list {
   display: flex;
   flex-direction: row;
   align-items: center;
   margin-bottom: 15px;
+
   .cheliang_list_item {
     width: 25%;
     display: flex;
     flex-direction: row;
     align-items: center;
+
     .cheliang_list_item_left {
       width: 120px;
       text-align: right;
@@ -598,6 +620,7 @@ export default {
       font-size: 14px;
       color: #666666;
     }
+
     .cheliang_list_item_right {
       flex: 1;
       text-align: left;
