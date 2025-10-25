@@ -5,13 +5,13 @@
         </div>
         <div class="carLocus flex-col" :class="{ hide: !defaultShow }">
 
-            <div class="topNav flex-items-center">
+            <div class="topNav flex-items-center" v-if="mode == '1'">
                 <div class="navItem" :class="{ active: topNavValue == v.value }" v-for="v in topNav" :key="v.value"
                     @click="onTopNavChaneg(v)">
                     {{ v.name }}
                 </div>
             </div>
-            <div class="abnormalNum flex-items-center" v-show="topNavValue == '0'">
+            <div class="abnormalNum flex-items-center" v-show="mode == '1' && topNavValue == '0'">
                 <i class="redDot"></i>
                 <span>有抓拍流水无收费流水总数:</span>
                 <span class="num">{{ deviceData.exceptNum }}</span>
@@ -61,11 +61,15 @@
                             <div class="nodeInfo">
                                 <div class="flex-box flex-between">
                                     <div class="type">
-                                        <img class="typeImg" :src="typeImg(v.stateType)"></img> {{ v.devName }}
+                                        <img class="typeImg" :src="typeImg(v.stateType)"></img> 类型：{{
+                                            typeName(v.stateType) }}
                                     </div>
                                     <div class="imgViewBtn flex-center" @click="onNodeView(v)">
                                         查看
                                     </div>
+                                </div>
+                                <div class="time">
+                                    抓拍设备：{{ v.devName }}
                                 </div>
                             </div>
                         </div>
@@ -97,6 +101,10 @@ export default {
                 }
             }
         },
+        mode: {
+            type: String,
+            default: '1',// 1 2 2为单独按时间列表
+        }
     },
     data() {
         return {
@@ -172,6 +180,11 @@ export default {
             this.$emit('onNodeView', node)
         }
     },
+    created() {
+        if (this.mode == '2') {
+            this.topNavValue = '1'
+        }
+    },
 }
 </script>
 <style lang="scss" scoped>
@@ -180,7 +193,6 @@ export default {
 }
 
 .carLocusWrapper {
-    position: absolute;
     position: absolute;
     top: 20px;
     right: 20px;
@@ -363,7 +375,7 @@ export default {
                     flex: 1;
 
                     .type {
-                        width: 174px;
+                        width: 170px;
                         word-wrap: break-word;
                         word-break: break-word;
                         white-space: normal;
@@ -375,6 +387,7 @@ export default {
 
                     .time {
                         padding: 10px 0;
+                        width: 240px;
                     }
 
                     .imgViewBtn {

@@ -172,7 +172,8 @@
             </el-checkbox-group>
 
           </div>
-          <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg"
+           <carLocus :deviceData="curData.trailDevCountBO" :timeList="carLocusTimeList" @onNodeView="getMapItem"></carLocus>
+          <!-- <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg"
               alt="" srcset=""></div>
           <div class="markers_right" v-if="isImg">
             <el-timeline style="padding: 0;">
@@ -180,7 +181,7 @@
                 {{activity.captureTime}}
               </el-timeline-item>
             </el-timeline>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -228,10 +229,11 @@ import CustomUpload from '@/components/upload/customUpload.vue'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import mapText from '../../bigScreen/components/mapText.vue'
+import carLocus from "@/components/carLocus"
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable, mapText
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable, mapText,carLocus
   },
   data() {
     return {
@@ -511,6 +513,19 @@ export default {
     };
   },
   computed: {
+     carLocusTimeList() {
+      return this.olMapMarkers.filter(v => !v.type)
+    },
+    curData() {
+      let defaultObj = {
+        trailDevCountBO: {}
+      }
+      try {
+        return this.historyList[this.historyIndex] || defaultObj
+      } catch (error) {
+        return defaultObj
+      }
+    },
     markers() {
       let markerList = this.olMapMarkers
       if (this.historyList.length) {
@@ -669,8 +684,8 @@ export default {
             raodTrailList: [],
             color: '#01A2A8',
             tracks: item.tracks,
-            trailUuid: item.trailUuid
-
+            trailUuid: item.trailUuid,
+            trailDevCountBO: item.trailDevCountBO
           }
           item.raodTrailList.map(jitm => {
             let paths = JSON.parse(jitm.paths)

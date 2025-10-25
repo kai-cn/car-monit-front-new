@@ -345,8 +345,8 @@ export default {
             raodTrailList: [],
             color: '#01A2A8',
             tracks: item.tracks,
-            trailUuid: item.trailUuid
-
+            trailUuid: item.trailUuid,
+            trailDevCountBO:item.trailDevCountBO
           }
           item.raodTrailList.map(jitm => {
             let paths = JSON.parse(jitm.paths)
