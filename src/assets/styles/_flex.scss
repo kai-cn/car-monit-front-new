@@ -2,22 +2,22 @@
 .flex-box {
     display: flex;
   }
-  
+
   .flex-col {
     display: flex;
     flex-direction: column;
   }
-  
+
   .flex-row {
     display: flex;
     flex-direction: row;
   }
-  
+
   .flex-items-center {
     display: flex;
     align-items: center;
   }
-  
+
   .flex-between {
     display: flex;
     justify-content: space-between;
@@ -26,19 +26,23 @@
     display: flex;
     justify-content: center;
   }
-  
+
   .flex-center {
     display: flex;
     justify-content: center;
     align-items: center;
   }
-  
+
   .flex-align {
     display: flex;
     align-items: center;
   }
-  
+
   .flex-around {
     display: flex;
     justify-content: space-around;
+  }
+  .items-center,.flex-items-center{
+    display: flex;
+    align-items: center;
   }
