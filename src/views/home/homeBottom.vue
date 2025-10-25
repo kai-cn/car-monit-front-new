@@ -36,7 +36,7 @@
         <!-- </div> -->
           <div v-if="enterpriseList.length==0" class="enterprise_zw">暂无数据</div>
       </div>
-     
+
     </div>
     <maxWarning v-if="isMaxTan" @isMaxTanInfo="getisMaxTan" :ids="detailsId" @zhuijiao="getZhuijiao" :carNo="carNo" />
   </div>
@@ -49,7 +49,12 @@ export default {
   name: 'rightTop',
   components: {maxWarning},
   props: {
-   
+   parentParams:{
+    type: Object,
+    default() {
+      return {};
+    }
+   }
   },
   data () {
     return {
@@ -110,11 +115,7 @@ export default {
     },
     getcarWarning(){
       let obj = {
-        escapedType: this.queryParams.escapedType,
-        sectionCode: this.queryParams.luduanType,
-        carNoQuery: this.queryParams.carNoQuery,
-        code: this.queryParams.mapItemValue,
-        type: this.queryParams.mapValue,
+        ...this.parentParams
       }
       carWarning(obj).then(res=>{
         if(res.code==200){
@@ -160,7 +161,7 @@ export default {
   width: 100%;
   height: 250px;
   overflow: auto;
-  
+
   // background-color: red;
 }
 .enterprise_box{
@@ -185,9 +186,9 @@ export default {
         80% {top:-4320px;}
         90% {top:-4860px;}
         100% {top:-5400px;}
-       
+
     }
-  
+
 }
 .container_title_hander{
     font-size: 16px;
@@ -256,7 +257,7 @@ export default {
     text-align: center;
     font-size: 12px;
     line-height: 18px;
-    
+
   }
   // 偶数列换个颜色
   &:nth-child(even) {

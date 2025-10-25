@@ -159,7 +159,7 @@
         </ColLayout>
       </RowLayout>
     </el-form>
-    <el-collapse v-model="activeNames">
+    <el-collapse v-model="activeNames" v-if="queryParams.sectionCode.length > 0">
       <el-collapse-item name="1">
         <template slot="title">
           <div class="flex-items-center" style="width: calc(100% - 50px)">
@@ -657,12 +657,9 @@ export default {
       this.queryParams.code = [];
       tollGantryFwqList({
         type: this.queryParams.type,
-        sectionCode: this.queryParams.sectionCode
-          .map((i) => i.sectionCode)
-          .join(","),
+        sectionCode: this.queryParams.sectionCode.join(",")
       }).then((res) => {
         if (res.code == 200) {
-          console.log(res.data, "getTollGantryFwqList");
           this.mapTypeItemList = res.data;
         }
       });
