@@ -1,6 +1,7 @@
 <template>
   <div class="city-map" style="width: 100%; height: 100%;position: relative;">
-    <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
+    <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit
+      @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
       @onClickLine="polyMarkerList = []">
       <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
         <div class="close el-icon-close" @click="polyMarkerList = []"></div>
@@ -13,7 +14,8 @@
       <div class="markers_pos_hander">
         轨迹列表
         <div @click="addisMarkers" style="cursor: pointer;">
-          <span>{{ isMarkers ? '列表展开' : '列表收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isMarkers ? zsImg : sqImg" alt="" srcset="">
+          <span>{{ isMarkers ? '列表展开' : '列表收起' }}</span> <img style="width: 12px;margin-left: 10px;"
+            :src="isMarkers ? zsImg : sqImg" alt="" srcset="">
         </div>
         <!-- <i @click="addisMarkers" :class="isMarkers?'el-icon-arrow-right':'el-icon-arrow-left'"></i> -->
       </div>
@@ -28,10 +30,11 @@
           </div>
         </div>
         <div class="markers_box">
-          <div class="markers_list" v-for="(item, index) in historyList" @click="addHistory(item, index)" :key="index" :class="historyIndex == index ? 'markers_list_active' : ''">
+          <div class="markers_list" v-for="(item, index) in historyList" @click="addHistory(item, index)" :key="index"
+            :class="historyIndex == index ? 'markers_list_active' : ''">
             <div class="markers_list_left" style="width: 60px;">{{ pageNum == 1 ? index + 1 : (pageNum - 1)
-                            * 10 + index + 1
-                            }}</div>
+              * 10 + index + 1
+              }}</div>
             <div class="markers_list_left">{{ item.trailUuid }}</div>
             <div class="markers_list_right">{{ item.tracks.entollstationname }}</div>
             <div class="markers_list_right">{{ item.tracks.extollstationname }}</div>
@@ -44,17 +47,20 @@
         </el-pagination>
       </div>
     </div>
-    <div class="markers_right_logo" :class="isImg ? '' : 'isImg_active'" @click="addImgs"><span>{{ isImg ? '轨迹展开' :
-            '轨迹收起'
-                }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg ? zsImg : sqImg" alt="" srcset="">
+    <carLocus :deviceData="curData.trailDevCountBO" :timeList="carLocusTimeList" @onNodeView="getMapItem"></carLocus>
+    <!-- <div class="markers_right_logo" :class="isImg ? '' : 'isImg_active'" @click="addImgs"><span>{{ isImg ? '轨迹展开2' :
+      '轨迹收起'
+        }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg ? zsImg : sqImg" alt="" srcset="">
     </div>
     <div class="markers_right" v-if="isImg">
       <el-timeline style="padding: 0;">
-        <el-timeline-item v-for="(activity, index) in olMapMarkers" v-if="!activity.type" :key="index" :color="'#01A2A8'" :size="'normal'" :timestamp="activity.devName">
+        <el-timeline-item v-for="(activity, index) in olMapMarkers" v-if="!activity.type" :key="index"
+          :color="'#01A2A8'" :size="'normal'" :timestamp="activity.devName">
           {{ activity.captureTime }}
         </el-timeline-item>
       </el-timeline>
-    </div>
+    </div> -->
+
     <div class="equipment_pos" style="height: 240px;" :class="isMarkers ? '' : 'equipment_pos_active'">
       <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
         <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
@@ -69,7 +75,8 @@
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
-          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
+          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt=""
+            srcset="">
         </div>
         <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
@@ -95,9 +102,10 @@
 </template>
 <script>
 import mapText from '../../bigScreen/components/mapText.vue'
+import carLocus from "@/components/carLocus"
 export default {
   components: {
-    mapText
+    mapText, carLocus
   },
   props: {
     historyList: {
@@ -176,6 +184,19 @@ export default {
     }
   },
   computed: {
+    carLocusTimeList() {
+      return this.olMapMarkers.filter(v => !v.type)
+    },
+    curData() {
+      let defaultObj = {
+        trailDevCountBO: {}
+      }
+      try {
+        return this.historyList[this.historyIndex] || defaultObj
+      } catch (error) {
+        return defaultObj
+      }
+    },
     markers() {
       let markerList = this.olMapMarkers
       if (this.lineData.lineList.length) {

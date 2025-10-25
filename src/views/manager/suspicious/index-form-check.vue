@@ -10,8 +10,10 @@
           <el-row :gutter="24">
             <el-col :span="8">
               <el-form-item label="车牌颜色" prop="plateColor">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
-                  <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true"
+                  filterable placeholder="请选择车型">
+                  <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel"
+                    :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -24,16 +26,20 @@
 
             <el-col :span="8">
               <el-form-item label="车型" prop="carType">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
-                  <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true"
+                  filterable placeholder="请选择车型">
+                  <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel"
+                    :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="车种" prop="carVehicle">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
-                  <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true"
+                  filterable placeholder="请选择车种">
+                  <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel"
+                    :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -41,14 +47,17 @@
 
             <el-col :span="8">
               <el-form-item label="轴数">
-                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" type="number" />
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数"
+                  type="number" />
               </el-form-item>
             </el-col>
 
             <el-col :span="8">
               <el-form-item label="通行标识">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
-                  <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true"
+                  filterable placeholder="请选择通行标识">
+                  <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel"
+                    :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -56,8 +65,10 @@
 
             <el-col :span="24">
               <el-form-item label="逃费类型">
-                <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
-                  <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType"
+                  :clearable="true" filterable placeholder="请选择逃费类型">
+                  <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel"
+                    :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -65,7 +76,8 @@
 
             <el-col :span="24">
               <el-form-item label="备注">
-                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea"
+                  :autosize="{ minRows: 2 }" placeholder="请输入备注" />
               </el-form-item>
             </el-col>
 
@@ -157,7 +169,8 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="备注">
-              <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
+              <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{ minRows: 2 }"
+                placeholder="请输入备注" />
             </el-form-item>
           </el-col>
 
@@ -180,7 +193,8 @@
 
     </el-form>
     <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" z-index="9">
-      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;" @selection-change="handleSelectionChange">
+      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;"
+        @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55">
         </el-table-column>
         <el-table-column label="日期" width="200">
@@ -204,13 +218,14 @@
     <!-- 历史轨迹 -->
     <div class="historical_trajectory" v-show="historicalShow">
       <div class="historical_trajectory_map">
-        <div class="icon_pos" @click="historicalShow=false">
+        <div class="icon_pos" @click="historicalShow = false">
           <i class="el-icon-close " style="font-size: 24px;"></i>
         </div>
         <div class="historical_map">
           <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
-          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly"
-            @onPolyMarkerClick="onPolyMarkerClick" @onClickLine="polyMarkerList = []">
+          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit
+            @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
+            @onClickLine="polyMarkerList = []">
             <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
               <div class="close el-icon-close" @click="polyMarkerList = []"></div>
               <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
@@ -222,12 +237,13 @@
             <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
               <div class="equipment_pos_item" v-for="item in equipmentList" :key="item.id">
                 <img :src="item.img" class="equipment_pos_item_img" alt="" srcset="">
-                <el-checkbox :label="item.stateType" :key="item.id">{{item.title+'  '+item.num}}</el-checkbox>
+                <el-checkbox :label="item.stateType" :key="item.id">{{ item.title + ' ' + item.num }}</el-checkbox>
               </div>
             </el-checkbox-group>
-
           </div>
-          <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg"
+          <carLocus :deviceData="curData.trailDevCountBO" :timeList="carLocusTimeList" @onNodeView="getMapItem">
+          </carLocus>
+          <!-- <div class="markers_right_logo" :class="isImg?'':'isImg_active'" @click="addImgs"><span>{{ isImg?'轨迹展开1':'轨迹收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg?zsImg:sqImg"
               alt="" srcset=""></div>
           <div class="markers_right" v-if="isImg">
             <el-timeline style="padding: 0;">
@@ -235,7 +251,7 @@
                 {{activity.captureTime}}
               </el-timeline-item>
             </el-timeline>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -243,7 +259,8 @@
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
-          <img class="pof_hander_img" @click="isMaxTan=false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
+          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt=""
+            srcset="">
         </div>
         <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
@@ -260,7 +277,8 @@
         <div class="pof_list">
           <div class="pof_list_left">经过图片:</div>
           <div class="pof_list_right">
-            <img class="pof_list_right_img" v-for="(item,index) in stateFrom.imagesArry" :key="index" :src="item" alt="" srcset="">
+            <img class="pof_list_right_img" v-for="(item, index) in stateFrom.imagesArry" :key="index" :src="item"
+              alt="" srcset="">
           </div>
         </div>
       </div>
@@ -277,10 +295,11 @@ import xTable from "@/components/table/xTable";
 import { transformZero } from '@/utils'
 import mapText from '../../bigScreen/components/mapText.vue'
 // import markers from '@/views/manager/routeinfo/markers.vue'
+import carLocus from "@/components/carLocus"
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, editTable, xTable, mapText
+    CustomUpload, editTable, xTable, mapText, carLocus
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
@@ -508,6 +527,19 @@ export default {
     }
   },
   computed: {
+    carLocusTimeList() {
+      return this.olMapMarkers.filter(v => !v.type)
+    },
+    curData() {
+      let defaultObj = {
+        trailDevCountBO: {}
+      }
+      try {
+        return this.historyList[this.historyIndex] || defaultObj
+      } catch (error) {
+        return defaultObj
+      }
+    },
     markers() {
       let markerList = this.olMapMarkers
       if (this.historyList.length) {
@@ -738,8 +770,8 @@ export default {
             raodTrailList: [],
             color: '#01A2A8',
             tracks: item.tracks,
-            trailUuid: item.trailUuid
-
+            trailUuid: item.trailUuid,
+            trailDevCountBO: item.trailDevCountBO
           }
           item.raodTrailList.map(jitm => {
             let paths = JSON.parse(jitm.paths)
@@ -815,13 +847,14 @@ export default {
   },
 }
 </script>
- <style lang='scss'>
+<style lang='scss'>
 .imgs_list {
   display: flex;
   width: 100%;
   padding: 10px;
   box-sizing: border-box;
   flex-wrap: wrap;
+
   .imgs_list_item {
     width: 100px;
     height: 100px;
@@ -829,6 +862,7 @@ export default {
     margin-bottom: 10px;
   }
 }
+
 .polyMarkerListBox {
   // height: 220px;
   width: 180px;
@@ -854,6 +888,7 @@ export default {
     cursor: pointer;
   }
 }
+
 #formBox {
   .process_hader {
     display: flex;
@@ -870,17 +905,20 @@ export default {
       font-weight: 400;
       font-size: 14px;
     }
+
     .process_hader_caozuo {
       width: 100px;
       text-align: center;
       line-height: 40px;
     }
   }
+
   .process_center {
     display: flex;
     flex-direction: row;
     line-height: 40px;
     margin: 10px 0;
+
     // border: 1px solid #ccc;
     .process_center_item {
       flex: 1;
@@ -890,6 +928,7 @@ export default {
       justify-content: center;
       align-items: center;
     }
+
     .process_center_caozuo {
       width: 100px;
       display: flex;
@@ -897,6 +936,7 @@ export default {
       align-items: center;
     }
   }
+
   .form_hander {
     font-family: Microsoft YaHei;
     font-weight: bold;
@@ -904,17 +944,20 @@ export default {
     color: #333333;
     margin-bottom: 20px;
   }
+
   .cheliang_list_free {
     width: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
     margin-bottom: 15px;
+
     .cheliang_list_item {
       width: 50%;
       display: flex;
       flex-direction: row;
       align-items: center;
+
       .cheliang_list_item_left {
         width: 140px;
         text-align: right;
@@ -923,6 +966,7 @@ export default {
         font-size: 14px;
         color: #666666;
       }
+
       .cheliang_list_item_right {
         flex: 1;
         text-align: left;
@@ -936,6 +980,7 @@ export default {
     }
   }
 }
+
 .daofei {
   width: 100%;
   line-height: 40px;
@@ -944,6 +989,7 @@ export default {
   color: #000;
   font-weight: 900;
 }
+
 .historical_trajectory {
   position: fixed;
   top: 0;
@@ -955,12 +1001,14 @@ export default {
   justify-content: center;
   align-items: center;
   z-index: 999;
+
   .historical_trajectory_map {
     width: 80%;
     height: 90%;
     background-color: #fff;
     border-radius: 20px;
     position: relative;
+
     .icon_pos {
       position: absolute;
       top: 10px;
@@ -974,6 +1022,7 @@ export default {
       align-items: center;
       z-index: 999;
     }
+
     .historical_map {
       width: 100%;
       height: 100%;
@@ -981,6 +1030,7 @@ export default {
     }
   }
 }
+
 .markers_right {
   position: absolute;
   top: 5%;
@@ -991,6 +1041,7 @@ export default {
   background-color: #fff;
   overflow: auto;
 }
+
 .markers_right_logo {
   position: absolute;
   top: 5%;
@@ -1005,9 +1056,11 @@ export default {
   background-color: #fff;
   border-radius: 5px;
 }
+
 .isImg_active {
   right: 30px;
 }
+
 .equipment_pos {
   position: absolute;
   top: 50px;
@@ -1016,6 +1069,7 @@ export default {
   height: 240px;
   background-color: #fff;
   border-radius: 5px;
+
   .equipment_pos_item {
     display: flex;
     width: 100%;
@@ -1023,6 +1077,7 @@ export default {
     flex-direction: row;
     align-items: center;
     padding-left: 10px;
+
     .equipment_pos_item_dx {
       width: 18px;
       height: 18px;
@@ -1030,6 +1085,7 @@ export default {
       border-radius: 2px;
       border: 1px solid #dddddd;
     }
+
     .equipment_pos_item_img {
       width: 18px;
       // height: 16px;
@@ -1037,6 +1093,7 @@ export default {
     }
   }
 }
+
 .quey_pof {
   position: fixed;
   top: 0;
@@ -1048,6 +1105,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+
   .quey_pof_center {
     // height: 500px;
     width: 560px;
@@ -1055,6 +1113,7 @@ export default {
     padding: 20px;
     box-sizing: border-box;
     border-radius: 10px;
+
     .pof_hander {
       padding-bottom: 10px;
       box-sizing: border-box;
@@ -1062,23 +1121,27 @@ export default {
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
+
       .pof_hander_size {
         font-family: Microsoft YaHei;
         font-weight: bold;
         font-size: 16px;
         color: #333333;
       }
+
       .pof_hander_img {
         height: 15px;
         width: 15px;
         cursor: pointer;
       }
     }
+
     .pof_list {
       display: flex;
       flex-direction: row;
       margin-bottom: 20px;
     }
+
     .pof_list_left {
       width: 100px;
       text-align: right;
@@ -1088,6 +1151,7 @@ export default {
       color: #444;
       margin-right: 10px;
     }
+
     .pof_list_right {
       flex: 1;
       text-align: left;
@@ -1097,6 +1161,7 @@ export default {
       color: #333333;
       display: flex;
       flex-wrap: wrap;
+
       .pof_list_right_img {
         width: 120px;
         height: 120px;
@@ -1108,4 +1173,3 @@ export default {
   }
 }
 </style>
- 
