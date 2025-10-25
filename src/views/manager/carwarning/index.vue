@@ -159,7 +159,7 @@
         </ColLayout>
       </RowLayout>
     </el-form>
-    <el-collapse v-model="activeNames">
+    <el-collapse v-model="activeNames" v-if="queryParams.sectionCode.length > 0">
       <el-collapse-item name="1">
         <template slot="title">
           <div class="flex-items-center" style="width: calc(100% - 50px)">
