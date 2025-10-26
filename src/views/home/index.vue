@@ -96,6 +96,13 @@
           @click="getCarLocation"
           >搜索</el-button
         >
+        <el-button
+          size="mini"
+          type="warning"
+          icon="el-icon-search"
+          @click="resetFn"
+          >重置</el-button
+        >
       </div>
       <div class="showCheckRoundTypeBox">
         <el-collapse v-model="activeNames" v-if="queryParams.sectionCode.length > 0">
@@ -230,11 +237,11 @@ export default {
       queryParams: {
         sectionCode: [],
         type: "",
-        code: "",
+        code: [],
         escapedType: "",
         carNoQuery: "",
       },
-      parentParams: {},
+      parentParams: {}, // 传给子集的
       luduanTypeList: [],
       open: false,
       iszhuijiao: true,
@@ -336,6 +343,16 @@ export default {
     clearInterval(this.intervalIndex); // 清除间隔
   },
   methods: {
+    resetFn(){
+      this.queryParams= {
+        sectionCode: [],
+        type: "",
+        code: [],
+        escapedType: "",
+        carNoQuery: "",
+      }
+      this.getCarLocation()
+    },
     resSuccess() {
       this.getCarLocation();
     },
@@ -459,9 +476,6 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.showCheckRoundTypeBox {
-  width: calc(100% - 40px);
-}
 .select-popper {
   .el-month-table td.disabled .cell {
     background-color: #083856;
@@ -578,6 +592,7 @@ export default {
   background-color: #ffffff;
   z-index: 333;
   .searchBox {
+    padding: 10px 0;
     flex-wrap: wrap;
   }
   .ellipsisBox {
