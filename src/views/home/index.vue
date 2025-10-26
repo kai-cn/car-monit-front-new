@@ -98,7 +98,7 @@
         >
         <el-button
           size="mini"
-          type="warning"
+          type=""
           icon="el-icon-search"
           @click="resetFn"
           >重置</el-button
