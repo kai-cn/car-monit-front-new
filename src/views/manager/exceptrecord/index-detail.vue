@@ -39,7 +39,7 @@
       </template> -->
     </xTable>
     <!-- 添加或修改异常车辆流水对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" :visible.sync="open" width="80%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>

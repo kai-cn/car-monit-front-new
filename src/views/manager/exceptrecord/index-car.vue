@@ -49,7 +49,7 @@
         <div></div>
         <div>
           <el-button size="mini" type="warning" style="margin-right: 10px;" @click="handleAdd" v-if="this.paras.optFlag === 'opt'">新增流水</el-button>
-          <el-button size="mini" type="danger" style="margin-right: 10px;" @click="confirmZjWeibu()" v-if="this.paras.optFlag === 'opt'">外部已追缴</el-button>
+          <el-button size="mini" type="danger" style="margin-right: 10px;" @click="confirmZjWeibu()" v-if="this.paras.optFlag === 'opt'">外单位已追缴</el-button>
           <el-button size="mini" type="danger" style="margin-right: 10px;" @click="confirmZj()" v-if="this.paras.optFlag === 'opt'">确认追缴</el-button>
 
         </div>
@@ -494,7 +494,7 @@ export default {
             // 弹出界面填写
             this.zjOpenWaibu = true;
             this.zjDatFromDisabledWaibu = false;
-            this.zjTitleWaibu = "确认外部追缴";
+            this.zjTitleWaibu = "确认外单位已追缴";
             this.$nextTick(() => {
               this.$refs.dialogformZjRefWaibu.init({ "flag": 'confimBj', "id": response.data })
             })
