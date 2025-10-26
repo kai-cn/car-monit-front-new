@@ -130,6 +130,7 @@ import xTable from "@/components/table/xTable";
 import { treeselect } from "@/api/system/dept";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
+import { transformZero } from '@/utils'
 // import selectTree from './selectTree.vue'
 export default {
   mixins: [dialogLoading],
@@ -366,6 +367,9 @@ export default {
           }
 
           let arr = this.fetchList.list;
+
+          let aduitAmount = 0;
+
           if (arr.length == 0) {
             this.$notify.closeAll();
             this.$notify.warning('处理单位不能为空！');
@@ -392,7 +396,22 @@ export default {
               this.$notify.warning('第' + (i + 1) + '行，拆分金额不能为空！');
               this.closeDialogLoading();
               return false
+            } else {
+              aduitAmount = transformZero(aduitAmount) + transformZero(arr[i].amount);
+
             }
+          }
+
+
+          // 判断金额是否一样
+          let difAmount = transformZero(this.form.difAmount);
+          let amount = transformZero(this.form.amount) + aduitAmount;
+
+          if (difAmount != amount) {
+            this.$notify.closeAll();
+            this.$notify.warning('拆分金额和处理金额不等于逃费金额');
+            this.closeDialogLoading();
+            return false
           }
 
           this.submitForm()
