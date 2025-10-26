@@ -21,7 +21,7 @@
           </div>
         </el-checkbox-group>
       </div>
-      <carLocus :deviceData="curData.trailDevCountBO" :timeList="carLocusTimeList" @onNodeView="getMapItem"></carLocus>
+      <carLocus mode="2" :deviceData="curData.trailDevCountBO" :timeList="carLocusTimeList" @onNodeView="getMapItem"></carLocus>
       <!-- <div class="markers_right_logo" :class="isImg ? '' : 'isImg_active'" @click="addImgs"><span>{{ isImg ? '轨迹展开' : '轨迹收起'
           }}</span> <img style="width: 12px;margin-left: 10px;" :src="isImg ? zsImg : sqImg" alt="" srcset=""></div>
       <div class="markers_right" v-if="isImg">

@@ -103,7 +103,7 @@ export default {
         },
         mode: {
             type: String,
-            default: '1',// 1 2 2为单独按时间列表
+            default: '1',// 1 2  2为单独按时间列表
         }
     },
     data() {

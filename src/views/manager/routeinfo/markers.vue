@@ -34,10 +34,12 @@
             :class="historyIndex == index ? 'markers_list_active' : ''">
             <div class="markers_list_left" style="width: 60px;">{{ pageNum == 1 ? index + 1 : (pageNum - 1)
               * 10 + index + 1
-              }}</div>
+            }}</div>
             <div class="markers_list_left">{{ item.trailUuid }}</div>
-            <div class="markers_list_right">{{ item.tracks.entollstationname }}</div>
-            <div class="markers_list_right">{{ item.tracks.extollstationname }}</div>
+            <div class="markers_list_right"
+              v-html="item.tracks.entollstationname + '<br>' + formatEnterTime(item.tracks.enterTime)"></div>
+            <div class="markers_list_right"
+              v-html="item.tracks.extollstationname + '<br>' + formatEnterTime(item.tracks.exitTime)"></div>
           </div>
           <div class="markers_list_zw" v-if="historyList.length == 0">暂无数据</div>
         </div>
@@ -120,6 +122,7 @@ export default {
   },
   watch: {
     historyList(n) {
+      console.log(n, '11111')
       this.getHistoryList()
     }
   },
@@ -228,6 +231,11 @@ export default {
   methods: {
     addImgs() {
       this.isImg = !this.isImg
+    },
+    formatEnterTime(timeStr) {
+      if (!timeStr) return '';
+      // 将空格替换成 <br>
+      return timeStr.replace(/\s+/g, '<br>');
     },
     onPolyMarkerClick(e) {
       console.log('聚合列表：', e)
