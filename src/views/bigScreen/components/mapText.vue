@@ -645,7 +645,7 @@ export default {
         let line = new Feature({
           geometry: lineString,
         });
-         line.set('color', v.color || '#0AE27F');
+        line.set('color', v.color || '#0AE27F');
 
         // 使用带箭头的样式 TODO 效果不好
         // line.setStyle(createLineStyleWithDenseArrows(line));
