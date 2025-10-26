@@ -1,142 +1,50 @@
 <template>
   <div class="app-container">
-    <el-form
-      :model="queryParams"
-      ref="queryForm"
-      :inline="true"
-      label-width="auto"
-      class="app-form"
-      @submit.native.prevent
-    >
+    <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
         <ColLayout :span="6">
           <el-form-item label="车牌颜色" prop="plateColor">
-            <el-select
-              class="searchWidthFixed"
-              v-model="queryParams.plateColor"
-              placeholder="请选择车牌颜色"
-              clearable
-              size="small"
-            >
-              <el-option
-                v-for="(item, key) in plateColorDictList"
-                :key="key"
-                :label="item.dictLabel"
-                :value="item.dictValue"
-              />
+            <el-select class="searchWidthFixed" v-model="queryParams.plateColor" placeholder="请选择车牌颜色" clearable size="small">
+              <el-option v-for="(item, key) in plateColorDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
 
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNoQuery">
-            <el-input
-              class="searchWidthFixed"
-              v-model="queryParams.carNoQuery"
-              placeholder="请输入车牌号"
-              clearable
-              size="small"
-              @keyup.enter.native="getList"
-            />
+            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
         <ColLayout :span="6">
           <el-form-item label="逃费类型" prop="escapedType">
-            <el-select
-              class="searchWidthFixed"
-              v-model="queryParams.escapedType"
-              placeholder="请选择逃费类型"
-              clearable
-              size="small"
-            >
-              <el-option
-                v-for="(item, key) in escapedTypeDictList"
-                :key="key"
-                :label="item.dictLabel"
-                :value="item.dictValue"
-              />
+            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small">
+              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
 
         <ColLayout :span="6">
           <el-form-item label="查询范围" prop="queryRante">
-            <el-select
-              class="searchWidthFixed"
-              v-model="queryParams.queryRante"
-              placeholder="请选择逃费类型"
-              clearable
-              size="small"
-            >
-              <el-option
-                v-for="(item, key) in warningRanteDictList"
-                :key="key"
-                :label="item.dictLabel"
-                :value="item.dictValue"
-              />
+            <el-select class="searchWidthFixed" v-model="queryParams.queryRante" placeholder="请选择逃费类型" clearable size="small">
+              <el-option v-for="(item, key) in warningRanteDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
         <ColLayout :span="18">
           <el-form-item label="路段">
             <div class="items-center">
-              <el-select
-                style="width: 240px"
-                size="small"
-                multiple
-                collapse-tags
-                v-model="queryParams.sectionCode"
-                clearable
-                filterable
-                @change="getLuduan"
-                placeholder="请选择"
-                class="date-select"
-              >
-                <el-option
-                  v-for="item in luduanTypeList"
-                  :key="item.sectionCode"
-                  :label="item.sectionName"
-                  :value="item.sectionCode"
-                >
+              <el-select style="width: 240px" size="small" multiple collapse-tags v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" placeholder="请选择" class="date-select">
+                <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
                 </el-option>
               </el-select>
               <div style="margin: 0 5px">-</div>
-              <el-select
-                style="width: 80px"
-                size="small"
-                v-model="queryParams.type"
-                clearable
-                filterable
-                @change="getTollGantryFwqList"
-                placeholder="请选择"
-                class="date-select"
-              >
-                <el-option
-                  v-for="item in mapTypeList"
-                  :key="item.id"
-                  :label="item.title"
-                  :value="item.id"
-                >
+              <el-select style="width: 80px" size="small" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
+                <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
                 </el-option>
               </el-select>
               <div style="margin: 0 5px">-</div>
-              <el-select
-                size="small"
-                style="width: 300px"
-                v-model="queryParams.code"
-                clearable
-                collapse-tags
-                multiple
-                filterable
-                placeholder="请选择"
-                class="date-select"
-              >
-                <el-option
-                  v-for="item in mapTypeItemList"
-                  :key="item.code"
-                  :label="item.name"
-                  :value="item.code"
-                >
+              <el-select size="small" style="width: 300px" v-model="queryParams.code" clearable collapse-tags multiple filterable placeholder="请选择" class="date-select">
+                <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
                 </el-option>
               </el-select>
             </div>
@@ -145,16 +53,8 @@
 
         <ColLayout :span="6">
           <el-form-item>
-            <el-button
-              type="primary"
-              icon="el-icon-search"
-              size="mini"
-              @click="doQuery"
-              >搜索</el-button
-            >
-            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-              >重置</el-button
-            >
+            <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
+            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
           </el-form-item>
         </ColLayout>
       </RowLayout>
@@ -163,18 +63,11 @@
       <el-collapse-item name="1">
         <template slot="title">
           <div class="flex-items-center" style="width: calc(100% - 50px)">
-            <div
-              class="ellipsisBox"
-              :style="{ width: queryParams.code.length > 0 ? '50%' : '100%' }"
-            >
+            <div class="ellipsisBox" :style="{ width: queryParams.code.length > 0 ? '50%' : '100%' }">
               已选路段:
               {{ showLuDuanNames.map((item) => item.label).join(",") }}
             </div>
-            <div
-              v-if="queryParams.code.length > 0"
-              class="ellipsisBox"
-              style="width: 50%;"
-            >
+            <div v-if="queryParams.code.length > 0" class="ellipsisBox" style="width: 50%;">
               已选{{
                 mapTypeList.find((item) => item.id === queryParams.type).title
               }}: {{ mapTypeItemNames.map((item) => item.label).join(",") }}
@@ -182,93 +75,41 @@
           </div>
         </template>
         <div class="flex-box tagBox">
-          <el-tag
-            closable
-            v-for="(item, k) in showLuDuanNames"
-            :key="k"
-            @close="deleteTag(item)"
-            >{{ item.label }}</el-tag
-          >
+          <el-tag closable v-for="(item, k) in showLuDuanNames" :key="k" @close="deleteTag(item)">{{ item.label }}</el-tag>
         </div>
-        <div
-          class="flex-box tagBox"
-          style="margin-top: 5px"
-        >
-          <el-tag
-            type="warning"
-            closable
-            v-for="(item, k) in mapTypeItemNames"
-            :key="k"
-            @close="deleteTag2(item)"
-            >{{ item.label }}</el-tag
-          >
+        <div class="flex-box tagBox" style="margin-top: 5px">
+          <el-tag type="warning" closable v-for="(item, k) in mapTypeItemNames" :key="k" @close="deleteTag2(item)">{{ item.label }}</el-tag>
         </div>
       </el-collapse-item>
     </el-collapse>
     <div class="relativeBox">
-      <xTable
-        v-bind="fetchList"
-        v-loading="loading"
-        @handleCurrentChange="handleCurrentChange"
-        @handleSizeChange="handleSizeChange"
-        @handleSelectionChange="handleSelectionChange"
-      >
+      <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
         <template #rightTool>
-          <el-button
-            type="warning"
-            icon="el-icon-download"
-            size="mini"
-            v-hasPermi="['manager:carwarning:export']"
-            @click="handleExport()"
-            >导出</el-button
-          >
+          <el-button type="warning" icon="el-icon-download" size="mini" v-hasPermi="['manager:carwarning:export']" @click="handleExport()">导出</el-button>
         </template>
       </xTable>
     </div>
 
     <!-- 添加或修改预警车辆对话框 -->
-    <el-dialog
-      :title="title"
-      :visible.sync="open"
-      width="80%"
-      append-to-body
-      :close-on-click-modal="false"
-    >
+    <el-dialog :title="title" :visible.sync="open" width="80%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="submitForm" v-if="!datFromDisabled"
-          >确 定</el-button
-        >
+        <el-button type="primary" @click="submitForm" v-if="!datFromDisabled">确 定</el-button>
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
 
     <!-- 附件查看 -->
-    <el-dialog
-      :title="fileFormTitle"
-      append-to-body
-      :close-on-click-modal="false"
-      :visible.sync="fileFormVisible"
-      width="80%"
-    >
+    <el-dialog :title="fileFormTitle" append-to-body :close-on-click-modal="false" :visible.sync="fileFormVisible" width="80%">
       <!-- 弹窗, 新增 / 修改 -->
-      <CustomUploadForm
-        v-if="fileFormVisible"
-        ref="fileFormRef"
-      ></CustomUploadForm>
+      <CustomUploadForm v-if="fileFormVisible" ref="fileFormRef"></CustomUploadForm>
       <span slot="footer" class="dialog-footer">
         <el-button @click="fileFormVisible = false">取消</el-button>
       </span>
     </el-dialog>
 
     <!-- 确认补缴 -->
-    <el-dialog
-      :title="zjTitle"
-      :visible.sync="zjOpen"
-      width="90%"
-      append-to-body
-      :close-on-click-modal="false"
-    >
+    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="90%" append-to-body :close-on-click-modal="false">
       <dialogformZj v-if="zjOpen" ref="dialogformZjRef" />
       <div slot="footer" class="dialog-footer">
         <el-button @click="zjOpen = false">取 消</el-button>
@@ -555,7 +396,7 @@ export default {
               filter: (row) => {
                 return true;
               },
-              hasPermi: ["manager:carwarning:edit"],
+              // hasPermi: ["manager:carwarning:edit"],
               method: (index, row) => {
                 this.confirmZj(row);
               },
@@ -865,7 +706,8 @@ export default {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.tagBox{
-  flex-wrap: wrap; gap: 5px;
+.tagBox {
+  flex-wrap: wrap;
+  gap: 5px;
 }
 </style>

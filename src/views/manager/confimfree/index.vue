@@ -51,6 +51,15 @@
         <el-button @click="open = false">取 消</el-button>
       </div>
     </el-dialog>
+
+    <!-- 确认补缴 -->
+    <el-dialog :title="zjTitle" :visible.sync="zjOpen" width="90%" append-to-body :close-on-click-modal="false">
+      <dialogformZj v-if="zjOpen" ref="dialogformZjRef" />
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="zjOpen = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -63,14 +72,19 @@ import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
+import dialogformZj from "@/views/manager/carinfo/index-form.vue";
 
 export default {
   name: "ConfimfreeIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout
+    xTable, dialogForm, RowLayout, ColLayout, dialogformZj
   },
   data() {
     return {
+      // 是否显示弹出层
+      zjOpen: false,
+      zjDatFromDisabled: false,
+
       carTypeDictList: [],
       carVehicleDictList: [],
       runTypeDictList: [],                /** 表单是否编辑 */
@@ -133,8 +147,9 @@ export default {
           // { label: '司机名称', name: 'linkName', show: true, overflowTool: true },
           // { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true },
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
-          { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true, width: 120 },
-          { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true, width: 120 },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true, overflowTool: true, width: 120 },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true, overflowTool: true, width: 120 },
+          { label: '差额（元）', name: 'difAmount', show: true, overflowTool: true, width: 120 },
           // { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
           // { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
         ],
@@ -146,7 +161,7 @@ export default {
         operates: {
           show: true,
           fixed: "right",
-          width: '120px',
+          width: '180px',
           list: [
             {
               label: '追缴清单',
@@ -156,10 +171,21 @@ export default {
               filter: (row) => {
                 return true
               },
-              hasPermi: ['manager:confimfree:query'],
               method: (index, row) => {
                 this.handleView(row)
               }
+            },
+            {
+              label: "追缴",
+              type: "text",
+              icon: "el-icon-edit",
+              size: "mini",
+              filter: (row) => {
+                return true;
+              },
+              method: (index, row) => {
+                this.confirmZj(row);
+              },
             },
 
           ]
@@ -184,7 +210,6 @@ export default {
               type: "warning",
               icon: "el-icon-download",
               size: "mini",
-              hasPermi: ['manager:confimfree:export'],
               method: () => {
                 this.handleExport();
               }
@@ -315,6 +340,16 @@ export default {
     doQuery() {
       this.fetchList.listQuery.page = 1;
       this.getList();
+    },
+    // 确认追缴
+    confirmZj(row) {
+      this.zjOpen = true;
+      this.zjDatFromDisabled = false;
+      this.zjTitle = "车辆追缴";
+      const id = row.id;
+      this.$nextTick(() => {
+        this.$refs.dialogformZjRef.init({ flag: "view", id: id, others: "zj" });
+      });
     },
   }
 };
