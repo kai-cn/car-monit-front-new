@@ -202,14 +202,13 @@ export default {
     },
     markers() {
       let markerList = this.olMapMarkers
-      if (this.lineData.lineList.length) {
-        let start_point = this.lineData.lineList[0].points[0];
-        let lastLine = this.lineData.lineList[this.lineData.lineList.length - 1];
-        let end_point = lastLine.points[lastLine.points.length - 1];
-        console.log(start_point, lastLine, end_point, 'markers')
+      let d = this.historyList[this.historyIndex]?.tracks || null
+      if (d) {
+        console.log(d,'起点',[d.startLonDec,d.stratLatDec],'终点',[d.endLonDec,d.endLatDec])
         markerList.push({
           type: 'start_point',
-          ...start_point,
+          longitude: d.startLonDec,
+          latitude: d.stratLatDec,
           devName: '起点',
           iconStyle: {
             img: require('@/assets/images/logo/start_point.png'),
@@ -217,8 +216,9 @@ export default {
           }
         }, {
           type: 'end_point',
-          ...end_point,
           devName: '终点',
+          longitude: d.endLonDec,
+          latitude: d.endLatDec,
           iconStyle: {
             img: require('@/assets/images/logo/end_point.png'),
             size: .9

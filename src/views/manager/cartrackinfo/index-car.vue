@@ -373,8 +373,12 @@ export default {
               imagesArry: kitm.imagesArry,
               iconStyle: {
                 img: this.stateTypeObj[kitm.stateType],
-                size: [0, 1],//图片大小 default: 1
-                opacity: [0, 1]//图片透明度 default: 1
+                opacity: 1,//图片透明度 default: 1
+                size: {
+                  StationCapture: .8,
+                  FeeRecord: 1.3,
+                  GantryCapture: .8
+                }[kitm.stateType] || 1
               }
             }
             arrObj.points.push(obj)

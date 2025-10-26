@@ -542,14 +542,13 @@ export default {
     },
     markers() {
       let markerList = this.olMapMarkers
-      if (this.historyList.length) {
-        let start_point = this.historyList[0].points[0];
-        let lastLine = this.historyList[this.historyList.length - 1];
-        let end_point = lastLine.points[lastLine.points.length - 1];
-        console.log(start_point, lastLine, end_point, 'start_point,lastLine,end_point')
+      let d = this.historyList[this.historyIndex]?.tracks || null
+      if (d) {
+        console.log(d, '起点', [d.startLonDec, d.stratLatDec], '终点', [d.endLonDec, d.endLatDec])
         markerList.push({
           type: 'start_point',
-          ...start_point,
+          longitude: d.startLonDec,
+          latitude: d.stratLatDec,
           devName: '起点',
           iconStyle: {
             img: require('@/assets/images/logo/start_point.png'),
@@ -557,8 +556,9 @@ export default {
           }
         }, {
           type: 'end_point',
-          ...end_point,
           devName: '终点',
+          longitude: d.endLonDec,
+          latitude: d.endLatDec,
           iconStyle: {
             img: require('@/assets/images/logo/end_point.png'),
             size: .9
@@ -797,8 +797,12 @@ export default {
               imagesArry: kitm.imagesArry,
               iconStyle: {
                 img: this.stateTypeObj[kitm.stateType],
-                size: [0, 1],//图片大小 default: 1
-                opacity: [0, 1]//图片透明度 default: 1
+                opacity: 1,//图片透明度 default: 1
+                size: {
+                  StationCapture: .8,
+                  FeeRecord: 1.3,
+                  GantryCapture: .8
+                }[kitm.stateType] || 1
               }
             }
             arrObj.points.push(obj)
