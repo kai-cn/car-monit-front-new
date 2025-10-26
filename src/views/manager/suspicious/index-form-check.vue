@@ -10,10 +10,8 @@
           <el-row :gutter="24">
             <el-col :span="8">
               <el-form-item label="车牌颜色" prop="plateColor">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true"
-                  filterable placeholder="请选择车型">
-                  <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel"
-                    :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
+                  <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -26,20 +24,16 @@
 
             <el-col :span="8">
               <el-form-item label="车型" prop="carType">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true"
-                  filterable placeholder="请选择车型">
-                  <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel"
-                    :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
+                  <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="车种" prop="carVehicle">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true"
-                  filterable placeholder="请选择车种">
-                  <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel"
-                    :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
+                  <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -47,17 +41,14 @@
 
             <el-col :span="8">
               <el-form-item label="轴数">
-                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数"
-                  type="number" />
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" type="number" />
               </el-form-item>
             </el-col>
 
             <el-col :span="8">
               <el-form-item label="通行标识">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true"
-                  filterable placeholder="请选择通行标识">
-                  <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel"
-                    :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
+                  <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -65,10 +56,8 @@
 
             <el-col :span="24">
               <el-form-item label="逃费类型">
-                <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType"
-                  :clearable="true" filterable placeholder="请选择逃费类型">
-                  <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel"
-                    :value="item.dictValue">
+                <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
+                  <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -76,8 +65,7 @@
 
             <el-col :span="24">
               <el-form-item label="备注">
-                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea"
-                  :autosize="{ minRows: 2 }" placeholder="请输入备注" />
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{ minRows: 2 }" placeholder="请输入备注" />
               </el-form-item>
             </el-col>
 
@@ -169,8 +157,7 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="备注">
-              <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{ minRows: 2 }"
-                placeholder="请输入备注" />
+              <el-input style="width:100%;" v-model="form.exceptRemark" type="textarea" :autosize="{ minRows: 2 }" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
 
@@ -193,8 +180,7 @@
 
     </el-form>
     <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" z-index="9">
-      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;"
-        @selection-change="handleSelectionChange">
+      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55">
         </el-table-column>
         <el-table-column label="日期" width="200">
@@ -223,9 +209,8 @@
         </div>
         <div class="historical_map">
           <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
-          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit
-            @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
-            @onClickLine="polyMarkerList = []">
+          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly"
+            @onPolyMarkerClick="onPolyMarkerClick" @onClickLine="polyMarkerList = []">
             <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
               <div class="close el-icon-close" @click="polyMarkerList = []"></div>
               <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
@@ -259,8 +244,7 @@
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
-          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt=""
-            srcset="">
+          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
         </div>
         <!-- <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
@@ -277,8 +261,7 @@
         <div class="pof_list">
           <div class="pof_list_left">经过图片:</div>
           <div class="pof_list_right">
-            <img class="pof_list_right_img" v-for="(item, index) in stateFrom.imagesArry" :key="index" :src="item"
-              alt="" srcset="">
+            <img class="pof_list_right_img" v-for="(item, index) in stateFrom.imagesArry" :key="index" :src="item" alt="" srcset="">
           </div>
         </div>
       </div>
