@@ -93,7 +93,8 @@
                 </div>
             </div>
             <div class="max_warning_list" style="height: 310px;margin-top: 10px;">
-                <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" />
+                <xTable v-bind="fetchList" />
+                <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
                 <!-- <div class="city-map"  style="width: 100%; height: 100%;position: relative;">
                     <mapText :markers="olMapMarkers" :lineData="lineData"  @onClickGif="getMapItem" :isWhite="isWhite" />
                     <div class="markers_pos" :class="isMarkers?'':'markers_pos_active'">
@@ -176,9 +177,10 @@
 import { getCarwarning } from "@/api/manager/carwarning";
 import { listByCarId } from "@/api/manager/cartrackinfo";
 import markers from '@/views/manager/routeinfo/markers.vue'
+import xTable from "@/components/table/xTable";
 export default {
     name: 'search',
-    components: { markers },
+    components: { markers, xTable },
     props: {
         ids: {
             types: String,
@@ -193,6 +195,21 @@ export default {
         return {
             olMapMarkers: [],
             imgUrl: 'https://pics7.baidu.com/feed/cc11728b4710b9128efcc0023bec7b0c92452229.jpeg@f_auto?token=b2cbccf160bb90e84705b496148cc682',
+            fetchList: {
+                rightTool: false,
+                list: [],
+                isMultiple: true,
+                typeIndex: true,
+                tableHeader: [
+                    { label: '常用停车位置', name: 'devName', show: true, },
+                ],
+                title: {
+                    show: false,
+                    list: [
+
+                    ]
+                }
+            },
             warningInfo: {
                 sectionName: null,
                 carNo: null,
@@ -415,8 +432,8 @@ export default {
             });
             getCarwarning(this.ids).then(res => {
                 if (res.code == 200) {
-                    console.log(res.data)
                     this.warningInfo = res.data
+                    this.fetchList.list = this.warningInfo.trailFwqList || []
                     this.warningInfo.fileIds = this.warningInfo.fileIds.split(',')
 
                 }

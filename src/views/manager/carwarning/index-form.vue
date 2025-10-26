@@ -11,16 +11,20 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="车型" prop="carType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true"
+                filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel"
+                  :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="车种" prop="carVehicle">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
-                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true"
+                filterable placeholder="请选择车种">
+                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel"
+                  :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -38,19 +42,22 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="入口时间" prop="inTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime"
+                value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="最新经过门架" prop="gantrytStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" placeholder="请输入门架名称" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation"
+                placeholder="请输入门架名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="经过时间" prop="gantryTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="经过时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="datetime"
+                value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="经过时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -62,28 +69,29 @@
 
           <el-col :span="12">
             <el-form-item label="预计下一个通行时间">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
-                placeholder="预计下一个通行时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassTime"
+                type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="预计下一个通行时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="预计下一个通行地址">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassAddress" placeholder="请输入预计下一个通行地址" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.nextPassAddress"
+                placeholder="请输入预计下一个通行地址" />
             </el-form-item>
           </el-col>
 
         </el-row>
       </template>
       <template v-else>
-        <el-descriptions :column="2" border :label-style="{width:'200px'}">
+        <el-descriptions :column="2" border :label-style="{ width: '200px' }">
           <!--  <el-descriptions-item>
             <template slot="label">
               路线名称
             </template>
-            <span>{{ form.roadName}}</span>
-          </el-descriptions-item> -->
+<span>{{ form.roadName}}</span>
+</el-descriptions-item> -->
           <!--   <el-descriptions-item :span="2">
             <template slot="label">
               路段名称
@@ -94,7 +102,7 @@
             <template slot="label">
               车牌颜色
             </template>
-            <span>{{this.getTableDic(this.plateColorDictList,form.plateColor)}}</span>
+            <span>{{ this.getTableDic(this.plateColorDictList, form.plateColor) }}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
@@ -106,7 +114,7 @@
             <template slot="label">
               车型
             </template>
-            <span>{{ this.getTableDic(this.carTypeDictList, form.carType)}}</span>
+            <span>{{ this.getTableDic(this.carTypeDictList, form.carType) }}</span>
           </el-descriptions-item>
 
           <el-descriptions-item>
@@ -160,14 +168,17 @@
               图片
             </template>
             <div style="display: flex;flex-wrap: wrap;">
-              <img style="width: 120px;height: 120px;margin-right: 10px;margin-bottom: 10px;" v-for="item in form.fileIdList" :src="item" alt="" srcset="">
+              <img style="width: 120px;height: 120px;margin-right: 10px;margin-bottom: 10px;"
+                v-for="item in form.fileIdList" :src="item" alt="" srcset="">
             </div>
 
             <!-- <span>
               {{ form.fileIds }}
             </span> -->
           </el-descriptions-item>
+
         </el-descriptions>
+        <xTable v-bind="fetchList" style="margin-top: 10px;" />
       </template>
     </el-form>
 
@@ -177,12 +188,12 @@
 <script>
 import { getCarwarning, addCarwarning, updateCarwarning } from "@/api/manager/carwarning";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
-
+import xTable from "@/components/table/xTable";
 
 export default {
   mixins: [dialogLoading],
   components: {
-
+    xTable
   },
   created() {
     this.getDictMore("car_type,car_vehicle,pass_type,plate_color").then((response) => {
@@ -202,6 +213,21 @@ export default {
         isView: false,
         ids: '',
         limit: 5,
+      },
+      fetchList: {
+        rightTool: false,
+        list: [],
+        isMultiple: true,
+        typeIndex: true,
+        tableHeader: [
+          { label: '常用停车位置', name: 'devName', show: true,},
+        ],
+        title: {
+          show: false,
+          list: [
+
+          ]
+        }
       },
       flag: '',
       carTypeDictList: [],
@@ -355,6 +381,7 @@ export default {
     getData(id) {
       getCarwarning(id).then(response => {
         this.form = response.data;
+        this.fetchList.list=this.form.trailFwqList||[]
         this.form.fileIdList = this.form.fileIds.split(',')
       })
     }
@@ -362,5 +389,4 @@ export default {
 }
 </script>
 
-<style lang='scss'>
-</style>
+<style lang='scss'></style>
