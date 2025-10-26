@@ -575,7 +575,23 @@ export default {
       })
       uploadByUrl({ list: list }).then(res => {
         if (res.code == 200) {
-          console.log(res.data)
+          let curIdsArr = res.data.map((item) => item.id);
+          if (curIdsArr) {
+            if (curIdsArr.length > 0) {
+              let uploadIds = curIdsArr.join();
+              let oldIds = this.form.exceptFileIds;
+
+              if (uploadIds) {
+                if (oldIds) {
+                  this.form.exceptFileIds = oldIds + "," + uploadIds
+                } else {
+                  this.form.exceptFileIds = uploadIds;
+                }
+                // 回显附件
+                this.uploadData.ids = this.form.exceptFileIds || '';
+              }
+            }
+          }
           this.msgSuccess("上传抓拍图片成功");
           this.dialogVisible = false
         }
