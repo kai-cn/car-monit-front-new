@@ -6,11 +6,14 @@
 <template>
     <div class="max_warning">
         <div class="max_warning_center">
-            <img class="max_warning_center_img" @click="getisMaxTan" src="@/assets/images/bigScreen/gb.png" alt=""
-                srcset="">
-            <div class="max_warning_hander">预警详情</div>
+            <div class="popupTop flex-items-center flex-between">
+                <div class="max_warning_hander">预警详情</div>
+
+                <img class="max_warning_center_img" @click="getisMaxTan" src="@/assets/images/bigScreen/gb.png" alt=""
+                    srcset="">
+            </div>
             <el-button type="danger" class="max_warning_center_btn" size="mini" @click="doZj()">追缴</el-button>
-            <div class="max_warning_cheliang_xq">
+            <div class="max_warning_cheliang_xq" style="margin-top: 20px;">
                 <div class="cheliang_hander">
                     <img class="cheliang_hander_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset="">
                     <span>车辆信息</span>
@@ -27,7 +30,7 @@
                     <div class="cheliang_list_tab_item">
                         <div class="cheliang_list_tab_item_left">车型：</div>
                         <div class="cheliang_list_tab_item_right">{{ getTableDic(carTypeDictList, warningInfo.carType)
-                            }}</div>
+                        }}</div>
                     </div>
                 </div>
                 <div class="cheliang_list_tab">
@@ -472,6 +475,18 @@ export default {
     overflow-y: auto;
 
     .max_warning_center {
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
+
+        .popupTop {
+            height: 60px;
+            width: 100%;
+            padding: 0px 20px;
+            background: linear-gradient(90deg, #01A2A8 1%, #1981A7 100%);
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+        }
+
         width: 1200px;
         // width: 774px;
         height: 677px;
@@ -480,12 +495,13 @@ export default {
         position: relative;
 
         .max_warning_center_img {
-            position: absolute;
+            // position: absolute;
             top: 10px;
             right: -42px;
             height: 32px;
             width: 32px;
             z-index: 999;
+            cursor: pointer;
         }
 
         .max_warning_hander {
@@ -494,7 +510,7 @@ export default {
             font-family: YouSheBiaoTiHei;
             font-weight: 400;
             font-size: 20px;
-            color: #333;
+            color: #fff;
             margin-bottom: 10px;
         }
 
@@ -624,7 +640,7 @@ export default {
 .max_warning_center_btn {
     position: absolute;
     right: 20px;
-    top: 20px;
+    top: 80px;
 }
 
 .markers_pos {
