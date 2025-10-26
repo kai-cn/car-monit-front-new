@@ -25,6 +25,7 @@ import TileGrid from "ol/tilegrid/TileGrid";
 import * as turf from "@turf/turf";
 import { Feature } from "ol";
 import { Point, Polygon } from "ol/geom";
+import { Point as OlPoint } from 'ol/geom';
 import GeoJSON from "ol/format/GeoJSON";
 import { Style, Icon, Stroke, Fill, Text, Circle } from "ol/style";
 import { Vector as SourceVec, Cluster } from "ol/source";
@@ -81,6 +82,67 @@ var olMapMarkers = [
     }
   }
 ]
+// 计算两点之间的角度（弧度）
+function calculateAngle(coord1, coord2) {
+  const dx = coord2[0] - coord1[0];
+  const dy = coord2[1] - coord1[1];
+  return Math.atan2(dy, dx);
+}
+function createLineStyleWithDenseArrows(lineFeature) {
+  const geometry = lineFeature.getGeometry();
+  const styles = [];
+
+  // 绘制线条底色和主色
+  styles.push(
+    new Style({
+      stroke: new Stroke({
+        color: lineFeature.get('color') || '#0AE27F',
+        width: 6,
+        lineCap: 'round',
+      }),
+      zIndex: 20,
+    }),
+    new Style({
+      stroke: new Stroke({
+        color: '#000',
+        width: 10,
+        lineCap: 'round',
+      }),
+      zIndex: 19,
+    })
+  );
+
+  const arrowCount = 20;
+  const delta = 0.02; // 前后点间距，调整大小试试效果
+
+  for (let i = 1; i <= arrowCount; i++) {
+    const fraction = i / (arrowCount + 1);
+    const coord = geometry.getCoordinateAt(fraction);
+
+    // 计算前一个点fraction，确保不小于0
+    const prevFraction = Math.max(fraction - delta, 0);
+    const prevCoord = geometry.getCoordinateAt(prevFraction);
+
+    const angle = calculateAngle(prevCoord, coord);
+
+    styles.push(
+      new Style({
+        geometry: new OlPoint(coord),
+        image: new Icon({
+          src: require('@/assets/images/arrow.png'),
+          scale: 0.05,
+          rotation: angle,
+          anchor: [0.5, 0.5],
+        }),
+        zIndex: 30,
+      })
+    );
+  }
+
+  return styles;
+}
+
+
 // 绘制
 // let tileLayer = new TileLayer({
 //   name: "ArcGIS",
@@ -583,6 +645,11 @@ export default {
         let line = new Feature({
           geometry: lineString,
         });
+         line.set('color', v.color || '#0AE27F');
+
+        // 使用带箭头的样式 TODO 效果不好
+        // line.setStyle(createLineStyleWithDenseArrows(line));
+
         let zIndex = 0;
         if (v.zIndex && !isNaN(v.zIndex)) {
           zIndex = v.zIndex;
@@ -605,6 +672,7 @@ export default {
             zIndex: 19 + zIndex,
           }),
         ]);
+
         allLine.push(line);
       }
       let line_source = new SourceVec({
