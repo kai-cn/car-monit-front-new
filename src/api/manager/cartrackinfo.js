@@ -70,3 +70,13 @@ export function listByCarByTime(query) {
     params: query
   })
 }
+
+
+// 修改车辆行驶轨迹
+export function changeTrailInfo(data) {
+  return request({
+    url: '/manager/cartrackinfo/changeTrailInfo',
+    method: 'put',
+    data: data
+  })
+}

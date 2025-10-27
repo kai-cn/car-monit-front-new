@@ -1,7 +1,6 @@
 <template>
   <div class="city-map" style="width: 100%; height: 100%;position: relative;">
-    <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit
-      @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
+    <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
       @onClickLine="polyMarkerList = []">
       <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
         <div class="close el-icon-close" @click="polyMarkerList = []"></div>
@@ -14,8 +13,7 @@
       <div class="markers_pos_hander">
         轨迹列表
         <div @click="addisMarkers" style="cursor: pointer;">
-          <span>{{ isMarkers ? '列表展开' : '列表收起' }}</span> <img style="width: 12px;margin-left: 10px;"
-            :src="isMarkers ? zsImg : sqImg" alt="" srcset="">
+          <span>{{ isMarkers ? '列表展开' : '列表收起' }}</span> <img style="width: 12px;margin-left: 10px;" :src="isMarkers ? zsImg : sqImg" alt="" srcset="">
         </div>
         <!-- <i @click="addisMarkers" :class="isMarkers?'el-icon-arrow-right':'el-icon-arrow-left'"></i> -->
       </div>
@@ -30,16 +28,13 @@
           </div>
         </div>
         <div class="markers_box">
-          <div class="markers_list" v-for="(item, index) in historyList" @click="addHistory(item, index)" :key="index"
-            :class="historyIndex == index ? 'markers_list_active' : ''">
+          <div class="markers_list" v-for="(item, index) in historyList" @click="addHistory(item, index)" :key="index" :class="historyIndex == index ? 'markers_list_active' : ''">
             <div class="markers_list_left" style="width: 60px;">{{ pageNum == 1 ? index + 1 : (pageNum - 1)
               * 10 + index + 1
             }}</div>
             <div class="markers_list_left">{{ item.trailUuid }}</div>
-            <div class="markers_list_right"
-              v-html="item.tracks.entollstationname + '<br>' + formatEnterTime(item.tracks.enterTime)"></div>
-            <div class="markers_list_right"
-              v-html="item.tracks.extollstationname + '<br>' + formatEnterTime(item.tracks.exitTime)"></div>
+            <div class="markers_list_right" v-html="item.tracks.entollstationname + '<br>' + formatEnterTime(item.tracks.enterTime)"></div>
+            <div class="markers_list_right" v-html="item.tracks.extollstationname + '<br>' + formatEnterTime(item.tracks.exitTime)"></div>
           </div>
           <div class="markers_list_zw" v-if="historyList.length == 0">暂无数据</div>
         </div>
@@ -77,8 +72,7 @@
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
-          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt=""
-            srcset="">
+          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
         </div>
         <!-- <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
@@ -204,7 +198,7 @@ export default {
       let markerList = this.olMapMarkers
       let d = this.historyList[this.historyIndex]?.tracks || null
       if (d) {
-        console.log(d,'起点',[d.startLonDec,d.stratLatDec],'终点',[d.endLonDec,d.endLatDec])
+        console.log(d, '起点', [d.startLonDec, d.stratLatDec], '终点', [d.endLonDec, d.endLatDec])
         markerList.push({
           type: 'start_point',
           longitude: d.startLonDec,
@@ -243,14 +237,14 @@ export default {
     },
     getHistoryList() {
       this.checkedCities = ['BorderWeighingCapture', 'GantryCapture', 'ProvCapture', 'ServiceAreaCapture', 'StationCapture', 'FeeStationExit', 'FeeStationEnter', 'FeeRecord']
-      this.historyIndex = 0
+      this.historyIndex = -1
       this.isMarkers = true
       this.lineData.lineList = []
       this.olMapMarkers = []
       this.equipmentList.map(item => {
         item.num = 0
       })
-      if (this.historyList.length && this.historyList[0].points.length) {
+      /* if (this.historyList.length && this.historyList[0].points.length) {
         this.historyList[0].raodTrailList.map(item => {
           this.lineData.lineList.push({
             color: '#01A2A8',
@@ -270,7 +264,7 @@ export default {
             }
           })
         })
-      }
+      } */
 
     },
     addisMarkers() {

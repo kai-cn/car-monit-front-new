@@ -119,9 +119,10 @@ export default {
       }
     },
     getChongzhi() {
-      this.carNoQuery = ''
-      this.applyTime1 = ''
-      this.applyTime2 = ''
+      this.carNoQuery = '';
+      this.applyTime1 = '';
+      this.applyTime2 = '';
+      this.pageNum = 1;
       this.getCarLocation()
     },
     getCurrentInfo(row) {
@@ -154,7 +155,7 @@ export default {
             color: '#01A2A8',
             tracks: item.tracks,
             trailUuid: item.trailUuid,
-            trailDevCountBO:item.trailDevCountBO
+            trailDevCountBO: item.trailDevCountBO
           }
           item.raodTrailList.map(jitm => {
             let paths = JSON.parse(jitm.paths)
