@@ -363,10 +363,11 @@ export default {
               jitm.pathsList.push(objs)
             })
           })
-          arrObj.raodTrailList = item.raodTrailList
+          arrObj.raodTrailList = item.raodTrailList;
 
           arrObj.trailList = item.trailList;
           item.trailList.map(kitm => {
+            // console.log(kitm.stateType)
             let obj = {
               latitude: kitm.lat,
               longitude: kitm.lon,
@@ -378,12 +379,8 @@ export default {
               imagesArry: kitm.imagesArry,
               iconStyle: {
                 img: this.stateTypeObj[kitm.stateType],
-                opacity: 1,//图片透明度 default: 1
-                size: {
-                  StationCapture: .8,
-                  FeeRecord: 1.3,
-                  GantryCapture: .8
-                }[kitm.stateType] || 1
+                size: { StationCapture: .8, FeeRecord: 1.3, GantryCapture: .8 }[kitm.stateType] || 1, // isPoly==true 时，图标大小用size控制， 图片大小不一样，需格式化
+                opacity: 1
               }
             }
             arrObj.points.push(obj)
