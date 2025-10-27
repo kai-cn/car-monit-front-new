@@ -109,6 +109,7 @@ export default {
   },
   data() {
     return {
+      pageNum: 1,
       pickerOptionsStart: {
         disabledDate(time) {
           return time.getTime() > Date.now() - 8.64e7 || time.getTime() < Date.now() - 60 * 24 * 60 * 60 * 1000
@@ -322,7 +323,7 @@ export default {
     },
     // 分页
     getCurrent(row) {
-      this.queryParams.pageNum = row
+      this.pageNum = row
       this.getList()
     },
     /** 查询车辆行驶轨迹列表 */
@@ -330,7 +331,7 @@ export default {
       this.loading = true;
       this.queryParams.carNo = this.paras.carNo;
       let query = { ...this.queryParams }
-      query.pageNum = 1
+      query.pageNum = this.pageNum
       query.pageSize = 10
       this.lineData.lineList = []
       this.olMapMarkers = []
@@ -417,9 +418,9 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
+      this.pageNum = 1
       this.doQuery();
     },
-
     /** 查询 */
     doQuery() {
       this.getList();

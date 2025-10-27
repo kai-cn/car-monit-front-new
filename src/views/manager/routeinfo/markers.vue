@@ -319,6 +319,14 @@ export default {
     },
     // 获取历史轨迹记录
     addHistory(row, index) {
+
+      let dialogElm = document.getElementsByClassName("el-dialog__body")[0];
+      this.loading = this.$loading({
+        text: "数据加载中,请稍候。。。",
+        spinner: "el-icon-loading",
+        target: dialogElm,
+      });
+
       changeTrailInfo(row).then(response => {
         let item = response.data;
         // 集合
@@ -376,8 +384,8 @@ export default {
             })
           })
         }
-      }).catch(err => {
-
+      }).finally(err => {
+        this.loading.close();
       });
 
 
