@@ -1539,6 +1539,154 @@ export default {
 
     // 聚合
     createPolyMarkers(markers, fit) {
+  if (this.markersLayer) {
+    // 移除之前的聚合图层
+    this.map.removeLayer(this.markersLayer);
+  }
+  if (this.nonClusterLayer) {
+    // 移除之前的不聚合点图层
+    this.map.removeLayer(this.nonClusterLayer);
+  }
+
+  let allPoints = [];
+  let zoom = this.map.getView().getZoom();
+
+  // 分离不聚合点和聚合点
+  let nonClusterMarkers = markers.filter(item => item.type === 'start_point' || item.type === 'end_point');
+  let clusterMarkers = markers.filter(item => item.type !== 'start_point' && item.type !== 'end_point');
+
+  // 创建不聚合点的features
+  let nonClusterFeatures = nonClusterMarkers.map(item => {
+    allPoints.push([+item.longitude, +item.latitude]);
+    return new Feature({
+      geometry: new Point([+item.longitude, +item.latitude]),
+      data: item,
+    });
+  });
+
+  // 创建聚合点的features
+  let clusterFeatures = clusterMarkers.map(item => {
+    allPoints.push([+item.longitude, +item.latitude]);
+    return new Feature({
+      geometry: new Point([+item.longitude, +item.latitude]),
+      data: item,
+    });
+  });
+
+  // 不聚合点的矢量源和图层
+  let nonClusterSource = new SourceVec({
+    features: nonClusterFeatures,
+  });
+  this.nonClusterLayer = new LayerVec({
+    source: nonClusterSource,
+    style: (feature) => {
+      let v = feature.values_.data;
+      let scale = v.iconStyle?.size || 1;
+      if (this.isScale) {
+        scale = v.iconStyle?.scale || zoom / 7.4;
+      }
+      return new Style({
+        image: new Icon({
+          opacity: v.iconStyle?.opacity || 1,
+          scale: scale * 0.8 || 1,
+          src: v.iconStyle?.img,
+          anchor: [0.5, 0.8],
+          anchorXUnits: 'fraction',
+          anchorYUnits: 'fraction',
+        }),
+        zIndex: v.iconStyle?.zIndex || 1000,
+      });
+    },
+    zIndex: 1000,
+  });
+
+  // 聚合点的矢量源和聚合源
+  let clusterSource = new SourceVec({
+    features: clusterFeatures,
+  });
+  let cluster = new Cluster({
+    distance: this.distance,
+    source: clusterSource,
+  });
+
+  let styleCache = {};
+  let _this = this;
+  this.markersLayer = new LayerVec({
+    source: cluster,
+    style: function (feature) {
+      var size = feature.get("features").length;
+      var style = styleCache[size];
+      let features = feature.values_.features;
+      let scale = 1;
+
+      if (size === 1) {
+        let v = features[0].values_.data;
+        scale = v.iconStyle?.size || 1;
+        if (_this.isScale) {
+          scale = v.iconStyle?.scale || zoom / 7.4;
+        }
+        style = [
+          new Style({
+            image: new Icon({
+              opacity: v.iconStyle?.opacity || 1,
+              scale: scale * 0.8 || 1,
+              src: v.iconStyle?.img,
+              anchor: [0.5, 0.8],
+              anchorXUnits: 'fraction',
+              anchorYUnits: 'fraction',
+            }),
+            zIndex: v.iconStyle?.zIndex || 999,
+          }),
+        ];
+        if (
+          style[0].image_.iconImage_ &&
+          style[0].image_.iconImage_.hitDetectionImage_
+        ) {
+          style[0].image_.iconImage_.hitDetectionImage_.title = v.name;
+        }
+      } else {
+        style = [
+          new Style({
+            image: new Circle({
+              radius: 10,
+              stroke: new Stroke({
+                color: "#fff",
+              }),
+              fill: new Fill({
+                color: "#3399CC",
+              }),
+            }),
+            text: new Text({
+              text: size.toString(),
+              fill: new Fill({
+                color: "#fff",
+              }),
+            }),
+          }),
+        ];
+        styleCache[size] = style;
+      }
+      return style;
+    },
+    zIndex: 999,
+  });
+
+  this.addPopup();
+  this.map.addLayer(this.markersLayer);
+  this.map.addLayer(this.nonClusterLayer);
+
+  if (this.isFit && !fit && (markers.length === 0 || markers.length > 2)) {
+    var mapPadding = [100, 300, 100, 300];
+    let allPointLineString = new LineString(allPoints);
+    this.map.getView().fit(allPointLineString, {
+      duration: 1,
+      size: this.map.getSize(),
+      padding: mapPadding,
+    });
+  }
+},
+
+    createPolyMarkers11(markers, fit) {
       if (this.markersLayer) {
         //移除上次渲染的图层
         this.map.removeLayer(this.markersLayer);
