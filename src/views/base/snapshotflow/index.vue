@@ -24,7 +24,7 @@
         </ColLayout>
         <ColLayout :span="12">
           <el-form-item label="抓拍时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start" >
             </el-date-picker>
             -
             <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
@@ -61,7 +61,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
-
+import dayjs from 'dayjs'
 
 export default {
   name: "SnapshotflowIndex",
@@ -131,6 +131,8 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
+        applyTime1:'',
+        applyTime2:''
       },
       /** 表单参数 */
       fetchList: {
@@ -196,9 +198,15 @@ export default {
     this.getDictMore("direction").then((response) => {
       this.directionDictList = response.data.direction
     });
+    this.queryParamsDefault();
     this.getList();
   },
   methods: {
+    /** 查询条件默认 */
+    queryParamsDefault(){
+      this.queryParams.applyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
+    },
     /** 查询门架抓拍流水列表 */
     getList() {
       this.loading = true;
@@ -224,6 +232,7 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
+      this.queryParamsDefault();
       this.doQuery();
     },
     /** 多选框选中数据 */

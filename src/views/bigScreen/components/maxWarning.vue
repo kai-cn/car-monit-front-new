@@ -79,10 +79,10 @@
                     </div>
                 </div>
                 <div class="cheliang_list_tab">
-                    <div class="cheliang_list_tab_item">
+                    <div class="cheliang_list_tab_item item-w-100">
                         <div class="cheliang_list_tab_item_left">图片：</div>
                         <div class="cheliang_list_tab_item_right">
-                            <img style="width: 120px;height: 120px;" v-for="item in warningInfo.fileIds" :src="item"
+                            <img style="width: 120px;height: 120px;margin-right:4px;" v-for="item in warningInfo.fileIds" :src="item"
                                 alt="" srcset="">
                         </div>
                     </div>
@@ -569,6 +569,9 @@ export default {
                     font-size: 12px;
                     color: #333;
                 }
+            }
+            .item-w-100 {
+                width: 100%;
             }
         }
     }

@@ -46,6 +46,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import dayjs from 'dayjs'
 
 export default {
   name: "FeerecordsIndex",
@@ -268,9 +269,15 @@ export default {
       this.carVehicleDictList = response.data.car_vehicle
       this.plateColorDictList = response.data.plate_color
     });
+    this.queryParamsDefault();
     this.getList();
   },
   methods: {
+    /** 查询条件默认 */
+    queryParamsDefault(){
+      this.queryParams.inApplyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.inApplyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
+    },
     /** 查询基础-收费流水列表 */
     getList() {
       this.loading = true;
@@ -296,6 +303,7 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
+      this.queryParamsDefault();
       this.doQuery();
     },
     /** 多选框选中数据 */
