@@ -152,11 +152,13 @@ export default {
           let arrObj = {
             points: [],
             raodTrailList: [],
+            trailList: [],
             color: '#01A2A8',
             tracks: item.tracks,
             trailUuid: item.trailUuid,
             trailDevCountBO: item.trailDevCountBO
           }
+          arrObj.trailList = item.trailList;
           item.raodTrailList.map(jitm => {
             let paths = JSON.parse(jitm.paths)
             jitm.pathsList = []
@@ -168,7 +170,7 @@ export default {
               jitm.pathsList.push(objs)
             })
           })
-          arrObj.raodTrailList = item.raodTrailList
+          arrObj.raodTrailList = item.raodTrailList;
           item.trailList.map(kitm => {
             // console.log(kitm.stateType)
             let obj = {
