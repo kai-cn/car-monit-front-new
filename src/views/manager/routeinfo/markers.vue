@@ -99,6 +99,7 @@
 <script>
 import mapText from '../../bigScreen/components/mapText.vue'
 import carLocus from "@/components/carLocus"
+import { changeTrailInfo } from "@/api/manager/cartrackinfo";
 export default {
   components: {
     mapText, carLocus
@@ -116,7 +117,7 @@ export default {
   },
   watch: {
     historyList(n) {
-      console.log(n, '11111')
+      // console.log(n, '11111')
       this.getHistoryList()
     }
   },
@@ -198,7 +199,7 @@ export default {
       let markerList = this.olMapMarkers
       let d = this.historyList[this.historyIndex]?.tracks || null
       if (d) {
-        console.log(d, '起点', [d.startLonDec, d.stratLatDec], '终点', [d.endLonDec, d.endLatDec])
+        // console.log(d, '起点', [d.startLonDec, d.stratLatDec], '终点', [d.endLonDec, d.endLatDec])
         markerList.push({
           type: 'start_point',
           longitude: d.startLonDec,
@@ -289,7 +290,7 @@ export default {
         devName: row.devName,
         imagesArry: row.imagesArry ? row.imagesArry.split(',') : [],
       }
-      console.log(this.stateFrom)
+      // console.log(this.stateFrom)
 
     },
     handleCheckedCitiesChange(value) {
@@ -318,36 +319,68 @@ export default {
     },
     // 获取历史轨迹记录
     addHistory(row, index) {
-      this.historyIndex = index
-      this.lineData.lineList = []
-      this.olMapMarkers = []
-      this.equipmentList.map(item => {
-        item.num = 0
-      })
-      row.raodTrailList.map(item => {
-        this.lineData.lineList.push({
-          color: '#01A2A8',
-          points: item.pathsList
+      changeTrailInfo(row).then(response => {
+        let item = response.data;
+        // 集合
+        row.trailDevCountBO = item.trailDevCountBO;
+        // 路线
+        item.raodTrailList.map(jitm => {
+          let paths = JSON.parse(jitm.paths)
+          jitm.pathsList = []
+          paths.map(sitm => {
+            let objs = {
+              latitude: sitm[1],
+              longitude: sitm[0]
+            }
+            jitm.pathsList.push(objs)
+          })
         })
-      })
-      this.checkedCities = ['BorderWeighingCapture', 'GantryCapture', 'ProvCapture', 'ServiceAreaCapture', 'FeeStationExit', 'StationCapture', 'FeeStationEnter', 'FeeRecord']
-      if (row.points.length) {
-        row.points.map(item => {
-          if (item.latitude && item.longitude) {
-            this.olMapMarkers.push(item)
-          }
-        })
-        console.log(this.olMapMarkers, 'olMapMarkers')
-        this.zhanlist = [...this.olMapMarkers]
-        console.log(this.zhanlist, 'zhanlist')
-        this.equipmentList.map(item => {
-          this.olMapMarkers.map(kitm => {
-            if (kitm.stateType == item.stateType) {
-              item.num++
+        row.raodTrailList = item.raodTrailList;
+        // 设备信息-------
+        row.points.map(points => {
+          // 修改抓拍图片
+          item.trailList.map(kitm => {
+            if (points.id === kitm.pointUuid) {
+              points.imagesArry = kitm.imagesArry;
             }
           })
         })
-      }
+
+        this.historyIndex = index
+        this.lineData.lineList = []
+        this.olMapMarkers = []
+        this.equipmentList.map(item => {
+          item.num = 0
+        })
+        row.raodTrailList.map(item => {
+          this.lineData.lineList.push({
+            color: '#01A2A8',
+            points: item.pathsList
+          })
+        })
+        this.checkedCities = ['BorderWeighingCapture', 'GantryCapture', 'ProvCapture', 'ServiceAreaCapture', 'FeeStationExit', 'StationCapture', 'FeeStationEnter', 'FeeRecord']
+        if (row.points.length) {
+          row.points.map(item => {
+            if (item.latitude && item.longitude) {
+              this.olMapMarkers.push(item)
+            }
+          })
+          // console.log(this.olMapMarkers, 'olMapMarkers')
+          this.zhanlist = [...this.olMapMarkers]
+          // console.log(this.zhanlist, 'zhanlist')
+          this.equipmentList.map(item => {
+            this.olMapMarkers.map(kitm => {
+              if (kitm.stateType == item.stateType) {
+                item.num++
+              }
+            })
+          })
+        }
+      }).catch(err => {
+
+      });
+
+
     },
   },
 }
