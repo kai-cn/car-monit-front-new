@@ -158,7 +158,6 @@ export default {
             trailUuid: item.trailUuid,
             trailDevCountBO: item.trailDevCountBO
           }
-          arrObj.trailList = item.trailList;
           item.raodTrailList.map(jitm => {
             let paths = JSON.parse(jitm.paths)
             jitm.pathsList = []
@@ -171,6 +170,8 @@ export default {
             })
           })
           arrObj.raodTrailList = item.raodTrailList;
+
+          arrObj.trailList = item.trailList;
           item.trailList.map(kitm => {
             // console.log(kitm.stateType)
             let obj = {

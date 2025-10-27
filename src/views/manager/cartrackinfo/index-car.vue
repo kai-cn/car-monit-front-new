@@ -330,6 +330,8 @@ export default {
       this.loading = true;
       this.queryParams.carNo = this.paras.carNo;
       let query = { ...this.queryParams }
+      query.pageNum = 1
+      query.pageSize = 10
       this.lineData.lineList = []
       this.olMapMarkers = []
       this.isMarkers = true
@@ -343,10 +345,11 @@ export default {
           let arrObj = {
             points: [],
             raodTrailList: [],
+            trailList: [],
             color: '#01A2A8',
             tracks: item.tracks,
             trailUuid: item.trailUuid,
-            trailDevCountBO:item.trailDevCountBO
+            trailDevCountBO: item.trailDevCountBO
           }
           item.raodTrailList.map(jitm => {
             let paths = JSON.parse(jitm.paths)
@@ -360,8 +363,9 @@ export default {
             })
           })
           arrObj.raodTrailList = item.raodTrailList
-          item.trailList.map(kitm => {
 
+          arrObj.trailList = item.trailList;
+          item.trailList.map(kitm => {
             let obj = {
               latitude: kitm.lat,
               longitude: kitm.lon,
@@ -389,25 +393,25 @@ export default {
         })
         this.historyList = lineList
         this.checkedCities = ['BorderWeighingCapture', 'GantryCapture', 'ProvCapture', 'ServiceAreaCapture', 'StationCapture', 'FeeStationExit', 'FeeStationEnter', 'FeeRecord']
-        this.historyIndex = 0
-        if (lineList.length && lineList[0].points.length) {
-          lineList[0].raodTrailList.map(item => {
-            this.lineData.lineList.push({
-              color: '#01A2A8',
-              points: item.pathsList
-            })
-          })
-          lineList[0].points.map(item => {
-            this.olMapMarkers.push(item)
-          })
-          this.equipmentList.map(item => {
-            this.olMapMarkers.map(kitm => {
-              if (kitm.stateType == item.stateType) {
-                item.num++
-              }
-            })
-          })
-        }
+        this.historyIndex = -1
+        /*  if (lineList.length && lineList[0].points.length) {
+           lineList[0].raodTrailList.map(item => {
+             this.lineData.lineList.push({
+               color: '#01A2A8',
+               points: item.pathsList
+             })
+           })
+           lineList[0].points.map(item => {
+             this.olMapMarkers.push(item)
+           })
+           this.equipmentList.map(item => {
+             this.olMapMarkers.map(kitm => {
+               if (kitm.stateType == item.stateType) {
+                 item.num++
+               }
+             })
+           })
+         } */
       });
     },
     /** 重置按钮操作 */
