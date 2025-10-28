@@ -21,7 +21,7 @@
       </el-form-item>
     </el-form>
     <div class="changxian_map">
-      <markers :historyList="historyList" :total="total" :pageNum="queryParams.pageNum" @getCurrentInfo="getCurrent" />
+      <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" />
       <!-- <mapText :markers="olMapMarkers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem"></mapText>
       <div class="markers_pos" :class="isMarkers?'':'markers_pos_active'">
         <div class="markers_pos_hander" @click="addisMarkers">
