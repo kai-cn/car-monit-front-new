@@ -9,10 +9,10 @@
         </ColLayout>
         <ColLayout :span="12">
           <el-form-item label="抓拍时间">
-            <el-date-picker clearable size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+            <el-date-picker :clearable="false" size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
             -
-            <el-date-picker clearable size="small" v-model="queryParams.inApplyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+            <el-date-picker :clearable="false" size="small" v-model="queryParams.inApplyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
