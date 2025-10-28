@@ -24,10 +24,10 @@
         </ColLayout>
         <ColLayout :span="12">
           <el-form-item label="抓拍时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start" >
+            <el-date-picker :clearable="false"  size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start" >
             </el-date-picker>
             -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+            <el-date-picker :clearable="false" size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
@@ -204,7 +204,7 @@ export default {
   methods: {
     /** 查询条件默认 */
     queryParamsDefault(){
-      this.queryParams.applyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.applyTime1 = dayjs().add(-3, 'month').format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
     },
     /** 查询门架抓拍流水列表 */
@@ -318,6 +318,13 @@ export default {
     /** 查询 */
     doQuery() {
       this.fetchList.listQuery.page = 1;
+      const day1 = dayjs(this.queryParams.applyTime1).unix()
+      const day2 = dayjs(this.queryParams.applyTime2).unix()
+      const bigDay = dayjs(this.queryParams.applyTime1).add(6, 'month').unix()
+      if(bigDay < day2) {
+        this.$message.warning('查询时间不能超过半年');
+        return
+      }
       this.getList();
     },
     fileView(filePicUrl) {

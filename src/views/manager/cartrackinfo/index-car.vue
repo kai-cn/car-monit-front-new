@@ -2,10 +2,10 @@
   <div class="changxian" v-loading="loading">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <el-form-item label="通行时间">
-        <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+        <el-date-picker :clearable="false" size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
         </el-date-picker>
         -
-        <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+        <el-date-picker :clearable="false" size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
         </el-date-picker>
       </el-form-item>
 
@@ -102,6 +102,7 @@ import { listByCarId } from "@/api/manager/cartrackinfo";
 // import mapText from '../../bigScreen/components/mapText.vue'
 import { resetForm } from "@/utils/srx.js";
 import markers from '@/views/manager/routeinfo/markers.vue'
+import dayjs from "dayjs";
 export default {
   name: "CartrackinfoIndex",
   components: {
@@ -230,8 +231,14 @@ export default {
     this.getDictMore("is_sf").then((response) => {
       this.isSfDictList = response.data.is_sf
     });
+    this.queryParamsDefault()
   },
   methods: {
+    /** 查询条件默认 */
+    queryParamsDefault(){
+      this.queryParams.applyTime1 = dayjs().add(-3, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
+    },
     addImgs() {
       this.isImg = !this.isImg
     },
@@ -416,10 +423,18 @@ export default {
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
       this.pageNum = 1
+      this.queryParamsDefault();
       this.doQuery();
     },
     /** 查询 */
     doQuery() {
+      const day1 = dayjs(this.queryParams.applyTime1).unix()
+      const day2 = dayjs(this.queryParams.applyTime2).unix()
+      const bigDay = dayjs(this.queryParams.applyTime1).add(6, 'month').unix()
+      if(bigDay < day2) {
+        this.$message.warning('查询时间不能超过半年');
+        return
+      }
       this.getList();
     },
   }
