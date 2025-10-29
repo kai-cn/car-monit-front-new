@@ -58,8 +58,8 @@ export default {
       // });
       carSnapShot(this.query)
         .then((res) => {
-          console.log(res);
-          this.imagesArry = res.row.imagesArry
+          
+          this.imagesArry = res.row && res.row.imagesArry
             ? res.row.imagesArry.split(",")
             : [];
         })

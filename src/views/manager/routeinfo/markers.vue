@@ -68,7 +68,7 @@
         </div>
       </el-checkbox-group>
     </div>
-    <div class="quey_pof" v-if="isMaxTan">
+    <div class="quey_pof" style="z-index: 2000;" v-if="isMaxTan">
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
@@ -87,7 +87,7 @@
           <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
         </div>
         <div class="pof_list">
-          <div class="pof_list_left">经过图片:</div>
+          <div class="pof_list_left">经过图片2:</div>
           <div class="pof_list_right">
             <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
           </div>
@@ -284,7 +284,9 @@ export default {
       this.polyMarkerList = []
       if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
+      console.log(row, '-------5')
       this.stateFrom = {
+        id: row.pointUuid || row.id,
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,

@@ -178,7 +178,6 @@ export default {
             this.$emit('onTopNavChange', v, v.value)
         },
         onNodeView(node) {
-            console.log(node, '有id和Type？')
             this.$emit('onNodeView', node)
         }
     },

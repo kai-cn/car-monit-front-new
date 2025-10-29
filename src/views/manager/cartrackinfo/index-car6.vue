@@ -287,6 +287,7 @@ export default {
       this.isMaxTan = true
       this.stateFrom = {
         stateType: row.stateType,
+        id: row.pointUuid || row.id,
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,

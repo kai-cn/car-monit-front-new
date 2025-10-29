@@ -629,6 +629,7 @@ export default {
       this.isMaxTan = true
       console.log(row, 'getMapItem')
       this.stateFrom = {
+        id: row.pointUuid || row.id,
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,

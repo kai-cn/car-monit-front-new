@@ -654,6 +654,7 @@ export default {
       if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
       this.stateFrom = {
+        id: row.pointUuid || row.id,
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,
