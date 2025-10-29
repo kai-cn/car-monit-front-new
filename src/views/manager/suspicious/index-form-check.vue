@@ -261,7 +261,7 @@
         <div class="pof_list">
           <div class="pof_list_left">经过图片:</div>
           <div class="pof_list_right">
-            <img class="pof_list_right_img" v-for="(item, index) in stateFrom.imagesArry" :key="index" :src="item" alt="" srcset="">
+            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
           </div>
         </div>
       </div>
@@ -279,10 +279,11 @@ import { transformZero } from '@/utils'
 import mapText from '../../bigScreen/components/mapText.vue'
 // import markers from '@/views/manager/routeinfo/markers.vue'
 import carLocus from "@/components/carLocus"
+import passImg from "@/views/manager/passImg.vue";
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, editTable, xTable, mapText, carLocus
+    CustomUpload, editTable, xTable, mapText, carLocus, passImg
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {

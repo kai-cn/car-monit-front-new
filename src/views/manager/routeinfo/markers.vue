@@ -89,7 +89,7 @@
         <div class="pof_list">
           <div class="pof_list_left">经过图片:</div>
           <div class="pof_list_right">
-            <img class="pof_list_right_img" v-for="item in stateFrom.imagesArry" :src="item" alt="" srcset="">
+            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
           </div>
         </div>
       </div>
@@ -100,9 +100,10 @@
 import mapText from '../../bigScreen/components/mapText.vue'
 import carLocus from "@/components/carLocus"
 import { changeTrailInfo } from "@/api/manager/cartrackinfo";
+import passImg from "@/views/manager/passImg.vue";
 export default {
   components: {
-    mapText, carLocus
+    mapText, carLocus, passImg
   },
   props: {
     historyList: {

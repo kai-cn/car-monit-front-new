@@ -21,6 +21,7 @@
           </div>
         </el-checkbox-group>
       </div>
+      <!-- 轨迹收起展开 组件 -->
       <carLocus mode="2" :deviceData="curData.trailDevCountBO" :timeList="carLocusTimeList" @onNodeView="getMapItem">
       </carLocus>
       <!-- <div class="markers_right_logo" :class="isImg ? '' : 'isImg_active'" @click="addImgs"><span>{{ isImg ? '轨迹展开' : '轨迹收起'
@@ -56,7 +57,7 @@
         <div class="pof_list">
           <div class="pof_list_left">经过图片:</div>
           <div class="pof_list_right">
-            <img class="pof_list_right_img" v-for="item in stateFrom.imagesArry" :src="item" alt="" srcset="">
+              <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
           </div>
         </div>
       </div>
@@ -71,10 +72,11 @@ import mapText from '../../bigScreen/components/mapText.vue'
 import { resetForm } from "@/utils/srx.js";
 // import markers from '@/views/manager/routeinfo/markers.vue'
 import carLocus from "@/components/carLocus"
+import passImg from "@/views/manager/passImg.vue";
 export default {
   name: "CartrackinfoIndex",
   components: {
-    mapText, carLocus
+    mapText, carLocus, passImg
   },
   data() {
     return {
@@ -561,5 +563,15 @@ export default {
     margin-bottom: 10px;
     cursor: pointer;
   }
+}
+.imgViewBtn {
+  border-radius: 2px;
+  border: 1px solid #01A2A8;
+  width: 60px;
+  height: 24px;
+  font-weight: 400;
+  font-size: 14px;
+  color: #01A2A8;
+  cursor: pointer;
 }
 </style>

@@ -17,6 +17,7 @@
                 <span class="num">{{ deviceData.exceptNum }}</span>
             </div>
             <div class="nodeContent flex-col">
+                <!-- 历史轨迹 => 汇总0 按时间1 -->
                 <template v-if="topNavValue == '0'">
                     <div class="nodeItem flex-box" v-for="(v, i) in deviceData.trailDevList" :key="i">
                         <div class="nodeItemLeftBox">
@@ -177,6 +178,7 @@ export default {
             this.$emit('onTopNavChange', v, v.value)
         },
         onNodeView(node) {
+            console.log(node, '有id和Type？')
             this.$emit('onNodeView', node)
         }
     },
