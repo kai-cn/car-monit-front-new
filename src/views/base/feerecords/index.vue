@@ -9,10 +9,10 @@
         </ColLayout>
         <ColLayout :span="12">
           <el-form-item label="抓拍时间">
-            <el-date-picker clearable size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+            <el-date-picker :clearable="false" size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
             -
-            <el-date-picker clearable size="small" v-model="queryParams.inApplyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+            <el-date-picker :clearable="false" size="small" v-model="queryParams.inApplyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
             </el-date-picker>
           </el-form-item>
         </ColLayout>
@@ -273,8 +273,8 @@ export default {
     this.getList();
   },
   methods: {
-     /** 查询条件默认 */
-     queryParamsDefault(){
+    /** 查询条件默认 */
+    queryParamsDefault() {
       this.queryParams.inApplyTime1 = dayjs().add(-3, 'month').format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.inApplyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
     },
@@ -392,8 +392,8 @@ export default {
       const day1 = dayjs(this.queryParams.inApplyTime1).unix()
       const day2 = dayjs(this.queryParams.inApplyTime2).unix()
       const bigDay = dayjs(this.queryParams.inApplyTime1).add(6, 'month').unix()
-      if(bigDay < day2) {
-        this.$message.warning('查询时间不能超过半年');
+      if (bigDay < day2) {
+        this.$message.warning('抓拍时间查询范围不能超过半年!');
         return
       }
       this.getList();

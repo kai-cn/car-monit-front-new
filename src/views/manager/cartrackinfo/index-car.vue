@@ -235,7 +235,7 @@ export default {
   },
   methods: {
     /** 查询条件默认 */
-    queryParamsDefault(){
+    queryParamsDefault() {
       this.queryParams.applyTime1 = dayjs().add(-3, 'month').format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
     },
@@ -432,8 +432,8 @@ export default {
       const day1 = dayjs(this.queryParams.applyTime1).unix()
       const day2 = dayjs(this.queryParams.applyTime2).unix()
       const bigDay = dayjs(this.queryParams.applyTime1).add(6, 'month').unix()
-      if(bigDay < day2) {
-        this.$message.warning('查询时间不能超过半年');
+      if (bigDay < day2) {
+        this.$message.warning('通行时间查询范围不能超过半年!');
         return
       }
       this.getList();

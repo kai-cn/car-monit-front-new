@@ -5,10 +5,8 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="车牌颜色" prop="plateColor">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true"
-                filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -20,36 +18,29 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="车型" prop="carType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true"
-                filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="车种">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true"
-                filterable placeholder="请选择车种">
-                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
+                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="轴数">
-              <el-input style="width:100%;" :disabled="datFromDisabled" type="number" v-model="form.carNum"
-                placeholder="请输入轴数" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" type="number" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="逃费类型" prop="escapedType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType"
-                :clearable="true" filterable placeholder="请选择逃费类型">
-                <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" multiple v-model="form.escapedType" :clearable="true" filterable placeholder="请选择逃费类型">
+                <el-option v-for="(item, index) in escapedTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -67,9 +58,8 @@
           </el-col> -->
 
           <el-col :span="12">
-            <el-form-item label="逃费金额（元）" prop="escapedAmount">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedAmount"
-                placeholder="请输入逃费金额（元）" type="number" />
+            <el-form-item label="逃费金额（元）">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedAmount" placeholder="请输入逃费金额（元）" type="number" />
             </el-form-item>
           </el-col>
 
@@ -81,8 +71,7 @@
 
           <el-col :span="24">
             <el-form-item label="备注">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea"
-                :autosize="{ minRows: 2 }" placeholder="请输入备注" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{ minRows: 2 }" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -155,8 +144,7 @@
       <el-tabs v-model="activeName" @tab-click="handleTabsClick" v-if="flag == 'edit' || flag == 'view'">
         <el-tab-pane v-for="(item) in options" :label="item.label" :name="item.name" :key="item.name"></el-tab-pane>
       </el-tabs>
-      <component :is="activeName" :ref="activeName" :activeName="activeName" :key="nowMs"
-        @refreshDataList="resetDataList" v-if="flag == 'edit' || flag == 'view'" />
+      <component :is="activeName" :ref="activeName" :activeName="activeName" :key="nowMs" @refreshDataList="resetDataList" v-if="flag == 'edit' || flag == 'view'" />
 
     </el-form>
 
