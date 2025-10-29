@@ -188,13 +188,6 @@ export default {
           label: '实时轨迹',
           name: "tab1",
           color: '#F7A35C'
-
-        },
-        {
-          label: '历史轨迹',
-          name: "tab2",
-          color: '#F7A35C'
-
         },
         {
           label: '车辆追缴单',
@@ -211,7 +204,11 @@ export default {
           name: "tab5",
           color: '#848DCA'
         },
-
+        {
+          label: '路线查询',
+          name: "tab2",
+          color: '#F7A35C'
+        },
       ],
       uploadData: {
         accept: '.xlsx,.xls,.pdf,.doc,.docx,.png,.jpg,.jpeg,.zip,.jar,.rar',
@@ -494,7 +491,7 @@ export default {
         this.uploadData.ids = this.form.fileIds || '';
         this.form.escapedType = this.form.escapedType ? this.form.escapedType.split(',') : [];
         if (this.form.status == 0) {
-          this.activeName = 'tab2'
+          this.activeName = 'tab3'
           this.options.map((item, i) => {
             if (item.label == '实时轨迹') {
               this.options.splice(i, 1)
