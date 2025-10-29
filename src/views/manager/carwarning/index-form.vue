@@ -168,8 +168,7 @@
               图片
             </template>
             <div style="display: flex;flex-wrap: wrap;">
-              <img style="width: 120px;height: 120px;margin-right: 10px;margin-bottom: 10px;"
-                v-for="item in form.fileIdList" :src="item" alt="" srcset="">
+              <passImg :query="{ stateType:form.trackJosn.stateType, pointUuid: form.trackJosn.pointUuid}"></passImg>
             </div>
 
             <!-- <span>
@@ -189,11 +188,11 @@
 import { getCarwarning, addCarwarning, updateCarwarning } from "@/api/manager/carwarning";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import xTable from "@/components/table/xTable";
-
+import passImg from "@/views/manager/passImg.vue";
 export default {
   mixins: [dialogLoading],
   components: {
-    xTable
+    xTable, passImg
   },
   created() {
     this.getDictMore("car_type,car_vehicle,pass_type,plate_color").then((response) => {
@@ -259,7 +258,8 @@ export default {
         backCol1: null,
         backCol2: null,
         status: null,
-        fileIdList: []
+        fileIdList: [],
+        trackJosn:{}
       },
       // 表单校验
       rules: {
@@ -383,6 +383,7 @@ export default {
         this.form = response.data;
         this.fetchList.list=this.form.trailFwqList||[]
         this.form.fileIdList = this.form.fileIds.split(',')
+        this.form.trackJosn =  response.data.trackJosn ? JSON.parse(response.data.trackJosn) : {}
       })
     }
   },

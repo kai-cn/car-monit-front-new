@@ -393,7 +393,8 @@
           <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
         </div>
         <div class="pof_list">
-          <div class="pof_list_left">经过图片:</div>
+          <!-- 经过图片 -->
+          <div class="pof_list_left">图片:</div>
           <div class="pof_list_right">
             <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
           </div>

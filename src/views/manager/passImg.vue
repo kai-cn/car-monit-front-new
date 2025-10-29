@@ -9,7 +9,7 @@
       append-to-body
       :close-on-click-modal="false"
     >
-      <div class="dialog-body">
+      <div class="dialog-body" v-loading="loading">
         <template v-if="imagesArry && imagesArry.length > 0">
             <div class="img-div">
             <img
@@ -45,26 +45,23 @@ export default {
     return {
       open: false,
       imagesArry: [],
+      loading:false,
     };
   },
   methods: {
     onNodeView() {
+      this.imagesArry  = []
       this.open = true;
-      let dialogElm = this.$refs.myEldialog_1029;
-      // this.loading = this.$loading({
-      //   text: "数据加载中,请稍候。。。",
-      //   spinner: "el-icon-loading",
-      //   target: dialogElm,
-      // });
+      this.loading = true
       carSnapShot(this.query)
         .then((res) => {
           
-          this.imagesArry = res.row && res.row.imagesArry
-            ? res.row.imagesArry.split(",")
+          this.imagesArry = res.data && res.data.imagesArry
+            ? res.data.imagesArry.split(",")
             : [];
         })
         .finally((err) => {
-          // this.loading.close();
+          this.loading = false
         });
     },
   },
@@ -101,5 +98,9 @@ export default {
   margin-right: 20px;
   margin-bottom: 20px;
   border-radius: 10px;
+}
+
+.el-loading-mask  {
+  zIndex: 10000;
 }
 </style>

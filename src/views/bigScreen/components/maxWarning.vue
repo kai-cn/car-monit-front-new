@@ -82,8 +82,7 @@
                     <div class="cheliang_list_tab_item item-w-100">
                         <div class="cheliang_list_tab_item_left">图片：</div>
                         <div class="cheliang_list_tab_item_right">
-                            <img style="width: 120px;height: 120px;margin-right:4px;" v-for="item in warningInfo.fileIds" :src="item"
-                                alt="" srcset="">
+                            <passImg :query="{ stateType:warningInfo.trackJosn.stateType, pointUuid: warningInfo.trackJosn.pointUuid}"></passImg>
                         </div>
                     </div>
 
@@ -181,9 +180,10 @@ import { getCarwarning } from "@/api/manager/carwarning";
 import { listByCarId } from "@/api/manager/cartrackinfo";
 import markers from '@/views/manager/routeinfo/markers.vue'
 import xTable from "@/components/table/xTable";
+import passImg from "@/views/manager/passImg.vue";
 export default {
     name: 'search',
-    components: { markers, xTable },
+    components: { markers, xTable, passImg},
     props: {
         ids: {
             types: String,
@@ -225,6 +225,7 @@ export default {
                 inTime: null,
                 nextPassTime: null,
                 nextPassAddress: null,
+                trackJosn:{}
 
             },
             pageNum: 1,
@@ -438,6 +439,7 @@ export default {
                     this.warningInfo = res.data
                     this.fetchList.list = this.warningInfo.trailFwqList || []
                     this.warningInfo.fileIds = this.warningInfo.fileIds.split(',')
+                    this.warningInfo.trackJosn = res.data.trackJosn ? JSON.parse(res.data.trackJosn) : {}
 
                 }
             })
@@ -468,7 +470,7 @@ export default {
     height: 100%;
     width: 100%;
     background-color: rgba(33, 33, 33, 0.3);
-    z-index: 9999;
+    z-index: 999;
     display: flex;
     justify-content: center;
     align-items: center;

@@ -204,7 +204,7 @@ export default {
   methods: {
     /** 查询条件默认 */
     queryParamsDefault() {
-      this.queryParams.applyTime1 = dayjs().add(-3, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.applyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
     },
     /** 查询门架抓拍流水列表 */
