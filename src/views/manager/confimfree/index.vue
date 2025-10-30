@@ -191,7 +191,7 @@ export default {
           ]
         },
         title: {
-          show: false,
+          show: true,
           list: [
             /* {
               show: true,

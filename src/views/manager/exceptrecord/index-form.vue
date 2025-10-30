@@ -340,6 +340,13 @@ export default {
     },
     /** 提交按钮 */
     submitFormValidate() {
+      if (this.form.inTime && this.form.outTime) {
+        if (this.form.inTime > this.form.outTime) {
+          this.$message.warning('入口时间大于出口时间，请确认!');
+          return
+        }
+      }
+
       this['$refs'].form.validate((valid) => {
         if (valid) {
           if (!this.openDialogLoading('form')) {
