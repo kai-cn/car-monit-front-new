@@ -31,7 +31,7 @@
                                 <div v-for="(node, nodeIndex) in v.trailList" :key="i + '-' + nodeIndex">
                                     <div class="flex-box flex-between">
                                         <div class="type">
-                                            <img class="typeImg" :src="typeImg(node.stateType)"></img> 类型：{{
+                                            <img class="typeImg" :src="typeImg(node.stateType)" /> 类型：{{
                                                 typeName(node.stateType) }}
                                         </div>
                                         <div class="imgViewBtn flex-center" @click="onNodeView(node)">
@@ -39,7 +39,12 @@
                                         </div>
                                     </div>
                                     <div class="time">
-                                        抓拍时间：{{ node.captureTime }}
+                                        <div>
+                                            抓拍时间：{{ node.captureTime }}
+                                        </div>
+                                        <div v-if="!node.lat || !node.lon">
+                                            <img class="title-img" src="../../assets/no_address.png" title="无经纬度">
+                                        </div>  
                                     </div>
                                 </div>
 
@@ -49,7 +54,7 @@
                 </template>
 
                 <template v-if="topNavValue == '1'">
-                    <div class="nodeItem byTime flex-box" v-for="(v, i) in timeList" :key="i">
+                    <div class="nodeItem byTime flex-box" v-for="(v, i) in deviceData.trailList" :key="i">
                         <div class="nodeItemLeftBox">
                             <div class="dot flex-center">
                                 <div class="whiteDot"></div>
@@ -57,12 +62,15 @@
                         </div>
                         <div class="nodeRight flex-col">
                             <div class="nodeTitle" :title="v.captureTime">
-                                {{ v.captureTime }}
+                                <div class="title">{{ v.captureTime }}</div>
+                                <div v-if="!v.lat || !v.lon">
+                                    <img class="title-img" src="../../assets/no_address.png" title="无经纬度">
+                                </div>     
                             </div>
                             <div class="nodeInfo">
                                 <div class="flex-box flex-between">
                                     <div class="type">
-                                        <img class="typeImg" :src="typeImg(v.stateType)"></img> 类型：{{
+                                        <img class="typeImg" :src="typeImg(v.stateType)" /> 类型：{{
                                             typeName(v.stateType) }}
                                     </div>
                                     <div class="imgViewBtn flex-center" @click="onNodeView(v)">
@@ -98,7 +106,8 @@ export default {
             default() {
                 return {
                     exceptNum: 0,
-                    trailDevList: []
+                    trailDevList: [],
+                    trailList: []
                 }
             }
         },
@@ -356,6 +365,7 @@ export default {
                 padding-left: 10px;
 
                 .nodeTitle {
+                    display: flex;
                     font-weight: bold;
                     font-size: 14px;
                     width: 240px;
@@ -365,6 +375,15 @@ export default {
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
+                    .title {
+                        flex-grow: 1;
+                        margin-right: 10px;
+                    }
+
+                    .title-img {
+                        width: 35px;
+                        height: 35px;
+                    }
                 }
 
                 .nodeInfo {
@@ -389,6 +408,7 @@ export default {
                     .time {
                         padding: 10px 0;
                         width: 240px;
+                        display: flex;
                     }
 
                     .imgViewBtn {
