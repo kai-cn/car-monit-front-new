@@ -277,7 +277,8 @@ export default {
   methods: {
     /** 查询条件默认 */
     queryParamsDefault() {
-      this.queryParams.inApplyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
+      // this.queryParams.inApplyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.inApplyTime1 = dayjs().date(1).format('YYYY-MM-DD 00:00:00')
       this.queryParams.inApplyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
     },
     /** 查询基础-收费流水列表 */
