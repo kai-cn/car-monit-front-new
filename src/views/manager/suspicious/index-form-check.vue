@@ -179,7 +179,7 @@
       </template>
 
     </el-form>
-    <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" z-index="9">
+    <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" append-to-body>
       <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55">
         </el-table-column>
@@ -191,15 +191,11 @@
         <el-table-column label="图片" show-overflow-tooltip>
           <template slot-scope="scope">
             <div class="imgs_list">
-              <img class="imgs_list_item" v-for="item in scope.row.imagesArryNew" :src="item" alt="" srcset="">
+              <passImg ref="passImg-1" :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName}" :choose="true" @addUploadByUrl="addUploadByUrl"></passImg>
             </div>
           </template>
         </el-table-column>
       </el-table>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="addUploadByUrl">确 定</el-button>
-      </span>
     </el-dialog>
     <!-- 历史轨迹 -->
     <div class="historical_trajectory" v-show="historicalShow">
@@ -564,17 +560,7 @@ export default {
     addImgs() {
       this.isImg = !this.isImg
     },
-    addUploadByUrl() {
-      let list = []
-      this.multipleSelection.map(item => {
-        let obj = {
-          fileName: item.devName,
-          url: item.imagesArryNew.length ? item.imagesArryNew.join(',') : ''
-        }
-        if (obj.url && item.devName) {
-          list.push(obj)
-        }
-      })
+    addUploadByUrl(list) {
       uploadByUrl({ list: list }).then(res => {
         if (res.code == 200) {
           let curIdsArr = res.data.map((item) => item.id);
@@ -594,10 +580,15 @@ export default {
               }
             }
           }
-          this.msgSuccess("上传抓拍图片成功");
+          this.msgSuccess("上传抓拍图片成功2");
+          this.$refs['passImg-1'].close()
           this.dialogVisible = false
         }
-      })
+     }).finally(() => {
+      this.$refs['passImg-1'].loading = false
+      this.$refs['passImg-1'].close()
+
+     })
     },
     onPolyMarkerClick(e) {
       console.log('聚合列表：', e)
