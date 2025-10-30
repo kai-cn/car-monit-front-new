@@ -149,13 +149,13 @@ export default {
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
           { label: '拆分金额（元）', name: 'amount', show: true, overflowTool: true },
           { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true },
-          { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
           {
             label: '状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
               return this.getTableDic(this.comfirmFreeStatusDictList, row.status);
             }
           },
           { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
+          { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 },
         ],
         listQuery: {
           page: 1,
