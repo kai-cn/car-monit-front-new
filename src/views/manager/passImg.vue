@@ -195,4 +195,8 @@ export default {
   top: 5px;
   transform: rotate(45deg) scaleY(2) !important;
 }
+
+::v-deep .el-carousel__arrow {
+  background-color: rgb(28 27 26 / 70%);
+}
 </style>
