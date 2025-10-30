@@ -204,9 +204,10 @@
           <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
         </div>
         <div class="pof_list">
-          <div class="pof_list_left">经过图片:</div>
+          <!-- 经过图片 -->
+          <div class="pof_list_left">图片:</div>
           <div class="pof_list_right">
-            <img class="pof_list_right_img" v-for="(item,index) in stateFrom.imagesArry" :key="index" :src="item" alt="" srcset="">
+            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
           </div>
         </div>
       </div>
@@ -230,10 +231,11 @@ import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { getCarinfo, addCarinfo, updateCarinfo } from "@/api/manager/carinfo";
 import mapText from '../../bigScreen/components/mapText.vue'
 import carLocus from "@/components/carLocus"
+import passImg from "@/views/manager/passImg.vue";
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable, mapText,carLocus
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, CustomUpload, editTable, mapText,carLocus, passImg
   },
   data() {
     return {
@@ -628,6 +630,7 @@ export default {
       this.isMaxTan = true
       console.log(row, 'getMapItem')
       this.stateFrom = {
+        id: row.pointUuid || row.id,
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,

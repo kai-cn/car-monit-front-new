@@ -309,6 +309,7 @@ export default {
       console.log(row, '获取图层传来信息')
       this.isMaxTan = true
       this.stateFrom = {
+        id: row.pointUuid || row.id,
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,

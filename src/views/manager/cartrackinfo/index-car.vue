@@ -317,6 +317,7 @@ export default {
       console.log(row, '获取图层传来信息')
       this.isMaxTan = true
       this.stateFrom = {
+        id: row.pointUuid || row.id,
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,
@@ -384,6 +385,7 @@ export default {
               devCode: kitm.devCode,
               devName: kitm.devName,
               imagesArry: kitm.imagesArry,
+
               iconStyle: {
                 img: this.stateTypeObj[kitm.stateType],
                 size: { StationCapture: .8, FeeRecord: 1.3, GantryCapture: .8 }[kitm.stateType] || 1, // isPoly==true 时，图标大小用size控制， 图片大小不一样，需格式化

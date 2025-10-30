@@ -3,26 +3,11 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
         <ColLayout :span="6">
-          <el-form-item label="路段名称" prop="sectionname">
-            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="6">
-          <el-form-item label="车牌颜色" prop="platecolor">
-            <el-input class="searchWidthFixed" v-model="queryParams.platecolor" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="platenumber">
             <el-input class="searchWidthFixed" v-model="queryParams.platenumber" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
-          <el-form-item label="门架" prop="gantryname">
-            <el-input class="searchWidthFixed" v-model="queryParams.gantryname" placeholder="请输入门架" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout :span="12">
+        <ColLayout :span="18">
           <el-form-item label="抓拍时间">
             <el-date-picker :clearable="false" size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
@@ -32,6 +17,23 @@
           </el-form-item>
         </ColLayout>
         <ColLayout :span="6">
+          <el-form-item label="路段名称" prop="sectionname">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+        <ColLayout :span="6">
+          <el-form-item label="车牌颜色" prop="platecolor">
+            <el-input class="searchWidthFixed" v-model="queryParams.platecolor" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
+          <el-form-item label="门架" prop="gantryname">
+            <el-input class="searchWidthFixed" v-model="queryParams.gantryname" placeholder="请输入门架" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -39,7 +41,9 @@
         </ColLayout>
       </RowLayout>
     </el-form>
-
+    <div class="tips-carno">
+      温馨提示：请输入车牌号和抓拍时间查询
+    </div>
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改门架抓拍流水对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
@@ -204,7 +208,7 @@ export default {
   methods: {
     /** 查询条件默认 */
     queryParamsDefault() {
-      this.queryParams.applyTime1 = dayjs().add(-3, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.applyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
     },
     /** 查询门架抓拍流水列表 */
@@ -334,4 +338,12 @@ export default {
     },
   }
 };
+
 </script>
+<style scoped>
+.tips-carno {
+  margin-bottom: 10px;
+  text-align: right;
+  color: red;
+}
+</style>

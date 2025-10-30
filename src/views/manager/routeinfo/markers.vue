@@ -68,7 +68,7 @@
         </div>
       </el-checkbox-group>
     </div>
-    <div class="quey_pof" v-if="isMaxTan">
+    <div class="quey_pof" style="z-index: 2000;" v-if="isMaxTan">
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
@@ -87,9 +87,10 @@
           <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
         </div>
         <div class="pof_list">
-          <div class="pof_list_left">经过图片:</div>
-          <div class="pof_list_right">
-            <img class="pof_list_right_img" v-for="item in stateFrom.imagesArry" :src="item" alt="" srcset="">
+          <!-- 经过图片 -->
+          <div class="pof_list_left">图片:</div>
+          <div class="pof_list_right"
+            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
           </div>
         </div>
       </div>
@@ -100,9 +101,10 @@
 import mapText from '../../bigScreen/components/mapText.vue'
 import carLocus from "@/components/carLocus"
 import { changeTrailInfo } from "@/api/manager/cartrackinfo";
+import passImg from "@/views/manager/passImg.vue";
 export default {
   components: {
-    mapText, carLocus
+    mapText, carLocus, passImg
   },
   props: {
     historyList: {
@@ -283,7 +285,9 @@ export default {
       this.polyMarkerList = []
       if (['start_point', 'end_point'].includes(row.type)) return
       this.isMaxTan = true
+      console.log(row, '-------5')
       this.stateFrom = {
+        id: row.pointUuid || row.id,
         stateType: row.stateType,
         captureTime: row.captureTime,
         devCode: row.devCode,

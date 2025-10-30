@@ -25,7 +25,9 @@
 
       </RowLayout>
     </el-form>
-
+    <div class="tips-carno">
+      温馨提示：请输入车牌号和抓拍时间查询
+    </div>
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
     <!-- 添加或修改基础-收费流水对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
@@ -275,7 +277,7 @@ export default {
   methods: {
     /** 查询条件默认 */
     queryParamsDefault() {
-      this.queryParams.inApplyTime1 = dayjs().add(-3, 'month').format('YYYY-MM-DD HH:mm:ss')
+      this.queryParams.inApplyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.inApplyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
     },
     /** 查询基础-收费流水列表 */
@@ -401,3 +403,11 @@ export default {
   }
 };
 </script>
+<style scoped>
+.tips-carno {
+  margin-bottom: 10px;
+  text-align: right;
+  color: red;
+}
+</style>
+
