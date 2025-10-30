@@ -42,7 +42,11 @@
       </RowLayout>
     </el-form>
 
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
+      <template #rightTool>
+        <el-button type="warning" icon="el-icon-download" size="mini" @click="handleExport()">导出</el-button>
+      </template>
+    </xTable>
     <!-- 添加或修改确认补缴对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="88%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @zjResSuccess="resSuccess" />
@@ -82,6 +86,7 @@ export default {
   data() {
     return {
       // 是否显示弹出层
+      zjTitle: "",
       zjOpen: false,
       zjDatFromDisabled: false,
 
@@ -123,7 +128,7 @@ export default {
       },
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: true,
         typeIndex: true,
@@ -191,7 +196,7 @@ export default {
           ]
         },
         title: {
-          show: true,
+          show: false,
           list: [
             /* {
               show: true,
@@ -204,7 +209,7 @@ export default {
                 this.handleAdd();
               }
             }, */
-            {
+            /* {
               show: true,
               label: "导出",
               type: "warning",
@@ -213,7 +218,7 @@ export default {
               method: () => {
                 this.handleExport();
               }
-            },
+            }, */
           ]
         }
       },
