@@ -5,13 +5,13 @@
       ref="myEldialog_1029"
       title="抓拍图片"
       :visible.sync="open"
-      width="900px"
+      width="1200px"
       append-to-body
       :close-on-click-modal="false"
     >
       <div class="dialog-body" v-loading="loading">
         <template v-if="imagesArry && imagesArry.length > 0">
-          <div class="img-div">
+          
             <el-checkbox-group v-if="choose" v-model="checkList">
               <el-checkbox
                 v-for="(item, i) in imagesArry"
@@ -19,25 +19,24 @@
                 :key="i"
               >
                 <el-image
-                  class="pof_list_right_img"
+                  class="checkbok_img"
                   :src="item"
                   :preview-src-list="imagesArry"
                   :initial-index="i"
                 />
               </el-checkbox>
             </el-checkbox-group>
-            <div v-else>
-              <el-image
-                v-for="(item, i) in imagesArry"
-                :label="item"
-                :key="i"
-                class="pof_list_right_img"
-                :src="item"
-                :preview-src-list="imagesArry"
-                :initial-index="i"
-              />
-            </div>
-          </div>
+            <el-carousel v-else indicator-position="outside" height="70vh" :autoplay="false">
+              <el-carousel-item v-for="(item, i) in imagesArry" :key="i" >
+                <el-image
+                  class="pof_list_right_img"
+                  :src="item"
+                  fit="contain"
+                  :preview-src-list="imagesArry"
+                  :initial-index="i"
+                ></el-image>
+              </el-carousel-item>
+            </el-carousel>
         </template>
         <template v-else>
           <div class="empt-div flex-center">暂无图片</div>
@@ -112,12 +111,14 @@ export default {
           }
         });
         this.submitLoading = true;
-        uploadByUrl({ list: list }).then((res) => {
-          this.$emit('addUploadByUrl', res)
-          this.close()
-        }).finally(() => {
-          this.submitLoading = false;  
-        })
+        uploadByUrl({ list: list })
+          .then((res) => {
+            this.$emit("addUploadByUrl", res);
+            this.close();
+          })
+          .finally(() => {
+            this.submitLoading = false;
+          });
       } else {
         this.$message.warning("请选择图片");
         this.submitLoading = false;
@@ -126,21 +127,13 @@ export default {
     close() {
       this.imagesArry = [];
       this.open = false;
-      this.submitLoading = false
+      this.submitLoading = false;
     },
   },
 };
 </script>
 <style scoped lang="scss">
 .dialog-body {
-  min-height: 200px;
-  .img-div {
-    width: 100%;
-    min-height: 200px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-  }
   .empt-div {
     width: 100%;
     min-height: 200px;
@@ -156,12 +149,16 @@ export default {
   color: #01a2a8;
   cursor: pointer;
 }
-.pof_list_right_img {
-  width: 120px;
-  height: 120px;
+.checkbok_img{
+  width: 220px;
+  height: 220px;
   margin-right: 20px;
   margin-bottom: 20px;
   border-radius: 10px;
+}
+.pof_list_right_img {
+  width: 100%;
+  height: 100%;
 }
 
 .el-loading-mask {
