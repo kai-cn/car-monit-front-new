@@ -470,7 +470,7 @@ export default {
     height: 100%;
     width: 100%;
     background-color: rgba(33, 33, 33, 0.3);
-    z-index: 999;
+    z-index: 1002;
     display: flex;
     justify-content: center;
     align-items: center;
