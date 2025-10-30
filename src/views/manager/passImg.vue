@@ -3,7 +3,7 @@
     <div class="imgViewBtn flex-center" @click="onNodeView">查看</div>
     <el-dialog
       ref="myEldialog_1029"
-      title="经过图片"
+      title="抓拍图片"
       :visible.sync="open"
       width="900px"
       append-to-body
@@ -12,11 +12,12 @@
       <div class="dialog-body" v-loading="loading">
         <template v-if="imagesArry && imagesArry.length > 0">
             <div class="img-div">
-            <img
+            <el-image 
               class="pof_list_right_img"
               v-for="(item, i) in imagesArry"
               :key="i"
               :src="item"
+              :preview-src-list="imagesArry"
               alt=""
               srcset=""
             />
