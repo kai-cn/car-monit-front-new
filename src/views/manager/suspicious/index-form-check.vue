@@ -188,6 +188,11 @@
         </el-table-column>
         <el-table-column prop="devName" label="抓拍名称" width="240">
         </el-table-column>
+        <el-table-column label="抓拍类型" width="240">
+          <template slot-scope="scope">
+            {{ stateNameObj[scope.row.stateType]  }}
+          </template>
+        </el-table-column>
         <el-table-column label="图片" show-overflow-tooltip>
           <template slot-scope="scope">
             <div class="imgs_list">
@@ -560,8 +565,7 @@ export default {
     addImgs() {
       this.isImg = !this.isImg
     },
-    addUploadByUrl(list) {
-      uploadByUrl({ list: list }).then(res => {
+    addUploadByUrl(res) {
         if (res.code == 200) {
           let curIdsArr = res.data.map((item) => item.id);
           if (curIdsArr) {
@@ -580,15 +584,9 @@ export default {
               }
             }
           }
-          this.msgSuccess("上传抓拍图片成功2");
-          this.$refs['passImg-1'].close()
+          this.msgSuccess("上传抓拍图片成功");
           this.dialogVisible = false
         }
-     }).finally(() => {
-      this.$refs['passImg-1'].loading = false
-      this.$refs['passImg-1'].close()
-
-     })
     },
     onPolyMarkerClick(e) {
       console.log('聚合列表：', e)

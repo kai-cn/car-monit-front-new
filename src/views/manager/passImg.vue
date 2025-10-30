@@ -45,13 +45,21 @@
       </div>
       <span slot="footer" class="dialog-footer" v-if="choose">
         <el-button @click="open = false">取 消</el-button>
-        <el-button type="primary" @click="addUploadByUrl">确 定</el-button>
+        <el-button
+          type="primary"
+          @click="addUploadByUrl"
+          v-if="choose"
+          v-loading="submitLoading"
+          >确 定</el-button
+        >
       </span>
     </el-dialog>
   </div>
 </template>
 <script>
 import { carSnapShot } from "@/api/manager/getImgShow.js";
+import { uploadByUrl } from "@/api/manager/suspicious";
+
 export default {
   props: {
     choose: {
@@ -68,14 +76,18 @@ export default {
       open: false,
       imagesArry: [],
       loading: false,
+      submitLoading: false,
       checkList: [],
     };
   },
   methods: {
     onNodeView() {
       this.imagesArry = [];
-      this.open = true;
+      this.checkList = [];
+      this.submitLoading = false;
       this.loading = true;
+      this.open = true;
+
       carSnapShot(this.query)
         .then((res) => {
           this.imagesArry =
@@ -88,26 +100,34 @@ export default {
         });
     },
     addUploadByUrl() {
-      let list = []
-      console.log(this.checkList)
-      this.checkList.map(item => {
-        let obj = {
-          fileName: this.query.devName,
-          url: item
-        }
-        console.log(obj)
-        if (obj.url && this.query.devName) {
-          console.log('可以push')
-          list.push(obj)
-        }
-      })
-      this.loading = true
-      this.$emit('addUploadByUrl', list)
+      if (this.checkList && this.checkList.length > 0) {
+        let list = [];
+        this.checkList.map((item) => {
+          let obj = {
+            fileName: this.query.devName,
+            url: item,
+          };
+          if (obj.url && this.query.devName) {
+            list.push(obj);
+          }
+        });
+        this.submitLoading = true;
+        uploadByUrl({ list: list }).then((res) => {
+          this.$emit('addUploadByUrl', res)
+          this.close()
+        }).finally(() => {
+          this.submitLoading = false;  
+        })
+      } else {
+        this.$message.warning("请选择图片");
+        this.submitLoading = false;
+      }
     },
     close() {
       this.imagesArry = [];
-      this.open = false
-    }
+      this.open = false;
+      this.submitLoading = false
+    },
   },
 };
 </script>
