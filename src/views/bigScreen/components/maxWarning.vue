@@ -82,7 +82,7 @@
                     <div class="cheliang_list_tab_item item-w-100">
                         <div class="cheliang_list_tab_item_left">图片：</div>
                         <div class="cheliang_list_tab_item_right">
-                            <passImg :query="{ stateType:warningInfo.trackJosn.stateType, pointUuid: warningInfo.trackJosn.pointUuid}"></passImg>
+                            <passImg :query="{ stateType:warningInfo.trackJosn.stateType, pointUuid: warningInfo.trackJosn.pointUuid, captureTime: warningInfo.trackJosn.captureTime }"></passImg>
                         </div>
                     </div>
 

@@ -90,7 +90,7 @@
           <!-- 经过图片 -->
           <div class="pof_list_left">图片:</div>
           <div class="pof_list_right"
-            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
+            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id, captureTime: stateFrom.captureTime}"></passImg>
           </div>
         </div>
       </div>

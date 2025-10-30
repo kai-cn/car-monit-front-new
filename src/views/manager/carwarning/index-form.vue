@@ -168,7 +168,7 @@
               图片
             </template>
             <div style="display: flex;flex-wrap: wrap;">
-              <passImg :query="{ stateType:form.trackJosn.stateType, pointUuid: form.trackJosn.pointUuid}"></passImg>
+              <passImg :query="{ stateType:form.trackJosn.stateType, pointUuid: form.trackJosn.pointUuid, captureTime: form.trackJosn.captureTime}"></passImg>
             </div>
 
             <!-- <span>

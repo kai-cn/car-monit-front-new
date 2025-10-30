@@ -196,7 +196,7 @@
         <el-table-column label="图片" show-overflow-tooltip>
           <template slot-scope="scope">
             <div class="imgs_list">
-              <passImg ref="passImg-1" :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName}" :choose="true" @addUploadByUrl="addUploadByUrl"></passImg>
+              <passImg ref="passImg-1" :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName, captureTime: scope.row.captureTime}" :choose="true" @addUploadByUrl="addUploadByUrl"></passImg>
             </div>
           </template>
         </el-table-column>
@@ -263,7 +263,7 @@
           <!-- 经过图片 -->
           <div class="pof_list_left">图片:</div>
           <div class="pof_list_right">
-            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id}"></passImg>
+            <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id, captureTime: stateFrom.captureTime}"></passImg>
           </div>
         </div>
       </div>
