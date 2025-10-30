@@ -11,11 +11,16 @@
                     {{ v.name }}
                 </div>
             </div>
+            <div class="abnormalNum flex-items-center" v-show="mode == '1' && topNavValue == '0' && deviceData.exceptMsg">
+                <i class="redDot"></i>
+                <span>{{  deviceData.exceptMsg }}</span>
+            </div>
             <div class="abnormalNum flex-items-center" v-show="mode == '1' && topNavValue == '0'">
                 <i class="redDot"></i>
                 <span>有抓拍流水无收费流水总数:</span>
                 <span class="num">{{ deviceData.exceptNum }}</span>
             </div>
+            
             <div class="nodeContent flex-col">
                 <!-- 历史轨迹 => 汇总0 按时间1 -->
                 <template v-if="topNavValue == '0'">
