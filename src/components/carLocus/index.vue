@@ -6,7 +6,7 @@
         <div class="carLocus flex-col" :class="{ hide: !defaultShow }">
             <div v-if="deviceData.exceptMsg"  class="warning-tip" :style="{top: mode == '1' ? '18px' : '6px'}">
                 <el-tooltip class="item" effect="dark" :content="deviceData.exceptMsg" placement="bottom">
-                    <img src="../../assets/no_address.png" class="waring-img"> 
+                    <img src="../../assets/no_address.png" class="waring-img flash-image"> 
                 </el-tooltip>
             </div>
            
@@ -45,7 +45,7 @@
                                             </div>
                                             
                                             <div v-if="!node.lat || !node.lon">
-                                                <img class="noAddressImg" src="../../assets/no_address.png" title="无经纬度">
+                                                <img class="noAddressImg flash-image" src="../../assets/no_address.png" title="无法获取抓拍设备的经纬度">
                                             </div>     
                                         </div>
                                         <div class="imgViewBtn flex-center" @click="onNodeView(node)">
@@ -84,7 +84,7 @@
                                         </div>
                                         
                                         <div v-if="!v.lat || !v.lon">
-                                            <img class="noAddressImg" src="../../assets/no_address.png" title="无经纬度">
+                                            <img class="noAddressImg flash-image" src="../../assets/no_address.png" title="无法获取抓拍设备的经纬度" >
                                         </div>     
                                     </div>
                                     <div class="imgViewBtn flex-center" @click="onNodeView(v)">
@@ -455,4 +455,14 @@ export default {
         }
     }
 }
+
+.flash-image  {
+    animation: flash 1s infinite;
+}
+
+@keyframes flash {
+    0%, 100% { transform: scale(1.3); }
+    50% { transform: scale(1);  } 
+}
+
 </style>
