@@ -196,7 +196,7 @@
         <el-table-column label="图片" show-overflow-tooltip>
           <template slot-scope="scope">
             <div class="imgs_list">
-              <passImg ref="passImg-1" :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName, captureTime: scope.row.captureTime}" :choose="true" @addUploadByUrl="addUploadByUrl"></passImg>
+              <passImgByDialog  :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName, captureTime: scope.row.captureTime}" :choose="true" @addUploadByUrl="addUploadByUrl"></passImgByDialog>
             </div>
           </template>
         </el-table-column>
@@ -281,11 +281,12 @@ import { transformZero } from '@/utils'
 import mapText from '../../bigScreen/components/mapText.vue'
 // import markers from '@/views/manager/routeinfo/markers.vue'
 import carLocus from "@/components/carLocus"
-import passImg from "@/components/passImg/passImgByDialog.vue";
+import passImgByDialog from "@/components/passImg/passImgByDialog.vue";
+import passImg from "@/components/passImg/passImg.vue";
 export default {
   mixins: [dialogLoading],
   components: {
-    CustomUpload, editTable, xTable, mapText, carLocus, passImg
+    CustomUpload, editTable, xTable, mapText, carLocus, passImg, passImgByDialog
   },
   created() {
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
