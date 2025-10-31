@@ -23,7 +23,7 @@
           </div> -->
         </div>
         <div class="operation-right flex-items-center">
-           <!-- <div class="btn flex-items-center" v-if="item.id && (item.type === 'jpg' ||item.type === 'jpeg' ||item.type === 'png'
+          <!--  <div class="btn flex-items-center" v-if="item.id && (item.type === 'jpg' ||item.type === 'jpeg' ||item.type === 'png'
            ||item.type === 'gif' ||item.type === 'pdf') " @click="views1(item)" style="color: #1162e6">
             <i class="el-icon-view"></i>
             <span>预览</span>
