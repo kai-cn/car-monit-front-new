@@ -347,6 +347,17 @@ export default {
         }
       }
 
+
+      if (this.form.chargeAmount && this.form.totalAmount) {
+        let num1 = transformZero(this.form.totalAmount)
+        let num2 = transformZero(this.form.chargeAmount)
+        if (num2 > num1) {
+          this.$message.warning('收费金额不能大于应缴金额，请确认!');
+          return
+        }
+      }
+
+
       this['$refs'].form.validate((valid) => {
         if (valid) {
           if (!this.openDialogLoading('form')) {
