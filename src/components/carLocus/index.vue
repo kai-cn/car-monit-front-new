@@ -41,7 +41,7 @@
                                         <div class="type">
                                             <img class="typeImg" :src="typeImg(v.stateType)" /> 
                                             <div class="typeName">
-                                            类型：{{typeName(nodestateType) }} 
+                                            类型：{{typeName(node.stateType) }} 
                                             </div>
                                             
                                             <div v-if="!node.lat || !node.lon">
