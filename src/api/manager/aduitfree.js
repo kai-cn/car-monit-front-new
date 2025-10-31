@@ -9,6 +9,14 @@ export function listAduitfree(query) {
   })
 }
 
+export function incomeDetailList(query) {
+  return request({
+    url: '/manager/aduitfree/incomeDetailList',
+    method: 'get',
+    params: query
+  })
+}
+
 // 堵漏增收
 export function incomeStatics(query) {
   return request({

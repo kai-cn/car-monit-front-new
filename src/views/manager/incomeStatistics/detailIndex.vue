@@ -32,7 +32,7 @@
 
 <script>
 
-import { listAduitfree, delAduitfree, exportAduitfree } from "@/api/manager/aduitfree";
+import {listAduitfree, delAduitfree, exportAduitfree, incomeDetailList} from "@/api/manager/aduitfree";
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
@@ -199,7 +199,7 @@ export default {
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
       query.orgId = this.orgId
-      listAduitfree(query).then(response => {
+      incomeDetailList(query).then(response => {
         this.fetchList.list = response.rows;
         this.fetchList.total = response.total;
         this.loading = false;
