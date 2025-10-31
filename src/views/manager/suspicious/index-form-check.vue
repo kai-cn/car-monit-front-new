@@ -572,7 +572,7 @@ export default {
     },
     delImageList(url) {
       const index = this.multipleSelection.findIndex(item => item.url === url)
-      this.multipleSelection.splice(index)
+      this.multipleSelection.splice(index, 1)
     },
     addUploadByUrl() {
       if(!this.multipleSelection || this.multipleSelection.length == 0) {
