@@ -568,7 +568,7 @@ export default {
       this.isImg = !this.isImg
     },
     mergeImageList(data) { // 选择图片后的回调
-      this.multipleSelection.push(data)   
+      this.multipleSelection.push(data)
     },
     delImageList(url) {
       const index = this.multipleSelection.findIndex(item => item.url === url)
@@ -578,6 +578,23 @@ export default {
       this.uploading = true
       uploadByUrl({ list: this.multipleSelection }).then(res => {
         if (res.code == 200) {
+          let curIdsArr = res.data.map((item) => item.id);
+          if (curIdsArr) {
+            if (curIdsArr.length > 0) {
+              let uploadIds = curIdsArr.join();
+              let oldIds = this.form.exceptFileIds;
+
+              if (uploadIds) {
+                if (oldIds) {
+                  this.form.exceptFileIds = oldIds + "," + uploadIds
+                } else {
+                  this.form.exceptFileIds = uploadIds;
+                }
+                // 回显附件
+                this.uploadData.ids = this.form.exceptFileIds || '';
+              }
+            }
+          }
           this.msgSuccess("上传抓拍图片成功");
           this.dialogVisible = false
         }
