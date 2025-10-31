@@ -196,7 +196,8 @@
         <el-table-column label="图片" show-overflow-tooltip>
           <template slot-scope="scope">
             <div class="imgs_list">
-              <passImgByDialog  :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName, captureTime: scope.row.captureTime}" :choose="true" @addUploadByUrl="addUploadByUrl"></passImgByDialog>
+              <passImgByDialog :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName, captureTime: scope.row.captureTime}" :choose="true"
+                @addUploadByUrl="addUploadByUrl"></passImgByDialog>
             </div>
           </template>
         </el-table-column>
@@ -567,27 +568,27 @@ export default {
       this.isImg = !this.isImg
     },
     addUploadByUrl(res) {
-        if (res.code == 200) {
-          let curIdsArr = res.data.map((item) => item.id);
-          if (curIdsArr) {
-            if (curIdsArr.length > 0) {
-              let uploadIds = curIdsArr.join();
-              let oldIds = this.form.exceptFileIds;
+      if (res.code == 200) {
+        let curIdsArr = res.data.map((item) => item.id);
+        if (curIdsArr) {
+          if (curIdsArr.length > 0) {
+            let uploadIds = curIdsArr.join();
+            let oldIds = this.form.exceptFileIds;
 
-              if (uploadIds) {
-                if (oldIds) {
-                  this.form.exceptFileIds = oldIds + "," + uploadIds
-                } else {
-                  this.form.exceptFileIds = uploadIds;
-                }
-                // 回显附件
-                this.uploadData.ids = this.form.exceptFileIds || '';
+            if (uploadIds) {
+              if (oldIds) {
+                this.form.exceptFileIds = oldIds + "," + uploadIds
+              } else {
+                this.form.exceptFileIds = uploadIds;
               }
+              // 回显附件
+              this.uploadData.ids = this.form.exceptFileIds || '';
             }
           }
-          this.msgSuccess("上传抓拍图片成功");
-          this.dialogVisible = false
         }
+        this.msgSuccess("上传抓拍图片成功");
+        this.dialogVisible = false
+      }
     },
     onPolyMarkerClick(e) {
       console.log('聚合列表：', e)
@@ -691,12 +692,25 @@ export default {
                 return false
               }
 
-              if (arr[i].difAmount === null || arr[i].difAmount === '') {
+              /* if (arr[i].difAmount === null || arr[i].difAmount === '') {
                 this.$notify.closeAll();
                 this.$notify.warning('第' + (i + 1) + '行，差额不能为空！');
                 this.closeDialogLoading();
                 return false
+              } */
+
+
+              if (arr[i].chargeAmount && arr[i].totalAmount) {
+                if (arr[i].chargeAmount > arr[i].totalAmount) {
+                  this.$notify.closeAll();
+                  this.$notify.warning('第' + (i + 1) + '行，收费金额不能大于应缴金额！');
+                  this.closeDialogLoading();
+                  return false
+                }
               }
+
+
+
             }
 
             this.$refs.uploadRef.submitUpload().then((ids) => {
