@@ -575,6 +575,10 @@ export default {
       this.multipleSelection.splice(index)
     },
     addUploadByUrl() {
+      if(!this.multipleSelection || this.multipleSelection.length == 0) {
+        this.$message.warning('请选择上传图片')
+        return
+      }
       this.uploading = true
       uploadByUrl({ list: this.multipleSelection }).then(res => {
         if (res.code == 200) {
