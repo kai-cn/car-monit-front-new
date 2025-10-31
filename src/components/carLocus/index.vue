@@ -4,16 +4,19 @@
             {{ defaultShow ? '轨迹收起' : '轨迹展开' }} <img :src="defaultShow ? zsImg : sqImg"></img>
         </div>
         <div class="carLocus flex-col" :class="{ hide: !defaultShow }">
-
+            <div v-if="deviceData.exceptMsg"  class="warning-tip" :style="{top: mode == '1' ? '18px' : '6px'}">
+                <el-tooltip class="item" effect="dark" :content="deviceData.exceptMsg" placement="bottom">
+                    <img src="../../assets/no_address.png" class="waring-img"> 
+                </el-tooltip>
+            </div>
+           
+            
+            
             <div class="topNav flex-items-center" v-if="mode == '1'">
                 <div class="navItem" :class="{ active: topNavValue == v.value }" v-for="v in topNav" :key="v.value"
                     @click="onTopNavChaneg(v)">
                     {{ v.name }}
                 </div>
-            </div>
-            <div class="abnormalNum flex-items-center" v-show="mode == '1' && topNavValue == '0' && deviceData.exceptMsg">
-                <i class="redDot"></i>
-                <span>{{  deviceData.exceptMsg }}</span>
             </div>
             <div class="abnormalNum flex-items-center" v-show="mode == '1' && topNavValue == '0'">
                 <i class="redDot"></i>
@@ -36,8 +39,14 @@
                                 <div v-for="(node, nodeIndex) in v.trailList" :key="i + '-' + nodeIndex">
                                     <div class="flex-box flex-between">
                                         <div class="type">
-                                            <img class="typeImg" :src="typeImg(node.stateType)" /> 类型：{{
-                                                typeName(node.stateType) }}
+                                            <img class="typeImg" :src="typeImg(v.stateType)" /> 
+                                            <div class="typeName">
+                                            类型：{{typeName(nodestateType) }} 
+                                            </div>
+                                            
+                                            <div v-if="!node.lat || !node.lon">
+                                                <img class="noAddressImg" src="../../assets/no_address.png" title="无经纬度">
+                                            </div>     
                                         </div>
                                         <div class="imgViewBtn flex-center" @click="onNodeView(node)">
                                             查看
@@ -48,7 +57,7 @@
                                             抓拍时间：{{ node.captureTime }}
                                         </div>
                                         <div v-if="!node.lat || !node.lon">
-                                            <img class="title-img" src="../../assets/no_address.png" title="无经纬度">
+                                            <img class="noAddressImg" src="../../assets/no_address.png" title="无经纬度">
                                         </div>  
                                     </div>
                                 </div>
@@ -67,16 +76,19 @@
                         </div>
                         <div class="nodeRight flex-col">
                             <div class="nodeTitle" :title="v.captureTime">
-                                <div class="title">{{ v.captureTime }}</div>
-                                <div v-if="!v.lat || !v.lon">
-                                    <img class="title-img" src="../../assets/no_address.png" title="无经纬度">
-                                </div>     
+                                {{ v.captureTime }} 
                             </div>
                             <div class="nodeInfo">
                                 <div class="flex-box flex-between">
                                     <div class="type">
-                                        <img class="typeImg" :src="typeImg(v.stateType)" /> 类型：{{
-                                            typeName(v.stateType) }}
+                                        <img class="typeImg" :src="typeImg(v.stateType)" /> 
+                                        <div class="typeName">
+                                           类型：{{typeName(v.stateType) }} 
+                                        </div>
+                                        
+                                        <div v-if="!v.lat || !v.lon">
+                                            <img class="noAddressImg" src="../../assets/no_address.png" title="无经纬度">
+                                        </div>     
                                     </div>
                                     <div class="imgViewBtn flex-center" @click="onNodeView(v)">
                                         查看
@@ -237,6 +249,7 @@ export default {
 }
 
 .carLocus {
+    position: relative;
     width: 320px;
     box-sizing: border-box;
     padding: 20px;
@@ -245,7 +258,14 @@ export default {
     overflow: hidden;
     box-shadow: 0px 2px 10px 0px rgba(153, 153, 153, 0.4);
     border-radius: 2px;
-
+    .warning-tip {
+        position: absolute;
+        right: 20px;
+        .waring-img {
+            width: 19px;
+            height: 19px;
+        }
+    }
 
 
     .topNav {
@@ -370,7 +390,6 @@ export default {
                 padding-left: 10px;
 
                 .nodeTitle {
-                    display: flex;
                     font-weight: bold;
                     font-size: 14px;
                     width: 240px;
@@ -380,15 +399,6 @@ export default {
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
-                    .title {
-                        flex-grow: 1;
-                        margin-right: 10px;
-                    }
-
-                    .title-img {
-                        width: 35px;
-                        height: 35px;
-                    }
                 }
 
                 .nodeInfo {
@@ -400,6 +410,8 @@ export default {
                     flex: 1;
 
                     .type {
+                        display: flex;
+                        align-items: center;
                         width: 170px;
                         word-wrap: break-word;
                         word-break: break-word;
@@ -407,6 +419,15 @@ export default {
 
                         .typeImg {
                             width: 14px;
+                        }
+                        .typeName {
+                            flex-grow: 1;
+                        }
+                        .noAddressImg {
+                            width: 13px;
+                            height: 13px;
+                            margin-left: 9px;
+                            cursor: pointer;
                         }
                     }
 
