@@ -1,4 +1,5 @@
 <template>
+  <!-- 格外弹窗加载抓拍图片，目前只有 choose: true 的逻辑 -->
   <div>
     <div class="imgViewBtn flex-center" @click="onNodeView">查看</div>
     <el-dialog

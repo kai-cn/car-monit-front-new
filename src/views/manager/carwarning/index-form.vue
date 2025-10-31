@@ -168,7 +168,7 @@
               图片
             </template>
             <div style="display: flex;flex-wrap: wrap;">
-              <passImg :query="{ stateType:form.trackJosn.stateType, pointUuid: form.trackJosn.pointUuid, captureTime: form.trackJosn.captureTime}"></passImg>
+              <passImg ref="passImg" :query="{ stateType:form.trackJosn.stateType, pointUuid: form.trackJosn.pointUuid, captureTime: form.trackJosn.captureTime}"></passImg>
             </div>
 
             <!-- <span>
@@ -188,7 +188,7 @@
 import { getCarwarning, addCarwarning, updateCarwarning } from "@/api/manager/carwarning";
 import { dialogLoading } from '@/mixins/dialogLoading.js'
 import xTable from "@/components/table/xTable";
-import passImg from "@/views/manager/passImg.vue";
+import passImg from "@/components/passImg/passImg.vue";
 export default {
   mixins: [dialogLoading],
   components: {

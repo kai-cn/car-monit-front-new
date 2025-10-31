@@ -281,7 +281,7 @@ import { transformZero } from '@/utils'
 import mapText from '../../bigScreen/components/mapText.vue'
 // import markers from '@/views/manager/routeinfo/markers.vue'
 import carLocus from "@/components/carLocus"
-import passImg from "@/views/manager/passImg.vue";
+import passImg from "@/components/passImg/passImgByDialog.vue";
 export default {
   mixins: [dialogLoading],
   components: {
@@ -1103,7 +1103,7 @@ export default {
 
   .quey_pof_center {
     // height: 500px;
-    width: 560px;
+    width: 1060px;
     background-color: #fff;
     padding: 20px;
     box-sizing: border-box;

@@ -605,7 +605,7 @@ export default {
   align-items: center;
   .quey_pof_center {
     // height: 500px;
-    width: 560px;
+    width: 1060px;
     background-color: #fff;
     padding: 20px;
     box-sizing: border-box;

@@ -58,7 +58,7 @@
           <!-- 经过图片 -->
           <div class="pof_list_left">图片:</div>
           <div class="pof_list_right">
-              <passImg :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id, captureTime: stateFrom.captureTime}"></passImg>
+              <passImg ref="passImg" :query="{ stateType:stateFrom.stateType, pointUuid: stateFrom.id, captureTime: stateFrom.captureTime}"></passImg>
           </div>
         </div>
       </div>
@@ -73,7 +73,7 @@ import mapText from '../../bigScreen/components/mapText.vue'
 import { resetForm } from "@/utils/srx.js";
 // import markers from '@/views/manager/routeinfo/markers.vue'
 import carLocus from "@/components/carLocus"
-import passImg from "@/views/manager/passImg.vue";
+import passImg from "@/components/passImg/passImg.vue";
 export default {
   name: "CartrackinfoIndex",
   components: {
@@ -294,8 +294,6 @@ export default {
         devName: row.devName,
         imagesArry: row.imagesArry ? row.imagesArry.split(',') : [],
       }
-      console.log(this.stateFrom)
-
     },
     openTable(paraData) {
       this.paras = paraData;
@@ -476,7 +474,7 @@ export default {
 
   .quey_pof_center {
     // height: 500px;
-    width: 560px;
+    width: 1060px;
     background-color: #fff;
     padding: 20px;
     box-sizing: border-box;

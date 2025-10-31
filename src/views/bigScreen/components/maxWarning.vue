@@ -82,7 +82,7 @@
                     <div class="cheliang_list_tab_item item-w-100">
                         <div class="cheliang_list_tab_item_left">图片：</div>
                         <div class="cheliang_list_tab_item_right">
-                            <passImg :query="{ stateType:warningInfo.trackJosn.stateType, pointUuid: warningInfo.trackJosn.pointUuid, captureTime: warningInfo.trackJosn.captureTime }"></passImg>
+                            <passImg ref="passImg" :query="{ stateType:warningInfo.trackJosn.stateType, pointUuid: warningInfo.trackJosn.pointUuid, captureTime: warningInfo.trackJosn.captureTime }"></passImg>
                         </div>
                     </div>
 
@@ -180,7 +180,7 @@ import { getCarwarning } from "@/api/manager/carwarning";
 import { listByCarId } from "@/api/manager/cartrackinfo";
 import markers from '@/views/manager/routeinfo/markers.vue'
 import xTable from "@/components/table/xTable";
-import passImg from "@/views/manager/passImg.vue";
+import passImg from "@/components/passImg/passImg.vue";
 export default {
     name: 'search',
     components: { markers, xTable, passImg},
@@ -440,7 +440,6 @@ export default {
                     this.fetchList.list = this.warningInfo.trailFwqList || []
                     this.warningInfo.fileIds = this.warningInfo.fileIds.split(',')
                     this.warningInfo.trackJosn = res.data.trackJosn ? JSON.parse(res.data.trackJosn) : {}
-
                 }
             })
         },
@@ -830,7 +829,7 @@ export default {
 
     .quey_pof_center {
         // height: 500px;
-        width: 560px;
+        width: 1060px;
         background-color: #fff;
         padding: 20px;
         box-sizing: border-box;
