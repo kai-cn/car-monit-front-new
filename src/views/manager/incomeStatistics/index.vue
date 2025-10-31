@@ -28,8 +28,12 @@
       </RowLayout>
     </el-form>
 
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
+      <template #rightTool>
+        <el-button type="warning" icon="el-icon-download" size="mini" @click="handleExport()">导出</el-button>
+      </template>
 
+    </xTable>
 
     <!-- 添加或修改重点车辆库对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
@@ -54,7 +58,7 @@
 
 <script>
 
-import {incomeStatics} from"@/api/manager/aduitfree";
+import { incomeStatics } from "@/api/manager/aduitfree";
 import dialogForm from './detailIndex.vue'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
@@ -93,14 +97,14 @@ export default {
       },
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: false,
         typeIndex: true,
         tableHeader: [
-          { label: '录入单位', name: 'orgName', show: true, overflowTool: true},
-          { label: '车辆数量', name: 'carNum', show: true, overflowTool: true}, ,
-          { label: '逃费金额（元）', name: 'amount', show: true, overflowTool: true},
+          { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
+          { label: '车辆数量', name: 'carNum', show: true, overflowTool: true }, ,
+          { label: '逃费金额（元）', name: 'amount', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -130,17 +134,17 @@ export default {
         title: {
           show: true,
           list: [
-            {
-              show: true,
-              label: "导出",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              hasPermi: ['manager:carinfo:export'],
-              method: () => {
-                this.handleExport();
-              }
-            }
+            /*   {
+                show: true,
+                label: "导出",
+                type: "warning",
+                icon: "el-icon-download",
+                size: "mini",
+                hasPermi: ['manager:carinfo:export'],
+                method: () => {
+                  this.handleExport();
+                }
+              } */
           ]
         }
       },
