@@ -510,7 +510,7 @@ export default {
             box-sizing: border-box;
             font-family: YouSheBiaoTiHei;
             font-weight: 400;
-            font-size: 20px;
+            font-size: 18px;
             color: #fff;
             margin-bottom: 10px;
         }
