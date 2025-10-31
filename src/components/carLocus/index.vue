@@ -56,9 +56,6 @@
                                         <div>
                                             抓拍时间：{{ node.captureTime }}
                                         </div>
-                                        <div v-if="!node.lat || !node.lon">
-                                            <img class="noAddressImg" src="../../assets/no_address.png" title="无经纬度">
-                                        </div>  
                                     </div>
                                 </div>
 
