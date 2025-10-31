@@ -179,10 +179,8 @@
       </template>
 
     </el-form>
-    <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" append-to-body>
-      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55">
-        </el-table-column>
+    <el-dialog title="请选择图片" :visible.sync="dialogVisible" width="70%" append-to-body v-if="dialogVisible">
+      <el-table :data="imgInfoList" style="width: 100%;height: 500px;overflow-y: auto;">
         <el-table-column label="日期" width="200">
           <template slot-scope="scope">{{ scope.row.captureTime }}</template>
         </el-table-column>
@@ -193,15 +191,19 @@
             {{ stateNameObj[scope.row.stateType]  }}
           </template>
         </el-table-column>
-        <el-table-column label="图片" show-overflow-tooltip>
+        <el-table-column label="图片">
           <template slot-scope="scope">
             <div class="imgs_list">
-              <passImgByDialog :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName, captureTime: scope.row.captureTime}" :choose="true"
-                @addUploadByUrl="addUploadByUrl"></passImgByDialog>
+              <passImg ref="passImgTable" :query="{ stateType:scope.row.stateType, pointUuid: scope.row.pointUuid, devName: scope.row.devName, captureTime: scope.row.captureTime,}" :choose="true"
+                @mergeImageList="mergeImageList" @delImageList="delImageList"></passImg>
             </div>
           </template>
         </el-table-column>
       </el-table>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button type="primary" @click="addUploadByUrl" v-loading="uploading">确 定</el-button>
+      </span>
     </el-dialog>
     <!-- 历史轨迹 -->
     <div class="historical_trajectory" v-show="historicalShow">
@@ -317,6 +319,7 @@ export default {
       dialogVisible: false,
       imgInfoList: [],
       multipleSelection: [],
+      uploading: false,
       olMapMarkers: [],
       isWhite: true,
       pageNum: 1,
@@ -558,37 +561,29 @@ export default {
   },
   methods: {
     imgList() {
+      this.multipleSelection = []
       this.dialogVisible = true
-    },
-    handleSelectionChange(val) {
-      this.multipleSelection = val;
-      console.log(val, 'multipleSelection')
     },
     addImgs() {
       this.isImg = !this.isImg
     },
-    addUploadByUrl(res) {
-      if (res.code == 200) {
-        let curIdsArr = res.data.map((item) => item.id);
-        if (curIdsArr) {
-          if (curIdsArr.length > 0) {
-            let uploadIds = curIdsArr.join();
-            let oldIds = this.form.exceptFileIds;
-
-            if (uploadIds) {
-              if (oldIds) {
-                this.form.exceptFileIds = oldIds + "," + uploadIds
-              } else {
-                this.form.exceptFileIds = uploadIds;
-              }
-              // 回显附件
-              this.uploadData.ids = this.form.exceptFileIds || '';
-            }
-          }
+    mergeImageList(data) { // 选择图片后的回调
+      this.multipleSelection.push(data)   
+    },
+    delImageList(url) {
+      const index = this.multipleSelection.findIndex(item => item.url === url)
+      this.multipleSelection.splice(index)
+    },
+    addUploadByUrl() {
+      this.uploading = true
+      uploadByUrl({ list: this.multipleSelection }).then(res => {
+        if (res.code == 200) {
+          this.msgSuccess("上传抓拍图片成功");
+          this.dialogVisible = false
         }
-        this.msgSuccess("上传抓拍图片成功");
-        this.dialogVisible = false
-      }
+      }).finally(() => {
+        this.uploading = false
+      })
     },
     onPolyMarkerClick(e) {
       console.log('聚合列表：', e)
@@ -861,6 +856,7 @@ export default {
 .imgs_list {
   display: flex;
   width: 100%;
+  overflow: auto;
   padding: 10px;
   box-sizing: border-box;
   flex-wrap: wrap;
