@@ -59,7 +59,7 @@
 <script>
 
 import { incomeStatics } from "@/api/manager/aduitfree";
-import dialogForm from './detailIndex.vue'
+import dialogForm from './index-car.vue'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
