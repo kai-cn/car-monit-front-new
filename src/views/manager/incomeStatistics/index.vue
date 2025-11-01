@@ -104,7 +104,7 @@ export default {
         tableHeader: [
           { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
           { label: '车辆数量', name: 'carNum', show: true, overflowTool: true }, ,
-          { label: '逃费金额（元）', name: 'amount', show: true, overflowTool: true },
+          { label: '追缴金额（元）', name: 'amount', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
@@ -192,7 +192,7 @@ export default {
       this.title = "查看明细"
       const orgId = row.orgId
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({ 
+        this.$refs.dialogForm.init({
           "orgId": orgId,
           "applyTime1": this.queryParams.applyTime1,
           "applyTime2": this.queryParams.applyTime2
