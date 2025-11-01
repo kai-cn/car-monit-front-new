@@ -253,6 +253,9 @@ export default {
         if (countData) {
           this.confimFreeNum = countData.confimFreeNum;
           this.confimFreeAmount = countData.confimFreeAmount
+        } else {
+          this.confimFreeNum = 0;
+          this.confimFreeAmount = 0.0;
         }
       });
     },
