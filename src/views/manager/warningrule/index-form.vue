@@ -276,8 +276,29 @@ export default {
       this.fwqShow = true;
     },
     getFwqData(select) {
-      this.form.noticeRangeId = select.map((item) => item.fwqbm).join(",");
-      this.form.noticeRangeAnme = select.map((item) => item.fwqmc).join(",");
+      let tempIds = '';
+      let tempNames = '';
+      if (this.form.noticeRangeId) {
+        tempIds = this.form.noticeRangeId
+        tempNames = this.form.noticeRangeAnme;
+      }
+      for (let i = 0; i < select.length; i++) {
+        let fwqbm = select[i].fwqbm;
+        let fwqmc = select[i].fwqmc;
+        if (tempIds.indexOf(fwqbm) > -1) {
+        } else {
+          tempIds += fwqbm + ","
+          tempNames += fwqmc + ","
+        }
+      }
+
+      this.form.noticeRangeId = tempIds;
+      this.form.noticeRangeAnme = tempNames;
+
+      //this.form.noticeRangeId = select.map((item) => item.fwqbm).join(",");
+      //this.form.noticeRangeAnme = select.map((item) => item.fwqmc).join(",");
+
+
       this.fwqShow = false;
     },
     // 关闭人员选择(多选)
