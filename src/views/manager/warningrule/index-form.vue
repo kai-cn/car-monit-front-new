@@ -1,50 +1,20 @@
 <template>
   <div>
-    <el-form
-      ref="form"
-      :model="form"
-      :rules="rules"
-      label-width="auto"
-      id="form"
-      @submit.native.prevent
-    >
+    <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent>
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
           <el-col :span="24">
             <el-form-item label="预警对象" prop="noticeRangeAnme">
-              <el-input
-                style="width: 100%"
-                :disabled="datFromDisabled"
-                readonly
-                v-model="form.noticeRangeAnme"
-                placeholder="请选择"
-              >
-                <el-button
-                  slot="append"
-                  :disabled="datFromDisabled"
-                  icon="el-icon-search"
-                  @click="selectFwq()"
-                ></el-button>
+              <el-input style="width: 100%" :disabled="datFromDisabled" readonly v-model="form.noticeRangeAnme" placeholder="请选择">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectFwq()"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="通知方式" prop="noticeType">
-              <el-select
-                style="width: 100%"
-                :disabled="datFromDisabled"
-                v-model="form.noticeType"
-                :clearable="true"
-                filterable
-                placeholder="请选择通知方式"
-              >
-                <el-option
-                  v-for="(item, index) in noticeTypeDictList"
-                  :key="index"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                >
+              <el-select style="width: 100%" :disabled="datFromDisabled" v-model="form.noticeType" :clearable="true" filterable placeholder="请选择通知方式">
+                <el-option v-for="(item, index) in noticeTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -52,41 +22,18 @@
 
           <el-col :span="24">
             <el-form-item label="通知人员" prop="noticeUserName">
-              <el-input
-                :value="fzrTags.length ? ' ' : ''"
-                placeholder="请选择人员"
-                readonly
-              >
-                <el-button
-                  slot="append"
-                  icon="el-icon-search"
-                  @click="getUserCheckboxSelection()"
-                ></el-button>
+              <el-input :value="fzrTags.length ? ' ' : ''" placeholder="请选择人员" readonly>
+                <el-button slot="append" icon="el-icon-search" @click="getUserCheckboxSelection()"></el-button>
               </el-input>
               <div class="tag-box items-center">
-                <el-tag
-                  style="margin-right: 5px"
-                  size="small"
-                  v-for="item of fzrTags"
-                  :key="item.id"
-                  closable
-                  @close="handleTagClose(item.id)"
-                  >{{ item.label }}</el-tag
-                >
+                <el-tag style="margin-right: 5px" size="small" v-for="item of fzrTags" :key="item.id" closable @close="handleTagClose(item.id)">{{ item.label }}</el-tag>
               </div>
             </el-form-item>
           </el-col>
 
           <el-col :span="24">
             <el-form-item label="备注">
-              <el-input
-                style="width: 100%"
-                :disabled="datFromDisabled"
-                v-model="form.remark"
-                type="textarea"
-                :autosize="{ minRows: 2 }"
-                placeholder="请输入备注"
-              />
+              <el-input style="width: 100%" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{ minRows: 2 }" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -119,17 +66,9 @@
     </el-form>
 
     <!--选选择收费站-->
-    <fwqDialog
-      :show="fwqShow"
-      @beforClose="fwqShow = false"
-      @getFwqData="getFwqData"
-    />
+    <fwqDialog :show="fwqShow" @beforClose="fwqShow = false" @getFwqData="getFwqData" />
 
-    <userListCheckbox
-      v-bind="userCheckboxListShow"
-      @beforClose="UserCheckbeforClose"
-      @getSelectionData="getUserCheckboxSelectionData"
-    />
+    <userListCheckbox v-bind="userCheckboxListShow" @beforClose="UserCheckbeforClose" @getSelectionData="getUserCheckboxSelectionData" />
   </div>
 </template>
 
@@ -169,7 +108,7 @@ export default {
       this.noticeTypeDictList = response.data.notice_type;
     });
   },
-  mounted() {},
+  mounted() { },
   data() {
     return {
       userCheckboxListShow: {
