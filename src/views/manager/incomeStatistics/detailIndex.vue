@@ -56,6 +56,8 @@ export default {
       open: false,
       carTypeDictList: [],
       carVehicleDictList: [],
+      applyTime1: null,
+      applyTime2: null,
       /** 查询参数 */
       queryParams: {
         pageNum: 1,
@@ -76,8 +78,6 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
-        applyTime1: null,
-        applyTime2: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -192,8 +192,8 @@ export default {
   methods: {
     init({ orgId, applyTime1, applyTime2 }) {
       this.orgId = orgId
-      this.queryParams.applyTime1 = applyTime1
-      this.queryParams.applyTime2 = applyTime2
+      this.applyTime1 = applyTime1
+      this.applyTime2 = applyTime2
       this.getList();
     },
     /** 查询补缴处理列表 */
@@ -203,6 +203,8 @@ export default {
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
       query.orgId = this.orgId
+      query.applyTime1 = this.applyTime1
+      query.applyTime2 = this.applyTime2
       incomeDetailList(query).then(response => {
         this.fetchList.list = response.rows;
         this.fetchList.total = response.total;
