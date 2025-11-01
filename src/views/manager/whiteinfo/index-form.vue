@@ -17,7 +17,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="车型" prop="carType">
+            <el-form-item label="车型">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
                 <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
@@ -25,7 +25,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="车种" prop="carVehicle">
+            <el-form-item label="车种">
               <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
                 <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
@@ -33,7 +33,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="轴数" prop="carNum">
+            <el-form-item label="轴数">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" />
             </el-form-item>
           </el-col>
@@ -43,7 +43,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="备注" prop="remark">
+            <el-form-item label="备注">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{minRows:2}" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
@@ -55,7 +55,7 @@
             <template slot="label">
               车牌颜色
             </template>
-            <span>{{ form.plateColor }}</span>
+            <span>{{ this.getTableDic(this.plateColorDictList, form.plateColor) }}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
@@ -67,29 +67,31 @@
             <template slot="label">
               车型
             </template>
-            <span>{{ form.carType }}</span>
+            <span>{{ this.getTableDic(this.carTypeDictList, form.carType) }}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
               车种
             </template>
-            <span>{{ form.carVehicle }}</span>
+            <span>{{ this.getTableDic(this.carVehicleDictList, form.carVehicle) }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
+          <el-descriptions-item :span="2">
             <template slot="label">
               轴数
             </template>
             <span>{{ form.carNum }}</span>
           </el-descriptions-item>
-          <div class="cheliang_list">
-            <div class="cheliang_list_item" style="width: 100%;">
-              <div class="cheliang_list_item_left">图片：</div>
-              <div class="cheliang_list_item_right">
-                <CustomUpload ref="uploadRef" v-bind="uploadData" />
-              </div>
-            </div>
-          </div>
-          <el-descriptions-item>
+
+          <el-descriptions-item :span="2">
+            <template slot="label">
+              图片
+            </template>
+            <span>
+              <CustomUpload ref="uploadRef" v-bind="uploadData" />
+            </span>
+          </el-descriptions-item>
+
+          <el-descriptions-item :span="2">
             <template slot="label">
               备注
             </template>
@@ -157,7 +159,7 @@ export default {
         plateColor: [
           {
             required: true,
-            message: "车牌颜色（字典：1白色2黑色）不能为空",
+            message: "车牌颜色不能为空",
             trigger: "blur",
           },
         ],
@@ -172,7 +174,7 @@ export default {
         fileIds: [
           {
             required: true,
-            message: "相关附件(附件ids)不能为空",
+            message: "相关附件不能为空",
             trigger: "blur",
           },
         ],
