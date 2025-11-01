@@ -45,7 +45,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="入口时间">
+            <el-form-item label="入口时间" prop="inTime">
               <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
               </el-date-picker>
             </el-form-item>
@@ -59,7 +59,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="出口时间">
+            <el-form-item label="出口时间" prop="outTime">
               <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
               </el-date-picker>
             </el-form-item>

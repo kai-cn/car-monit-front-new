@@ -132,7 +132,7 @@ export default {
     //获取车辆地图
     getCarLocation() {
       let obj = {
-        carNo: this.carNoQuery,
+        plateKey: this.carNoQuery,
         applyTime1: this.applyTime1,
         applyTime2: this.applyTime2,
         pageNum: this.pageNum,
