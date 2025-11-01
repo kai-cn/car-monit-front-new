@@ -318,7 +318,7 @@ export default {
             width: 120,
           },
           {
-            label: "最新经过门架",
+            label: "最新经过位置",
             name: "gantrytStation",
             show: true,
             overflowTool: true,

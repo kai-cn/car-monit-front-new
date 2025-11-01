@@ -2,12 +2,13 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
+
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="platenumber">
             <el-input class="searchWidthFixed" v-model="queryParams.platenumber" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="18">
+        <ColLayout :span="12">
           <el-form-item label="抓拍时间">
             <el-date-picker :clearable="false" size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
@@ -16,16 +17,18 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
+
         <ColLayout :span="6">
           <el-form-item label="路段名称" prop="sectionname">
             <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="6">
+
+        <!--    <ColLayout :span="6">
           <el-form-item label="车牌颜色" prop="platecolor">
             <el-input class="searchWidthFixed" v-model="queryParams.platecolor" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <ColLayout :span="6">
           <el-form-item label="门架" prop="gantryname">
