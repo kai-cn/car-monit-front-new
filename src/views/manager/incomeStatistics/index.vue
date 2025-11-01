@@ -192,7 +192,11 @@ export default {
       this.title = "查看明细"
       const orgId = row.orgId
       this.$nextTick(() => {
-        this.$refs.dialogForm.init({ "orgId": orgId })
+        this.$refs.dialogForm.init({ 
+          "orgId": orgId,
+          "applyTime1": this.queryParams.applyTime1,
+          "applyTime2": this.queryParams.applyTime2
+        })
       })
     },
     /** 删除按钮操作 */

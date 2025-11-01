@@ -76,6 +76,8 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
+        applyTime1: null,
+        applyTime2: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -188,8 +190,10 @@ export default {
 
   },
   methods: {
-    init({ orgId }) {
+    init({ orgId, applyTime1, applyTime2 }) {
       this.orgId = orgId
+      this.queryParams.applyTime1 = applyTime1
+      this.queryParams.applyTime2 = applyTime2
       this.getList();
     },
     /** 查询补缴处理列表 */
