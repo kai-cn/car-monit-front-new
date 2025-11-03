@@ -404,8 +404,8 @@ export default {
 
 
           // 判断金额是否一样
-          let difAmount = transformZero(this.form.difAmount);
-          let amount = transformZero(this.form.amount) + aduitAmount;
+          let difAmount = transformZero(this.form.difAmount) * 100000;
+          let amount = transformZero(this.form.amount) * 100000 + aduitAmount * 100000;
 
           if (difAmount != amount) {
             this.$notify.closeAll();
