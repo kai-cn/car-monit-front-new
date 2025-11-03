@@ -4,7 +4,7 @@
       <RowLayout>
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="车牌颜色" prop="plateColor">
-            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车牌颜色" clearable size="small">
+            <el-select class="searchWidthFixed" v-model="queryParams.plateColor" placeholder="请选择车牌颜色" clearable size="small">
               <el-option v-for="(item, key) in plateColorDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>

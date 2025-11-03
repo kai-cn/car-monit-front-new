@@ -220,11 +220,11 @@ export default {
             }
           }, */
           { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true },
-          {
-            label: '车辆类型', name: 'vehicletype', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.carTypeDictList, row.vehicletype);
-            }
-          },
+          /*   {
+              label: '车辆类型', name: 'vehicletype', show: true, formatter: (row, col) => {
+                return this.getTableDic(this.carTypeDictList, row.vehicletype);
+              }
+            }, */
           /*  {
              label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
                return this.getTableDic(this.carVehicleDictList, row.carVehicle);
