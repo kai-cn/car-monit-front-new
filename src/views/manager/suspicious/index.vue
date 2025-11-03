@@ -248,6 +248,30 @@ export default {
             }
           },
           {
+            label: '入口站及时间', name: 'inStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
+              let str = '';
+              if (row.inStation) {
+                str += row.inStation + " "
+              }
+              if (row.inTime) {
+                str += row.inTime + " "
+              }
+              return str;
+            }
+          },
+          {
+            label: '出口站及时间', name: 'outStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
+              let str = '';
+              if (row.outStation) {
+                str += row.outStation + " "
+              }
+              if (row.outTime) {
+                str += row.outTime + " "
+              }
+              return str;
+            }
+          },
+          {
             label: '起始门架及时间', name: 'gantrytStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
               let str = '';
               if (row.gantrytStation) {
