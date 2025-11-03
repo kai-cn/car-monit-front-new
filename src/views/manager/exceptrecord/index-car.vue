@@ -268,30 +268,6 @@ export default {
                 this.handleView(row)
               }
             },
-            {
-              label: '修改',
-              type: 'text',
-              icon: 'el-icon-edit',
-              size: 'mini',
-              filter: (row) => {
-                return this.paras.optFlag === 'opt' && row.status === '0'
-              },
-              method: (index, row) => {
-                this.handleUpdate(row)
-              }
-            },
-            {
-              label: '删除',
-              type: 'text',
-              icon: 'el-icon-delete',
-              size: 'mini',
-              filter: (row) => {
-                return this.paras.optFlag === 'opt' && row.status === '0'
-              },
-              method: (index, row) => {
-                this.handleDelete(row)
-              }
-            }
           ]
         },
         title: {

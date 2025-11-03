@@ -124,7 +124,7 @@ export default {
               filter: (row) => {
                 return true
               },
-              hasPermi: ['manager:carinfo:query'],
+              // hasPermi: ['manager:carinfo:query'],
               method: (index, row) => {
                 this.handleView(row)
               }

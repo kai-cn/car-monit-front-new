@@ -187,7 +187,7 @@ export default {
               filter: (row) => {
                 return true
               },
-              hasPermi: ['manager:exceptrecord:query'],
+              // hasPermi: ['manager:exceptrecord:query'],
               method: (index, row) => {
                 this.handleView(row)
               }
