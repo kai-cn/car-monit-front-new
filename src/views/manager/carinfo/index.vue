@@ -48,8 +48,9 @@
             </el-date-picker>
           </el-form-item>
         </ColLayout>
-
-        <ColLayout :span="6">
+      </RowLayout>
+      <RowLayout>
+        <ColLayout :span="12">
           <el-form-item label="录入单位" prop="createInfo">
             <el-input class="searchWidthFixed" v-model="queryParams.createInfo" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>

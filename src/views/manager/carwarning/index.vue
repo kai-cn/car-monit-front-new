@@ -30,6 +30,8 @@
             </el-select>
           </el-form-item>
         </ColLayout>
+      </RowLayout>
+      <RowLayout>
         <ColLayout :span="18">
           <el-form-item label="路段">
             <div class="items-center">
