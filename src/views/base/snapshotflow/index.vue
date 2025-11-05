@@ -69,6 +69,7 @@ import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import dayjs from 'dayjs'
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "SnapshotflowIndex",
@@ -183,7 +184,7 @@ export default {
         },
         total: 0,
         title: {
-          show: false,
+          show: true,
           list: [
             {
               show: true,
@@ -191,7 +192,6 @@ export default {
               type: "warning",
               icon: "el-icon-download",
               size: "mini",
-              hasPermi: ['base:snapshotflow:export'],
               method: () => {
                 this.handleExport();
               }
@@ -308,9 +308,10 @@ export default {
       });
     },
     exportFn() {
-      exportSnapshotflow(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/base/snapshotflow/export";
+      let fileName = "门架牌识查询.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {

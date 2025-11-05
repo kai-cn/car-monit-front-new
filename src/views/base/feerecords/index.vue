@@ -49,6 +49,7 @@ import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import dayjs from 'dayjs'
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "FeerecordsIndex",
@@ -256,9 +257,18 @@ export default {
           ]
         },
         title: {
-          show: false,
+          show: true,
           list: [
-
+            {
+              show: true,
+              label: "导出",
+              type: "warning",
+              icon: "el-icon-download",
+              size: "mini",
+              method: () => {
+                this.handleExport();
+              }
+            },
 
           ]
         }
@@ -375,9 +385,10 @@ export default {
       });
     },
     exportFn() {
-      exportFeerecords(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/base/feerecords/export";
+      let fileName = "门架交易查询.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
