@@ -16,14 +16,18 @@
       </div>
 
       <div v-for="(item, index) in fileList" :key="index" class="custom-upload-item flex-box">
-        <div class="left-content" :class="customClass(item)">
+        <div v-if="item.id && (item.type === 'jpg' ||item.type === 'jpeg' ||item.type === 'png' ||item.type === 'gif' ||item.type === 'pdf')" class="photo-view">
+          <el-image :src="`${processURL1}/system/file/view/${item.bucketName}/${item.fileName}`" :preview-src-list="[`${processURL1}/system/file/view/${item.bucketName}/${item.fileName}`]" class="imag-show"/>
+          <span>{{ item.name }}</span>
+        </div>
+        <div v-else class="left-content" :class="customClass(item)">
           <span>{{ item.name }}</span>
           <!--  <div class="size">
             <span>{{ item.fileSize }}MB</span>
           </div> -->
         </div>
         <div class="operation-right flex-items-center">
-          <!--  <div class="btn flex-items-center" v-if="item.id && (item.type === 'jpg' ||item.type === 'jpeg' ||item.type === 'png'
+           <!-- <div class="btn flex-items-center" v-if="item.id && (item.type === 'jpg' ||item.type === 'jpeg' ||item.type === 'png'
            ||item.type === 'gif' ||item.type === 'pdf') " @click="views1(item)" style="color: #1162e6">
             <i class="el-icon-view"></i>
             <span>预览</span>
@@ -124,6 +128,7 @@ export default {
   mounted() { },
   data() {
     return {
+      processURL1: process.env.VUE_APP_BASE_FIlE_URL1,
       btnloading: false,
       uploadLoading: false,
       fileData: new FormData(), // 文件上传数据（多文件合一）
@@ -379,6 +384,18 @@ export default {
         color: #666;
       }
     }
+
+    .photo-view {
+      display: flex;
+      align-items: center;
+      .imag-show {
+        width: 42px;
+        height: 42px;
+        margin-right: 8px;
+      }
+    }
+
+    
     .custom-upload-icon-jpg,
     .custom-upload-icon-jpeg,
     .custom-upload-icon-png {

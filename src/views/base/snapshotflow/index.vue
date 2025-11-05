@@ -18,11 +18,11 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
+        <!-- <ColLayout :span="6">
           <el-form-item label="路段名称" prop="sectionname">
             <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <!--    <ColLayout :span="6">
           <el-form-item label="车牌颜色" prop="platecolor">
@@ -30,12 +30,31 @@
           </el-form-item>
         </ColLayout> -->
 
-        <ColLayout :span="6">
+        <!-- <ColLayout :span="6">
           <el-form-item label="门架" prop="gantryname">
             <el-input class="searchWidthFixed" v-model="queryParams.gantryname" placeholder="请输入门架" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
+        </ColLayout> -->
+        <ColLayout :span="18">
+          <el-form-item label="路段">
+            <div class="items-center">
+              <el-select style="width: 240px" size="small" multiple collapse-tags v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" placeholder="请选择" class="date-select">
+                <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
+                </el-option>
+              </el-select>
+              <div style="margin: 0 5px">-</div>
+              <el-select style="width: 80px" size="small" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
+                <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
+                </el-option>
+              </el-select>
+              <div style="margin: 0 5px">-</div>
+              <el-select size="small" style="width: 300px" v-model="queryParams.code" clearable collapse-tags multiple filterable placeholder="请选择" class="date-select">
+                <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
+                </el-option>
+              </el-select>
+            </div>
+          </el-form-item>
         </ColLayout>
-
         <ColLayout :span="6">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -69,7 +88,7 @@ import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import dayjs from 'dayjs'
-
+import { sectionList, tollGantryFwqList } from "@/api/bigscreen";
 export default {
   name: "SnapshotflowIndex",
   components: {
@@ -98,7 +117,6 @@ export default {
         gantryCode: null,
         roadCode: null,
         roadName: null,
-        sectionCode: null,
         sectionName: null,
         tollCode: null,
         tollName: null,
@@ -139,8 +157,15 @@ export default {
         epsId: null,
         tenantId: null,
         applyTime1: '',
-        applyTime2: ''
+        applyTime2: '',
+        type: '',
+        code: [],
+        sectionCode: [],
+
       },
+      luduanTypeList: [],
+      mapTypeList: [],
+      mapTypeItemList: [],
       /** 表单参数 */
       fetchList: {
         rightTool: false,
@@ -205,10 +230,34 @@ export default {
     this.getDictMore("direction").then((response) => {
       this.directionDictList = response.data.direction
     });
+    sectionList({}).then((res) => {
+      if (res.code == 200) {
+        this.luduanTypeList = res.data;
+      }
+    });
+    this.getTollGantryFwqList()
     this.queryParamsDefault();
     this.getList();
   },
   methods: {
+     //获取收费站门架服务区列表
+     getTollGantryFwqList() {
+      this.queryParams.code = [];
+      tollGantryFwqList({
+        type: this.queryParams.type,
+        sectionCode: this.queryParams.sectionCode.join(",")
+      }).then((res) => {
+        if (res.code == 200) {
+          this.mapTypeItemList = res.data;
+        }
+      });
+    },
+    // 获取路段数据
+    getLuduan() {
+      this.queryParams.type = "";
+      this.queryParams.code = [];
+      this.mapTypeItemList = [];
+    },
     /** 查询条件默认 */
     queryParamsDefault() {
       this.queryParams.applyTime1 = dayjs().date(1).format('YYYY-MM-DD 00:00:00')
