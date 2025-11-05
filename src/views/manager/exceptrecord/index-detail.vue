@@ -47,6 +47,15 @@
       </div>
     </el-dialog>
 
+    <!-- 确认追缴外部 -->
+    <el-dialog :title="zjTitleWaibu" :visible.sync="zjOpenWaibu" width="88%" append-to-body :close-on-click-modal="false">
+      <dialogformZjWaibu v-if="zjOpenWaibu" ref="dialogformZjRefWaibu" @zjResSuccessWaibu="zjResSuccessWaibu" />
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="zjSubmitFormWaibu" v-if="!zjDatFromDisabledWaibu">确 定</el-button>
+        <el-button @click="zjOpenWaibu = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -60,16 +69,25 @@ import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
 import dialogformZj from '@/views/manager/confimfree/index-form.vue';
+import dialogformZjWaibu from '@/views/manager/confimfree/index-form-waibu.vue';
 import { getConfimfreeEceptId } from "@/api/manager/confimfree";
+
 
 
 export default {
   name: "ExceptrecordIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, dialogformZj
+    xTable, dialogForm, RowLayout, ColLayout, dialogformZj, dialogformZjWaibu
   },
   data() {
     return {
+      // 弹出层标题
+      zjTitleWaibu: "",
+      // 是否显示弹出层
+      zjOpenWaibu: false,
+      zjDatFromDisabledWaibu: false,
+
+
       exceptIds: '',
       // 弹出层标题
       zjTitle: "",
@@ -327,7 +345,26 @@ export default {
     zjResSuccess() {
       this.zjOpen = false;
       this.getList();
-    }
+    },
+    // 外部追缴
+    confirmZjWeibuView(row) {
+      // 弹出界面填写
+      this.zjOpenWaibu = true;
+      this.zjDatFromDisabledWaibu = true
+      this.zjTitleWaibu = "修改确认追缴"
+      const id = row.id
+      this.$nextTick(() => {
+        this.$refs.dialogformZjRefWaibu.init({ "flag": 'view', "id": id })
+      })
+    },
+    // 表单提交
+    zjSubmitFormWaibu() {
+      this.$refs.dialogformZjRefWaibu.submitFormValidate()
+    },
+    zjResSuccessWaibu() {
+      this.zjOpenWaibu = false;
+      this.getList();
+    },
   }
 };
 </script>
