@@ -26,7 +26,11 @@
       </RowLayout>
     </el-form>
 
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
+      <template #rightTool>
+        <el-button type="warning" icon="el-icon-download" size="mini" @click="handleExport()">导出</el-button>
+      </template>
+    </xTable>
     <!-- 添加或修改门架信息对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
@@ -46,6 +50,7 @@ import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
+import { doExport } from '@/utils/ruoyi.js'
 
 export default {
   name: "GantryIndex",
@@ -93,7 +98,7 @@ export default {
       },
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: true,
         typeIndex: true,
@@ -282,9 +287,10 @@ export default {
       });
     },
     exportFn() {
-      exportGantry(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/base/gantry/export";
+      let fileName = "门架信息.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
