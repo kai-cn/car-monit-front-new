@@ -63,10 +63,14 @@
         </ColLayout>
       </RowLayout>
     </el-form>
-    <div class="tips-carno">
-      温馨提示：请输入车牌号和抓拍时间查询
-    </div>
-    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange" />
+
+    <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
+      <template #rightTool>
+        温馨提示：请输入车牌号和抓拍时间查询
+        <el-button type="warning" icon="el-icon-download" size="mini" @click="handleExport()">导出</el-button>
+
+      </template>
+    </xTable>
     <!-- 添加或修改门架抓拍流水对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="1000px" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
@@ -89,6 +93,8 @@ import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import dayjs from 'dayjs'
 import { sectionList, tollGantryFwqList } from "@/api/bigscreen";
+import { doExport } from '@/utils/ruoyi.js'
+
 export default {
   name: "SnapshotflowIndex",
   components: {
@@ -168,7 +174,7 @@ export default {
       mapTypeItemList: [],
       /** 表单参数 */
       fetchList: {
-        rightTool: false,
+        rightTool: true,
         list: [],
         isMultiple: true,
         typeIndex: true,
@@ -208,19 +214,9 @@ export default {
         },
         total: 0,
         title: {
-          show: false,
+          show: true,
           list: [
-            {
-              show: true,
-              label: "导出",
-              type: "warning",
-              icon: "el-icon-download",
-              size: "mini",
-              hasPermi: ['base:snapshotflow:export'],
-              method: () => {
-                this.handleExport();
-              }
-            },
+
           ]
         }
       },
@@ -357,9 +353,10 @@ export default {
       });
     },
     exportFn() {
-      exportSnapshotflow(this.queryParams).then((response) => {
-        this.download(response.msg);
-      });
+      const queryParams = this.queryParams;
+      let surl = "/base/snapshotflow/export";
+      let fileName = "门架牌识查询.xlsx";
+      doExport(surl, queryParams, fileName)
     },
     /** 表单提交 */
     submitForm() {
