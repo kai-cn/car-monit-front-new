@@ -3,12 +3,12 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
 
-        <ColLayout :span="12">
+        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="platenumber">
             <el-input class="searchWidthFixed" v-model="queryParams.platenumber" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="12">
+        <ColLayout :span="18">
           <el-form-item label="抓拍时间">
             <el-date-picker :clearable="false" size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
@@ -18,25 +18,9 @@
           </el-form-item>
         </ColLayout>
       </RowLayout>
-        <!-- <ColLayout :span="6">
-          <el-form-item label="路段名称" prop="sectionname">
-            <el-input class="searchWidthFixed" v-model="queryParams.sectionname" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
 
-        <!--    <ColLayout :span="6">
-          <el-form-item label="车牌颜色" prop="platecolor">
-            <el-input class="searchWidthFixed" v-model="queryParams.platecolor" placeholder="请输入车牌颜色" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
-
-        <!-- <ColLayout :span="6">
-          <el-form-item label="门架" prop="gantryname">
-            <el-input class="searchWidthFixed" v-model="queryParams.gantryname" placeholder="请输入门架" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout> -->
-      <RowLayout> 
-        <ColLayout :span="16">
+      <RowLayout>
+        <ColLayout :span="14">
           <el-form-item label="路段">
             <div class="items-center">
               <el-select style="width: 240px" size="small" multiple collapse-tags v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" placeholder="请选择" class="date-select">
@@ -44,7 +28,7 @@
                 </el-option>
               </el-select>
               <div style="margin: 0 5px">-</div>
-              <el-select style="width: 80px" size="small" v-model="queryParams.type"  filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
+              <el-select style="width: 80px" size="small" v-model="queryParams.type" filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
                 <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
                 </el-option>
               </el-select>
@@ -53,6 +37,7 @@
                 <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
                 </el-option>
               </el-select>
+
             </div>
           </el-form-item>
         </ColLayout>
@@ -60,7 +45,7 @@
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-            <span style="padding-left: 20px;color: red;"> 温馨提示：请输入车牌号和抓拍时间查询</span>
+            <span style="padding-left: 20px;color: red;"> 温馨提示：请输入抓拍时间查询</span>
           </el-form-item>
         </ColLayout>
       </RowLayout>
@@ -90,7 +75,6 @@
     </el-collapse>
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
       <template #rightTool>
-        <!-- <el-button type="warning" icon="el-icon-download" size="mini" @click="handleExport()">导出</el-button> -->
         <exportBtn exportUrl="/base/snapshotflow/export" :pageParams="queryParams" fileName="门架牌识查询.xlsx"></exportBtn>
       </template>
     </xTable>
@@ -125,6 +109,7 @@ export default {
   },
   data() {
     return {
+      activeNames: [],
       directionDictList: [],
       fileFormTitle: '',
       fileFormVisible: false,
@@ -190,7 +175,6 @@ export default {
         type: 2,
         code: [],
         sectionCode: [],
-
       },
       luduanTypeList: [],
       mapTypeList: [
@@ -258,7 +242,8 @@ export default {
     });
     this.getTollGantryFwqList()
     this.queryParamsDefault();
-    this.getList();
+    //  this.getList();
+    this.loading = false;
   },
   computed: {
     showLuDuanNames() {
@@ -307,8 +292,8 @@ export default {
     },
   },
   methods: {
-     //获取收费站门架服务区列表
-     getTollGantryFwqList() {
+    //获取收费站门架服务区列表
+    getTollGantryFwqList() {
       this.queryParams.code = [];
       tollGantryFwqList({
         type: this.queryParams.type,
@@ -330,8 +315,8 @@ export default {
     queryParamsDefault() {
       this.queryParams.applyTime1 = dayjs().date(1).format('YYYY-MM-DD 00:00:00')
       this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
-      this.queryParams.type = 2,
-      this.queryParams.code = [],
+      this.queryParams.type = 2
+      this.queryParams.code = []
       this.queryParams.sectionCode = []
     },
     /** 查询门架抓拍流水列表 */
@@ -340,7 +325,8 @@ export default {
       let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
-      query.sectionCode = this.queryParams.sectionCode.join(",") || null;
+      query.sectionCode = null;
+      query.sectionCodeStr = this.queryParams.sectionCode.join(",") || null;
       query.code = this.queryParams.code.join(",") || null;
       listSnapshotflow(query).then(response => {
         this.fetchList.list = response.rows;
