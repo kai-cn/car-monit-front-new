@@ -43,7 +43,7 @@
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-            <span style="padding-left: 20px;color: red;"> 温馨提示：请输入抓拍时间查询</span>
+            <span style="padding-left: 20px;color: red;"> 温馨提示：请输入计费交易时间查询</span>
           </el-form-item>
         </ColLayout>
       </RowLayout>
