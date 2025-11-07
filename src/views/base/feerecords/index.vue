@@ -417,8 +417,8 @@ export default {
     getList() {
       this.loading = true;
       let query = { ...this.queryParams }
-      query.pageNum = sonPageQuery.pageNum
-      query.pageSize = sonPageQuery.pageSize
+      query.pageNum = this.fetchList.listQuery.page
+      query.pageSize = this.fetchList.listQuery.pageSize
       query.sectionCode = null;
       query.sectionCodeStr = this.queryParams.sectionCode.join(",") || null;
       query.code = this.queryParams.code.join(",") || null;
