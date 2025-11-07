@@ -272,11 +272,8 @@ export default {
         typeIndex: true,
         tableHeader: [
 
-          /* {
-            label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.plateColorDictList, row.plateColor);
-            }
-          }, */
+          { label: '路线名称', name: 'roadname', show: true, overflowTool: true },
+          { label: '路段名称', name: 'sectionName', show: true, overflowTool: true },
           { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true },
           /*   {
               label: '车辆类型', name: 'vehicletype', show: true, formatter: (row, col) => {
@@ -292,7 +289,7 @@ export default {
           { label: '车高', name: 'vehiclehight', show: true, overflowTool: true },
           { label: '车长', name: 'vehiclelength', show: true, overflowTool: true },
           /*   { label: '门架', name: 'gantryid', show: true, overflowTool: true }, */
-          { label: '门架', name: 'gantryName', show: true, overflowTool: true },
+          { label: '门架', name: 'gantryName', show: true, overflowTool: true, width: 210 },
           { label: '计费交易时间', name: 'transtime', show: true, overflowTool: true, width: 160 },
 
           { label: '通过上一个门架的时间', name: 'lastgantrytime', show: true, overflowTool: true, width: 200 },

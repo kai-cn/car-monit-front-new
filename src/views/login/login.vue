@@ -41,8 +41,8 @@
                 <span v-else class="login-btn-text">登 录 中...</span>
               </el-button>
             </el-form-item>
-            <div class="app-dowload-view"  @click="handleDowload" v-loading="downloadLoading">
-              <img src="../../assets/appdownload.png" class="app-img"/>
+            <div class="app-dowload-view" @click="handleDowload" v-loading="downloadLoading">
+              <img src="../../assets/appdownload.png" class="app-img" />
               <span class="text">APP下载</span>
             </div>
           </el-form>
@@ -75,7 +75,7 @@ export default {
         password2: "",
         rememberMe: false,
         code: "",
-        uuid: "",  
+        uuid: "",
       },
       downloadLoading: false,
       dataForm: {
@@ -115,8 +115,8 @@ export default {
   },
   methods: {
     handleDowload() {
-      if(this.downloadLoading) {
-        this.$message.warning('下载中...')
+      if (this.downloadLoading) {
+        this.$message.warning('APP正在下载中...')
         return
       }
       this.downloadLoading = true
@@ -203,7 +203,7 @@ export default {
     font-family: Source Han Serif CN;
     font-weight: 800;
     font-size: 40px;
-    color: #01A2A8;
+    color: #01a2a8;
   }
 
   main {
@@ -399,9 +399,9 @@ export default {
   .qr-code {
     width: 100px;
     height: 100px;
-    background: #FFFFFF;
+    background: #ffffff;
     border-radius: 2px;
-    border: 1px solid #DDDDDD;
+    border: 1px solid #dddddd;
   }
   .text {
     font-family: Microsoft YaHei;
@@ -416,9 +416,9 @@ export default {
 .app-dowload-view {
   cursor: pointer;
   height: 3.125vw;
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 2px;
-  border: 1px solid #01A2A8;
+  border: 1px solid #01a2a8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -430,7 +430,7 @@ export default {
     font-family: PingFang SC;
     font-weight: 500;
     font-size: 1.25vw;
-    color: #01A2A8;
+    color: #01a2a8;
     margin-left: 15px;
   }
 }

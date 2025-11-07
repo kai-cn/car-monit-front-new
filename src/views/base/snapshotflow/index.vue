@@ -188,12 +188,12 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '所属路线名称', name: 'roadname', show: true, overflowTool: true },
-          { label: '所属路段名称', name: 'sectionname', show: true, overflowTool: true },
+          { label: '路线名称', name: 'roadname', show: true, overflowTool: true },
+          { label: '路段名称', name: 'sectionname', show: true, overflowTool: true },
           { label: '车牌颜色', name: 'platecolor', show: true, overflowTool: true },
           { label: '车牌号', name: 'platenumber', show: true, overflowTool: true },
           { label: '车辆类型', name: 'cartype', show: true, overflowTool: true },
-          { label: '门架', name: 'gantryname', show: true, overflowTool: true, width: 190 },
+          { label: '门架', name: 'gantryname', show: true, overflowTool: true, width: 210 },
           {
             label: '方向', name: 'direction', show: true, formatter: (row, col) => {
               return this.getTableDic(this.directionDictList, row.direction + "");
