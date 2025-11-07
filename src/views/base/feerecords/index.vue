@@ -2,12 +2,12 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout :span="12">
+        <ColLayout :span="6">
           <el-form-item label="车牌号" prop="vehicleplate">
             <el-input class="searchWidthFixed" v-model="queryParams.vehicleplate" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="12">
+        <ColLayout :span="18">
           <el-form-item label="抓拍时间">
             <el-date-picker :clearable="false" size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
@@ -18,8 +18,8 @@
         </ColLayout>
       </RowLayout>
       <RowLayout>
-        
-        <ColLayout :span="16">
+
+        <ColLayout :span="14">
           <el-form-item label="路段">
             <div class="items-center">
               <el-select style="width: 240px" size="small" multiple collapse-tags v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" placeholder="请选择" class="date-select">
@@ -27,7 +27,7 @@
                 </el-option>
               </el-select>
               <div style="margin: 0 5px">-</div>
-              <el-select style="width: 80px" size="small" v-model="queryParams.type"  filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
+              <el-select style="width: 80px" size="small" v-model="queryParams.type" filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
                 <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
                 </el-option>
               </el-select>
@@ -335,7 +335,8 @@ export default {
     });
     this.getTollGantryFwqList()
     this.queryParamsDefault();
-    this.getList();
+    // this.getList();
+    this.loading = false;
   },
   computed: {
     showLuDuanNames() {
@@ -408,17 +409,18 @@ export default {
       // this.queryParams.inApplyTime1 = dayjs().add(-1, 'month').format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.inApplyTime1 = dayjs().date(1).format('YYYY-MM-DD 00:00:00')
       this.queryParams.inApplyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
-      this.queryParams.type = 2,
-      this.queryParams.code = [],
+      this.queryParams.type = 2
+      this.queryParams.code = []
       this.queryParams.sectionCode = []
     },
     /** 查询基础-收费流水列表 */
     getList() {
       this.loading = true;
       let query = { ...this.queryParams }
-      query.pageNum = this.fetchList.listQuery.page
-      query.pageSize = this.fetchList.listQuery.pageSize
-      query.sectionCode = this.queryParams.sectionCode.join(",") || null;
+      query.pageNum = sonPageQuery.pageNum
+      query.pageSize = sonPageQuery.pageSize
+      query.sectionCode = null;
+      query.sectionCodeStr = this.queryParams.sectionCode.join(",") || null;
       query.code = this.queryParams.code.join(",") || null;
       listFeerecords(query).then(response => {
         this.fetchList.list = response.rows;
@@ -528,7 +530,7 @@ export default {
         this.$message.warning('抓拍时间查询范围不能超过半年!');
         return
       }
-      this.getList();
+      // this.getList();
     },
   }
 };
