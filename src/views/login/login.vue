@@ -41,7 +41,7 @@
                 <span v-else class="login-btn-text">登 录 中...</span>
               </el-button>
             </el-form-item>
-            <div class="app-dowload-view"  @click="handleDowload">
+            <div class="app-dowload-view"  @click="handleDowload" v-loading="downloadLoading">
               <img src="../../assets/appdownload.png" class="app-img"/>
               <span class="text">APP下载</span>
             </div>
@@ -75,8 +75,9 @@ export default {
         password2: "",
         rememberMe: false,
         code: "",
-        uuid: ""
+        uuid: "",  
       },
+      downloadLoading: false,
       dataForm: {
 
       },
@@ -114,7 +115,10 @@ export default {
   },
   methods: {
     handleDowload() {
-      handleDownUrl(process.env.VUE_APP_URL, '车辆监控APP.zip') // url, filename,fn = () => {}
+      this.downloadLoading = true
+      handleDownUrl(process.env.VUE_APP_URL, '车辆监控APP.zip').finally(() => {
+        this.downloadLoading = false
+      })
     },
     getCode() {
       this.codeLoading = true
