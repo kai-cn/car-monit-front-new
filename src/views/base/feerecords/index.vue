@@ -8,7 +8,7 @@
           </el-form-item>
         </ColLayout>
         <ColLayout :span="18">
-          <el-form-item label="抓拍时间">
+          <el-form-item label="计费交易时间">
             <el-date-picker :clearable="false" size="small" v-model="queryParams.inApplyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
             -
@@ -39,11 +39,11 @@
             </div>
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="8">
+        <ColLayout :span="10">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
-            <span style="padding-left: 20px;color: red;"> 温馨提示：请输入车牌号和抓拍时间查询</span>
+            <span style="padding-left: 20px;color: red;"> 温馨提示：请输入抓拍时间查询</span>
           </el-form-item>
         </ColLayout>
       </RowLayout>
@@ -293,7 +293,7 @@ export default {
           { label: '车长', name: 'vehiclelength', show: true, overflowTool: true },
           /*   { label: '门架', name: 'gantryid', show: true, overflowTool: true }, */
           { label: '门架', name: 'gantryName', show: true, overflowTool: true },
-          { label: '抓拍时间', name: 'receivetime', show: true, overflowTool: true, width: 160 },
+          { label: '计费交易时间', name: 'transtime', show: true, overflowTool: true, width: 160 },
 
           { label: '通过上一个门架的时间', name: 'lastgantrytime', show: true, overflowTool: true, width: 200 },
 
@@ -442,7 +442,7 @@ export default {
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
       this.queryParamsDefault();
-      this.doQuery();
+      // this.doQuery();
     },
     /** 多选框选中数据 */
     handleSelectionChange(selection) {

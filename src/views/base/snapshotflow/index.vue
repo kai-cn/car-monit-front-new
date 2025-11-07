@@ -41,7 +41,7 @@
             </div>
           </el-form-item>
         </ColLayout>
-        <ColLayout :span="8">
+        <ColLayout :span="10">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -348,7 +348,7 @@ export default {
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
       this.queryParamsDefault();
-      this.doQuery();
+      //  this.doQuery();
     },
     /** 多选框选中数据 */
     handleSelectionChange(selection) {
