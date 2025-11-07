@@ -41,9 +41,15 @@
                 <span v-else class="login-btn-text">登 录 中...</span>
               </el-button>
             </el-form-item>
-
+            <div class="app-dowload-view"  @click="handleDowload">
+              <img src="../../assets/appdownload.png" class="app-img"/>
+              <span class="text">APP下载</span>
+            </div>
           </el-form>
-
+          <!-- <div class="app-download-view">
+            <div class="qr-code"></div>
+            <span class="text">扫码下载APP</span>
+          </div> -->
         </div>
       </main>
     </div>
@@ -54,6 +60,7 @@
 import Cookies from "js-cookie";
 import { encrypt, decrypt } from '@/utils/jsencrypt'
 import { getCodeImg, getSignData } from '@/api/login'
+import { handleDownUrl } from "@/utils/ruoyi";
 export default {
   name: "Login",
   data() {
@@ -106,7 +113,10 @@ export default {
 
   },
   methods: {
-
+    handleDowload() {
+      console.log(process.env.VUE_APP_URL)
+      handleDownUrl(process.env.VUE_APP_URL, '车辆监控APP.zip') // url, filename,fn = () => {}
+    },
     getCode() {
       this.codeLoading = true
       getCodeImg().then(res => {
@@ -183,8 +193,10 @@ export default {
   position: relative;
 
   .login-title {
-    font-size: 2vw;
-    font-weight: bold;
+    font-family: Source Han Serif CN;
+    font-weight: 800;
+    font-size: 40px;
+    color: #01A2A8;
   }
 
   main {
@@ -366,12 +378,53 @@ export default {
   padding-left: 4vw;
   height: 100%;
 }
-</style>
-<style lang="scss" scoped>
+
 .login {
   .layoutRight {
     height: 100%;
     width: 32%;
+  }
+}
+
+.app-download-view {
+  display: flex;
+  flex-direction: column;
+  .qr-code {
+    width: 100px;
+    height: 100px;
+    background: #FFFFFF;
+    border-radius: 2px;
+    border: 1px solid #DDDDDD;
+  }
+  .text {
+    font-family: Microsoft YaHei;
+    font-weight: 400;
+    font-size: 16px;
+    color: #333333;
+    line-height: 27px;
+    margin-top: 10px;
+  }
+}
+
+.app-dowload-view {
+  cursor: pointer;
+  height: 52px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  border: 1px solid #01A2A8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .app-img {
+    width: 16px;
+    height: 20px;
+  }
+  .text {
+    font-family: PingFang SC;
+    font-weight: 500;
+    font-size: 20px;
+    color: #01A2A8;
+    margin-left: 15px;
   }
 }
 </style>
