@@ -73,8 +73,7 @@
     </el-collapse>
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
       <template #rightTool>
-        <!-- <el-button type="warning" icon="el-icon-download" size="mini" @click="handleExport()">导出</el-button> -->
-        <exportBtn exportUrl="/base/feerecords/export" :pageParams="queryParams" fileName="门架交易查询.xlsx"></exportBtn>
+        <exportBtn ref="exportBtnRef" @sureSubmit="exportFn"></exportBtn>
       </template>
     </xTable>
     <!-- 添加或修改基础-收费流水对话框 -->
@@ -107,6 +106,7 @@ export default {
   },
   data() {
     return {
+      activeNames: [],
       plateColorDictList: [],
       carTypeDictList: [],
       carVehicleDictList: [],
@@ -494,24 +494,19 @@ export default {
         this.msgSuccess("删除成功");
       });
     },
-    /** 导出按钮操作 */
-    handleExport() {
-      const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有基础-收费流水数据项?', "警告", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning"
-      }).then(() => {
-        this.exportFn();
-      }).catch(() => {
-        this.msgInfo("已取消导出操作");
-      });
-    },
-    exportFn() {
-      const queryParams = this.queryParams;
+    exportFn(sonPageQuery) {
+      let query = { ...this.queryParams }
+      query.pageNum = sonPageQuery.pageNum
+      query.pageSize = sonPageQuery.pageSize
+      query.sectionCode = null;
+      query.sectionCodeStr = this.queryParams.sectionCode.join(",") || null;
+      query.code = this.queryParams.code.join(",") || null;
+
       let surl = "/base/feerecords/export";
       let fileName = "门架交易查询.xlsx";
-      doExport(surl, queryParams, fileName)
+      doExport(surl, query, fileName).finally(() => {
+        this.$refs.exportBtnRef.exportSuccess()
+      })
     },
     /** 表单提交 */
     submitForm() {

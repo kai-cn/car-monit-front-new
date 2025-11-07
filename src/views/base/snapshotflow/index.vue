@@ -75,7 +75,7 @@
     </el-collapse>
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
       <template #rightTool>
-        <exportBtn exportUrl="/base/snapshotflow/export" :pageParams="queryParams" fileName="门架牌识查询.xlsx"></exportBtn>
+        <exportBtn ref="exportBtnRef" @sureSubmit="exportFn"></exportBtn>
       </template>
     </xTable>
     <!-- 添加或修改门架抓拍流水对话框 -->
@@ -402,24 +402,19 @@ export default {
         this.msgSuccess("删除成功");
       });
     },
-    /** 导出按钮操作 */
-    handleExport() {
-      const queryParams = this.queryParams;
-      this.$confirm('是否确认导出所有门架抓拍流水数据项?', "警告", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning"
-      }).then(() => {
-        this.exportFn();
-      }).catch(() => {
-        this.msgInfo("已取消导出操作");
-      });
-    },
-    exportFn() {
-      const queryParams = this.queryParams;
+    exportFn(sonPageQuery) {
+      let query = { ...this.queryParams }
+      query.pageNum = sonPageQuery.pageNum
+      query.pageSize = sonPageQuery.pageSize
+      query.sectionCode = null;
+      query.sectionCodeStr = this.queryParams.sectionCode.join(",") || null;
+      query.code = this.queryParams.code.join(",") || null;
+
       let surl = "/base/snapshotflow/export";
       let fileName = "门架牌识查询.xlsx";
-      doExport(surl, queryParams, fileName)
+      doExport(surl, query, fileName).finally(() => {
+        this.$refs.exportBtnRef.exportSuccess()
+      })
     },
     /** 表单提交 */
     submitForm() {
