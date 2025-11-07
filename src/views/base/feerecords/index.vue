@@ -530,7 +530,7 @@ export default {
         this.$message.warning('抓拍时间查询范围不能超过半年!');
         return
       }
-      // this.getList();
+      this.getList();
     },
   }
 };
