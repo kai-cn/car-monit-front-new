@@ -114,7 +114,6 @@ export default {
   },
   methods: {
     handleDowload() {
-      console.log(process.env.VUE_APP_URL)
       handleDownUrl(process.env.VUE_APP_URL, '车辆监控APP.zip') // url, filename,fn = () => {}
     },
     getCode() {
