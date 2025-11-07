@@ -168,6 +168,9 @@ export default {
         sort: null,
         epsId: null,
         tenantId: null,
+        type: 2,
+        code: [],
+        sectionCode: [],
       },
       /** 表单参数 */
       fetchList: {
@@ -303,6 +306,9 @@ export default {
       let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
+      query.sectionCode = null;
+      query.sectionCodeStr = this.queryParams.sectionCode.join(",") || null;
+      query.code = this.queryParams.code.join(",") || null;
       listFeerecord(query).then(response => {
         this.fetchList.list = response.rows;
         this.fetchList.total = response.total;
