@@ -115,6 +115,10 @@ export default {
   },
   methods: {
     handleDowload() {
+      if(this.downloadLoading) {
+        this.$message.warning('下载中...')
+        return
+      }
       this.downloadLoading = true
       handleDownUrl(process.env.VUE_APP_URL, '车辆监控APP.zip').finally(() => {
         this.downloadLoading = false
@@ -411,7 +415,7 @@ export default {
 
 .app-dowload-view {
   cursor: pointer;
-  height: 52px;
+  height: 3.125vw;
   background: #FFFFFF;
   border-radius: 2px;
   border: 1px solid #01A2A8;
@@ -419,13 +423,13 @@ export default {
   align-items: center;
   justify-content: center;
   .app-img {
-    width: 16px;
-    height: 20px;
+    width: 1.05vw;
+    height: 1.25vw;
   }
   .text {
     font-family: PingFang SC;
     font-weight: 500;
-    font-size: 20px;
+    font-size: 1.25vw;
     color: #01A2A8;
     margin-left: 15px;
   }
