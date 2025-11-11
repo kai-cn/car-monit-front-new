@@ -220,11 +220,11 @@ export default {
         typeIndex: true,
         tableHeader: [
           /*   { label: '所属路段', name: 'sectionName', show: true, width: 100, overflowTool: true }, */
-          {
-            label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.plateColorDictList, row.plateColor);
-            }
-          },
+          /*  {
+             label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
+               return this.getTableDic(this.plateColorDictList, row.plateColor);
+             }
+           }, */
           { label: '车牌号', name: 'carNo', show: true, width: 100, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
