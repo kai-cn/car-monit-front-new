@@ -4,29 +4,10 @@
       <template v-if="!datFromDisabled">
         <el-row :gutter="20">
           <el-col :span="24">
-            <!-- <el-form-item label="预警对象" prop="noticeRangeAnme">
+            <el-form-item label="预警对象" prop="noticeRangeAnme">
               <el-input style="width: 100%" :disabled="datFromDisabled" readonly v-model="form.noticeRangeAnme" placeholder="请选择">
                 <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectFwq()"></el-button>
               </el-input>
-            </el-form-item> -->
-
-            <el-form-item label="预警对象" prop="code">
-              <div class="items-center">
-                <el-select style="width: 240px" size="small" multiple collapse-tags v-model="form.sectionCode" clearable filterable @change="getLuduan" placeholder="请选择" class="date-select">
-                  <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
-                  </el-option>
-                </el-select>
-                <div style="margin: 0 5px">-</div>
-                <el-select style="width: 80px" size="small" v-model="form.type" filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
-                  <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
-                  </el-option>
-                </el-select>
-                <div style="margin: 0 5px">-</div>
-                <el-select size="small" style="width: 300px" v-model="form.code" clearable collapse-tags multiple filterable placeholder="请选择" class="date-select">
-                  <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
-                  </el-option>
-                </el-select>
-              </div>
             </el-form-item>
           </el-col>
 
@@ -100,7 +81,7 @@ import {
 import { dialogLoading } from "@/mixins/dialogLoading.js";
 import fwqDialog from "@/components/dialog/fwq-checkbox.vue";
 import userListCheckbox from "@/components/dialog/user-list-checkbox";
-import { sectionList, tollGantryFwqList } from "@/api/bigscreen";
+
 export default {
   mixins: [dialogLoading],
   components: {
@@ -126,23 +107,10 @@ export default {
     this.getDictMore("notice_type").then((response) => {
       this.noticeTypeDictList = response.data.notice_type;
     });
-    sectionList({}).then((res) => {
-      if (res.code == 200) {
-        this.luduanTypeList = res.data;
-      }
-    });
-    this.getTollGantryFwqList()
   },
   mounted() { },
   data() {
     return {
-      luduanTypeList: [],
-      mapTypeList: [
-        { id: 1, title: '收费站' },
-        { id: 2, title: '门架' },
-        { id: 3, title: '服务区' },
-      ],
-      mapTypeItemList: [],
       userCheckboxListShow: {
         show: false,
       },
@@ -165,9 +133,6 @@ export default {
         backCol2: null,
         remark: null,
         status: null,
-        type: 3,
-        code: [],
-        sectionCode: [],
       },
       noticeUserList: {},
       // 表单校验
@@ -184,9 +149,6 @@ export default {
         ],
         noticeRangeAnme: [
           { required: true, message: "预警对象不能为空", trigger: "blur" },
-        ],
-        code: [
-          { required: true, message: "预警对象不能为空", trigger: "blur" }
         ],
         notice: [{ required: true, message: "通知不能为空", trigger: "blur" }],
         noticeType: [
@@ -226,25 +188,6 @@ export default {
   },
 
   methods: {
-     //获取收费站门架服务区列表
-     getTollGantryFwqList() {
-      this.form.code = [];
-      tollGantryFwqList({
-        type: this.form.type,
-        sectionCode: this.form.sectionCode.join(",")
-      }).then((res) => {
-        if (res.code == 200) {
-          this.mapTypeItemList = res.data;
-        }
-      });
-    },
-    // 获取路段数据
-    getLuduan() {
-      this.form.type = 3;
-      this.form.code = [];
-      this.mapTypeItemList = [];
-      this.getTollGantryFwqList()
-    },
     init({ flag, id }) {
       this.flag = flag;
       let o = {
@@ -284,19 +227,14 @@ export default {
           if (!this.openDialogLoading("form")) {
             return false;
           }
-          const query = JSON.parse(JSON.stringify(this.form))
-          query.sectionCode = null;
-          query.sectionCodeStr = query.sectionCode.join(",") || null;
-          query.noticeRangeId = query.code.join(",") || null;
-          query.noticeRangeAnme = '';
-          this.submitForm(query);
+          this.submitForm();
         }
       });
     },
     // 提交方法 此时提交的参数应都处理完毕
-    submitForm(query) {
-      if (query.id) {
-        updateWarningrule(query)
+    submitForm() {
+      if (this.form.id) {
+        updateWarningrule(this.form)
           .then((response) => {
             this.msgSuccess("修改成功");
             this.$emit("resSuccess");
@@ -305,7 +243,7 @@ export default {
             this.closeDialogLoading();
           });
       } else {
-        addWarningrule(query)
+        addWarningrule(this.form)
           .then((response) => {
             this.msgSuccess("新增成功");
             this.$emit("resSuccess");
