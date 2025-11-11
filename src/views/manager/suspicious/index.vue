@@ -3,33 +3,27 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
 
-        <ColLayout :span="6">
+        <!--   <ColLayout :span="6">
           <el-form-item label="车牌颜色" prop="plateColor">
             <el-select class="searchWidthFixed" v-model="queryParams.plateColor" placeholder="请选择车牌颜色" clearable size="small">
               <el-option v-for="(item, key) in plateColorDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
 
         <ColLayout :span="6">
           <el-form-item label="车牌号" prop="carNoQuery">
             <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <!--  <ColLayout :span="6">
-          <el-form-item label="车型" prop="carType">
-            <el-select class="searchWidthFixed" v-model="queryParams.carType" placeholder="请选择车型" clearable size="small">
-              <el-option v-for="(item, key) in carTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+
+        <ColLayout :span="6">
+          <el-form-item label="稽查状态" prop="checkStatus">
+            <el-select class="searchWidthFixed" v-model="queryParams.checkStatus" placeholder="请选择稽查状态" clearable size="small" style="width:110px">
+              <el-option v-for="(item, key) in checkStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout> -->
-        <!--  <ColLayout :span="6">
-          <el-form-item label="车种" prop="carVehicle">
-            <el-select class="searchWidthFixed" v-model="queryParams.carVehicle" placeholder="请选择车种" clearable size="small">
-              <el-option v-for="(item, key) in carVehicleDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
-            </el-select>
-          </el-form-item>
-        </ColLayout> -->
+        </ColLayout>
 
         <ColLayout :span="12">
           <el-form-item label="路段" prop="sectionCode">
@@ -48,7 +42,7 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="12">
+        <ColLayout :span="10">
           <el-form-item label="通行时间">
             <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
             </el-date-picker>
@@ -58,18 +52,18 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="4">
-          <el-form-item label="稽查状态" prop="checkStatus">
-            <el-select class="searchWidthFixed" v-model="queryParams.checkStatus" placeholder="请选择逃费类型" clearable size="small" style="width:110px">
-              <el-option v-for="(item, key) in checkStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+        <ColLayout :span="5">
+          <el-form-item label="逃费类型" prop="escapedType">
+            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small" style="width:150px">
+              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="4">
-          <el-form-item label="逃费类型" prop="escapedType">
-            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small" style="width:110px">
-              <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
+        <ColLayout :span="5">
+          <el-form-item label="逃费场景" prop="backCol1">
+            <el-select class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请选择逃费场景" clearable size="small" style="width:150px">
+              <el-option v-for="(item, key) in escapedTfcjList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
@@ -159,6 +153,7 @@ export default {
       plateColorDictList: [],
       runTypeDictList: [],
       checkStatusDictList: [],
+      escapedTfcjList: [],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -313,6 +308,11 @@ export default {
               return this.getTableDic(this.checkStatusDictList, row.checkStatus);
             }
           },
+          /*  {
+             label: '逃费场景', name: 'backCol1', show: true, width: 120, formatter: (row, col) => {
+               return this.getTableDic(this.escapedTfcjList, row.backCol1);
+             }
+           }, */
           /*   {
               label: '是否追缴', name: 'isWhite', show: true, width: 120, formatter: (row, col) => {
                 return this.getTableDic(this.isSfDictList, row.status);
@@ -417,7 +417,7 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type,check_status").then((response) => {
+    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type,check_status,escaped_tfcj").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
       this.escapedTypeDictList = response.data.escaped_type
@@ -428,6 +428,7 @@ export default {
       this.plateColorDictList = response.data.plate_color
       this.runTypeDictList = response.data.run_type
       this.checkStatusDictList = response.data.check_status
+      this.escapedTfcjList = response.data.escaped_tfcj
     });
 
     this.queryParams.checkStatus = '0'
