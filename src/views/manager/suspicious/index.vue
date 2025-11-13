@@ -3,23 +3,23 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
 
-        <!--   <ColLayout :span="6">
+        <ColLayout :span="4">
           <el-form-item label="车牌颜色" prop="plateColor">
-            <el-select class="searchWidthFixed" v-model="queryParams.plateColor" placeholder="请选择车牌颜色" clearable size="small">
+            <el-select class="searchWidthFixed" v-model="queryParams.plateColor" placeholder="请选择颜色" clearable size="small" style="width:115px">
               <el-option v-for="(item, key) in plateColorDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout> -->
+        </ColLayout>
 
-        <ColLayout :span="6">
+        <ColLayout :span="4">
           <el-form-item label="车牌号" prop="carNoQuery">
-            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+            <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" style="width:115px" />
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="6">
+        <ColLayout :span="4">
           <el-form-item label="稽查状态" prop="checkStatus">
-            <el-select class="searchWidthFixed" v-model="queryParams.checkStatus" placeholder="请选择稽查状态" clearable size="small" style="width:110px">
+            <el-select class="searchWidthFixed" v-model="queryParams.checkStatus" placeholder="请选择稽查状态" clearable size="small" style="width:115px">
               <el-option v-for="(item, key) in checkStatusDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
@@ -220,11 +220,11 @@ export default {
         typeIndex: true,
         tableHeader: [
           /*   { label: '所属路段', name: 'sectionName', show: true, width: 100, overflowTool: true }, */
-          /*  {
-             label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
-               return this.getTableDic(this.plateColorDictList, row.plateColor);
-             }
-           }, */
+          {
+            label: '车牌颜色', name: 'plateColor', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.plateColorDictList, row.plateColor);
+            }
+          },
           { label: '车牌号', name: 'carNo', show: true, width: 100, overflowTool: true },
           {
             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
