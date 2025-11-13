@@ -26,6 +26,16 @@
         </ColLayout>
 
         <ColLayout :span="12">
+          <el-form-item label="通行时间">
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
+            </el-date-picker>
+            -
+            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
+            </el-date-picker>
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout :span="12">
           <el-form-item label="路段" prop="sectionCode">
             <el-select size="small" v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" style="width: 120px;margin-right: 10px;" placeholder="请选择" class="date-select">
               <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
@@ -42,38 +52,32 @@
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="10">
-          <el-form-item label="通行时间">
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="开始日期" placement="bottom-start">
-            </el-date-picker>
-            -
-            <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="结束日期" placement="bottom-start">
-            </el-date-picker>
-          </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="5">
+        <ColLayout :span="4">
           <el-form-item label="逃费类型" prop="escapedType">
-            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small" style="width:150px">
+            <el-select class="searchWidthFixed" v-model="queryParams.escapedType" placeholder="请选择逃费类型" clearable size="small" style="width:115px">
               <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
         </ColLayout>
 
-        <ColLayout :span="5">
+        <ColLayout :span="8">
           <el-form-item label="逃费场景" prop="backCol1">
-            <el-select class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请选择逃费场景" clearable size="small" style="width:150px">
+            <el-select class="searchWidthFixed" v-model="queryParams.backCol1" placeholder="请选择逃费场景" clearable size="small" style="width:145px">
               <el-option v-for="(item, key) in escapedTfcjList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
             </el-select>
           </el-form-item>
-        </ColLayout>
-
-        <ColLayout :span="4">
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
           </el-form-item>
         </ColLayout>
+
+        <!--  <ColLayout :span="4">
+          <el-form-item>
+            <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
+            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
+          </el-form-item>
+        </ColLayout> -->
       </RowLayout>
     </el-form>
 
