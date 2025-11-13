@@ -290,9 +290,9 @@ export default {
           { label: '车长', name: 'vehiclelength', show: true, overflowTool: true },
           /*   { label: '门架', name: 'gantryid', show: true, overflowTool: true }, */
           { label: '门架', name: 'gantryName', show: true, overflowTool: true, width: 210 },
-          { label: '计费交易时间', name: 'transtime', show: true, overflowTool: true, width: 160 },
+          { label: '计费交易时间', name: 'transtimeStr', show: true, overflowTool: true, width: 160 },
 
-          { label: '通过上一个门架的时间', name: 'lastgantrytime', show: true, overflowTool: true, width: 200 },
+          { label: '通过上一个门架的时间', name: 'lastgantrytimeStr', show: true, overflowTool: true, width: 200 },
 
 
           /*  { label: '通行介质类型', name: 'mediatype', show: true, overflowTool: true }, */
