@@ -4,7 +4,7 @@
   @date 2025-07-30 15:24
 -->
 <template>
-  <div class="container" id="boxMap"  >
+  <div class="container" id="boxMap">
     <searchBox ref="searchBox">
       <template #time>
         <div class="search-label" style="width: 50px;">路段</div>
@@ -15,7 +15,8 @@
       </template>
       <template #fu>
 
-        <el-select size="mini" v-model="queryParams.mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 100px;" placeholder="请选择" class="date-select" popper-class="select-popper">
+        <el-select size="mini" v-model="queryParams.mapValue" clearable filterable @change="getTollGantryFwqList" style="width: 100px;" placeholder="请选择" class="date-select"
+          popper-class="select-popper">
           <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
           </el-option>
         </el-select>
@@ -69,15 +70,15 @@ export default {
       markers: [],
       isWhite: false,
       olMapMarkers: [],
-      queryParams:{
+      queryParams: {
         luduanType: '',
-        mapValue:'',
-        mapItemValue:'',
+        mapValue: '',
+        mapItemValue: '',
         escapedType: '',
         carNoQuery: '',
       },
       lineData: {},
-      loading:false,
+      loading: false,
       centerList: [115.968750, 28.619791],
       isPoly: false,
       isFit: false,
@@ -216,7 +217,7 @@ export default {
           this.carLocationList = res.data
           var olMapMarkers = []
           this.loading = false
-          this.$emit('getQueryParams',this.queryParams)
+          this.$emit('getQueryParams', this.queryParams)
           // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
           this.carLocationList.map(item => {
             let obj = {

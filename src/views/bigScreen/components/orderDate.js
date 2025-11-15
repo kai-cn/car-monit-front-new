@@ -4,7 +4,7 @@ const order = {
         "operation_type": "1",
         "deliverDate": "2025-08-09 14:06:37",
         "remark": "",
-        "company_name": "江西迪越科技发展有限公司",
+        "company_name": "江西科技发展有限公司",
         "company_unique_code": "b70e2fe161c04e60a5b8530e48f84f0a"
     },
     "goods": {

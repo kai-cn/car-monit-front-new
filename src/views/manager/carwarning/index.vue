@@ -509,9 +509,10 @@ export default {
     },
     // 获取路段数据
     getLuduan() {
-      this.queryParams.type = "";
-      this.queryParams.code = [];
-      this.mapTypeItemList = [];
+      /*  this.queryParams.type = "";
+       this.queryParams.code = [];
+       this.mapTypeItemList = []; */
+      this.getTollGantryFwqList();
     },
     // 删除this.params.sectionCode中对应的id
     deleteTag({ id }) {

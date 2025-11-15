@@ -259,11 +259,25 @@ export default {
     },
     // 获取路段数据
     getLuduan() {
-      this.queryParams.type = "";
-      this.queryParams.code = [];
-      this.mapTypeItemList = [];
-    },
+      /*  this.queryParams.type = "";
+       this.queryParams.code = [];
+       this.mapTypeItemList = []; */
 
+      this.getTollGantryFwqList();
+    },
+    //获取收费站门架服务区列表
+    getTollGantryFwqList() {
+      //  this.queryParams.mapItemValue = "";
+      this.queryParams.code = [];
+      tollGantryFwqList({
+        type: this.queryParams.type,
+        sectionCode: this.queryParams.sectionCode.join(","),
+      }).then((res) => {
+        if (res.code == 200) {
+          this.mapTypeItemList = res.data;
+        }
+      });
+    },
     // 获取图层传来信息
     getMapItem(row) {
       console.log(row, "获取图层传来信息");
@@ -277,18 +291,7 @@ export default {
         this.$refs.dialogForm.init({ flag: "view", id: id });
       });
     },
-    //获取收费站门架服务区列表
-    getTollGantryFwqList() {
-      this.queryParams.mapItemValue = "";
-      tollGantryFwqList({
-        type: this.queryParams.type,
-        sectionCode: this.queryParams.sectionCode.join(","),
-      }).then((res) => {
-        if (res.code == 200) {
-          this.mapTypeItemList = res.data;
-        }
-      });
-    },
+
     getListInfo() {
       let obj = {
         ...this.queryParams,
