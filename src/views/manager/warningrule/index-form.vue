@@ -284,19 +284,36 @@ export default {
           if (!this.openDialogLoading("form")) {
             return false;
           }
-          const query = JSON.parse(JSON.stringify(this.form))
-          query.sectionCode = null;
-          query.sectionCodeStr = query.sectionCode.join(",") || null;
-          query.noticeRangeId = query.code.join(",") || null;
-          query.noticeRangeAnme = '';
-          this.submitForm(query);
+          this.submitForm();
         }
       });
     },
     // 提交方法 此时提交的参数应都处理完毕
-    submitForm(query) {
-      if (query.id) {
-        updateWarningrule(query)
+    submitForm() {
+
+      /*  const query = JSON.parse(JSON.stringify(this.form))
+        query.sectionCode = null;
+        query.sectionCodeStr = query.sectionCode.join(",") || null;
+        query.noticeRangeId = query.code.join(",") || null;
+        query.noticeRangeAnme = '';
+        this.submitForm(query); */
+
+
+      let paras = { ...this.form };
+      if (paras.sectionCode && paras.sectionCode.length > 0) {
+        paras.sectionCode = paras.sectionCode.join(",");
+      } else {
+        paras.sectionCode = '';
+      }
+
+      if (paras.code && paras.code.length > 0) {
+        paras.code = paras.code.join(",");
+      } else {
+        paras.code = '';
+      }
+
+      if (this.form.id) {
+        updateWarningrule(paras)
           .then((response) => {
             this.msgSuccess("修改成功");
             this.$emit("resSuccess");
@@ -305,7 +322,7 @@ export default {
             this.closeDialogLoading();
           });
       } else {
-        addWarningrule(query)
+        addWarningrule(paras)
           .then((response) => {
             this.msgSuccess("新增成功");
             this.$emit("resSuccess");

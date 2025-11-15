@@ -3,126 +3,41 @@
     <div class="home_hander">
       <div class="searchBox items-center">
         <div class="search-label">路段</div>
-        <el-select
-          size="mini"
-          multiple
-          collapse-tags
-          v-model="queryParams.sectionCode"
-          clearable
-          filterable
-          @change="getLuduan"
-          style="width: 200px"
-          placeholder="请选择"
-          class="date-select"
-        >
-          <el-option
-            v-for="item in luduanTypeList"
-            :key="item.sectionCode"
-            :label="item.sectionName"
-            :value="item.sectionCode"
-          >
+        <el-select size="mini" multiple collapse-tags v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" style="width: 200px" placeholder="请选择" class="date-select">
+          <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
           </el-option>
         </el-select>
         <div style="margin: 0 5px">-</div>
-        <el-select
-          size="mini"
-          v-model="queryParams.type"
-          clearable
-          filterable
-          @change="getTollGantryFwqList"
-          style="width: 80px;"
-          placeholder="请选择"
-          class="date-select"
-        >
-          <el-option
-            v-for="item in mapTypeList"
-            :key="item.id"
-            :label="item.title"
-            :value="item.id"
-          >
+        <el-select size="mini" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList" style="width: 120px;" placeholder="请选择" class="date-select">
+          <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
           </el-option>
         </el-select>
         <div style="margin: 0 5px">-</div>
-        <el-select
-          size="mini"
-          v-model="queryParams.code"
-          clearable
-          filterable
-          collapse-tags
-          multiple
-          style="width: 300px;"
-          placeholder="请选择"
-          class="date-select"
-        >
-          <el-option
-            v-for="item in mapTypeItemList"
-            :key="item.code"
-            :label="item.name"
-            :value="item.code"
-          >
+        <el-select size="mini" v-model="queryParams.code" clearable filterable collapse-tags multiple style="width: 300px;" placeholder="请选择" class="date-select">
+          <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
           </el-option>
         </el-select>
         <div class="search-label">逃费类型</div>
-        <el-select
-          size="mini"
-          v-model="queryParams.escapedType"
-          clearable
-          filterable
-          style="width: 120px; margin-right: 20px"
-          placeholder="请选择"
-          class="date-select"
-        >
-          <el-option
-            v-for="item in escapedTypeDictList"
-            :key="item.dictValue"
-            :label="item.dictLabel"
-            :value="item.dictValue"
-          >
+        <el-select size="mini" v-model="queryParams.escapedType" clearable filterable style="width: 120px; margin-right: 20px" placeholder="请选择" class="date-select">
+          <el-option v-for="item in escapedTypeDictList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
           </el-option>
         </el-select>
-        <el-input
-          size="mini"
-          v-model="queryParams.carNoQuery"
-          clearable
-          filterable
-          placeholder="请输入车辆"
-          class="date-select"
-          style="width: 140px; margin-right: 20px"
-        />
-        <el-button
-          size="mini"
-          type="primary"
-          icon="el-icon-search"
-          @click="getCarLocation"
-          >搜索</el-button
-        >
-        <el-button
-          size="mini"
-          type=""
-          icon="el-icon-search"
-          @click="resetFn"
-          >重置</el-button
-        >
+        <el-input size="mini" v-model="queryParams.carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px; margin-right: 20px" />
+        <el-button size="mini" type="primary" icon="el-icon-search" @click="getCarLocation">搜索</el-button>
+        <el-button size="mini" type="" icon="el-icon-search" @click="resetFn">重置</el-button>
       </div>
       <div class="showCheckRoundTypeBox">
         <el-collapse v-model="activeNames" v-if="queryParams.sectionCode.length > 0">
           <el-collapse-item name="1">
             <template slot="title">
               <div class="flex-items-center" style="width: calc(100% - 50px)">
-                <div
-                  class="ellipsisBox"
-                  :style="{
+                <div class="ellipsisBox" :style="{
                     width: queryParams.code.length > 0 ? '50%' : '100%',
-                  }"
-                >
+                  }">
                   已选路段:
                   {{ showLuDuanNames.map((item) => item.label).join(",") }}
                 </div>
-                <div
-                  v-if="queryParams.code.length > 0"
-                  class="ellipsisBox"
-                  style="width: 50%"
-                >
+                <div v-if="queryParams.code.length > 0" class="ellipsisBox" style="width: 50%">
                   已选{{
                     mapTypeList.find((item) => item.id === queryParams.type)
                       .title
@@ -131,23 +46,10 @@
               </div>
             </template>
             <div class="flex-box tagBox">
-              <el-tag
-                closable
-                v-for="(item, k) in showLuDuanNames"
-                :key="k"
-                @close="deleteTag(item)"
-                >{{ item.label }}</el-tag
-              >
+              <el-tag closable v-for="(item, k) in showLuDuanNames" :key="k" @close="deleteTag(item)">{{ item.label }}</el-tag>
             </div>
             <div class="flex-box tagBox" style="margin-top: 5px">
-              <el-tag
-                type="warning"
-                closable
-                v-for="(item, k) in mapTypeItemNames"
-                :key="k"
-                @close="deleteTag2(item)"
-                >{{ item.label }}</el-tag
-              >
+              <el-tag type="warning" closable v-for="(item, k) in mapTypeItemNames" :key="k" @close="deleteTag2(item)">{{ item.label }}</el-tag>
             </div>
           </el-collapse-item>
         </el-collapse>
@@ -155,35 +57,16 @@
     </div>
 
     <div class="map_legend">
-      <img
-        class="map_legend_img"
-        src="@/assets/images/bigScreen/zdcl.png"
-        alt=""
-        srcset=""
-      />
+      <img class="map_legend_img" src="@/assets/images/bigScreen/zdcl.png" alt="" srcset="" />
       <span>重点车辆</span>
     </div>
     <div class="city-map" style="width: 100%; height: 100%" v-loading="loading">
-      <mapBox
-        :markers="olMapMarkers"
-        :isWhite="isWhite"
-        @onClickGif="getMapItem"
-      ></mapBox>
+      <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
     </div>
     <div class="home_bottom">
-      <homeBottom
-        @zhuijiabox="getzhuijiabox"
-        ref="homeBottom"
-        :parentParams="parentParams"
-      ></homeBottom>
+      <homeBottom @zhuijiabox="getzhuijiabox" ref="homeBottom" :parentParams="parentParams"></homeBottom>
     </div>
-    <el-dialog
-      :title="title"
-      :visible.sync="open"
-      width="90%"
-      append-to-body
-      :close-on-click-modal="false"
-    >
+    <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
       <dialogForm ref="dialogForm" @resSuccess="resSuccess" />
       <div slot="footer" class="dialog-footer">
         <el-button @click="open = false">取 消</el-button>
@@ -343,8 +226,8 @@ export default {
     clearInterval(this.intervalIndex); // 清除间隔
   },
   methods: {
-    resetFn(){
-      this.queryParams= {
+    resetFn() {
+      this.queryParams = {
         sectionCode: [],
         type: "",
         code: [],
@@ -712,7 +595,7 @@ export default {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background: url("~@/assets/images/bigScreen/legend_bg.png") center center /
+  background: url('~@/assets/images/bigScreen/legend_bg.png') center center /
     100% 100% no-repeat;
 
   img {
@@ -725,7 +608,7 @@ export default {
   position: fixed;
   width: 452px;
   height: 322px;
-  background: url("~@/assets/images/bigScreen/popup1.png") center/ 100% 100%
+  background: url('~@/assets/images/bigScreen/popup1.png') center/ 100% 100%
     no-repeat;
   transform: translate(-50%, -50%);
   left: 50%;
@@ -775,7 +658,7 @@ export default {
     position: absolute;
     right: 30px;
     top: 25px;
-    background: url("~@/assets/images/bigScreen/close0.png") center/ 100% 100%
+    background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100%
       no-repeat;
   }
 }

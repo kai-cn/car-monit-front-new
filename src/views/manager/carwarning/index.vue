@@ -40,7 +40,7 @@
                 </el-option>
               </el-select>
               <div style="margin: 0 5px">-</div>
-              <el-select style="width: 80px" size="small" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
+              <el-select style="width: 120px" size="small" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList" placeholder="请选择" class="date-select">
                 <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
                 </el-option>
               </el-select>
