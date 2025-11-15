@@ -1,15 +1,15 @@
 <template>
   <div>
     <div class="right-menu">
-      <div @click="largeScreen" class="welcome_daping">进入大屏</div>
+      <div @click="largeScreen" class="welcome_daping" v-hasPermi="['manager:bigScreennew']">进入大屏</div>
       <div class="welcome-text">
-        
+
         <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
           <div class="avatar-wrapper">
             <!--  <img :src="avatar" class="user-avatar"> -->
-              <img :src="imgName" class="img_name" alt="" srcset="">
-              <span class="user-name-color">{{ nickName }}</span>
-              <i class="el-icon-caret-bottom" />
+            <img :src="imgName" class="img_name" alt="" srcset="">
+            <span class="user-name-color">{{ nickName }}</span>
+            <i class="el-icon-caret-bottom" />
           </div>
           <el-dropdown-menu slot="dropdown">
             <el-dropdown-item> <span @click="linktomyselfCenter">个人中心</span> </el-dropdown-item>
@@ -52,7 +52,7 @@ export default {
     linktomyselfCenter() {
       this.$router.push('/user/profile')
     },
-    largeScreen(){
+    largeScreen() {
       this.$router.push('/bigScreen')
     },
     async logout() {
@@ -71,13 +71,13 @@ export default {
 </script>
 <style lang='scss'>
 @import '~@/assets/styles/variables.scss';
-.img_name{
+.img_name {
   height: 32px;
   width: 32px;
   border-radius: 50%;
   margin-right: 10px;
 }
-.welcome_daping{
+.welcome_daping {
   margin-right: 20px;
   color: #fff;
   cursor: pointer;
@@ -100,11 +100,11 @@ export default {
       margin-right: 10px;
       font-weight: 500;
     }
-    .avatar-wrapper{
+    .avatar-wrapper {
       display: flex;
       flex-direction: row;
       align-items: center;
-       color: #ffffff;
+      color: #ffffff;
       cursor: pointer;
     }
   }
