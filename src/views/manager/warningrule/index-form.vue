@@ -239,6 +239,19 @@ export default {
         }
       });
     },
+    //获取收费站门架服务区列表
+    getTollGantryFwqListNew() {
+      this.form.code = [];
+      tollGantryFwqList({
+        type: this.form.type,
+        sectionCode: this.form.sectionCode.join(",")
+      }).then((res) => {
+        if (res.code == 200) {
+          this.mapTypeItemList = res.data;
+          this.form.code = this.form.noticeRangeId ? this.form.noticeRangeId.split(',') : [];
+        }
+      });
+    },
     // 获取路段数据
     getLuduan() {
       this.form.type = 3;
@@ -345,6 +358,11 @@ export default {
             }
           }
         }
+        this.form.sectionCode = this.form.noticeRangeId ? this.form.orgId.split(',') : [];
+        if (this.form.backCol1) {
+          this.form.type = parseInt(this.form.backCol1);
+        }
+        this.getTollGantryFwqListNew();
       });
     },
     // 请选择服务区
