@@ -241,7 +241,6 @@ export default {
     },
     //获取收费站门架服务区列表
     getTollGantryFwqListNew() {
-      this.form.code = [];
       tollGantryFwqList({
         type: this.form.type,
         sectionCode: this.form.sectionCode.join(",")
@@ -348,20 +347,22 @@ export default {
     // 修改时回显数据
     getData(id) {
       getWarningrule(id).then((response) => {
-        this.form = response.data;
-        if (this.form.noticeUserId != null && this.form.noticeUserName != null) {
-          const idArr = this.form.noticeUserId.split(",");
-          const nameArr = this.form.noticeUserName.split(",");
+        const form = response.data;
+        if (form.noticeUserId != null && form.noticeUserName != null) {
+          const idArr = form.noticeUserId.split(",");
+          const nameArr = form.noticeUserName.split(",");
           if (idArr.length > 0 && nameArr.length > 0) {
             for (let i = 0; i < idArr.length; i++) {
               this.$set(this.noticeUserList, idArr[i], nameArr[i]);
             }
           }
         }
-        this.form.sectionCode = this.form.noticeRangeId ? this.form.orgId.split(',') : [];
-        if (this.form.backCol1) {
-          this.form.type = parseInt(this.form.backCol1);
+        form.sectionCode = form.noticeRangeId ? form.orgId.split(',') : [];
+        if (form.backCol1) {
+          form.type =  parseInt(form.backCol1);
         }
+        form.code = []
+        this.form = form
         this.getTollGantryFwqListNew();
       });
     },
