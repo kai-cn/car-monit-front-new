@@ -168,6 +168,7 @@ export default {
         type: 3,
         code: [],
         sectionCode: [],
+        codeName: null,
       },
       noticeUserList: {},
       // 表单校验
@@ -290,27 +291,26 @@ export default {
     },
     // 提交方法 此时提交的参数应都处理完毕
     submitForm() {
-
-      /*  const query = JSON.parse(JSON.stringify(this.form))
-        query.sectionCode = null;
-        query.sectionCodeStr = query.sectionCode.join(",") || null;
-        query.noticeRangeId = query.code.join(",") || null;
-        query.noticeRangeAnme = '';
-        this.submitForm(query); */
-
-
       let paras = { ...this.form };
       if (paras.sectionCode && paras.sectionCode.length > 0) {
-        paras.sectionCode = paras.sectionCode.join(",");
+        paras.orgId = paras.sectionCode.join(",");
       } else {
-        paras.sectionCode = '';
+        paras.orgId = '';
       }
 
       if (paras.code && paras.code.length > 0) {
-        paras.code = paras.code.join(",");
+        let codeNameTemp = []
+        for (let i = 0; i < paras.code.length; i++) {
+          codeNameTemp.push(this.getTableDicCustom(this.mapTypeItemList, paras.code[i], "name", "code"))
+        }
+        paras.noticeRangeId = paras.code.join(",");
+        paras.noticeRangeAnme = codeNameTemp.join(",");
       } else {
-        paras.code = '';
+        paras.noticeRangeId = '';
+        paras.noticeRangeAnme = '';
       }
+      paras.backCol1 = this.form.type
+
 
       if (this.form.id) {
         updateWarningrule(paras)
@@ -336,10 +336,7 @@ export default {
     getData(id) {
       getWarningrule(id).then((response) => {
         this.form = response.data;
-        if (
-          this.form.noticeUserId != null &&
-          this.form.noticeUserName != null
-        ) {
+        if (this.form.noticeUserId != null && this.form.noticeUserName != null) {
           const idArr = this.form.noticeUserId.split(",");
           const nameArr = this.form.noticeUserName.split(",");
           if (idArr.length > 0 && nameArr.length > 0) {
