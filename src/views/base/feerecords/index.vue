@@ -107,6 +107,7 @@ export default {
   data() {
     return {
       activeNames: [],
+      passstateDictList: [],
       plateColorDictList: [],
       carTypeDictList: [],
       carVehicleDictList: [],
@@ -293,6 +294,11 @@ export default {
           { label: '计费交易时间', name: 'transtimeStr', show: true, overflowTool: true, width: 160 },
 
           { label: '通过上一个门架的时间', name: 'lastgantrytimeStr', show: true, overflowTool: true, width: 200 },
+          {
+            label: '通行状态', name: 'passstate', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.passstateDictList, row.passstate);
+            }
+          }
 
 
           /*  { label: '通行介质类型', name: 'mediatype', show: true, overflowTool: true }, */
@@ -320,10 +326,11 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type_old,car_vehicle,plate_color").then((response) => {
+    this.getDictMore("car_type_old,car_vehicle,plate_color,passstate").then((response) => {
       this.carTypeDictList = response.data.car_type_old
       this.carVehicleDictList = response.data.car_vehicle
       this.plateColorDictList = response.data.plate_color
+      this.passstateDictList = response.data.passstate
     });
     sectionList({}).then((res) => {
       if (res.code == 200) {
