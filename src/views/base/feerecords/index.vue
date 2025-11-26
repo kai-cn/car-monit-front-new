@@ -298,6 +298,11 @@ export default {
             label: '通行状态', name: 'passstate', show: true, formatter: (row, col) => {
               return this.getTableDic(this.passstateDictList, row.passstate);
             }
+          },
+          {
+            label: '收费状态', name: 'chargeStatus', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.passstateDictList, row.chargeStatus);
+            }
           }
 
 
