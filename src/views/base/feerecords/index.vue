@@ -299,14 +299,7 @@ export default {
               return this.getTableDic(this.passstateDictList, row.passstate);
             }
           },
-          {
-            label: '收费状态', name: 'chargeStatus', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.passstateDictList, row.chargeStatus);
-            }
-          }
-
-
-          /*  { label: '通行介质类型', name: 'mediatype', show: true, overflowTool: true }, */
+          { label: '交易结果', name: 'chargeStatus', show: true, overflowTool: true },
         ],
         listQuery: {
           page: 1,
