@@ -3,6 +3,11 @@
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
         <ColLayout isDefaultSearchLayout>
+          <el-form-item label="路段名称" prop="ssldmc">
+            <el-input class="searchWidthFixed" v-model="queryParams.ssldmc" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+        <ColLayout isDefaultSearchLayout>
           <el-form-item label="服务区名称" prop="fwqmc">
             <el-input class="searchWidthFixed" v-model="queryParams.fwqmc" placeholder="请输入服务区名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
@@ -98,7 +103,7 @@ export default {
         tableHeader: [
           { label: '所属路线编号', name: 'sslxbh', show: true, overflowTool: true },
           { label: '所属路线名称', name: 'sslxmc', show: true, overflowTool: true },
-          { label: '所属路段编号', name: 'ssldbh', show: true, overflowTool: true },
+          /*  { label: '所属路段编号', name: 'ssldbh', show: true, overflowTool: true }, */
           { label: '所属路段名称', name: 'ssldmc', show: true, overflowTool: true },
           { label: '所属管理中心', name: 'ssglzxmc', show: true, overflowTool: true },
           { label: '服务区编码', name: 'fwqbm', show: true, overflowTool: true },

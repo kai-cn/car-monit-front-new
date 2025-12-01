@@ -240,19 +240,19 @@ export default {
               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
             }
           },
-
-          {
-            label: '通行时间', name: 'inTime', show: true, width: 160, formatter: (row, col) => {
-              let str = '';
-              if (row.inTime) {
-                str += row.inTime + "-"
-              }
-              if (row.outTime) {
-                str += row.outTime
-              }
-              return str;
-            }
-          },
+          /* 
+                    {
+                      label: '通行时间', name: 'inTime', show: true, width: 160, formatter: (row, col) => {
+                        let str = '';
+                        if (row.inTime) {
+                          str += row.inTime + "-"
+                        }
+                        if (row.outTime) {
+                          str += row.outTime
+                        }
+                        return str;
+                      }
+         }, */
           {
             label: '经过门架时间', name: 'gantryTime', show: true, width: 160, formatter: (row, col) => {
               let str = '';

@@ -2,21 +2,25 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
+
+        <ColLayout isDefaultSearchLayout>
+          <el-form-item label="所属路段" prop="sectionName">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入所属路段" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout isDefaultSearchLayout>
+          <el-form-item label="门架编号" prop="gantryCode">
+            <el-input class="searchWidthFixed" v-model="queryParams.gantryCode" placeholder="请输入门架编号" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="门架名称" prop="gantryName">
             <el-input class="searchWidthFixed" v-model="queryParams.gantryName" placeholder="请输入门架名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="所属路线编码" prop="roadCode">
-            <el-input class="searchWidthFixed" v-model="queryParams.roadCode" placeholder="请输入所属路线编码" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
-        <ColLayout isDefaultSearchLayout>
-          <el-form-item label="桩号" prop="pileNo">
-            <el-input class="searchWidthFixed" v-model="queryParams.pileNo" placeholder="请输入桩号" clearable size="small" @keyup.enter.native="getList" />
-          </el-form-item>
-        </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
@@ -95,6 +99,7 @@ export default {
         belongGroup: null,
         gantryCodeMerge: null,
         gantryNameAlias: null,
+        sectionName: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -107,7 +112,7 @@ export default {
           /*    { label: '城市编码', name: 'cityCode', show: true, overflowTool: true },
              { label: '行政区名称', name: 'districtName', show: true, width: 150, overflowTool: true }, */
           { label: '所属路线编号', name: 'roadCode', show: true, width: 120, overflowTool: true },
-          { label: '所属路段编码', name: 'sectionCode', show: true, width: 120, overflowTool: true },
+          { label: '所属路段', name: 'sectionName', show: true, width: 120, overflowTool: true },
           { label: '门架编号', name: 'gantryCode', show: true, width: 180, overflowTool: true },
           { label: '门架名称', name: 'gantryName', show: true, width: 200, overflowTool: true },
           {

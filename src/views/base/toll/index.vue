@@ -2,9 +2,16 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
+
         <ColLayout isDefaultSearchLayout>
-          <el-form-item label="收费站名称" prop="tollNameMerge">
-            <el-input class="searchWidthFixed" v-model="queryParams.tollNameMerge" placeholder="请输入收费站名称" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="所属路段" prop="sectionName">
+            <el-input class="searchWidthFixed" v-model="queryParams.sectionName" placeholder="请输入所属路段" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
+        <ColLayout isDefaultSearchLayout>
+          <el-form-item label="收费站名称" prop="tollName">
+            <el-input class="searchWidthFixed" v-model="queryParams.tollName" placeholder="请输入收费站名称" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
         <ColLayout isDefaultSearchLayout>
@@ -89,7 +96,7 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '路线编号', name: 'roadCode', show: true, overflowTool: true },
-          { label: '所属路段编码', name: 'sectionCode', show: true, overflowTool: true },
+          { label: '所属路段', name: 'sectionName', show: true, overflowTool: true },
           { label: '收费站编号', name: 'tollCode', show: true, overflowTool: true },
           { label: '收费站名称', name: 'tollName', show: true, overflowTool: true },
           { label: '所属机构名称', name: 'orgName', show: true, overflowTool: true },

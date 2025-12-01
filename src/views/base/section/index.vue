@@ -2,11 +2,11 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
-        <ColLayout isDefaultSearchLayout>
+        <!--  <ColLayout isDefaultSearchLayout>
           <el-form-item label="路线编码" prop="roadCode">
             <el-input class="searchWidthFixed" v-model="queryParams.roadCode" placeholder="请输入路线编码" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
-        </ColLayout>
+        </ColLayout> -->
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="路线名称" prop="roadName">
             <el-input class="searchWidthFixed" v-model="queryParams.roadName" placeholder="请输入路线名称" clearable size="small" @keyup.enter.native="getList" />

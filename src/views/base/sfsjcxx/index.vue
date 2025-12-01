@@ -2,6 +2,13 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
       <RowLayout>
+
+        <ColLayout isDefaultSearchLayout>
+          <el-form-item label="路段名称" prop="ssldmc">
+            <el-input class="searchWidthFixed" v-model="queryParams.ssldmc" placeholder="请输入路段名称" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item>
+        </ColLayout>
+
         <ColLayout isDefaultSearchLayout>
           <el-form-item label="收费所名称" prop="sfsmc">
             <el-input class="searchWidthFixed" v-model="queryParams.sfsmc" placeholder="请输入收费所名称" clearable size="small" @keyup.enter.native="getList" />
@@ -80,10 +87,10 @@ export default {
         isMultiple: true,
         typeIndex: true,
         tableHeader: [
-          { label: '收费所名称', name: 'sfsmc', show: true, overflowTool: true },
           { label: '所属路线编号', name: 'sslxbh', show: true, overflowTool: true },
           { label: '所属路线名称', name: 'sslxmc', show: true, overflowTool: true },
           { label: '所属路段名称', name: 'ssldmc', show: true, overflowTool: true },
+          { label: '收费所名称', name: 'sfsmc', show: true, overflowTool: true },
           { label: '所处桩号', name: 'sczhK', show: true, overflowTool: true },
           { label: '经度', name: 'jd', show: true, overflowTool: true },
           { label: '纬度', name: 'wd', show: true, overflowTool: true },
