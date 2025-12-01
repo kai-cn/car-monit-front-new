@@ -240,63 +240,62 @@ export default {
               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
             }
           },
+
+          {
+            label: '通行时间', name: 'inTime', show: true, width: 160, formatter: (row, col) => {
+              let str = '';
+              if (row.inTime) {
+                str += row.inTime + "-"
+              }
+              if (row.outTime) {
+                str += row.outTime
+              }
+              return str;
+            }
+          },
+          {
+            label: '经过门架时间', name: 'gantryTime', show: true, width: 160, formatter: (row, col) => {
+              let str = '';
+              if (row.gantryTime) {
+                str += row.gantryTime + "-"
+              }
+              if (row.outTime) {
+                str += row.outGantryTime
+              }
+              return str;
+            }
+          },
+          {
+            label: '入口站及出口站', name: 'inStation', show: true, width: 160, formatter: (row, col) => {
+              let str = '';
+              if (row.inStation) {
+                str += row.inStation + "-"
+              }
+              if (row.inTime) {
+                str += row.outStation
+              }
+              return str;
+            }
+          },
+
+          {
+            label: '起始门架及终止门架', name: 'gantrytStation', show: true, width: 160, formatter: (row, col) => {
+              let str = '';
+              if (row.gantrytStation) {
+                str += row.gantrytStation + "-"
+              }
+              if (row.gantryTime) {
+                str += row.outGantrytStation + " "
+              }
+              return str;
+            }
+          },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
           {
             label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
               return this.getTableDic(this.runTypeDictList, row.passType);
             }
           },
-          {
-            label: '入口站及时间', name: 'inStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
-              let str = '';
-              if (row.inStation) {
-                str += row.inStation + " "
-              }
-              if (row.inTime) {
-                str += row.inTime + " "
-              }
-              return str;
-            }
-          },
-          {
-            label: '出口站及时间', name: 'outStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
-              let str = '';
-              if (row.outStation) {
-                str += row.outStation + " "
-              }
-              if (row.outTime) {
-                str += row.outTime + " "
-              }
-              return str;
-            }
-          },
-          {
-            label: '起始门架及时间', name: 'gantrytStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
-              let str = '';
-              if (row.gantrytStation) {
-                str += row.gantrytStation + " "
-              }
-              if (row.gantryTime) {
-                str += row.gantryTime + " "
-              }
-              return str;
-            }
-          },
-          {
-            label: '终止门架及时间', name: 'outGantrytStation', show: true, overflowTool: true, width: 140, formatter: (row, col) => {
-              let str = '';
-              if (row.outGantrytStation) {
-                str += row.outGantrytStation + " "
-              }
-              if (row.outGantrytStation) {
-                str += row.outGantryTime + " "
-              }
-              return str;
-            }
-          },
-
-          /*   { label: '异常通行门架次数', name: 'escapedNum', show: true, overflowTool: true, width: 135 }, */
-
           {
             label: '逃费类型', name: 'escapedType', show: true, width: 130, overflowTool: true, formatter: (row, col) => {
               return this.getTableDicMore(this.escapedTypeDictList, row.escapedType ? row.escapedType.split(',') : []);
