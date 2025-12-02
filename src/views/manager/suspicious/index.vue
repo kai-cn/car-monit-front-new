@@ -254,10 +254,10 @@ export default {
                       }
          }, */
           {
-            label: '经过门架时间', name: 'gantryTime', show: true, width: 160, formatter: (row, col) => {
+            label: '经过门架时间', name: 'gantryTime', show: true, width: 175, formatter: (row, col) => {
               let str = '';
               if (row.gantryTime) {
-                str += row.gantryTime + "至"
+                str += row.gantryTime + "</br><span style='color:#999;margin-right:8px;'>至</span>"
               }
               if (row.outTime) {
                 str += row.outGantryTime
@@ -278,10 +278,10 @@ export default {
              }
            }, */
           {
-            label: '起始门架及终止门架', name: 'gantrytStation', show: true, width: 160, formatter: (row, col) => {
+            label: '起始门架及终止门架', name: 'gantrytStation', show: true, width: 230, formatter: (row, col) => {
               let str = '';
               if (row.gantrytStation) {
-                str += row.gantrytStation + "至"
+                str += row.gantrytStation + "</br><span style='color:#999;margin-right:8px;'>至</span>"
               }
               if (row.gantryTime) {
                 str += row.outGantrytStation
