@@ -257,7 +257,7 @@ export default {
             label: '经过门架时间', name: 'gantryTime', show: true, width: 160, formatter: (row, col) => {
               let str = '';
               if (row.gantryTime) {
-                str += row.gantryTime + "-"
+                str += row.gantryTime + "至"
               }
               if (row.outTime) {
                 str += row.outGantryTime
@@ -265,27 +265,26 @@ export default {
               return str;
             }
           },
-          {
-            label: '入口站及出口站', name: 'inStation', show: true, width: 160, formatter: (row, col) => {
-              let str = '';
-              if (row.inStation) {
-                str += row.inStation + "-"
-              }
-              if (row.inTime) {
-                str += row.outStation
-              }
-              return str;
-            }
-          },
-
+          /*  {
+             label: '入口站及出口站', name: 'inStation', show: true, width: 160, formatter: (row, col) => {
+               let str = '';
+               if (row.inStation) {
+                 str += row.inStation + "至"
+               }
+               if (row.inTime) {
+                 str += row.outStation
+               }
+               return str;
+             }
+           }, */
           {
             label: '起始门架及终止门架', name: 'gantrytStation', show: true, width: 160, formatter: (row, col) => {
               let str = '';
               if (row.gantrytStation) {
-                str += row.gantrytStation + "-"
+                str += row.gantrytStation + "至"
               }
               if (row.gantryTime) {
-                str += row.outGantrytStation + " "
+                str += row.outGantrytStation
               }
               return str;
             }
