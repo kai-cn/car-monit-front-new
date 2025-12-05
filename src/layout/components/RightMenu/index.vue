@@ -15,7 +15,7 @@
             <el-dropdown-item> <span @click="linktomyselfCenter">个人中心</span> </el-dropdown-item>
             <!-- <el-dropdown-item> <span @click="largeScreen">进入大屏</span> </el-dropdown-item> -->
             <el-dropdown-item> <span @click="logout">退出系统</span> </el-dropdown-item>
-            <el-dropdown-item> <span @click="handleDowload" v-loading="downloadLoading">操作手册下载</span>
+            <el-dropdown-item> <span @click="handleDowload" v-loading="downloadLoading">操作手册</span>
             </el-dropdown-item>
           </el-dropdown-menu>
         </el-dropdown>
@@ -60,7 +60,7 @@ export default {
         return
       }
       this.downloadLoading = true
-      handleDownUrl(process.env.VUE_APP_BOOK_URL, '车辆监控APP.zip').finally(() => {
+      handleDownUrl(process.env.VUE_APP_BOOK_URL, '吉安东管理中心重点车辆监测平台操作手册.docx').finally(() => {
         this.downloadLoading = false
       })
     },
