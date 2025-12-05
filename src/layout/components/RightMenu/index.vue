@@ -4,7 +4,7 @@
       <div @click="largeScreen" class="welcome_daping" v-hasPermi="['manager:bigScreennew']">进入大屏</div>
       <div class="welcome-text">
 
-        <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
+        <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click" :hide-on-click="false">
           <div class="avatar-wrapper">
             <!--  <img :src="avatar" class="user-avatar"> -->
             <img :src="imgName" class="img_name" alt="" srcset="">
@@ -15,6 +15,8 @@
             <el-dropdown-item> <span @click="linktomyselfCenter">个人中心</span> </el-dropdown-item>
             <!-- <el-dropdown-item> <span @click="largeScreen">进入大屏</span> </el-dropdown-item> -->
             <el-dropdown-item> <span @click="logout">退出系统</span> </el-dropdown-item>
+            <el-dropdown-item> <span @click="handleDowload" v-loading="downloadLoading">操作手册下载</span>
+            </el-dropdown-item>
           </el-dropdown-menu>
         </el-dropdown>
       </div>
@@ -34,6 +36,8 @@
 <script>
 import { mapGetters } from 'vuex'
 import store from "@/store";
+import { handleDownUrl } from "@/utils/ruoyi";
+
 export default {
   computed: {
     ...mapGetters(['nickName'])
@@ -45,10 +49,21 @@ export default {
   },
   data() {
     return {
-      imgName: store.getters.avatar
+      imgName: store.getters.avatar,
+      downloadLoading: false
     }
   },
   methods: {
+    handleDowload() {
+      if (this.downloadLoading) {
+        this.$message.warning('操作手册正在下载中...')
+        return
+      }
+      this.downloadLoading = true
+      handleDownUrl(process.env.VUE_APP_BOOK_URL, '车辆监控APP.zip').finally(() => {
+        this.downloadLoading = false
+      })
+    },
     linktomyselfCenter() {
       this.$router.push('/user/profile')
     },
@@ -71,17 +86,20 @@ export default {
 </script>
 <style lang='scss'>
 @import '~@/assets/styles/variables.scss';
+
 .img_name {
   height: 32px;
   width: 32px;
   border-radius: 50%;
   margin-right: 10px;
 }
+
 .welcome_daping {
   margin-right: 20px;
   color: #fff;
   cursor: pointer;
 }
+
 .right-menu {
   position: relative;
   height: 31px;
@@ -96,10 +114,12 @@ export default {
     font-weight: 400;
     border-radius: 6px;
     margin-right: 20px;
+
     .user-name-color {
       margin-right: 10px;
       font-weight: 500;
     }
+
     .avatar-wrapper {
       display: flex;
       flex-direction: row;
