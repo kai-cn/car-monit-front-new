@@ -5,197 +5,167 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="代理主键" prop="agentPk">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.agentPk"
-                        placeholder="请输入代理主键"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.agentPk" placeholder="请输入代理主键" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="源系统主键" prop="yxtzj">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.yxtzj"
-                        placeholder="请输入源系统主键"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.yxtzj" placeholder="请输入源系统主键" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="服务区编码" prop="fwqbm">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fwqbm"
-                        placeholder="请输入服务区编码"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fwqbm" placeholder="请输入服务区编码" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="服务区名称" prop="fwqmc">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fwqmc"
-                        placeholder="请输入服务区名称"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fwqmc" placeholder="请输入服务区名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="纬度" prop="wd">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.wd" placeholder="请输入纬度"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.wd" placeholder="请输入纬度" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="方向名称" prop="fxmc">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fxmc"
-                        placeholder="请输入方向名称"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fxmc" placeholder="请输入方向名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="方向代码" prop="fxdm">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fxdm"
-                        placeholder="请输入方向代码"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.fxdm" placeholder="请输入方向代码" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="经度" prop="jd">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.jd" placeholder="请输入经度"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.jd" placeholder="请输入经度" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所属路线编号" prop="sslxbh">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sslxbh"
-                        placeholder="请输入所属路线编号"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sslxbh" placeholder="请输入所属路线编号" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所属路线名称" prop="sslxmc">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sslxmc"
-                        placeholder="请输入所属路线名称"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sslxmc" placeholder="请输入所属路线名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所属路段编号" prop="ssldbh">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssldbh"
-                        placeholder="请输入所属路段编号"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssldbh" placeholder="请输入所属路段编号" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所属路段名称" prop="ssldmc">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssldmc"
-                        placeholder="请输入所属路段名称"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssldmc" placeholder="请输入所属路段名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所处桩号(K格式)" prop="sczhkgs">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sczhkgs"
-                        placeholder="请输入所处桩号(K格式)"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sczhkgs" placeholder="请输入所处桩号(K格式)" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所处桩号(数值格式)" prop="sczhszgs">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sczhszgs"
-                        placeholder="请输入所处桩号(数值格式)"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sczhszgs" placeholder="请输入所处桩号(数值格式)" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所属管理中心编码" prop="ssglzxbm">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssglzxbm"
-                        placeholder="请输入所属管理中心编码"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssglzxbm" placeholder="请输入所属管理中心编码" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="所属管理中心名称" prop="ssglzxmc">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssglzxmc"
-                        placeholder="请输入所属管理中心名称"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.ssglzxmc" placeholder="请输入所属管理中心名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="行政区划名称" prop="xzqhmc">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.xzqhmc"
-                        placeholder="请输入行政区划名称"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.xzqhmc" placeholder="请输入行政区划名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="营业日期" prop="yyrq">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.yyrq"
-                        placeholder="请输入营业日期"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.yyrq" placeholder="请输入营业日期" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="车位数" prop="cws">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.cws" placeholder="请输入车位数"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.cws" placeholder="请输入车位数" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="是否设置了卡口" prop="sfszlkk">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sfszlkk"
-                        placeholder="请输入是否设置了卡口"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sfszlkk" placeholder="请输入是否设置了卡口" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="充电桩数" prop="cdzs">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.cdzs"
-                        placeholder="请输入充电桩数"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.cdzs" placeholder="请输入充电桩数" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="是否餐饮服务" prop="sfcyfw">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sfcyfw"
-                        placeholder="请输入是否餐饮服务"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sfcyfw" placeholder="请输入是否餐饮服务" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="是否提供住宿服务" prop="sftgzsfw">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgzsfw"
-                        placeholder="请输入是否提供住宿服务"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgzsfw" placeholder="请输入是否提供住宿服务" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="是否提供汽修服务" prop="sftgqxfw">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgqxfw"
-                        placeholder="请输入是否提供汽修服务"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgqxfw" placeholder="请输入是否提供汽修服务" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="是否提供超市服务" prop="sftgcsfw">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgcsfw"
-                        placeholder="请输入是否提供超市服务"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgcsfw" placeholder="请输入是否提供超市服务" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="是否提供加油服务" prop="sftgjyfw">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgjyfw"
-                        placeholder="请输入是否提供加油服务"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgjyfw" placeholder="请输入是否提供加油服务" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="面积(平方米)" prop="mj">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.mj"
-                        placeholder="请输入面积(平方米)"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.mj" placeholder="请输入面积(平方米)" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="是否提供厕所服务" prop="sftgcshfw">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgcshfw"
-                        placeholder="请输入是否提供厕所服务"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sftgcshfw" placeholder="请输入是否提供厕所服务" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="行政区划代码" prop="xzqhdm">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.xzqhdm"
-                        placeholder="请输入行政区划代码"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.xzqhdm" placeholder="请输入行政区划代码" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="使用年限" prop="synx">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.synx"
-                        placeholder="请输入使用年限"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.synx" placeholder="请输入使用年限" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="来源系统" prop="lyxt">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lyxt"
-                        placeholder="请输入来源系统"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.lyxt" placeholder="请输入来源系统" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="加载日期" prop="loadTime">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.loadTime"
-                        placeholder="请输入加载日期"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.loadTime" placeholder="请输入加载日期" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="全字段MD5" prop="allColPk">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.allColPk"
-                        placeholder="请输入全字段MD5"/>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.allColPk" placeholder="请输入全字段MD5" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -233,13 +203,13 @@
             </template>
             <span>{{ form.sslxbh }}</span>
           </el-descriptions-item>
-          <el-descriptions-item>
+          <!-- <el-descriptions-item>
             <template slot="label">
               所属路线名称
             </template>
             <span>{{ form.sslxmc }}</span>
           </el-descriptions-item>
-
+ -->
           <el-descriptions-item>
             <template slot="label">
               所处桩号
@@ -260,8 +230,8 @@
 </template>
 
 <script>
-import {getFwqjcxx, addFwqjcxx, updateFwqjcxx} from "@/api/base/fwqjcxx";
-import {dialogLoading} from '@/mixins/dialogLoading.js'
+import { getFwqjcxx, addFwqjcxx, updateFwqjcxx } from "@/api/base/fwqjcxx";
+import { dialogLoading } from '@/mixins/dialogLoading.js'
 
 export default {
   mixins: [dialogLoading],
@@ -312,109 +282,109 @@ export default {
       // 表单校验
       rules: {
         agentPk: [
-          {required: true, message: '代理主键不能为空', trigger: "blur"}
+          { required: true, message: '代理主键不能为空', trigger: "blur" }
         ],
         yxtzj: [
-          {required: true, message: '源系统主键不能为空', trigger: "blur"}
+          { required: true, message: '源系统主键不能为空', trigger: "blur" }
         ],
         fwqbm: [
-          {required: true, message: '服务区编码不能为空', trigger: "blur"}
+          { required: true, message: '服务区编码不能为空', trigger: "blur" }
         ],
         fwqmc: [
-          {required: true, message: '服务区名称不能为空', trigger: "blur"}
+          { required: true, message: '服务区名称不能为空', trigger: "blur" }
         ],
         wd: [
-          {required: true, message: '纬度不能为空', trigger: "blur"}
+          { required: true, message: '纬度不能为空', trigger: "blur" }
         ],
         fxmc: [
-          {required: true, message: '方向名称不能为空', trigger: "blur"}
+          { required: true, message: '方向名称不能为空', trigger: "blur" }
         ],
         fxdm: [
-          {required: true, message: '方向代码不能为空', trigger: "blur"}
+          { required: true, message: '方向代码不能为空', trigger: "blur" }
         ],
         jd: [
-          {required: true, message: '经度不能为空', trigger: "blur"}
+          { required: true, message: '经度不能为空', trigger: "blur" }
         ],
         sslxbh: [
-          {required: true, message: '所属路线编号不能为空', trigger: "blur"}
+          { required: true, message: '所属路线编号不能为空', trigger: "blur" }
         ],
         sslxmc: [
-          {required: true, message: '所属路线名称不能为空', trigger: "blur"}
+          { required: true, message: '所属路线名称不能为空', trigger: "blur" }
         ],
         ssldbh: [
-          {required: true, message: '所属路段编号不能为空', trigger: "blur"}
+          { required: true, message: '所属路段编号不能为空', trigger: "blur" }
         ],
         ssldmc: [
-          {required: true, message: '所属路段名称不能为空', trigger: "blur"}
+          { required: true, message: '所属路段名称不能为空', trigger: "blur" }
         ],
         sczhkgs: [
-          {required: true, message: '所处桩号(K格式)不能为空', trigger: "blur"}
+          { required: true, message: '所处桩号(K格式)不能为空', trigger: "blur" }
         ],
         sczhszgs: [
-          {required: true, message: '所处桩号(数值格式)不能为空', trigger: "blur"}
+          { required: true, message: '所处桩号(数值格式)不能为空', trigger: "blur" }
         ],
         ssglzxbm: [
-          {required: true, message: '所属管理中心编码不能为空', trigger: "blur"}
+          { required: true, message: '所属管理中心编码不能为空', trigger: "blur" }
         ],
         ssglzxmc: [
-          {required: true, message: '所属管理中心名称不能为空', trigger: "blur"}
+          { required: true, message: '所属管理中心名称不能为空', trigger: "blur" }
         ],
         xzqhmc: [
-          {required: true, message: '行政区划名称不能为空', trigger: "blur"}
+          { required: true, message: '行政区划名称不能为空', trigger: "blur" }
         ],
         yyrq: [
-          {required: true, message: '营业日期不能为空', trigger: "blur"}
+          { required: true, message: '营业日期不能为空', trigger: "blur" }
         ],
         cws: [
-          {required: true, message: '车位数不能为空', trigger: "blur"}
+          { required: true, message: '车位数不能为空', trigger: "blur" }
         ],
         sfszlkk: [
-          {required: true, message: '是否设置了卡口不能为空', trigger: "blur"}
+          { required: true, message: '是否设置了卡口不能为空', trigger: "blur" }
         ],
         cdzs: [
-          {required: true, message: '充电桩数不能为空', trigger: "blur"}
+          { required: true, message: '充电桩数不能为空', trigger: "blur" }
         ],
         sfcyfw: [
-          {required: true, message: '是否餐饮服务不能为空', trigger: "blur"}
+          { required: true, message: '是否餐饮服务不能为空', trigger: "blur" }
         ],
         sftgzsfw: [
-          {required: true, message: '是否提供住宿服务不能为空', trigger: "blur"}
+          { required: true, message: '是否提供住宿服务不能为空', trigger: "blur" }
         ],
         sftgqxfw: [
-          {required: true, message: '是否提供汽修服务不能为空', trigger: "blur"}
+          { required: true, message: '是否提供汽修服务不能为空', trigger: "blur" }
         ],
         sftgcsfw: [
-          {required: true, message: '是否提供超市服务不能为空', trigger: "blur"}
+          { required: true, message: '是否提供超市服务不能为空', trigger: "blur" }
         ],
         sftgjyfw: [
-          {required: true, message: '是否提供加油服务不能为空', trigger: "blur"}
+          { required: true, message: '是否提供加油服务不能为空', trigger: "blur" }
         ],
         mj: [
-          {required: true, message: '面积(平方米)不能为空', trigger: "blur"}
+          { required: true, message: '面积(平方米)不能为空', trigger: "blur" }
         ],
         sftgcshfw: [
-          {required: true, message: '是否提供厕所服务不能为空', trigger: "blur"}
+          { required: true, message: '是否提供厕所服务不能为空', trigger: "blur" }
         ],
         xzqhdm: [
-          {required: true, message: '行政区划代码不能为空', trigger: "blur"}
+          { required: true, message: '行政区划代码不能为空', trigger: "blur" }
         ],
         synx: [
-          {required: true, message: '使用年限不能为空', trigger: "blur"}
+          { required: true, message: '使用年限不能为空', trigger: "blur" }
         ],
         lyxt: [
-          {required: true, message: '来源系统不能为空', trigger: "blur"}
+          { required: true, message: '来源系统不能为空', trigger: "blur" }
         ],
         loadTime: [
-          {required: true, message: '加载日期不能为空', trigger: "blur"}
+          { required: true, message: '加载日期不能为空', trigger: "blur" }
         ],
         allColPk: [
-          {required: true, message: '全字段MD5不能为空', trigger: "blur"}
+          { required: true, message: '全字段MD5不能为空', trigger: "blur" }
         ],
       },
     }
   },
   methods: {
-    init({flag, id}) {
+    init({ flag, id }) {
       this.flag = flag
       let o = {
         'add': () => {
