@@ -49,6 +49,7 @@ export default {
   },
   data() {
     return {
+      gantryDirectionList: [],
       /** 表单是否编辑 */
       datFromDisabled: false,
       /** 遮罩层 */
@@ -102,12 +103,24 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '所属路线编号', name: 'sslxbh', show: true, overflowTool: true },
-          { label: '所属路线名称', name: 'sslxmc', show: true, overflowTool: true },
+          /*   { label: '所属路线名称', name: 'sslxmc', show: true, overflowTool: true }, */
           /*  { label: '所属路段编号', name: 'ssldbh', show: true, overflowTool: true }, */
           { label: '所属路段名称', name: 'ssldmc', show: true, overflowTool: true },
           { label: '所属管理中心', name: 'ssglzxmc', show: true, overflowTool: true },
           { label: '服务区编码', name: 'fwqbm', show: true, overflowTool: true },
           { label: '服务区名称', name: 'fwqmc', show: true, overflowTool: true },
+          {
+            label: '方向', name: 'fxdm', show: true, overflowTool: true,
+            formatter: (row, col) => {
+              let str = "";
+              if (row.fxdm == '1') {
+                str = "上行";
+              } else if (row.fxdm == '2') {
+                str = "下行";
+              }
+              return str;
+            }
+          },
           { label: '所处桩号', name: 'sczhkgs', show: true, overflowTool: true },
           { label: '纬度', name: 'wd', show: true, overflowTool: true },
           { label: '经度', name: 'jd', show: true, overflowTool: true },
@@ -168,6 +181,9 @@ export default {
     };
   },
   created() {
+    this.getDictMore("gantry_direction").then((response) => {
+      this.gantryDirectionList = response.data.gantry_direction
+    });
     this.getList();
   },
   methods: {
