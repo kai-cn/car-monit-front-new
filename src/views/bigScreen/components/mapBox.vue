@@ -977,8 +977,8 @@ export default {
         if (zoom > zoomNum && _this.isZoom) {
           //层级大于zoomNum 不聚合
           _this.isZoom = false;
-          _this.distance = 0;
-          _this.createMarkers(_this.markers);
+          _this.distance = 20;
+          _this.createPolyMarkers(_this.markers);
         } else if (zoom < zoomNum && !_this.isZoom) {
           _this.clearMarkers();
           _this.isZoom = true;
@@ -1810,4 +1810,5 @@ export default {
   height: 200% !important;
   transform: scale(1, 0.5) translateY(-50%) !important;
 }
+
 </style>

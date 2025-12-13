@@ -3,26 +3,33 @@
     <div class="home_hander">
       <div class="searchBox items-center">
         <div class="search-label">路段</div>
-        <el-select size="mini" multiple collapse-tags v-model="queryParams.sectionCode" clearable filterable @change="getLuduan" style="width: 200px" placeholder="请选择" class="date-select">
-          <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName" :value="item.sectionCode">
+        <el-select size="mini" multiple collapse-tags v-model="queryParams.sectionCode" clearable filterable
+          @change="getLuduan" style="width: 200px" placeholder="请选择" class="date-select">
+          <el-option v-for="item in luduanTypeList" :key="item.sectionCode" :label="item.sectionName"
+            :value="item.sectionCode">
           </el-option>
         </el-select>
         <div style="margin: 0 5px">-</div>
-        <el-select size="mini" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList" style="width: 120px;" placeholder="请选择" class="date-select">
+        <el-select size="mini" v-model="queryParams.type" clearable filterable @change="getTollGantryFwqList"
+          style="width: 120px;" placeholder="请选择" class="date-select">
           <el-option v-for="item in mapTypeList" :key="item.id" :label="item.title" :value="item.id">
           </el-option>
         </el-select>
         <div style="margin: 0 5px">-</div>
-        <el-select size="mini" v-model="queryParams.code" clearable filterable collapse-tags multiple style="width: 300px;" placeholder="请选择" class="date-select">
+        <el-select size="mini" v-model="queryParams.code" clearable filterable collapse-tags multiple
+          style="width: 300px;" placeholder="请选择" class="date-select">
           <el-option v-for="item in mapTypeItemList" :key="item.code" :label="item.name" :value="item.code">
           </el-option>
         </el-select>
         <div class="search-label">逃费类型</div>
-        <el-select size="mini" v-model="queryParams.escapedType" clearable filterable style="width: 120px; margin-right: 20px" placeholder="请选择" class="date-select">
-          <el-option v-for="item in escapedTypeDictList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
+        <el-select size="mini" v-model="queryParams.escapedType" clearable filterable
+          style="width: 120px; margin-right: 20px" placeholder="请选择" class="date-select">
+          <el-option v-for="item in escapedTypeDictList" :key="item.dictValue" :label="item.dictLabel"
+            :value="item.dictValue">
           </el-option>
         </el-select>
-        <el-input size="mini" v-model="queryParams.carNoQuery" clearable filterable placeholder="请输入车辆" class="date-select" style="width: 140px; margin-right: 20px" />
+        <el-input size="mini" v-model="queryParams.carNoQuery" clearable filterable placeholder="请输入车辆"
+          class="date-select" style="width: 140px; margin-right: 20px" />
         <el-button size="mini" type="primary" icon="el-icon-search" @click="getCarLocation">搜索</el-button>
         <el-button size="mini" type="" icon="el-icon-search" @click="resetFn">重置</el-button>
       </div>
@@ -32,24 +39,27 @@
             <template slot="title">
               <div class="flex-items-center" style="width: calc(100% - 50px)">
                 <div class="ellipsisBox" :style="{
-                    width: queryParams.code.length > 0 ? '50%' : '100%',
-                  }">
+          width: queryParams.code.length > 0 ? '50%' : '100%',
+        }">
                   已选路段:
                   {{ showLuDuanNames.map((item) => item.label).join(",") }}
                 </div>
                 <div v-if="queryParams.code.length > 0" class="ellipsisBox" style="width: 50%">
                   已选{{
-                    mapTypeList.find((item) => item.id === queryParams.type)
-                      .title
-                  }}: {{ mapTypeItemNames.map((item) => item.label).join(",") }}
+          mapTypeList.find((item) => item.id === queryParams.type)
+            .title
+        }}: {{ mapTypeItemNames.map((item) => item.label).join(",") }}
                 </div>
               </div>
             </template>
             <div class="flex-box tagBox">
-              <el-tag closable v-for="(item, k) in showLuDuanNames" :key="k" @close="deleteTag(item)">{{ item.label }}</el-tag>
+              <el-tag closable v-for="(item, k) in showLuDuanNames" :key="k" @close="deleteTag(item)">{{ item.label
+                }}</el-tag>
             </div>
             <div class="flex-box tagBox" style="margin-top: 5px">
-              <el-tag type="warning" closable v-for="(item, k) in mapTypeItemNames" :key="k" @close="deleteTag2(item)">{{ item.label }}</el-tag>
+              <el-tag type="warning" closable v-for="(item, k) in mapTypeItemNames" :key="k"
+                @close="deleteTag2(item)">{{ item.label
+                }}</el-tag>
             </div>
           </el-collapse-item>
         </el-collapse>
@@ -61,7 +71,15 @@
       <span>重点车辆</span>
     </div>
     <div class="city-map" style="width: 100%; height: 100%" v-loading="loading">
-      <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
+      <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem" :isPoly="true"
+        @onPolyMarkerClick="onPolyMarkerClick">
+        <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
+          <div class="close el-icon-close" @click="polyMarkerList = []"></div>
+          <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
+            <img :src="v.iconStyle.img" /><span>{{ v.carNo }}</span> 
+          </div>
+        </div>
+      </mapBox>
     </div>
     <div class="home_bottom">
       <homeBottom @zhuijiabox="getzhuijiabox" ref="homeBottom" :parentParams="parentParams"></homeBottom>
@@ -149,6 +167,7 @@ export default {
       cardirectionDictList: [],
       plateColorDictList: [],
       intervalIndex: null,
+      polyMarkerList: []
     };
   },
   computed: {
@@ -278,6 +297,9 @@ export default {
         }
       });
     },
+    onPolyMarkerClick(e) {
+      this.polyMarkerList = e
+    },
     // 获取图层传来信息
     getMapItem(row) {
       console.log(row, "获取图层传来信息");
@@ -312,6 +334,7 @@ export default {
               latitude: item.lat,
               longitude: item.lon,
               id: item.id,
+              carNo: item.carNo,
               iconStyle: {
                 img: require("@/assets/images/bigScreen/zdcl.png"),
                 size: [0, 1], //图片大小 default: 1
@@ -427,8 +450,7 @@ export default {
   .el-select-dropdown__item {
     color: #fff;
 
-    &.selected {
-    }
+    &.selected {}
 
     &.hover {
       background-color: #235f85;
@@ -447,6 +469,7 @@ export default {
 #boxMap .el-date-editor.el-input {
   width: 160px;
 }
+
 .map_legend {
   position: absolute;
   right: 20px;
@@ -462,12 +485,14 @@ export default {
   border-radius: 10px;
   font-size: 14px;
   color: #000;
+
   .map_legend_img {
     width: 20px;
     height: 26px;
     margin-right: 10px;
   }
 }
+
 .home_hander {
   top: 0px;
   left: 0px;
@@ -477,20 +502,24 @@ export default {
 
   background-color: #ffffff;
   z-index: 333;
+
   .searchBox {
     padding: 10px 0;
     flex-wrap: wrap;
   }
+
   .ellipsisBox {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+
   .tagBox {
     flex-wrap: wrap;
     gap: 5px;
   }
 }
+
 .home_bottom {
   position: absolute;
   left: 0;
@@ -498,6 +527,7 @@ export default {
   width: 100%;
   height: 230px;
 }
+
 .home-parent-box {
   width: 100%;
   height: 100%;
@@ -598,8 +628,7 @@ export default {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background: url('~@/assets/images/bigScreen/legend_bg.png') center center /
-    100% 100% no-repeat;
+  background: url('~@/assets/images/bigScreen/legend_bg.png') center center / 100% 100% no-repeat;
 
   img {
     width: 16px;
@@ -611,8 +640,7 @@ export default {
   position: fixed;
   width: 452px;
   height: 322px;
-  background: url('~@/assets/images/bigScreen/popup1.png') center/ 100% 100%
-    no-repeat;
+  background: url('~@/assets/images/bigScreen/popup1.png') center/ 100% 100% no-repeat;
   transform: translate(-50%, -50%);
   left: 50%;
   top: 50%;
@@ -661,8 +689,41 @@ export default {
     position: absolute;
     right: 30px;
     top: 25px;
-    background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100%
-      no-repeat;
+    background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100% no-repeat;
+  }
+}
+
+.polyMarkerListBox {
+  // height: 220px;
+  padding: 10px 10px;
+  box-sizing: border-box;
+  width: 150px;
+  position: relative;
+  background-color: #fff;
+  max-height: 200px;
+  overflow: auto;
+
+  .close {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    cursor: pointer;
+    font-size: 26px;
+  }
+
+  .item {
+    height: 30px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    line-height: 30px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    span {
+      margin-left: 10px;
+    }
   }
 }
 </style>

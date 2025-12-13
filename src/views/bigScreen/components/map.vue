@@ -40,7 +40,15 @@
     <mapLegend ref="legend" :type="legendType" @change="legendChange">
     </mapLegend>
     <div class="city-map" style="width: 100%; height: 100%;" v-loading="loading">
-      <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem"></mapBox>
+      <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem" :isPoly="true"
+        @onPolyMarkerClick="onPolyMarkerClick">
+        <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
+          <div class="close el-icon-close" @click="polyMarkerList = []"></div>
+          <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
+            <img :src="v.iconStyle.img" /><span>{{ v.carNo }}</span> 
+          </div>
+        </div>
+      </mapBox>
     </div>
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
       <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
@@ -122,6 +130,7 @@ export default {
       timeLeft: 300, // 初始倒计时时间，例如10秒
       timer: null, // 用于存储setInterval的返回值，以便可以清除定时器
       interval: null,
+      polyMarkerList:[]
     }
   },
   computed: {
@@ -179,7 +188,9 @@ export default {
         { id: 3, title: '服务区' },
       ]
     },
-
+    onPolyMarkerClick(e) {
+      this.polyMarkerList = e
+    },
     // 获取图层传来信息
     getMapItem(row) {
       console.log(row, '获取图层传来信息')
@@ -221,6 +232,7 @@ export default {
           // var list = [{lon:115.269722,lat:26.733379},{lon:115.135507,lat:27.229632}]
           this.carLocationList.map(item => {
             let obj = {
+              carNo: item.carNo,
               latitude: item.lat,
               longitude: item.lon,
               id: item.id,
@@ -516,6 +528,40 @@ export default {
     top: 25px;
     background: url('~@/assets/images/bigScreen/close0.png') center/ 100% 100%
       no-repeat;
+  }
+}
+
+.polyMarkerListBox {
+  // height: 220px;
+  padding: 10px 10px;
+  box-sizing: border-box;
+  width: 150px;
+  position: relative;
+  background-color: #fff;
+  max-height: 200px;
+  overflow: auto;
+
+  .close {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    cursor: pointer;
+    font-size: 26px;
+  }
+
+  .item {
+    height: 30px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    line-height: 30px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    span {
+      margin-left: 10px;
+    }
   }
 }
 </style>
