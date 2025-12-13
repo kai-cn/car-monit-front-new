@@ -73,10 +73,11 @@
     <div class="city-map" style="width: 100%; height: 100%" v-loading="loading">
       <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem" :isPoly="true"
         @onPolyMarkerClick="onPolyMarkerClick">
+        <div class="close el-icon-close" @click="polyMarkerList = []" v-if="polyMarkerList && polyMarkerList.length"></div>
         <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
-          <div class="close el-icon-close" @click="polyMarkerList = []"></div>
+
           <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
-            <img :src="v.iconStyle.img" /><span>{{ v.carNo }}</span> 
+            <img :src="v.iconStyle.img" /><span>{{ v.carNo }}</span>
           </div>
         </div>
       </mapBox>
@@ -693,6 +694,15 @@ export default {
   }
 }
 
+.close {
+  position: relative;
+  right: -118px;
+  top: 27px;
+  cursor: pointer;
+  font-size: 26px;
+  z-index: 2;
+}
+
 .polyMarkerListBox {
   // height: 220px;
   padding: 10px 10px;
@@ -703,13 +713,7 @@ export default {
   max-height: 200px;
   overflow: auto;
 
-  .close {
-    position: absolute;
-    right: 3px;
-    top: 3px;
-    cursor: pointer;
-    font-size: 26px;
-  }
+
 
   .item {
     height: 30px;
