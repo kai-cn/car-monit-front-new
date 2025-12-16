@@ -629,7 +629,7 @@ export default {
     },
     /** 导出按钮操作 */
     handleExport() {
-      const queryParams = this.queryParams;
+
       this.$confirm("是否确认导出所有预警车辆数据项?", "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
@@ -643,10 +643,12 @@ export default {
         });
     },
     exportFn() {
-      const queryParams = this.queryParams;
+      let query = { ...this.queryParams };
+      query.sectionCode = this.queryParams.sectionCode.join(",") || null;
+      query.code = this.queryParams.code.join(",") || null;
       let surl = "/manager/carwarning/export";
       let fileName = "预警车辆.xlsx";
-      doExport(surl, queryParams, fileName);
+      doExport(surl, query, fileName);
     },
     /** 表单提交 */
     submitForm() {
