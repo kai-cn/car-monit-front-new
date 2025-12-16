@@ -59,22 +59,25 @@
             <div class="cheliang_list_tab_item_right">{{ warningInfo.gantryTime }}</div>
           </div>
           <div class="cheliang_list_tab_item">
+            <div class="cheliang_list_tab_item_left">预计下一位置：</div>
+            <div class="cheliang_list_tab_item_right">{{ warningInfo.nextPassAddress }}</div>
+          </div>
+
+        </div>
+        <div class="cheliang_list_tab">
+
+          <div class="cheliang_list_tab_item">
+            <div class="cheliang_list_tab_item_left">预计经过时间：</div>
+            <div class="cheliang_list_tab_item_right">{{ warningInfo.nextPassTime }}</div>
+          </div>
+
+          <div class="cheliang_list_tab_item">
             <div class="cheliang_list_tab_item_left">入口站：</div>
             <div class="cheliang_list_tab_item_right">{{ warningInfo.inStation }}</div>
           </div>
-        </div>
-        <div class="cheliang_list_tab">
           <div class="cheliang_list_tab_item">
             <div class="cheliang_list_tab_item_left">入口时间：</div>
             <div class="cheliang_list_tab_item_right">{{ warningInfo.inTime }}</div>
-          </div>
-          <div class="cheliang_list_tab_item">
-            <div class="cheliang_list_tab_item_left">预计下一位置：</div>
-            <div class="cheliang_list_tab_item_right">{{ warningInfo.nextPassTime }}</div>
-          </div>
-          <div class="cheliang_list_tab_item">
-            <div class="cheliang_list_tab_item_left">预计经过时间：</div>
-            <div class="cheliang_list_tab_item_right">{{ warningInfo.nextPassAddress }}</div>
           </div>
         </div>
         <div class="cheliang_list_tab">

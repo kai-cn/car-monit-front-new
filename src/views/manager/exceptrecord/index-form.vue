@@ -39,7 +39,7 @@
 
           <el-col :span="12">
             <el-form-item label="入口站">
-              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation" placeholder="请输入入口站">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.inStation" placeholder="请输入入口站">
                 <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('rkz')"></el-button>
               </el-input>
             </el-form-item>
@@ -53,7 +53,7 @@
 
           <el-col :span="12">
             <el-form-item label="出口站">
-              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation" placeholder="请输入出口站">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.outStation" placeholder="请输入出口站">
                 <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('ckz')"></el-button>
               </el-input>
             </el-form-item>

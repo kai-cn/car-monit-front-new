@@ -333,20 +333,20 @@ export default {
             overflowTool: true,
             width: 135,
           },
-          {
-            label: "入口站",
-            name: "inStation",
-            show: true,
-            overflowTool: true,
-            width: 120,
-          },
-          {
-            label: "入口时间",
-            name: "inTime",
-            show: true,
-            overflowTool: true,
-            width: 135,
-          },
+          /*  {
+             label: "入口站",
+             name: "inStation",
+             show: true,
+             overflowTool: true,
+             width: 120,
+           },
+           {
+             label: "入口时间",
+             name: "inTime",
+             show: true,
+             overflowTool: true,
+             width: 135,
+           }, */
           {
             label: "图片",
             name: "fileIds",

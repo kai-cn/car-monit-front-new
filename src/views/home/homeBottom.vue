@@ -10,8 +10,8 @@
         <div style="flex: 0.7;">车型</div>
         <div style="flex: 0.7;">逃费类型</div>
         <div style="flex: 0.7;">逃费金额</div>
-        <div style="flex: 1;">入口站</div>
-        <div style="flex: 1;">入口时间</div>
+        <!--  <div style="flex: 1;">入口站</div>
+        <div style="flex: 1;">入口时间</div> -->
         <div style="flex: 1;">最新经过位置</div>
         <div style="flex: 1;">经过时间</div>
         <div style="flex: 1;color: red;">预计下一位置</div>
@@ -25,8 +25,8 @@
           <div style="flex: 0.7;">{{ getTableDic(carTypeDictList, item.carType) }}</div>
           <div style="flex: 0.7;">{{ getTableDicMore(escapedTypeDictList, item.escapedType ? item.escapedType.split(',') : []) }}</div>
           <div style="flex: 0.7;">￥{{ item.escapedAmount }}</div>
-          <div style="flex: 1;">{{ item.inStation}}</div>
-          <div style="flex: 1;">{{ item.inTime }}</div>
+          <!--   <div style="flex: 1;">{{ item.inStation}}</div>
+          <div style="flex: 1;">{{ item.inTime }}</div> -->
           <div style="flex: 1;">{{ item.gantrytStation }}</div>
           <div style="flex: 1;">{{ item.gantryTime }}</div>
           <div style="flex: 1;">{{ item.nextPassAddress }}</div>
