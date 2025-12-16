@@ -353,6 +353,7 @@ export default {
     getCarLocation() {
       this.getListInfo();
       clearInterval(this.intervalIndex);
+      this.polyMarkerList = []
       this.intervalIndex = setInterval(this.getListInfo, 120000);
     },
     // 删除this.params.sectionCode中对应的id
