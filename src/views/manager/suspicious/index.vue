@@ -259,7 +259,7 @@ export default {
               if (row.gantryTime) {
                 str += row.gantryTime + "</br><span style='color:#999;margin-right:8px;'>至</span>"
               }
-              if (row.outTime) {
+              if (row.outGantryTime) {
                 str += row.outGantryTime
               }
               return str;
@@ -271,7 +271,7 @@ export default {
                if (row.inStation) {
                  str += row.inStation + "至"
                }
-               if (row.inTime) {
+               if (row.outStation) {
                  str += row.outStation
                }
                return str;
@@ -283,7 +283,7 @@ export default {
               if (row.gantrytStation) {
                 str += row.gantrytStation + "</br><span style='color:#999;margin-right:8px;'>至</span>"
               }
-              if (row.gantryTime) {
+              if (row.outGantrytStation) {
                 str += row.outGantrytStation
               }
               return str;
