@@ -340,12 +340,29 @@ export default {
             }, */
             {
               show: true,
-              label: "导入",
+              label: "车辆导入",
               type: "warning",
               icon: "el-icon-upload",
               size: "mini",
               hasPermi: ['manager:carinfo:add'],
               method: () => {
+                this.templateUploadData.action = process.env.VUE_APP_BASE_API + '/manager/carinfo/import';
+                this.templateUploadData.downloadUrl = '/downTemplate/carinfo';
+                this.templateUploadData.downloadName = '重点车辆导入.xlsx';
+                this.templateUploadData.show = true
+              }
+            },
+            {
+              show: true,
+              label: "追缴流水导入",
+              type: "warning",
+              icon: "el-icon-upload",
+              size: "mini",
+              hasPermi: ['manager:carinfo:add'],
+              method: () => {
+                this.templateUploadData.action = process.env.VUE_APP_BASE_API + '/manager/exceptrecord/import';
+                this.templateUploadData.downloadUrl = '/downTemplate/carExcept';
+                this.templateUploadData.downloadName = '追缴流水导入.xlsx';
                 this.templateUploadData.show = true
               }
             },

@@ -65,17 +65,17 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="应缴金额" prop="totalAmount">
+            <el-form-item label="应缴金额（元）" prop="totalAmount">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.totalAmount" type="numner" placeholder="请输入应缴金额" @blur="costJs" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="收费金额" prop="chargeAmount">
+            <el-form-item label="收费金额（元）" prop="chargeAmount">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.chargeAmount" type="numner" placeholder="请输入收费金额" @blur="costJs" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="差额">
+            <el-form-item label="差额（元）">
               {{form.difAmount}}
             </el-form-item>
           </el-col>
@@ -157,19 +157,19 @@
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
-              应缴金额
+              应缴金额（元）
             </template>
             <span>{{ form.totalAmount }}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
-              收费金额
+              收费金额（元）
             </template>
             <span>{{ form.chargeAmount }}</span>
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
-              差额
+              差额（元）
             </template>
             <span>{{ form.difAmount }}</span>
           </el-descriptions-item>
