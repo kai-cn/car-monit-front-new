@@ -70,25 +70,19 @@
                         <template slot="label">
                             模块菜单
                         </template>
-                        <span>{{ form.modelType }}</span>
+                        <span>{{ getDictLabel(modelTypeDictList, form.modelType) }}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
                             模块功能
                         </template>
-                        <span>{{ form.menuPoint }}</span>
+                        <span>{{ getDictLabel(menuPointDictList, form.menuPoint) }}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
                             查询条件
                         </template>
                         <span>{{ form.queryCondition }}</span>
-                    </el-descriptions-item>
-                    <el-descriptions-item >
-                        <template slot="label">
-                            备注
-                        </template>
-                        <span>{{ form.remark }}</span>
                     </el-descriptions-item>
                 </el-descriptions>
             </template>
@@ -106,10 +100,8 @@
         components: {
         },
         created() {
-                this.getDictMore("model_type,menu_point").then((response) => {
-                    this.modelTypeDictList = response.data.model_type
-                    this.menuPointDictList = response.data.menu_point
-                });
+            // 预加载字典，后续查看时直接使用缓存，避免字典未返回导致显示编码
+            this.loadDicts();
         },
         mounted() {
         },
@@ -120,6 +112,7 @@
                             menuPointDictList: [],
                                 modelTypeList:[],
                                 menuPointList:[],
+                dictPromise: null,
                 datFromDisabled: false,
                 form: {
                                 id: null,
@@ -158,20 +151,23 @@
         methods: {
             init({flag, id}) {
                 this.flag = flag
-                let o = {
-                    'add': () => {
-                        this.datFromDisabled = false
-                    },
-                    'edit': () => {
-                        this.datFromDisabled = false
-                        this.getData(id)
-                    },
-                    'view': () => {
-                        this.datFromDisabled = true
-                        this.getData(id)
+                // 确保字典加载完成后再进行查看/编辑，避免字典未就绪显示编码值
+                this.loadDicts().then(() => {
+                    let o = {
+                        'add': () => {
+                            this.datFromDisabled = false
+                        },
+                        'edit': () => {
+                            this.datFromDisabled = false
+                            this.getData(id)
+                        },
+                        'view': () => {
+                            this.datFromDisabled = true
+                            this.getData(id)
+                        }
                     }
-                }
-                o[flag]()
+                    o[flag]()
+                })
             },
             /** 提交按钮 */
             submitFormValidate() {
@@ -204,9 +200,24 @@
             },
             // 修改时回显数据
             getData(id) {
-                getQuerylog(id).then(response => {
+                return getQuerylog(id).then(response => {
                     this.form = response.data;
                 })
+            },
+            // 仅加载一次字典，重复调用直接复用 Promise
+            loadDicts() {
+                if (this.dictPromise) {
+                    return this.dictPromise
+                }
+                this.dictPromise = this.getDictMore("model_type,menu_point").then((response) => {
+                    this.modelTypeDictList = response.data.model_type
+                    this.menuPointDictList = response.data.menu_point
+                })
+                return this.dictPromise
+            },
+            getDictLabel(dictList, value) {
+                const item = Array.isArray(dictList) ? dictList.find(d => d.dictValue == value) : null;
+                return item ? item.dictLabel : value;
             }
         },
     }
