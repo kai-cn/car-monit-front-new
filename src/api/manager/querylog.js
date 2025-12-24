@@ -51,12 +51,3 @@ export function exportQuerylog(query) {
     params: query
   })
 }
-
-// 查询查询日志列表带时间范围
-export function listQuerylogByDate(query) {
-  return request({
-    url: '/manager/querylog/carStatics',
-    method: 'get',
-    params: query
-  })
-}

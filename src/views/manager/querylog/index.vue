@@ -67,7 +67,7 @@
 
 <script>
 
-import {listQuerylogByDate, delQuerylog, exportQuerylog} from "@/api/manager/querylog";
+import {listQuerylog, delQuerylog, exportQuerylog} from "@/api/manager/querylog";
 import dialogForm from './index-form'
 import { resetForm } from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
@@ -223,7 +223,7 @@ import { doExport } from '@/utils/ruoyi.js'
                 let query = {...this.queryParams}
                 query.pageNum = this.fetchList.listQuery.page
                 query.pageSize = this.fetchList.listQuery.pageSize
-                listQuerylogByDate(query).then(response => {
+                listQuerylog(query).then(response => {
                     this.fetchList.list = response.rows;
                     this.fetchList.total = response.total;
                     this.loading = false;
