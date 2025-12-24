@@ -49,7 +49,7 @@
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
       <template #rightTool>
-        <el-button type="warning" icon="el-icon-download" size="mini" v-hasPermi="['query:querylog:export']" @click="handleExport()">导出</el-button>
+        <el-button type="warning" icon="el-icon-download" size="mini" v-hasPermi="['manager:querylog:export']" @click="handleExport()">导出</el-button>
       </template>
     </xTable>
 
@@ -66,7 +66,7 @@
 
 <script>
 
-import {listQuerylog, delQuerylog, exportQuerylog} from "@/api/query/querylog";
+import {listQuerylog, delQuerylog, exportQuerylog} from "@/api/manager/querylog";
 import dialogForm from './index-form'
 import {resetForm} from "@/utils/srx.js";
 import xTable from "@/components/table/xTable";
@@ -139,7 +139,7 @@ import { doExport } from '@/utils/ruoyi.js'
                                 filter: (row) => {
                                     return true
                                 },
-                                hasPermi: ['query:querylog:query'],
+                                hasPermi: ['manager:querylog:query'],
                                 method: (index, row) => {
                                     this.handleView(row)
                                 }
@@ -152,7 +152,7 @@ import { doExport } from '@/utils/ruoyi.js'
                             //     filter: (row) => {
                             //         return true
                             //     },
-                            //     hasPermi: ['query:querylog:edit'],
+                            //     hasPermi: ['manager:querylog:edit'],
                             //     method: (index, row) => {
                             //         this.handleUpdate(row)
                             //     }
@@ -165,7 +165,7 @@ import { doExport } from '@/utils/ruoyi.js'
                             //     filter: (row) => {
                             //         return true
                             //     },
-                            //     hasPermi: ['query:querylog:remove'],
+                            //     hasPermi: ['manager:querylog:remove'],
                             //     method: (index, row) => {
                             //         this.handleDelete(row)
                             //     }
@@ -308,7 +308,7 @@ import { doExport } from '@/utils/ruoyi.js'
     },
          exportFn() {
       const queryParams = this.queryParams;
-      let surl = "/query/querylog/export";
+      let surl = "/manager/querylog/export";
       let fileName = "查询日志.xlsx";
       doExport(surl, queryParams, fileName)
     },

@@ -92,7 +92,7 @@
 </template>
 
 <script>
-    import { getQuerylog, addQuerylog, updateQuerylog } from "@/api/query/querylog";
+    import { getQuerylog, addQuerylog, updateQuerylog } from "@/api/manager/querylog";
     import { dialogLoading } from '@/mixins/dialogLoading.js'
 
     export default {
