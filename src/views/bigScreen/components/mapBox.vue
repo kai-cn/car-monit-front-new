@@ -1564,7 +1564,7 @@ export default {
             new Style({
               image: new Icon({
                 opacity: v.iconStyle?.opacity || 1,
-                scale: size === 1 ? 1 :  0.5,
+                scale: size === 1 ? (v.lastPassType == 'ServiceAreaCapture' ? 0.607 : 1) :  0.5, // 四种图标 有三种尺寸
                 src: size === 1 ? (v.lastPassType == 'ServiceAreaCapture' ? carServer : carImg)  : (v.lastPassType == 'ServiceAreaCapture' ? carJuheServer : carJuheImg),
                 // anchor: [0.5, 0.8],
                 anchorXUnits: "fraction",
