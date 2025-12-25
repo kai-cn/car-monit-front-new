@@ -37,7 +37,6 @@ import { getVectorContext } from "ol/render";
 import $ from "jquery";
 import { cloneDeep } from "lodash";
 
-const juheImg = require("@/assets/car-juhe.png")
 const carImg = require("@/assets/images/bigScreen/zdcl.png")
 const carJuheImg = require("@/assets/car-juhe.png")
 const carServer = require("@/assets/car-server.png")
