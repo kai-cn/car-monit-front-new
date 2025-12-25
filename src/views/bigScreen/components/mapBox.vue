@@ -36,6 +36,14 @@ import ImageArcGISRest from "ol/source/ImageArcGISRest";
 import { getVectorContext } from "ol/render";
 import $ from "jquery";
 import { cloneDeep } from "lodash";
+
+const juheImg = require("@/assets/car-juhe.png")
+const carImg = require("@/assets/images/bigScreen/zdcl.png")
+const carJuheImg = require("@/assets/car-juhe.png")
+const carServer = require("@/assets/car-server.png")
+const carJuheServer = require("@/assets/car-server-juhe.png")
+
+
 // import { GeoJSON } from "ol/format";
 
 // import { fromLonLat, transform } from "ol/proj";
@@ -55,13 +63,13 @@ var mapConsts = {
 // arcgis server默认origin
 var origin = [-400, 399.9999999999998];
 var url =
-  'http://36.200.20.14:7890/' +
+  "http://36.200.20.14:7890/" +
   "/arcgis/rest/services/jx/JxMapblue2021/MapServer/tile/{z}/{y}/{x}";
 var urlWhite =
-  'http://36.200.20.14:7890/' +
+  "http://36.200.20.14:7890/" +
   "/arcgis/rest/services/jx/GTJxMap2023/MapServer/tile/{z}/{y}/{x}";
 var arcgisImgUrl =
-  'http://36.200.20.14:7890/' +
+  "http://36.200.20.14:7890/" +
   "/arcgis/rest/services/jx/rdline_theme2/MapServer";
 //处理地图偏移问题
 var tileGrid = new TileGrid({
@@ -78,7 +86,7 @@ let tileLayer = new TileLayer({
     url: url,
   }),
 });
-let _that = null
+let _that = null;
 export default {
   props: {
     mapid: {
@@ -126,7 +134,7 @@ export default {
     },
     lineNoClick: {
       type: Boolean,
-      default: false
+      default: false,
     },
     showTitle: {
       // 是否显示标题
@@ -168,9 +176,9 @@ export default {
     mapPadding: {
       type: Array,
       default() {
-        return [100, 100, 100, 100]
-      }
-    }
+        return [100, 100, 100, 100];
+      },
+    },
   },
   data() {
     return {
@@ -279,8 +287,8 @@ export default {
   methods: {
     setPopupPosition({ longitude, latitude }) {
       this.$nextTick(() => {
-        this.overLayer.setPosition([+longitude, +latitude])
-      })
+        this.overLayer.setPosition([+longitude, +latitude]);
+      });
     },
     setZoom(zoom) {
       this.map.getView().animate({ zoom: zoom });
@@ -706,14 +714,19 @@ export default {
       }
       let allLine = [];
       // 过滤后线段
-      let filterLine = []
+      let filterLine = [];
       // 绘制逻辑
       var flightSource = new VectorSource();
       var flightLayer = new VectorLayer({ source: flightSource });
       let styles = [];
       polyline.forEach((v) => {
         delete v.start; // 删除start属性，防止计算移动元素时冲突
-        let tempF = this.getTurfArcFeature({ from: v.from, to: v.end, ...v, line: v });
+        let tempF = this.getTurfArcFeature({
+          from: v.from,
+          to: v.end,
+          ...v,
+          line: v,
+        });
         // 将当前线段，样式存起来
         tempF.setStyle([
           new Style({
@@ -726,7 +739,7 @@ export default {
           }),
         ]);
         // 存在告警线段，无需流动线条
-        if (v.state != '1') {
+        if (v.state != "1") {
           filterLine.push(tempF);
           styles.push({
             arcStyle: new Style({
@@ -748,7 +761,6 @@ export default {
           });
         }
         allLine.push(tempF);
-
       });
       // this.lineLayer = flightLayer;
       let line_source = new SourceVec({
@@ -762,7 +774,7 @@ export default {
       this.map.addLayer(this.lineLayer); // 创建图层
 
       this.clearTileLayer();
-      this.drawPostVector(filterLine, styles)
+      this.drawPostVector(filterLine, styles);
     },
     drawPostVector(allLine, styles) {
       this.tileLayer.on("postrender", (evt) => {
@@ -776,9 +788,8 @@ export default {
             _that.moveFeature(evt, item, i, veContext, allLine, styles);
           });
           // _that.map.render();
-          this.tileLayer.changed();// 
+          this.tileLayer.changed(); //
         }
-
       });
       // this.map.addLayer(tileLayer); //end
       // console.log(tileLayer);
@@ -815,19 +826,54 @@ export default {
             let zoom = this.map.getView().getZoom();
             //console.log(zoom);
             //let along = item.getGeometry().getCoordinateAt(frac - 0.009 * j);
-            let along = item.getGeometry().getCoordinateAt((frac * item.getGeometry().getLength() - 0.005 * j) / item.getGeometry().getLength());
+            let along = item
+              .getGeometry()
+              .getCoordinateAt(
+                (frac * item.getGeometry().getLength() - 0.005 * j) /
+                  item.getGeometry().getLength()
+              );
             if (zoom > 9.5 && zoom < 10.6)
-              along = item.getGeometry().getCoordinateAt((frac * item.getGeometry().getLength() - 0.002 * j) / item.getGeometry().getLength());
+              along = item
+                .getGeometry()
+                .getCoordinateAt(
+                  (frac * item.getGeometry().getLength() - 0.002 * j) /
+                    item.getGeometry().getLength()
+                );
             if (zoom > 10.6)
-              along = item.getGeometry().getCoordinateAt((frac * item.getGeometry().getLength() - 0.001 * j) / item.getGeometry().getLength());
+              along = item
+                .getGeometry()
+                .getCoordinateAt(
+                  (frac * item.getGeometry().getLength() - 0.001 * j) /
+                    item.getGeometry().getLength()
+                );
             if (zoom > 11.7)
-              along = item.getGeometry().getCoordinateAt((frac * item.getGeometry().getLength() - 0.0006 * j) / item.getGeometry().getLength());
+              along = item
+                .getGeometry()
+                .getCoordinateAt(
+                  (frac * item.getGeometry().getLength() - 0.0006 * j) /
+                    item.getGeometry().getLength()
+                );
             if (zoom > 12)
-              along = item.getGeometry().getCoordinateAt((frac * item.getGeometry().getLength() - 0.0005 * j) / item.getGeometry().getLength());
+              along = item
+                .getGeometry()
+                .getCoordinateAt(
+                  (frac * item.getGeometry().getLength() - 0.0005 * j) /
+                    item.getGeometry().getLength()
+                );
             if (zoom > 12.5)
-              along = item.getGeometry().getCoordinateAt((frac * item.getGeometry().getLength() - 0.0004 * j) / item.getGeometry().getLength());
+              along = item
+                .getGeometry()
+                .getCoordinateAt(
+                  (frac * item.getGeometry().getLength() - 0.0004 * j) /
+                    item.getGeometry().getLength()
+                );
             if (zoom > 13)
-              along = item.getGeometry().getCoordinateAt((frac * item.getGeometry().getLength() - 0.0002 * j) / item.getGeometry().getLength());
+              along = item
+                .getGeometry()
+                .getCoordinateAt(
+                  (frac * item.getGeometry().getLength() - 0.0002 * j) /
+                    item.getGeometry().getLength()
+                );
             //绘制移动元素
             let pF = new Feature(new Point(along));
             // 设置移动圆点大小
@@ -841,12 +887,16 @@ export default {
         }
       }
     },
-    clearTileLayer() {// 清除流动线条监听
+    clearTileLayer() {
+      // 清除流动线条监听
       if (this.tileLayer.listeners_ && this.tileLayer.listeners_.postrender) {
         let arr = this.tileLayer.listeners_.postrender;
         arr.forEach((t, i) => {
-          this.tileLayer.un("postrender", this.tileLayer.listeners_.postrender[i]);
-        })
+          this.tileLayer.un(
+            "postrender",
+            this.tileLayer.listeners_.postrender[i]
+          );
+        });
       }
     },
     /* 绘制动态线段 end */
@@ -939,7 +989,7 @@ export default {
               tileGrid,
               projection: "EPSG:4326",
               url:
-                'http://36.200.20.14:7890/' +
+                "http://36.200.20.14:7890/" +
                 "/arcgis/rest/services/jx/JxMapblueScreen2021/MapServer/tile/{z}/{y}/{x}",
             }),
             // zIndex:1
@@ -1055,7 +1105,6 @@ export default {
         return new Feature({
           geometry: new Point([+item.longitude, +item.latitude], "XY"),
           data: item,
-
         });
       });
       // 创建矢量容器
@@ -1142,7 +1191,9 @@ export default {
         el.style.cursor = "pointer";
         if (item.angle != undefined && item.angle != "") {
           // 有角度的话 控制车头进行旋转等
-          el.style.transform = `${item.translateY ? 'translateY(50%)' : ''} rotate(${item.angle}deg)`;
+          el.style.transform = `${
+            item.translateY ? "translateY(50%)" : ""
+          } rotate(${item.angle}deg)`;
           // ${item.translateY?'translateY(50%)':''}
         }
         // if (item.top != undefined && item.top != "") {
@@ -1188,18 +1239,18 @@ export default {
           if (item.glzxNameTop) {
             el.style.top = "calc(-100%)";
           }
-          el.style.color = '#fff'
-          el.style.background = "#0076E4"
-          el.style.borderRadius = '2px'
-          el.style.border = "1px solid #0B060A"
-          el.style.left = "50%"
-          el.style.padding = "4px"
-          el.style.transform = 'translateX(-50%)';
-          el.style.whiteSpace = "nowrap"
+          el.style.color = "#fff";
+          el.style.background = "#0076E4";
+          el.style.borderRadius = "2px";
+          el.style.border = "1px solid #0B060A";
+          el.style.left = "50%";
+          el.style.padding = "4px";
+          el.style.transform = "translateX(-50%)";
+          el.style.whiteSpace = "nowrap";
           el.innerHTML = item.glzxName;
           elDiv.appendChild(el);
         }
-        elDiv.appendChild(el)
+        elDiv.appendChild(el);
         _overlay.appendChild(elDiv);
         this.markersLayer = new Overlay({
           id: "overlay" + index,
@@ -1291,7 +1342,7 @@ export default {
           }
           if (feature.values_.features.length == 1 && this.isMarks) {
             this.$emit("onClickGif", feature.values_.features[0].values_.data);
-            return
+            return;
           }
           if (!feature.values_.features) {
             //点击线段 return
@@ -1306,7 +1357,7 @@ export default {
               "onMarkerClick",
               feature.values_.features[0].values_.data
             );
-            return
+            return;
           } else {
             // 聚合点击放大效果
             // map.getView().setCenter(e.coordinate);
@@ -1357,8 +1408,8 @@ export default {
     onMarkerMouseMove(map) {
       let _this = this;
       map.on("pointermove", function (e) {
-        let pixel = map.getEventPixel(e.originalEvent);// 获取像素坐标
-        let coordinate = map.getEventCoordinate(e.originalEvent);// 获取经纬度坐标
+        let pixel = map.getEventPixel(e.originalEvent); // 获取像素坐标
+        let coordinate = map.getEventCoordinate(e.originalEvent); // 获取经纬度坐标
         let hit = map.hasFeatureAtPixel(pixel);
         if (hit) {
           map.getTargetElement().style.cursor = "pointer";
@@ -1433,11 +1484,15 @@ export default {
       let zoom = this.map.getView().getZoom();
 
       // 分离不聚合点和聚合点
-      let nonClusterMarkers = markers.filter(item => item.type === 'start_point' || item.type === 'end_point');
-      let clusterMarkers = markers.filter(item => item.type !== 'start_point' && item.type !== 'end_point');
+      let nonClusterMarkers = markers.filter(
+        (item) => item.type === "start_point" || item.type === "end_point"
+      );
+      let clusterMarkers = markers.filter(
+        (item) => item.type !== "start_point" && item.type !== "end_point"
+      );
 
       // 创建不聚合点的features
-      let nonClusterFeatures = nonClusterMarkers.map(item => {
+      let nonClusterFeatures = nonClusterMarkers.map((item) => {
         allPoints.push([+item.longitude, +item.latitude]);
         return new Feature({
           geometry: new Point([+item.longitude, +item.latitude]),
@@ -1446,7 +1501,7 @@ export default {
       });
 
       // 创建聚合点的features
-      let clusterFeatures = clusterMarkers.map(item => {
+      let clusterFeatures = clusterMarkers.map((item) => {
         allPoints.push([+item.longitude, +item.latitude]);
         return new Feature({
           geometry: new Point([+item.longitude, +item.latitude]),
@@ -1470,10 +1525,10 @@ export default {
             image: new Icon({
               opacity: v.iconStyle?.opacity || 1,
               scale: scale * 0.8 || 1,
-              src: v.iconStyle?.img,
+              src: carImg,
               anchor: [0.5, 0.8],
-              anchorXUnits: 'fraction',
-              anchorYUnits: 'fraction',
+              anchorXUnits: "fraction",
+              anchorYUnits: "fraction",
             }),
             zIndex: v.iconStyle?.zIndex || 1000,
           });
@@ -1499,26 +1554,35 @@ export default {
           var style = styleCache[size];
           let features = feature.values_.features;
           let scale = 1;
-
-          if (size === 1) {
-            let v = features[0].values_.data;
-            scale = v.iconStyle?.size || 1;
-            if (_this.isScale) {
-              scale = v.iconStyle?.scale || zoom / 7.4;
-            }
-            style = [
-              new Style({
-                image: new Icon({
-                  opacity: v.iconStyle?.opacity || 1,
-                  scale: scale * 0.8 || 1,
-                  src: v.iconStyle?.img,
-                  anchor: [0.5, 0.8],
-                  anchorXUnits: 'fraction',
-                  anchorYUnits: 'fraction',
-                }),
-                zIndex: v.iconStyle?.zIndex || 999,
+          let v = features[0].values_.data;
+          scale = v.iconStyle?.size || 1;
+          if (_this.isScale) {
+            scale = v.iconStyle?.scale || zoom / 7.4;
+          }
+          
+          style = [
+            new Style({
+              image: new Icon({
+                opacity: v.iconStyle?.opacity || 1,
+                scale: size === 1 ? 1 :  0.5,
+                src: size === 1 ? (v.lastPassType == 'ServiceAreaCapture' ? carServer : carImg)  : (v.lastPassType == 'ServiceAreaCapture' ? carJuheServer : carJuheImg),
+                // anchor: [0.5, 0.8],
+                anchorXUnits: "fraction",
+                anchorYUnits: "fraction",
               }),
-            ];
+              zIndex: v.iconStyle?.zIndex || 999,
+              text:
+                size === 1
+                  ? null
+                  : new Text({
+                      text: size.toString(),
+                      fill: new Fill({
+                        color: "#fff",
+                      }),
+                    }),
+            }),
+          ];
+          if (size === 1) {
             if (
               style[0].image_.iconImage_ &&
               style[0].image_.iconImage_.hitDetectionImage_
@@ -1526,25 +1590,6 @@ export default {
               style[0].image_.iconImage_.hitDetectionImage_.title = v.name;
             }
           } else {
-            style = [
-              new Style({
-                image: new Circle({
-                  radius: 10,
-                  stroke: new Stroke({
-                    color: "#fff",
-                  }),
-                  fill: new Fill({
-                    color: "#3399CC",
-                  }),
-                }),
-                text: new Text({
-                  text: size.toString(),
-                  fill: new Fill({
-                    color: "#fff",
-                  }),
-                }),
-              }),
-            ];
             styleCache[size] = style;
           }
           return style;
@@ -1703,7 +1748,7 @@ export default {
     },
     // 江西省所有路况预警
     wayStatus() {
-      return // 该项目无需加载绿色道路图层
+      return; // 该项目无需加载绿色道路图层
       let router = window.location.pathname;
       this.clearWayStatus();
       this.arcgisImgVector = new Image({
@@ -1726,9 +1771,9 @@ export default {
       const clientWidth = document.body.clientWidth;
       const clientHeight = document.body.clientHeight;
       this.$refs.hoverTitleRef.innerText = name;
-      let s = (clientWidth / clientHeight) / (1920 / 1080)
+      let s = clientWidth / clientHeight / (1920 / 1080);
       this.$refs.hoverTitleRef.style.left = x - 20 + "px";
-      this.$refs.hoverTitleRef.style.top = y - (50 * s) + "px";
+      this.$refs.hoverTitleRef.style.top = y - 50 * s + "px";
       // this.$refs.hoverTitleRef.style.left =
       //   ((x - 20) / clientWidth).toFixed(2) * 100 + "%";
       // this.$refs.hoverTitleRef.style.top =
@@ -1787,7 +1832,6 @@ export default {
   height: 100%;
   background: white;
 
-
   .ol-zoom {
     display: none !important;
   }
@@ -1810,5 +1854,4 @@ export default {
   height: 200% !important;
   transform: scale(1, 0.5) translateY(-50%) !important;
 }
-
 </style>

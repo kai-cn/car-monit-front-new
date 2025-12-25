@@ -42,11 +42,17 @@
     <div class="city-map" style="width: 100%; height: 100%;" v-loading="loading">
       <mapBox :markers="olMapMarkers" :isWhite="isWhite" @onClickGif="getMapItem" :isPoly="true"
         @onPolyMarkerClick="onPolyMarkerClick">
-        <div class="close el-icon-close" @click="polyMarkerList = []" v-if="polyMarkerList && polyMarkerList.length"></div>
-        <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
-          
-          <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
-            <img :src="v.iconStyle.img" /><span>{{ v.carNo }}</span> 
+
+        <div class="car-ju-popup" v-if="polyMarkerList && polyMarkerList.length > 0">
+          <div class="title">车辆聚合点</div>
+          <img src="../../../assets/close-car-juhe.png" class="juhe-calose"  @click="polyMarkerList = []"/>
+          <div class="car-for-div">
+            <div class="car-item"  v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
+              <img v-if="v.lastPassType == 'ServiceAreaCapture'" src="@/assets/car-server-popup.png" class="img"/>
+              <img v-else src="@/assets/car-popup.png" class="img"/>
+              
+              <span>{{ v.carNo }}</span> 
+            </div>
           </div>
         </div>
       </mapBox>
@@ -237,11 +243,8 @@ export default {
               latitude: item.lat,
               longitude: item.lon,
               id: item.id,
-              iconStyle: {
-                img: require("@/assets/images/bigScreen/zdcl.png"),
-                size: [0, 1],//图片大小 default: 1
-                opacity: [0, 1]//图片透明度 default: 1
-              }
+              lastPassType: item.lastPassType,
+
             }
             olMapMarkers.push(obj)
           })
@@ -531,37 +534,55 @@ export default {
       no-repeat;
   }
 }
-.close {
-  position: relative;
-  right: -118px;
-  top: 27px;
-  cursor: pointer;
-  font-size: 26px;
-  z-index: 2;
-}
-.polyMarkerListBox {
-  // height: 220px;
-  padding: 10px 10px;
-  box-sizing: border-box;
-  width: 150px;
-  position: relative;
-  background-color: #fff;
-  max-height: 200px;
-  overflow: auto;
 
+.car-ju-popup {
+  position: relative;
+  width: 176px;
+  height: 196px;
+  background: #FFFFFF;
+  box-shadow: 0px 2px 10px 0px rgba(153,153,153,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
 
-  .item {
-    height: 30px;
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-    line-height: 30px;
-    margin-bottom: 10px;
+  .title {
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333333
+  }
+  .juhe-calose {
+    position: absolute;
+    right:21px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
     cursor: pointer;
-    display: flex;
-    align-items: center;
+  }
+  .car-for-div {
+    margin-top: 19px;
+    flex: 1;
+    overflow: auto;
+    .car-item + .car-item {
+      margin-top: 20px;
+    }
+    .car-item {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .img {
+      width: 19px;
+      height: 15px;
 
+    }
     span {
-      margin-left: 10px;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
+      margin-left: 10px
     }
   }
 }

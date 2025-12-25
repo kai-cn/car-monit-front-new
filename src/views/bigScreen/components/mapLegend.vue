@@ -1,14 +1,13 @@
 <template>
-    <div class="map-legend flex-col" v-if="legendList">
-        <div class="legendItem flex-items-center" :class="legendList.filtrateKey ? 'pointer' : ''"
-            v-for="(item, index) in legendList.arr" @click="clickItem(item, index)" :key="index">
-            <div class="imgWrapper flex-center">
-                <div class="bg" :style="`background-image:url(${curIndex == index ? item.icon : item.inverseIcon})`">
-                </div>
-            </div>
-            <span class="label" v-html="item.name">
-            </span>
-        </div>
+     <div class="map_legend">
+      <div class="legend-item">
+        <img class="map_legend_img" src="@/assets/car-popup.png" alt="" srcset="" />
+         <span>重点车辆</span>
+      </div>
+      <div  class="legend-item top-20">
+        <img class="map_legend_img" src="@/assets/car-server-popup.png" alt="" srcset="" />
+         <span>服务区车辆</span>
+      </div>
     </div>
 </template>
 
@@ -73,52 +72,81 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.map-legend {
-    position: absolute;
-    left: 0;
-    top: 60px;
-    z-index: 99;
-    width: 130px;
+// .map-legend {
+//     position: absolute;
+//     left: 0;
+//     top: 60px;
+//     z-index: 99;
+//     width: 130px;
 
-    .topTitle {
-        font-size: 18px;
-        color: #012c47;
-        background: #37d0f1;
-        width: 100%;
-        height: 28px;
-        line-height: 28px;
-        text-align: center;
-    }
+//     .topTitle {
+//         font-size: 18px;
+//         color: #012c47;
+//         background: #37d0f1;
+//         width: 100%;
+//         height: 28px;
+//         line-height: 28px;
+//         text-align: center;
+//     }
 
-    .pointer {
-        cursor: pointer;
-    }
+//     .pointer {
+//         cursor: pointer;
+//     }
 
-    .legendItem {
-        color: #fff;
-        height: 62px;
-        padding: 0 10px;
-        width: 100%;
-        box-sizing: border-box;
-        background: url('~@/assets/images/bigScreen/legend_bg.png') center center / 100% 100% no-repeat;
-        margin-bottom: 20px;
+//     .legendItem {
+//         color: #fff;
+//         height: 62px;
+//         padding: 0 10px;
+//         width: 100%;
+//         box-sizing: border-box;
+//         background: url('~@/assets/images/bigScreen/legend_bg.png') center center / 100% 100% no-repeat;
+//         margin-bottom: 20px;
 
-        .imgWrapper {
-            flex: 1;
-            margin-right: 5px;
+//         .imgWrapper {
+//             flex: 1;
+//             margin-right: 5px;
 
-            .bg {
-                height: 27px;
-                width: 20px;
-                background-size: 100% 100%;
-                background-position: no-repeat;
-            }
-        }
+//             .bg {
+//                 height: 27px;
+//                 width: 20px;
+//                 background-size: 100% 100%;
+//                 background-position: no-repeat;
+//             }
+//         }
 
-        .label {
-            width: 150px;
-            font-size: 14px;
-        }
-    }
+//         .label {
+//             width: 150px;
+//             font-size: 14px;
+//         }
+//     }
+// }
+
+.map_legend {
+  position: absolute;
+  right: 20px;
+  top: 60px;
+  z-index: 7;
+  width: 160px;
+  height: 98px;
+  background: #FFFFFF;
+  box-shadow: 0px 2px 10px 0px rgba(153,153,153,0.1);
+  border-radius: 2px;
+  font-size: 14px;
+  color: #333;
+  padding: 20px;
+  box-sizing: border-box;
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  .top-20 {
+    margin-top: 20px;
+  }
+  .map_legend_img {
+    width: 19px;
+    height: 15px;
+    margin-right: 4px;
+  }
 }
+
 </style>
