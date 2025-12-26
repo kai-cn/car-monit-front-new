@@ -30,14 +30,7 @@
 
           <el-col :span="12">
             <el-form-item label="通行标识">
-   <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.passType"  placeholder="请输入通行标识" @blur="costJs" />
-              <!-- <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
-                <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                </el-option>
-              </el-select> -->
-
-
-
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" placeholder="请输入通行标识" />
             </el-form-item>
           </el-col>
 
@@ -132,7 +125,6 @@
               通行标识
             </template>
             <span>{{ form.passType }}</span>
-            <!-- <span>{{ this.getTableDic(this.runTypeDictList, form.passType) }} </span> -->
           </el-descriptions-item>
 
           <el-descriptions-item>
