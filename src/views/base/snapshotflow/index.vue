@@ -313,7 +313,7 @@ export default {
     },
     /** 查询条件默认 */
     queryParamsDefault() {
-      this.queryParams.applyTime1 = dayjs().date(1).format('YYYY-MM-DD 00:00:00')
+      this.queryParams.applyTime1 = dayjs().format('YYYY-MM-DD 00:00:00')
       this.queryParams.applyTime2 = dayjs().format('YYYY-MM-DD HH:mm:ss')
       this.queryParams.type = 2
       this.queryParams.code = []
