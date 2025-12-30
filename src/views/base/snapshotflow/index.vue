@@ -101,7 +101,7 @@ import ColLayout from "@/layout/components/Cell/Col.vue";
 import dayjs from 'dayjs'
 import { sectionList, tollGantryFwqList } from "@/api/bigscreen";
 import { doExport } from '@/utils/ruoyi.js'
-import exportBtn from '@/components/exportBtn'
+import exportBtn from '@/components/exportBtn/index.vue'
 export default {
   name: "SnapshotflowIndex",
   components: {

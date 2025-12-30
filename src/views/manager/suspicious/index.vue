@@ -83,7 +83,7 @@
 
     <xTable v-bind="fetchList" v-loading="loading" @handleCurrentChange="handleCurrentChange" @handleSizeChange="handleSizeChange" @handleSelectionChange="handleSelectionChange">
       <template #rightTool>
-        <el-button type="warning" icon="el-icon-download" size="mini" v-hasPermi="['manager:suspicious:export']" @click="handleExport()">导出</el-button>
+        <exportBtn ref="exportBtnRef" v-hasPermi="['manager:suspicious:export']" @sureSubmit="exportFn"></exportBtn>
       </template>
     </xTable>
     <!-- 添加或修改可疑车辆对话框 -->
@@ -128,11 +128,11 @@ import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { sectionList, tollGantryFwqList } from '@/api/bigscreen'
-
+import exportBtn from '@/components/exportBtn/index-new.vue'
 export default {
   name: "SuspiciousIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, dialogformZj, exportBtn
   },
   data() {
     return {
@@ -537,11 +537,16 @@ export default {
         this.msgInfo("已取消导出操作");
       });
     },
-    exportFn() {
-      const queryParams = this.queryParams;
+    exportFn(sonPageQuery) {
+      let query = { ...this.queryParams }
+      query.pageNum = sonPageQuery.pageNum
+      query.pageSize = sonPageQuery.pageSize
+
       let surl = "/manager/suspicious/export";
       let fileName = "可疑车辆.xlsx";
-      doExport(surl, queryParams, fileName)
+      doExport(surl, query, fileName).finally(() => {
+        this.$refs.exportBtnRef.exportSuccess()
+      })
     },
     /** 表单提交 */
     submitForm() {
