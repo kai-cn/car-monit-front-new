@@ -88,3 +88,22 @@ export function checkSuspicious(data) {
     data: data
   })
 }
+
+
+
+// 查询可疑车辆列表
+export function listSuspiciousHistory(query) {
+  return request({
+    url: '/manager/suspicious/listHistory',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询可疑车辆详细
+export function getSuspiciousHistory(id) {
+  return request({
+    url: '/manager/suspicious/history/' + id,
+    method: 'get'
+  })
+}
