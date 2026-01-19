@@ -37,11 +37,18 @@
       <template v-if="!datFromDisabled">
         <div class="form_hander" style="margin-top: 20px;">录入信息</div>
         <el-row :gutter="20">
-          <el-col :span="12">
+          <el-col :span="24">
             <el-form-item label="录入单位" prop="orgId">
               <Treeselect v-model="form.orgId" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
             </el-form-item>
           </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="比例">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.backCol1" type="number" placeholder="请输入比例" @blur="costAmount" />
+            </el-form-item>
+          </el-col>
+
           <el-col :span="12">
             <el-form-item label="拆分金额（元）" prop="amount">
               <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.amount" type="number" placeholder="请输入拆分金额" />
@@ -452,6 +459,9 @@ export default {
     childDelete(i, row) {
       this.fetchList.list.splice(i, 1);
     },
+    costAmount() {
+      this.form.amount = (transformZero(this.form.difAmount) * transformZero(this.form.backCol1)).toFixed(2)
+    }
   },
 }
 </script>
