@@ -4,9 +4,14 @@
       <RowLayout>
 
         <ColLayout :span="6">
-          <el-form-item label="录入单位" prop="orgName">
+          <!-- <el-form-item label="录入单位" prop="orgName">
             <el-input class="searchWidthFixed" v-model="queryParams.orgName" placeholder="请输入录入单位" clearable size="small" @keyup.enter.native="getList" />
+          </el-form-item> -->
+
+          <el-form-item label="录入单位:" prop="orgId">
+            <Treeselect v-model="queryParams.orgId" style="width: 190px;height: 30px !important;line-height: 30px;" :options="deptOptions" placeholder="请输入录入单位"></Treeselect>
           </el-form-item>
+
         </ColLayout>
 
         <ColLayout :span="12">
@@ -67,15 +72,18 @@ import ColLayout from "@/layout/components/Cell/Col.vue";
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { doExport } from '@/utils/ruoyi.js'
 import templatUpload from '@/components/FileUpload/templateUpload'
+import { treeselect } from "@/api/system/dept";
+import Treeselect from "@riophae/vue-treeselect";
 
 
 export default {
   name: "IncomeStatisticsIndex",
   components: {
-    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, templatUpload
+    xTable, dialogForm, RowLayout, ColLayout, CustomUploadForm, templatUpload, Treeselect
   },
   data() {
     return {
+      deptOptions: [],
       fileBtnloading: false,
       fileFormTitle: '',
       fileFormVisible: false,
@@ -151,6 +159,10 @@ export default {
     };
   },
   created() {
+    // 查询单位
+    treeselect().then(response => {
+      this.deptOptions = response.data;
+    });
     this.getList();
   },
   methods: {
