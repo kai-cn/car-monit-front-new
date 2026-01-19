@@ -429,6 +429,13 @@ export default {
     exportFn() {
       this.queryParams.carNo = this.paras.carNo;
       const queryParams = this.queryParams;
+
+      let exceptIds = '';
+      for (let i = 0; i < this.selection.length; i++) {
+        exceptIds += this.selection[i].id + ",";
+      }
+      queryParams.exceptIds = exceptIds;
+
       let surl = "/manager/exceptrecord/export";
       let fileName = "追缴清单.xlsx";
       doExport(surl, queryParams, fileName)
