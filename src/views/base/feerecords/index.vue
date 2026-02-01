@@ -275,25 +275,14 @@ export default {
 
           { label: '路线名称', name: 'roadname', show: true, overflowTool: true },
           { label: '路段名称', name: 'sectionName', show: true, overflowTool: true },
-          { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true },
-          /*   {
-              label: '车辆类型', name: 'vehicletype', show: true, formatter: (row, col) => {
-                return this.getTableDic(this.carTypeDictList, row.vehicletype);
-              }
-            }, */
-          /*  {
-             label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
-               return this.getTableDic(this.carVehicleDictList, row.carVehicle);
-             }
-           }, */
+          { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true, width: 150 },
+          { label: '车型', name: 'feevehicletype', show: true },
+          { label: '车种', name: 'vehicleclass', show: true },
           { label: '车轴数', name: 'axlecount', show: true, overflowTool: true },
-          { label: '车高', name: 'vehiclehight', show: true, overflowTool: true },
-          { label: '车长', name: 'vehiclelength', show: true, overflowTool: true },
-          /*   { label: '门架', name: 'gantryid', show: true, overflowTool: true }, */
+          { label: '通行ID', name: 'passid', show: true, overflowTool: true, width: 210 },
+          { label: '驶入时间', name: 'entimeStr', show: true, overflowTool: true, width: 160 },
           { label: '门架', name: 'gantryName', show: true, overflowTool: true, width: 210 },
           { label: '计费交易时间', name: 'transtimeStr', show: true, overflowTool: true, width: 160 },
-
-          { label: '通过上一个门架的时间', name: 'lastgantrytimeStr', show: true, overflowTool: true, width: 200 },
           {
             label: '通行状态', name: 'passstate', show: true, formatter: (row, col) => {
               return this.getTableDic(this.passstateDictList, row.passstate);
@@ -324,12 +313,11 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type_old,car_vehicle,plate_color,passstate").then((response) => {
-      this.carTypeDictList = response.data.car_type_old
-      this.carVehicleDictList = response.data.car_vehicle
-      this.plateColorDictList = response.data.plate_color
+    this.getDictMore("passstate").then((response) => {
       this.passstateDictList = response.data.passstate
     });
+
+
     sectionList({}).then((res) => {
       if (res.code == 200) {
         this.luduanTypeList = res.data;
