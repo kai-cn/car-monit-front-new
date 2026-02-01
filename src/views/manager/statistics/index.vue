@@ -28,7 +28,7 @@
             <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
           </el-select>
         </el-form-item>
-        <el-form-item label="录入时间:">
+        <el-form-item label="统计时间:">
           <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
           </el-date-picker>
           -
@@ -183,16 +183,19 @@ export default {
     treeselect().then(response => {
       this.deptOptions = response.data;
     });
-    // 获取头部数据
-    carStatistics().then(res => {
-      if (res.code == 200) {
-        this.carStatisticsList = res.data
-      }
-    })
+    this.quertTj({});
     this.getList()
 
   },
   methods: {
+    quertTj(para) {
+      // 获取头部数据
+      carStatistics(para).then(res => {
+        if (res.code == 200) {
+          this.carStatisticsList = res.data
+        }
+      })
+    },
     // 点击导出
     handleExport() {
       // this.exportFn();
@@ -213,7 +216,7 @@ export default {
     },
     // 分页
     getCurrent(row) {
-      console.log(row, 'getCurrent')
+      //  console.log(row, 'getCurrent')
       this.queryParams.pageNum = row
       this.getList()
     },
@@ -226,8 +229,10 @@ export default {
     getList() {
       carStatics(this.queryParams).then(res => {
         if (res.code == 200) {
-          this.statisticsList = res.rows
-          this.total = res.total
+          this.statisticsList = res.rows;
+          this.total = res.total;
+
+          this.quertTj(this.queryParams);
         }
       })
     },
