@@ -79,12 +79,12 @@
       </el-table-column>
       <el-table-column label="单位名称" prop="orgName">
       </el-table-column>
-      <el-table-column label="少轴（车辆数/金额)">
+      <el-table-column label="入口少轴（车辆数/金额)">
         <template slot-scope="scope">
           <div>{{ scope.row.escapedType10Num+'/'+scope.row.escapedType10Amount }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="屏蔽（车辆数/金额)">
+      <el-table-column label="屏蔽介质（车辆数/金额)">
         <template slot-scope="scope">
           <div>{{ scope.row.escapedType20Num+'/'+scope.row.escapedType20Amount }}</div>
         </template>
@@ -99,7 +99,7 @@
           <div>{{ scope.row.escapedType40Num+'/'+scope.row.escapedType40Amount }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="绿通换挂（车辆数/金额)">
+      <el-table-column label="大车小标（车辆数/金额)">
         <template slot-scope="scope">
           <div>{{ scope.row.escapedType50Num+'/'+scope.row.escapedType50Amount }}</div>
         </template>
@@ -187,16 +187,8 @@ export default {
     }
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type").then((response) => {
-      this.carTypeDictList = response.data.car_type
-      this.carVehicleDictList = response.data.car_vehicle
+    this.getDictMore("escaped_type").then((response) => {
       this.escapedTypeDictList = response.data.escaped_type
-      this.isSfDictList = response.data.is_sf
-      this.carColorDictList = response.data.car_color
-      this.dataSourceDictList = response.data.data_source
-      this.cardirectionDictList = response.data.cardirection
-      this.plateColorDictList = response.data.plate_color
-      this.runTypeDictList = response.data.run_type
     });
     // 查询单位
     treeselect().then(response => {
