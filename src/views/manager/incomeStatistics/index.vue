@@ -212,22 +212,10 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      const ids = row.id || this.ids;
-      this.$confirm('是否确认删除该数据吗?', "警告", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning"
-      }).then(() => {
-        this.delFn(row.id);
-      }).catch(() => {
-        this.msgInfo("已取消删除");
-      });
+
     },
     delFn(id) {
-      delCarinfo(id).then(() => {
-        this.doQuery();
-        this.msgSuccess("删除成功");
-      });
+
     },
     /** 导出按钮操作 */
     handleExport() {
@@ -245,7 +233,6 @@ export default {
     exportFn() {
       const queryParams = this.queryParams;
       let surl = "/manager/aduitfree/exportIncomeStatics";
-      // let surl = "/manager/confimfree/exportCarStatics";
       let fileName = "堵漏增收统计.xlsx";
       doExport(surl, queryParams, fileName)
     },
@@ -265,17 +252,10 @@ export default {
       this.getList();
     },
     fileView(row, flag) {
-      if (row.fileIds) {
-        this.fileFormVisible = true
-        this.fileFormTitle = '查看附件'
-        this.$nextTick(() => {
-          this.$refs.fileFormRef.init(flag, row.fileIds)
-        })
-      }
+
     },
     uploadSuccess(res) {
-      this.msgSuccess("导入成功！");
-      this.getList();
+
     },
   }
 };
