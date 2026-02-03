@@ -263,7 +263,7 @@ export default {
       query.orgId = this.orgId
       query.applyTime1 = this.applyTime1
       query.applyTime2 = this.applyTime2
-      let surl = "/manager/confimfree/export";
+      let surl = "/manager/aduitfree/exportIncomeDetailList";
       let fileName = "确认追缴.xlsx";
       doExport(surl, query, fileName)
     },

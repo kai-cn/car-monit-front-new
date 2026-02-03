@@ -210,7 +210,7 @@ export default {
     // 点击导出
     handleExport() {
       // this.exportFn();
-      this.$confirm('是否确认导出重点关注车辆统计?', "警告", {
+      this.$confirm('是否确认导出重点车辆逃费统计?', "警告", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning"
