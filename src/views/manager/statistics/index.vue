@@ -267,6 +267,7 @@ export default {
       this.$nextTick(() => {
         this.$refs.dialogForm.init({
           "orgId": id,
+          "escapedType": this.queryParams.escapedType,
           "applyTime1": this.queryParams.applyTime1,
           "applyTime2": this.queryParams.applyTime2
         })
