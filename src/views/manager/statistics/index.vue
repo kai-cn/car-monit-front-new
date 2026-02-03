@@ -28,7 +28,7 @@
             <el-option v-for="(item, key) in escapedTypeDictList" :key="key" :label="item.dictLabel" :value="item.dictValue" />
           </el-select>
         </el-form-item>
-        <el-form-item label="统计时间:">
+        <el-form-item label="录入时间:">
           <el-date-picker clearable size="small" v-model="queryParams.applyTime1" type="date" value-format="yyyy-MM-dd" placeholder="开始日期" placement="bottom-start">
           </el-date-picker>
           -
@@ -111,13 +111,23 @@
         </template>
 
       </el-table-column>
+
+      <el-table-column label="操作">
+        <template slot-scope="scope">
+          <div class="table-view" @click="handleView(scope.row.orgId)"><i class="el-icon el-icon-view"></i>查看明细</div>
+        </template>
+      </el-table-column>
+
     </el-table>
 
-    <!--  <div class="statistics_fenye">
-      <el-pagination @current-change="getCurrent" background layout="prev, pager, next" :total="total">
-      </el-pagination>
-    </div>
- -->
+    <!-- 添加或修改重点车辆库对话框 -->
+    <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
+      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="open = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -129,13 +139,21 @@ import { treeselect } from "@/api/system/dept";
 import { doExport } from '@/utils/ruoyi.js'
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
+import dialogForm from './index-car.vue'
 export default {
   name: "statistics",
   components: {
-    Treeselect
+    Treeselect, dialogForm
   },
   data() {
     return {
+      /** 遮罩层 */
+      loading: true,
+      /** 弹出层标题 */
+      title: "",
+      /** 是否显示弹出层 */
+      open: false,
+      datFromDisabled: false,
       queryParams: {
         pageNum: 1,
         pageSize: 10,
@@ -241,6 +259,18 @@ export default {
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
       this.doQuery();
+    },
+    handleView(id) {
+      this.open = true;
+      this.datFromDisabled = true
+      this.title = "查看明细"
+      this.$nextTick(() => {
+        this.$refs.dialogForm.init({
+          "orgId": id,
+          "applyTime1": this.queryParams.applyTime1,
+          "applyTime2": this.queryParams.applyTime2
+        })
+      })
     }
   }
 };
@@ -308,6 +338,14 @@ export default {
   .el-form-item {
     margin-right: 20px;
     margin-bottom: 10px;
+  }
+}
+.table-view {
+  font-size: 12px;
+  color: #01a2a8;
+  cursor: pointer;
+  i {
+    margin-right: 5px;
   }
 }
 .statistics_fenye {
