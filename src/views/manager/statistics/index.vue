@@ -43,7 +43,7 @@
     </el-form>
     <div class="statistics_daochu"><el-button size="mini" type="warning" plain icon="el-icon-download" @click="handleExport">导出数据</el-button></div>
     <el-table :data="statisticsList" style="width: 100%;margin-bottom:20px;">
-      <el-table-column type="expand">
+      <!--   <el-table-column type="expand">
         <template slot-scope="props">
           <el-table :data="props.row.detailVOList" border style="width: 100%">
             <el-table-column prop="plateColor" label="车牌颜色">
@@ -74,7 +74,7 @@
             </el-table-column>
           </el-table>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="序号" type="index">
       </el-table-column>
       <el-table-column label="单位名称" prop="orgName">
@@ -112,11 +112,12 @@
 
       </el-table-column>
     </el-table>
-    <div class="statistics_fenye">
+
+    <!--  <div class="statistics_fenye">
       <el-pagination @current-change="getCurrent" background layout="prev, pager, next" :total="total">
       </el-pagination>
     </div>
-
+ -->
   </div>
 </template>
 

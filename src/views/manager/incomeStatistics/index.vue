@@ -125,7 +125,7 @@ export default {
           width: '220px',
           list: [
             {
-              label: '查看',
+              label: '查看明细',
               type: 'text',
               icon: 'el-icon-view',
               size: 'mini',
