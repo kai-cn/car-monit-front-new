@@ -3,9 +3,18 @@
         <el-form ref="form" :model="form" :rules="rules" label-width="auto" id="form" @submit.native.prevent >
           <template v-if="!datFromDisabled">
             <el-row :gutter="20">
-                                <el-col :span="12">
+                                <!-- <el-col :span="12">
                                     <el-form-item label="进入门架编号（分离）" prop="gantryCodeIn">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.gantryCodeIn" placeholder="请输入进入门架编号（分离）" />
+                                    </el-form-item>
+                                </el-col> -->
+                                <el-col :span="12">
+                                    <el-form-item label="进入门架编号">
+                                    <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryCodeIn"
+                                        placeholder="请输入进入门架编号">
+                                        <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search"
+                                        @click="selectGantry('qsmj')"></el-button>
+                                    </el-input>
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
@@ -14,10 +23,19 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
+                                    <el-form-item label="出去门架编号">
+                                    <el-input style=" width:100%;" :disabled="datFromDisabled" v-model="form.gantryCodeOut"
+                                        placeholder="请输入出去门架编号">
+                                        <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search"
+                                        @click="selectGantry('zzmj')"></el-button>
+                                    </el-input>
+                                    </el-form-item>
+                                </el-col>
+                                <!-- <el-col :span="12">
                                     <el-form-item label="出去门架编号（分离）" prop="gantryCodeOut">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.gantryCodeOut" placeholder="请输入出去门架编号（分离）" />
                                     </el-form-item>
-                                </el-col>
+                                </el-col> -->
                                 <el-col :span="12">
                                     <el-form-item label="出去门架名称" prop="gantryNameOut">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.gantryNameOut" placeholder="请输入出去门架名称" />
@@ -143,16 +161,23 @@
             </template>
         </el-form>
 
+        <!--选门架-->
+    <gantryDialog :show="gantryShow" @beforClose="gantryShow = true" @getGantryData="getGantryData" />
+
     </div>
+    
 </template>
 
 <script>
     import { getConfig, addConfig, updateConfig } from "@/api/base/config";
     import { dialogLoading } from '@/mixins/dialogLoading.js'
+    import gantryDialog from "@/components/dialog/gantry-radio.vue";
+    
 
     export default {
         mixins: [dialogLoading],
         components: {
+            gantryDialog
         },
         created() {
         },
@@ -162,6 +187,8 @@
             return {
                 flag: '',
                 datFromDisabled: false,
+                selectGantryType: '',
+                gantryShow: false,
                 form: {
                                 id: null,
                                 gantryCodeIn: null,
@@ -270,7 +297,23 @@
                 getConfig(id).then(response => {
                     this.form = response.data;
                 })
+            },
+
+            // 选择门架
+            selectGantry(stype) {
+            this.selectGantryType = stype;
+            this.gantryShow = true
+            },
+            getGantryData(row) {
+            if (this.selectGantryType === 'qsmj') {
+                this.form.gantryCodeIn = row.gantryCode
+                this.form.gantryNameIn = row.gantryName
+            } else if (this.selectGantryType === 'zzmj') {
+                this.form.gantryCodeOut = row.gantryCode
+                this.form.gantryNameOut = row.gantryName
             }
+            this.gantryShow = false
+            },
         },
     }
 </script>

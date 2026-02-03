@@ -210,7 +210,7 @@
                         ]
                     },
                     title: {
-                        show: false,
+                        show: true,
                         list: [
                             {
                                 show: true,
