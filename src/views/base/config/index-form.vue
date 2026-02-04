@@ -114,7 +114,7 @@
     </el-form>
 
     <!--选门架-->
-    <gantryDialog :show="gantryShow" @beforClose="gantryShow = true" @getGantryData="getGantryData" />
+    <gantryDialog :show="gantryShow" @beforClose="gantryShow = false" @getGantryData="getGantryData" />
 
   </div>
 
