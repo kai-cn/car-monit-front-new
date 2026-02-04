@@ -42,7 +42,7 @@
 
     <!-- 添加或修改重点车辆库对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="90%" append-to-body :close-on-click-modal="false">
-      <dialogForm v-if="open" ref="dialogForm" @resSuccess="resSuccess" />
+      <dialogForm v-if="open" ref="dialogForm" />
       <div slot="footer" class="dialog-footer">
         <el-button @click="open = false">取 消</el-button>
       </div>
