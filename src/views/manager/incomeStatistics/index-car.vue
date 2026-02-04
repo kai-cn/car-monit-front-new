@@ -76,6 +76,7 @@ export default {
       open: false,
       applyTime1: null,
       applyTime2: null,
+      orgId: null,
       /** 查询参数 */
       queryParams: {
         pageNum: 1,
