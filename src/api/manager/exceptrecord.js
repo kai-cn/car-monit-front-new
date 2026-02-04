@@ -85,3 +85,14 @@ export function getConfirmId(id) {
     method: 'get',
   })
 }
+
+
+// 查询异常车辆流水列表
+export function listExceptrecordOrgId(query) {
+  return request({
+    url: '/manager/exceptrecord/listCarOrgId',
+    method: 'get',
+    params: query
+  })
+}
+

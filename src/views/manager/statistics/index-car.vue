@@ -1,8 +1,8 @@
 <template>
   <div>
     <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="auto" class="app-form" @submit.native.prevent>
-      <el-form-item label="车牌号" prop="carNo">
-        <el-input class="searchWidthFixed" v-model="queryParams.carNo" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
+      <el-form-item label="车牌号" prop="carNoQuery">
+        <el-input class="searchWidthFixed" v-model="queryParams.carNoQuery" placeholder="请输入车牌号" clearable size="small" @keyup.enter.native="getList" />
       </el-form-item>
 
       <el-form-item>
@@ -26,7 +26,6 @@
 
 <script>
 
-import { listConfimfreeCarNo, delConfimfree, exportConfimfree, listCount } from "@/api/manager/confimfree";
 import dialogForm from '@/views/manager/confimfree/index-form.vue'
 import dialogformZjWaibu from '@/views/manager/confimfree/index-form-waibu.vue';
 import { resetForm } from "@/utils/srx.js";
@@ -34,7 +33,7 @@ import xTable from "@/components/table/xTable.vue";
 import RowLayout from "@/layout/components/Cell/Row.vue";
 import ColLayout from "@/layout/components/Cell/Col.vue";
 import { doExport } from '@/utils/ruoyi.js'
-import { incomeDetailList } from "@/api/manager/aduitfree";
+import { listExceptrecordOrgId } from "@/api/manager/exceptrecord";
 
 export default {
   name: "ConfimfreeIndex",
@@ -54,10 +53,13 @@ export default {
         carVehicle: null,
         carNum: null,
       },
+      // 选中数组
+      selection: [],
       carTypeDictList: [],
       carVehicleDictList: [],
       runTypeDictList: [],
-      comfirmFreeStatusDictList: [],
+      escapedTypeDictList: [],
+      supplementaryStatusList: [],
 
       // 弹出层标题
       zjTitleWaibu: "",
@@ -76,12 +78,13 @@ export default {
       applyTime1: null,
       applyTime2: null,
       orgId: null,
+      escapedType: null,
       /** 查询参数 */
       queryParams: {
         pageNum: 1,
         pageSize: 10,
         carId: null,
-        carNo: null,
+        carNoQuery: null,
         carType: null,
         carVehicle: null,
         linkName: null,
@@ -100,6 +103,7 @@ export default {
         tenantId: null,
         applyTime1: null,
         applyTime2: null,
+        escapedType: null,
       },
       /** 表单参数 */
       fetchList: {
@@ -109,30 +113,37 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '车牌号', name: 'carNo', show: true, overflowTool: true, width: 100 },
-
+          {
+            label: '车型', name: 'carType', show: true, formatter: (row, col) => {
+              return this.getTableDic(this.carTypeDictList, row.carType);
+            }
+          },
           /*  {
-             label: '车型', name: 'carType', show: true, formatter: (row, col) => {
-               return this.getTableDic(this.carTypeDictList, row.carType);
-             }
-           },
-           {
              label: '车种', name: 'carVehicle', show: true, formatter: (row, col) => {
                return this.getTableDic(this.carVehicleDictList, row.carVehicle);
              }
-           }, */
-          /*      { label: '司机名称', name: 'linkName', show: true, overflowTool: true },
-               { label: '联系方式', name: 'linkPhone', show: true, overflowTool: true }, */
-          { label: '追缴金额（元）', name: 'amount', show: true, overflowTool: true },
-          { label: '录入单位', name: 'orgName', show: true, overflowTool: true },
-
-          /*   { label: '处理金额（元）', name: 'aduitAmount', show: true, overflowTool: true }, */
-          /*   {
-              label: '状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
-                return this.getTableDic(this.comfirmFreeStatusDictList, row.status);
-              }
-            }, */
-          { label: '录入时间', name: 'createTime', show: true, overflowTool: true },
-          /*  { label: '备注', name: 'remark', show: true, overflowTool: true, width: 150 }, */
+           }, 
+          { label: '轴数', name: 'carNum', show: true, overflowTool: true },*/
+          { label: '通行标识', name: 'passType', show: true, overflowTool: true },
+          { label: '入口站', name: 'inStation', show: true, overflowTool: true, width: 100 },
+          { label: '入口时间', name: 'inTime', show: true, overflowTool: true, width: 160 },
+          { label: '出口站', name: 'outStation', show: true, overflowTool: true, width: 100 },
+          { label: '出口时间', name: 'outTime', show: true, overflowTool: true, width: 160 },
+          { label: '应缴金额（元）', name: 'totalAmount', show: true, overflowTool: true, width: 120 },
+          { label: '收费金额（元）', name: 'chargeAmount', show: true, overflowTool: true, width: 120 },
+          { label: '差额（元）', name: 'difAmount', show: true, overflowTool: true, width: 100 },
+          {
+            label: '逃费类型', name: 'escapedType', show: true, width: 150, overflowTool: true, formatter: (row, col) => {
+              return this.getTableDic(this.escapedTypeDictList, row.escapedType);
+            }
+          },
+          /* {
+            label: '状态', name: 'status', show: true, width: 120, formatter: (row, col) => {
+              return this.getTableDic(this.supplementaryStatusList, row.status);
+            }
+          }, */
+          { label: '录入单位以及用户', name: 'createInfo', show: true, overflowTool: true, width: 180 },
+          { label: '录入时间', name: 'createTime', show: true, overflowTool: true, width: 170 },
         ],
         listQuery: {
           page: 1,
@@ -172,16 +183,19 @@ export default {
     };
   },
   created() {
-    this.getDictMore("car_type,car_vehicle,comfirm_free_status").then((response) => {
+    this.getDictMore("car_type,car_vehicle,run_type,escaped_type,supplementary_status").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
-      this.comfirmFreeStatusDictList = response.data.comfirm_free_status
+      this.runTypeDictList = response.data.run_type
+      this.escapedTypeDictList = response.data.escaped_type
+      this.supplementaryStatusList = response.data.supplementary_status
     });
   },
   methods: {
-    init({ orgId, applyTime1, applyTime2 }) {
-      this.orgId = orgId
-      this.applyTime1 = applyTime1
+    init({ orgId, escapedType, applyTime1, applyTime2 }) {
+      this.orgId = orgId;
+      this.escapedType = escapedType;
+      this.applyTime1 = applyTime1;
       this.applyTime2 = applyTime2
       this.getList();
     },
@@ -193,10 +207,11 @@ export default {
       let query = { ...this.queryParams }
       query.pageNum = this.fetchList.listQuery.page
       query.pageSize = this.fetchList.listQuery.pageSize
-      query.orgId = this.orgId
+      query.epsId = this.orgId
+      query.escapedType = this.escapedType
       query.applyTime1 = this.applyTime1
       query.applyTime2 = this.applyTime2
-      incomeDetailList(query).then(response => {
+      listExceptrecordOrgId(query).then(response => {
         this.fetchList.list = response.rows;
         this.fetchList.total = response.total;
         this.loading = false;
@@ -260,12 +275,20 @@ export default {
     },
     exportFn() {
       let query = { ...this.queryParams }
-      query.orgId = this.orgId
+      query.epsId = this.orgId
+      query.escapedType = this.escapedType
       query.applyTime1 = this.applyTime1
       query.applyTime2 = this.applyTime2
-      let surl = "/manager/aduitfree/exportIncomeDetailList";
-      let fileName = "确认追缴.xlsx";
+
+      let exceptIds = '';
+      for (let i = 0; i < this.selection.length; i++) {
+        exceptIds += this.selection[i].id + ",";
+      }
+      query.exceptIds = exceptIds;
+      let surl = "/manager/exceptrecord/exportOrgId";
+      let fileName = "追缴清单.xlsx";
       doExport(surl, query, fileName)
+
     },
     /** 表单提交 */
     submitForm() {
