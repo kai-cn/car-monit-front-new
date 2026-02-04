@@ -13,17 +13,17 @@
           </el-col>
 
           <el-col :span="24">
-            <el-form-item label="服务区名称" prop="fwqbm">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.fwqbm" :clearable="true" filterable placeholder="请选择">
-                <el-option v-for="(item, index) in fwqmcList" :key="index" :label="item.fwqmc" :value="item.fwqbm">
-                </el-option>
-              </el-select>
+            <el-form-item label="下一个设备抓拍时间（分钟）" prop="timeSpan">
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.timeSpan" type="number" placeholder="请输入" />
             </el-form-item>
           </el-col>
 
           <el-col :span="24">
-            <el-form-item label="判定时间间隔（分钟）" prop="timeSpan">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.timeSpan" placeholder="请输入判定时间间隔（分钟）" />
+            <el-form-item label="预计停留服务区" prop="fwqbm">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.fwqbm" :clearable="true" filterable placeholder="请选择">
+                <el-option v-for="(item, index) in fwqmcList" :key="index" :label="item.fwqmc" :value="item.fwqbm">
+                </el-option>
+              </el-select>
             </el-form-item>
           </el-col>
 

@@ -10,8 +10,8 @@
         </ColLayout>
 
         <ColLayout isDefaultSearchLayout>
-          <el-form-item label="服务区名称" prop="fwqmc">
-            <el-input class="searchWidthFixed" v-model="queryParams.fwqmc" placeholder="请输入服务区名称" clearable size="small" @keyup.enter.native="getList" />
+          <el-form-item label="停留服务区" prop="fwqmc">
+            <el-input class="searchWidthFixed" v-model="queryParams.fwqmc" placeholder="请输入停留服务区" clearable size="small" @keyup.enter.native="getList" />
           </el-form-item>
         </ColLayout>
 
@@ -85,8 +85,8 @@ export default {
         typeIndex: true,
         tableHeader: [
           { label: '门架名称', name: 'gantryNameIn', show: true, overflowTool: true },
-          { label: '服务区名称', name: 'fwqmc', show: true, overflowTool: true },
-          { label: '判定时间间隔（分钟）', name: 'timeSpan', show: true, overflowTool: true },
+          { label: '下一个设备抓拍时间（分钟）', name: 'timeSpan', show: true, overflowTool: true },
+          { label: '预计停留服务区', name: 'fwqmc', show: true, overflowTool: true },
           { label: '备注', name: 'remark', show: true, overflowTool: true },
         ],
         listQuery: {
