@@ -51,3 +51,13 @@ export function exportConfig(query) {
     params: query
   })
 }
+
+
+// 查询服务区列表
+export function listConfigServiceArea(query) {
+  return request({
+    url: '/base/configServiceArea/listQuery',
+    method: 'get',
+    params: query
+  })
+}
