@@ -170,7 +170,7 @@
 
             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">通行标识：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.runTypeDictList, form.passType) }}</div>
+              <div class="cheliang_list_item_right">{{ form.passType }}</div>
             </div>
 
           </div>

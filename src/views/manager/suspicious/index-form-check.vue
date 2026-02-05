@@ -47,10 +47,8 @@
 
             <el-col :span="8">
               <el-form-item label="通行标识">
-                <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
-                  <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
-                  </el-option>
-                </el-select>
+                <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" placeholder="请输入通行标识" />
+              </el-form-item>
               </el-form-item>
             </el-col>
 
@@ -575,7 +573,7 @@ export default {
       this.multipleSelection.splice(index, 1)
     },
     addUploadByUrl() {
-      if(!this.multipleSelection || this.multipleSelection.length == 0) {
+      if (!this.multipleSelection || this.multipleSelection.length == 0) {
         this.$message.warning('请选择上传图片')
         return
       }

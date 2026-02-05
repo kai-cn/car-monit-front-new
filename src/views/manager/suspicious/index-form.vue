@@ -5,10 +5,8 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="车牌颜色" prop="plateColor">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true"
-                filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.plateColor" :clearable="true" filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in plateColorDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -20,28 +18,23 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="车型" prop="carType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true"
-                filterable placeholder="请选择车型">
-                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carType" :clearable="true" filterable placeholder="请选择车型">
+                <el-option v-for="(item, index) in carTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="车种" prop="carVehicle">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true"
-                filterable placeholder="请选择车种">
-                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.carVehicle" :clearable="true" filterable placeholder="请选择车种">
+                <el-option v-for="(item, index) in carVehicleDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="轴数" prop="carNum">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数"
-                type="number" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.carNum" placeholder="请输入轴数" type="number" />
             </el-form-item>
           </el-col>
           <!--  <el-col :span="12">
@@ -55,10 +48,8 @@
 
           <el-col :span="12">
             <el-form-item label="通行标识" prop="passType">
-              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true"
-                filterable placeholder="请选择通行标识">
-                <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel"
-                  :value="item.dictValue">
+              <el-select style="width:100%;" :disabled="datFromDisabled" v-model="form.passType" :clearable="true" filterable placeholder="请选择通行标识">
+                <el-option v-for="(item, index) in runTypeDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -66,94 +57,80 @@
 
           <el-col :span="12">
             <el-form-item label="入口站" prop="inStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation"
-                placeholder="请输入入口站">
-                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search"
-                  @click="selectSzdntoll('rkz')"></el-button>
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.inStation" placeholder="请输入入口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('rkz')"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入口时间" prop="inTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime"
-                value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.inTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="入口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="出口站" prop="outStation">
-              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation"
-                placeholder="请输入出口站">
-                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search"
-                  @click="selectSzdntoll('ckz')"></el-button>
+              <el-input style="width:100%;" :disabled="datFromDisabled" readonly v-model="form.outStation" placeholder="请输入出口站">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSzdntoll('ckz')"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="出口时间" prop="outTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime"
-                value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="出口时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="起始门架">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" readonly
-                placeholder="请输入起始门架">
-                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search"
-                  @click="selectGantry('qsmj')"></el-button>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.gantrytStation" readonly placeholder="请输入起始门架">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectGantry('qsmj')"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="起始经过时间" prop="gantryTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="datetime"
-                value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="请输入起始经过时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.gantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
+                placeholder="请输入起始经过时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="终止门架">
-              <el-input style=" width:100%;" :disabled="datFromDisabled" v-model="form.outGantrytStation" readonly
-                placeholder="请输入终止门架">
-                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search"
-                  @click="selectGantry('zzmj')"></el-button>
+              <el-input style=" width:100%;" :disabled="datFromDisabled" v-model="form.outGantrytStation" readonly placeholder="请输入终止门架">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectGantry('zzmj')"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="终止经过时间" prop="outGantryTime">
-              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryTime"
-                type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start" placeholder="请输入终止经过时间">
+              <el-date-picker style="width:100%;" :disabled="datFromDisabled" v-model="form.outGantryTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placement="bottom-start"
+                placeholder="请输入终止经过时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="异常通行门架次数">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedNum"
-                placeholder="请输入异常通行门架次数" type="number" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.escapedNum" placeholder="请输入异常通行门架次数" type="number" />
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
             <el-form-item label="所属路段" prop="sectionName">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionName" readonly
-                placeholder="请输入所属路段名称">
-                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search"
-                  @click="selectSection()"></el-button>
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.sectionName" readonly placeholder="请输入所属路段名称">
+                <el-button slot="append" :disabled="datFromDisabled" icon="el-icon-search" @click="selectSection()"></el-button>
               </el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="24">
             <el-form-item label="备注">
-              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea"
-                :autosize="{ minRows: 2 }" placeholder="请输入备注" />
+              <el-input style="width:100%;" :disabled="datFromDisabled" v-model="form.remark" type="textarea" :autosize="{ minRows: 2 }" placeholder="请输入备注" />
             </el-form-item>
           </el-col>
 
@@ -193,7 +170,7 @@
 
             <div class="cheliang_list_item" style="width: 33%;">
               <div class="cheliang_list_item_left">通行标识：</div>
-              <div class="cheliang_list_item_right">{{ this.getTableDic(this.runTypeDictList, form.passType) }}</div>
+              <div class="cheliang_list_item_right">{{ form.passType }}</div>
             </div>
 
           </div>
@@ -340,9 +317,8 @@
 
         <div class="historical_map">
           <!-- <markers :historyList="historyList" :total="total" :pageNum="pageNum" @getCurrentInfo="getCurrent" /> -->
-          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit
-            @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly" @onPolyMarkerClick="onPolyMarkerClick"
-            @onClickLine="polyMarkerList = []">
+          <mapText :markers="markers" :lineData="lineData" :isWhite="isWhite" @onClickGif="getMapItem" isLineFit @onMapClick="polyMarkerList = []" :isPoly="mapIsPoly"
+            @onPolyMarkerClick="onPolyMarkerClick" @onClickLine="polyMarkerList = []">
             <div class="polyMarkerListBox" v-if="polyMarkerList && polyMarkerList.length">
               <div class="close el-icon-close" @click="polyMarkerList = []"></div>
               <div class="item" v-for="(v, i) in polyMarkerList" :key="i" @click="getMapItem(v)">
@@ -377,8 +353,7 @@
       <div class="quey_pof_center">
         <div class="pof_hander">
           <span class="pof_hander_size">{{ stateNameObj[stateFrom.stateType] }}</span>
-          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt=""
-            srcset="">
+          <img class="pof_hander_img" @click="isMaxTan = false" src="../../../assets/images/bigScreen/gbx.png" alt="" srcset="">
         </div>
         <!-- <div class="pof_list">
           <div class="pof_list_left">设备编号:</div>
