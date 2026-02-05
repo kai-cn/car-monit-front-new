@@ -290,11 +290,7 @@ export default {
             }
           },
           { label: '轴数', name: 'carNum', show: true, overflowTool: true },
-          {
-            label: '通行标识', name: 'passType', show: true, formatter: (row, col) => {
-              return this.getTableDic(this.runTypeDictList, row.passType);
-            }
-          },
+          { label: '通行标识', name: 'passType', show: true, overflowTool: true },
           {
             label: '逃费类型', name: 'escapedType', show: true, width: 130, overflowTool: true, formatter: (row, col) => {
               return this.getTableDicMore(this.escapedTypeDictList, row.escapedType ? row.escapedType.split(',') : []);
