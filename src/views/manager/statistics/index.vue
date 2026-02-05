@@ -35,7 +35,7 @@
           <el-date-picker clearable size="small" v-model="queryParams.applyTime2" type="date" value-format="yyyy-MM-dd" placeholder="结束日期" placement="bottom-start">
           </el-date-picker>
         </el-form-item>
-        <div>
+        <div style="margin-top: 5px;">
           <el-button type="primary" icon="el-icon-search" size="mini" @click="doQuery">搜索</el-button>
           <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
         </div>
