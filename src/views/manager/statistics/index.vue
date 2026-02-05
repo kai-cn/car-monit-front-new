@@ -103,8 +103,14 @@
         <template slot-scope="scope">
           <div>{{ scope.row.escapedType50Num+'/'+scope.row.escapedType50Amount }}</div>
         </template>
-
       </el-table-column>
+
+      <el-table-column label="假冒其他车（车辆数/金额)">
+        <template slot-scope="scope">
+          <div>{{ scope.row.escapedType60Num+'/'+scope.row.escapedType60Amount }}</div>
+        </template>
+      </el-table-column>
+
       <el-table-column label="合计">
         <template slot-scope="scope">
           <div>{{ scope.row.totalNum+'/'+scope.row.totalAmount }}</div>
@@ -170,6 +176,7 @@ export default {
         3: require('@/assets/images/bigScreenBox/hckb.png'),
         4: require('@/assets/images/bigScreenBox/yrwc.png'),
         5: require('@/assets/images/bigScreenBox/lt.png'),
+        6: require('@/assets/images/bigScreenBox/jmc.png'),
       },
       carStatisticsList: [],
       deptOptions: [],

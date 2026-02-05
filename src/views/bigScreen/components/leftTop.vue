@@ -39,14 +39,15 @@ export default {
       totalWeight: '',
       transWeight: '',
       boxCounts: '',
-      applyTime1:'',
-      applyTime2:'',
+      applyTime1: '',
+      applyTime2: '',
       keyObj: {
         1: require('@/assets/images/bigScreenBox/szt.png'),
         2: require('@/assets/images/bigScreenBox/pb.png'),
         3: require('@/assets/images/bigScreenBox/hckb.png'),
         4: require('@/assets/images/bigScreenBox/yrwc.png'),
         5: require('@/assets/images/bigScreenBox/lt.png'),
+        6: require('@/assets/images/bigScreenBox/jmc.png'),
       },
       keyPointList: [ //重点关注车辆统计
         {
@@ -76,10 +77,10 @@ export default {
     this.getcarStatistics()
   },
   methods: {
-    getcarStatistics(){
+    getcarStatistics() {
       let obj = {
-        applyTime1:this.applyTime1,
-        applyTime2:this.applyTime2
+        applyTime1: this.applyTime1,
+        applyTime2: this.applyTime2
       }
       carStatistics(obj).then(res => {
         if (res.code == 200) {
