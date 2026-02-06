@@ -129,6 +129,7 @@ import { doExport } from '@/utils/ruoyi.js'
 import CustomUploadForm from '@/components/upload/customUploadForm.vue'
 import { sectionList, tollGantryFwqList } from '@/api/bigscreen'
 import exportBtn from '@/components/exportBtn/index-new.vue'
+import dayjs from 'dayjs'
 export default {
   name: "SuspiciousIndex",
   components: {
@@ -415,6 +416,9 @@ export default {
     };
   },
   created() {
+
+
+
     this.getDictMore("car_type,car_vehicle,escaped_type,is_sf,car_color,data_source,cardirection,plate_color,run_type,check_status,escaped_tfcj").then((response) => {
       this.carTypeDictList = response.data.car_type
       this.carVehicleDictList = response.data.car_vehicle
@@ -437,9 +441,16 @@ export default {
     })
     this.getTollGantryFwqList()
 
-    this.getList();
+    this.queryParamsDefault();
+
   },
   methods: {
+    /** 查询条件默认 */
+    queryParamsDefault() {
+      this.queryParams.applyTime1 = dayjs().add(-2, 'day').format('YYYY-MM-DD 00:00:00')
+      this.queryParams.applyTime2 = dayjs().add(-1, 'day').format('YYYY-MM-DD 00:00:00');
+      this.getList();
+    },
     /** 查询可疑车辆列表 */
     getList() {
       this.loading = true;
@@ -465,8 +476,10 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParams = resetForm(this.queryParams);
-      this.queryParams.checkStatus = '0'
-      this.doQuery();
+      this.queryParams.checkStatus = '0';
+      this.fetchList.listQuery.page = 1;
+      this.queryParamsDefault();
+      //  this.doQuery();
     },
     /** 多选框选中数据 */
     handleSelectionChange(selection) {
