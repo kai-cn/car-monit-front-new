@@ -10,6 +10,7 @@
     "build:prod": "vue-cli-service build",
     "b": "vue-cli-service build",
     "build:stage": "vue-cli-service build --mode staging",
+    "build:wsl": "node build/build-wsl.js",
     "preview": "node build/index.js --preview",
     "lint": "eslint --ext .js,.vue src"
   },
