@@ -185,7 +185,7 @@ export default {
           { label: '出口车牌号+车牌类型', name: 'exvehicleid', show: true, overflowTool: true, width: 150 },
           { label: '出口车型', name: 'exvehicletype', show: true, overflowTool: true },
           { label: '出口称重', name: 'exweight', show: true, overflowTool: true },
-          { label: '费用', name: 'fee', show: true, overflowTool: true },
+          { label: '费用(分)', name: 'fee', show: true, overflowTool: true },
 
           { label: '费显显示信息', name: 'feeboardplay', show: true, overflowTool: true, width: 120 },
           { label: '收费里程', name: '收费里程', show: true, overflowTool: true },

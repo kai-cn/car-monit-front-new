@@ -9,7 +9,7 @@
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="优惠金额" prop="discountfee">
+                        <el-form-item label="优惠金额(分)" prop="discountfee">
                             <el-input  class="searchWidthFixed" v-model="queryParams.discountfee" placeholder="请输入优惠金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
@@ -59,7 +59,7 @@
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="费用" prop="fee">
+                        <el-form-item label="费用(分)" prop="fee">
                             <el-input  class="searchWidthFixed" v-model="queryParams.fee" placeholder="请输入费用" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
@@ -101,7 +101,7 @@
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="应收金额" prop="payfee">
+                        <el-form-item label="应收金额(分)" prop="payfee">
                             <el-input  class="searchWidthFixed" v-model="queryParams.payfee" placeholder="请输入应收金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
@@ -144,7 +144,7 @@
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="卡面扣费金额" prop="transfee">
+                        <el-form-item label="卡面扣费金额(分)" prop="transfee">
                             <el-input  class="searchWidthFixed" v-model="queryParams.transfee" placeholder="请输入卡面扣费金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
@@ -280,7 +280,7 @@ export default {
           { label: '主键', name: 'bigId', show: true, overflowTool: true },
           { label: '实际计费方式', name: 'actualfeeclass', show: true, overflowTool: true },
           { label: '车轴数', name: 'axlecount', show: true, overflowTool: true },
-          { label: '优惠金额', name: 'discountfee', show: true, overflowTool: true },
+          { label: '优惠金额(分)', name: 'discountfee', show: true, overflowTool: true },
           { label: '单片式OBU/CPC卡电量百分比', name: 'electricalpercentage', show: true, overflowTool: true },
           { label: '入站车轴数', name: 'enaxlecount', show: true, overflowTool: true },
           { label: '进站时间', name: 'entime', show: true, overflowTool: true },
@@ -300,7 +300,7 @@ export default {
           { label: '出口车种', name: 'exvehicleclass', show: true, overflowTool: true },
           { label: '出口车牌号+车牌类型', name: 'exvehicleid', show: true, overflowTool: true },
           { label: '出口车型', name: 'exvehicletype', show: true, overflowTool: true },
-          { label: '费用', name: 'fee', show: true, overflowTool: true },
+          { label: '费用(分)', name: 'fee', show: true, overflowTool: true },
           { label: '出口称重', name: 'exweight', show: true, overflowTool: true },
           { label: '费显显示信息', name: 'feeboardplay', show: true, overflowTool: true },
           { label: '收费里程', name: 'feemileage', show: true, overflowTool: true },
@@ -319,7 +319,7 @@ export default {
           { label: '操作id', name: 'operid', show: true, overflowTool: true },
           { label: '通行id', name: 'passid', show: true, overflowTool: true },
           { label: '支付id', name: 'paycardid', show: true, overflowTool: true },
-          { label: '应收金额', name: 'payfee', show: true, overflowTool: true },
+          { label: '应收金额(分)', name: 'payfee', show: true, overflowTool: true },
           { label: '支付类型', name: 'paytype', show: true, overflowTool: true },
           { label: '$column.columnComment', name: 'provfee', show: true, overflowTool: true },
           { label: '本省交易成功次数', name: 'provtranscount', show: true, overflowTool: true },
@@ -335,7 +335,7 @@ export default {
           { label: '多条省内交易信息', name: 'splitprovince', show: true, overflowTool: true },
           { label: '终端机编号', name: 'terminalno', show: true, overflowTool: true },
           { label: 'PSAM卡脱机交易序列号', name: 'terminaltransno', show: true, overflowTool: true },
-          { label: '卡面扣费金额', name: 'transfee', show: true, overflowTool: true },
+          { label: '卡面扣费金额(分)', name: 'transfee', show: true, overflowTool: true },
           { label: '交易支付类型', name: 'transpaytype', show: true, overflowTool: true },
           { label: '交易类型标识', name: 'transtype', show: true, overflowTool: true },
           { label: '加载时间', name: 'loadTime', show: true, overflowTool: true },

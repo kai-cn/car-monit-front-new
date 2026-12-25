@@ -113,7 +113,7 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="优惠金额" prop="discountfee">
+                                    <el-form-item label="优惠金额(分)" prop="discountfee">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.discountfee" placeholder="请输入优惠金额" />
                                     </el-form-item>
                                 </el-col>
@@ -147,7 +147,7 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="费用" prop="fee">
+                                    <el-form-item label="费用(分)" prop="fee">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.fee" placeholder="请输入费用" />
                                     </el-form-item>
                                 </el-col>
@@ -474,7 +474,7 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="应收金额" prop="payfee">
+                                    <el-form-item label="应收金额(分)" prop="payfee">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.payfee" placeholder="请输入应收金额" />
                                     </el-form-item>
                                 </el-col>
@@ -620,7 +620,7 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="卡面扣费金额" prop="transfee">
+                                    <el-form-item label="卡面扣费金额(分)" prop="transfee">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.transfee" placeholder="请输入卡面扣费金额" />
                                     </el-form-item>
                                 </el-col>
