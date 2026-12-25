@@ -89,13 +89,13 @@
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="0BU 总累计交易金额" prop="obutotalamount">
+                        <el-form-item label="0BU 总累计交易金额(分)" prop="obutotalamount">
                             <el-input  class="searchWidthFixed" v-model="queryParams.obutotalamount" placeholder="请输入0BU 总累计交易金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="OBU累计优惠后通行费金额" prop="obutotaldiscountamount">
+                        <el-form-item label="OBU累计优惠后通行费金额(分)" prop="obutotaldiscountamount">
                             <el-input  class="searchWidthFixed" v-model="queryParams.obutotaldiscountamount" placeholder="请输入OBU累计优惠后通行费金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
@@ -107,8 +107,8 @@
                         </el-form-item>
                         </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="${comment}" prop="provfee">
-                            <el-input  class="searchWidthFixed" v-model="queryParams.provfee" placeholder="请输入${comment}" clearable
+                        <el-form-item label="本省费用(分)" prop="provfee">
+                            <el-input  class="searchWidthFixed" v-model="queryParams.provfee" placeholder="请输入本省费用" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
                         </ColLayout>
@@ -132,7 +132,7 @@
                         </el-form-item>
                     </ColLayout>
                         <ColLayout isDefaultSearchLayout>
-                        <el-form-item label="最短收费金额" prop="shortfee">
+                        <el-form-item label="最短收费金额(分)" prop="shortfee">
                             <el-input  class="searchWidthFixed" v-model="queryParams.shortfee" placeholder="请输入最短收费金额" clearable
                                       size="small" @keyup.enter.native="getList"/>
                         </el-form-item>
@@ -313,20 +313,20 @@ export default {
           { label: '标签无卡累计次数', name: 'nocardcount', show: true, overflowTool: true },
           { label: 'OBU序号编码', name: 'obuid', show: true, overflowTool: true },
           { label: 'OBU 单/双片标识', name: 'obusign', show: true, overflowTool: true },
-          { label: '0BU 总累计交易金额', name: 'obutotalamount', show: true, overflowTool: true },
-          { label: 'OBU累计优惠后通行费金额', name: 'obutotaldiscountamount', show: true, overflowTool: true },
+          { label: '0BU 总累计交易金额(分)', name: 'obutotalamount', show: true, overflowTool: true },
+          { label: 'OBU累计优惠后通行费金额(分)', name: 'obutotaldiscountamount', show: true, overflowTool: true },
           { label: '参数', name: 'params', show: true, overflowTool: true },
           { label: '操作id', name: 'operid', show: true, overflowTool: true },
           { label: '通行id', name: 'passid', show: true, overflowTool: true },
           { label: '支付id', name: 'paycardid', show: true, overflowTool: true },
           { label: '应收金额(分)', name: 'payfee', show: true, overflowTool: true },
           { label: '支付类型', name: 'paytype', show: true, overflowTool: true },
-          { label: '$column.columnComment', name: 'provfee', show: true, overflowTool: true },
+          { label: '本省费用(分)', name: 'provfee', show: true, overflowTool: true },
           { label: '本省交易成功次数', name: 'provtranscount', show: true, overflowTool: true },
           { label: '通行省份个数', name: 'provincecount', show: true, overflowTool: true },
           { label: '工班号', name: 'shift', show: true, overflowTool: true },
           { label: '接收时间', name: 'receivetime', show: true, overflowTool: true },
-          { label: '最短收费金额', name: 'shortfee', show: true, overflowTool: true },
+          { label: '最短收费金额(分)', name: 'shortfee', show: true, overflowTool: true },
           { label: '最短路径里程数', name: 'shortfeemileage', show: true, overflowTool: true },
           { label: '标记状态', name: 'signstatus', show: true, overflowTool: true },
           { label: '全网最小费额费率版本号', name: 'spcrateversion', show: true, overflowTool: true },
@@ -483,7 +483,7 @@ export default {
       this.open = true;
       this.datFromDisabled = true
       this.title = "查看收费站出口流水"
-      const id = row.id
+      const id = row.bigId || row.id
       this.$nextTick(() => {
         this.$refs.dialogForm.init({ "flag": 'view', "id": id })
       })

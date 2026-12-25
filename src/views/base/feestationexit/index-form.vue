@@ -72,7 +72,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="入口车型" prop="envehicletype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.envehicletype" :clearable="true" filterable placeholder="请选择入口车型">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -121,7 +121,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="出口车型" prop="exvehicletype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.exvehicletype" :clearable="true" filterable placeholder="请选择出口车型">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -164,7 +164,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="车道类型" prop="lanetype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.lanetype" :clearable="true" filterable placeholder="请选择车道类型">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -177,7 +177,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="通行介质类型" prop="mediatype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.mediatype" :clearable="true" filterable placeholder="请选择通行介质类型">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -198,12 +198,12 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="0BU 总累计交易金额" prop="obutotalamount">
+                                    <el-form-item label="0BU 总累计交易金额(分)" prop="obutotalamount">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.obutotalamount" placeholder="请输入0BU 总累计交易金额" />
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="OBU累计优惠后通行费金额" prop="obutotaldiscountamount">
+                                    <el-form-item label="OBU累计优惠后通行费金额(分)" prop="obutotaldiscountamount">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.obutotaldiscountamount" placeholder="请输入OBU累计优惠后通行费金额" />
                                     </el-form-item>
                                 </el-col>
@@ -235,14 +235,14 @@
                                 <el-col :span="12">
                                     <el-form-item label="支付类型" prop="paytype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.paytype" :clearable="true" filterable placeholder="请选择支付类型">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="${column.columnComment}" prop="provfee">
-                                            <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.provfee" placeholder="请输入${column.columnComment}" />
+                                    <el-form-item label="本省费用(分)" prop="provfee">
+                                            <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.provfee" placeholder="请输入本省费用(分)" />
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
@@ -267,7 +267,7 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="12">
-                                    <el-form-item label="最短收费金额" prop="shortfee">
+                                    <el-form-item label="最短收费金额(分)" prop="shortfee">
                                             <el-input  style="width:100%;"   :disabled="datFromDisabled" v-model="form.shortfee" placeholder="请输入最短收费金额" />
                                     </el-form-item>
                                 </el-col>
@@ -279,7 +279,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="标记状态" prop="signstatus">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.signstatus" :clearable="true" filterable placeholder="请选择标记状态">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -297,7 +297,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="特殊类型" prop="specialtype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.specialtype" :clearable="true" filterable placeholder="请选择特殊类型">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -325,7 +325,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="交易支付类型" prop="transpaytype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.transpaytype" :clearable="true" filterable placeholder="请选择交易支付类型">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -333,7 +333,7 @@
                                 <el-col :span="12">
                                     <el-form-item label="交易类型标识" prop="transtype">
                                             <el-select  style="width:100%;"   :disabled="datFromDisabled" v-model="form.transtype" :clearable="true" filterable placeholder="请选择交易类型标识">
-                                                <el-option v-for="(item, index) in $column.dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
+                                                <el-option v-for="(item, index) in dictTypeCamelCaseDictList" :key="index" :label="item.dictLabel" :value="item.dictValue">
                                                 </el-option>
                                             </el-select>
                                     </el-form-item>
@@ -383,7 +383,7 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            优惠金额
+                            优惠金额(分)
                         </template>
                         <span>{{ form.discountfee }}</span>
                     </el-descriptions-item>
@@ -503,7 +503,7 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            费用
+                            费用(分)
                         </template>
                         <span>{{ form.fee }}</span>
                     </el-descriptions-item>
@@ -581,13 +581,13 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            0BU 总累计交易金额
+                            0BU 总累计交易金额(分)
                         </template>
                         <span>{{ form.obutotalamount }}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            OBU累计优惠后通行费金额
+                            OBU累计优惠后通行费金额(分)
                         </template>
                         <span>{{ form.obutotaldiscountamount }}</span>
                     </el-descriptions-item>
@@ -617,7 +617,7 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            应收金额
+                            应收金额(分)
                         </template>
                         <span>{{ form.payfee }}</span>
                     </el-descriptions-item>
@@ -629,7 +629,7 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            ${column.columnComment}
+                            本省费用(分)
                         </template>
                         <span>{{ form.provfee }}</span>
                     </el-descriptions-item>
@@ -659,7 +659,7 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            最短收费金额
+                            最短收费金额(分)
                         </template>
                         <span>{{ form.shortfee }}</span>
                     </el-descriptions-item>
@@ -713,7 +713,7 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            卡面扣费金额
+                            卡面扣费金额(分)
                         </template>
                         <span>{{ form.transfee }}</span>
                     </el-descriptions-item>
@@ -987,7 +987,7 @@
                                 { required: true, message: '支付类型不能为空', trigger: "change" }
                             ],
                                 provfee: [
-                                { required: true, message: '${column.columnComment}不能为空', trigger: "blur" }
+                                { required: true, message: '本省费用(分)不能为空', trigger: "blur" }
                             ],
                                 provtranscount: [
                                 { required: true, message: '本省交易成功次数不能为空', trigger: "blur" }
@@ -1050,6 +1050,11 @@
                                 { required: true, message: '车牌识别流水号不能为空', trigger: "blur" }
                             ],
                 },
+            }
+        },
+        computed: {
+            dictTypeCamelCaseDictList() {
+                return [];
             }
         },
         methods: {
