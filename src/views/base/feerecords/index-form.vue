@@ -1462,9 +1462,15 @@
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
-                            车牌号+类型
+                            车牌号
                         </template>
                         <span>{{ form.vehicleplate }}</span>
+                    </el-descriptions-item>
+                    <el-descriptions-item >
+                        <template slot="label">
+                            车牌颜色
+                        </template>
+                        <span>{{ form.plateColorName }}</span>
                     </el-descriptions-item>
                     <el-descriptions-item >
                         <template slot="label">
@@ -1674,6 +1680,7 @@
                                 vehiclehight: null,
                                 vehiclelength: null,
                                 vehicleplate: null,
+                                plateColorName: null,
                                 vehicleseat: null,
                                 vehiclesign: null,
                                 vehicletype: null,

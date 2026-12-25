@@ -7,7 +7,7 @@
         <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click" :hide-on-click="false">
           <div class="avatar-wrapper">
             <!--  <img :src="avatar" class="user-avatar"> -->
-            <img :src="imgName" class="img_name" alt="" srcset="">
+            <img :src="imgName" class="img_name" alt="" srcset="" @error="handleAvatarError">
             <span class="user-name-color">{{ nickName }}</span>
             <i class="el-icon-caret-bottom" />
           </div>
@@ -35,12 +35,14 @@
 
 <script>
 import { mapGetters } from 'vuex'
-import store from "@/store";
 import { handleDownUrl } from "@/utils/ruoyi";
 
 export default {
   computed: {
-    ...mapGetters(['nickName'])
+    ...mapGetters(['nickName', 'avatar']),
+    imgName() {
+      return this.avatar || require('@/assets/images/profile.jpg')
+    }
   },
   created() {
 
@@ -49,11 +51,21 @@ export default {
   },
   data() {
     return {
-      imgName: store.getters.avatar,
+      defaultAvatar: require('@/assets/images/profile.jpg'),
+      avatarFallback: false,
       downloadLoading: false
     }
   },
   methods: {
+    handleAvatarError(e) {
+      if (this.avatarFallback) {
+        return
+      }
+      this.avatarFallback = true
+      if (e && e.target) {
+        e.target.src = this.defaultAvatar
+      }
+    },
     handleDowload() {
       if (this.downloadLoading) {
         this.$message.warning('操作手册正在下载中...')

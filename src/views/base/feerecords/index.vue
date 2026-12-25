@@ -276,6 +276,7 @@ export default {
           { label: '路线名称', name: 'roadname', show: true, overflowTool: true },
           { label: '路段名称', name: 'sectionName', show: true, overflowTool: true },
           { label: '车牌号', name: 'vehicleplate', show: true, overflowTool: true, width: 150 },
+          { label: '车牌颜色', name: 'plateColorName', show: true, overflowTool: true, width: 100 },
           { label: '车型', name: 'feevehicletype', show: true },
           { label: '车种', name: 'vehicleclass', show: true },
           { label: '车轴数', name: 'axlecount', show: true, overflowTool: true },
