@@ -5,6 +5,7 @@
 
 const baseURL = process.env.VUE_APP_BASE_API
 import request from '@/utils/request'
+import { Message } from 'element-ui'
 // 日期格式化
 export function parseTime(time, pattern) {
   if (arguments.length === 0 || !time) {
@@ -193,6 +194,17 @@ export function doExport(surl, sparams, filename = '未命名的文件', ErrorCa
     }).then((response) => { // 处理返回的文件流
       console.log(response)
       const blob = response
+      // 后端导出失败可能返回 JSON 错误体（Content-Type: application/json），
+      // 在 responseType='blob' 下必须拦截，避免把错误 JSON 保存为损坏的 .xlsx
+      if (blob && blob.type && blob.type.indexOf('application/json') >= 0) {
+        blob.text().then(txt => {
+          let msg = '导出失败'
+          try { msg = JSON.parse(txt).msg || msg } catch (e) { /* 保留默认提示 */ }
+          Message.error(msg)
+        })
+        if (ErrorCallback && typeof (ErrorCallback) == 'function') ErrorCallback()
+        return
+      }
       const link = document.createElement('a')
       link.href = URL.createObjectURL(blob)
       link.download = filename
