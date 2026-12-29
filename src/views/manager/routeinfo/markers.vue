@@ -82,6 +82,18 @@
           <div class="pof_list_left">设备名称:</div>
           <div class="pof_list_right">{{ stateFrom.devName }}</div>
         </div>
+        <div class="pof_list" v-if="stateFrom.devCode">
+          <div class="pof_list_left">设备编号:</div>
+          <div class="pof_list_right">{{ stateFrom.devCode }}</div>
+        </div>
+        <div class="pof_list" v-if="stateFrom.plateColor">
+          <div class="pof_list_left">车牌颜色:</div>
+          <div class="pof_list_right">{{ stateFrom.plateColor }}</div>
+        </div>
+        <div class="pof_list" v-if="stateFrom.extra">
+          <div class="pof_list_left">流水信息:</div>
+          <div class="pof_list_right">{{ stateFrom.extra }}</div>
+        </div>
         <div class="pof_list">
           <div class="pof_list_left">抓拍时间:</div>
           <div class="pof_list_right">{{ stateFrom.captureTime }}</div>
@@ -100,7 +112,7 @@
 <script>
 import mapText from '../../bigScreen/components/mapText.vue'
 import carLocus from "@/components/carLocus"
-import { changeTrailInfo } from "@/api/manager/cartrackinfo";
+import { changeTrailInfo, trailPoint } from "@/api/manager/cartrackinfo";
 import passImg from "@/components/passImg/passImg.vue";
 export default {
   components: {
@@ -291,8 +303,30 @@ export default {
         captureTime: row.captureTime,
         devCode: row.devCode,
         devName: row.devName,
+        plateColor: '',
+        extra: '',
         imagesArry: row.imagesArry ? row.imagesArry.split(',') : [],
       }
+      this.loadPointDetail(this.stateFrom.id, this.stateFrom.stateType)
+    },
+    // 轨迹点回查（67/68 号 P3）：用 pointUuid 反查来源流水，补齐设备编号/车牌颜色/金额轴数等展示字段
+    loadPointDetail(pointUuid, stateType) {
+      if (!pointUuid) return
+      trailPoint({ pointUuid, stateType, captureTime: this.stateFrom.captureTime }).then(res => {
+        const data = (res && res.data) || {}
+        if (this.stateFrom.id !== pointUuid) return
+        if (!this.stateFrom.devCode && data.devCode) this.stateFrom.devCode = data.devCode
+        const color = data.platecolor || data.plateColor
+        if (color) this.stateFrom.plateColor = color
+        const parts = []
+        const fee = data.amount || data.fee || data.transfee
+        if (fee !== undefined && fee !== null && fee !== '') parts.push('金额 ' + fee + ' 元')
+        const axle = data.axleCount || data.enaxlecount || data.axlecount
+        if (axle !== undefined && axle !== null && axle !== '') parts.push('轴数 ' + axle)
+        const weight = data.weight || data.totalweight || data.enweight
+        if (weight !== undefined && weight !== null && weight !== '') parts.push('重量 ' + weight)
+        if (parts.length) this.stateFrom.extra = parts.join(' / ')
+      }).catch(() => {})
     },
     handleCheckedCitiesChange(value) {
       this.olMapMarkers = []

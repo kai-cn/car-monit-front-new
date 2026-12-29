@@ -80,3 +80,11 @@ export function changeTrailInfo(data) {
     data: data
   })
 }
+// 轨迹点回查（67/68 号 P3）：按 pointUuid + stateType 反查来源流水（设备编号/图片/车牌颜色等）
+export function trailPoint(query) {
+  return request({
+    url: '/manager/cartrackinfo/trailPoint',
+    method: 'get',
+    params: query
+  })
+}
